@@ -31,3 +31,8 @@ __pycache__/
 tiktok-geopolitica/motor/testes_visual/v3/*/*.mp4
 tiktok-geopolitica/motor/testes_visual/v3/v3_anterior/
 empreendedorismo/producao/*/compor.log
+automacao-ia/producao/*/frames/
+automacao-ia/producao/*/frames_previa/
+automacao-ia/producao/*/teste*.png
+automacao-ia/producao/*/*.log
+automacao-ia/producao/*/*.wav

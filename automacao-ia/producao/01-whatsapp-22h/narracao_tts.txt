@@ -1,0 +1,6 @@
+Cliente mandou mensagem às dez da noite. Quem respondeu? Mais da metade dos brasileiros compra à noite. A fonte de cada número está na tela.
+E ele não espera muito: de trinta a cinquenta e um por cento acham que o certo é responder em até cinco minutos.
+Quando ninguém responde, ele vai pro concorrente. Mais de seis em cada dez já desistiram de uma compra.
+Dá pra montar uma automação que responde por você. Peça por peça: a mensagem chega no WhatsApp; a inteligência artificial entende o que o cliente quer; confere preço e estoque na sua planilha; e responde em segundos.
+Se for algo complicado, ela te avisa de manhã. Olha um exemplo: o cliente pergunta se tem açaí de quinhentos mililitros, e ela já responde com o preço e pergunta se ele quer pedir.
+Quer ver essa automação montada no seu negócio? Comenta automação.

@@ -50,10 +50,10 @@ def fundo():
         _fundo = im
     return _fundo.copy()
 
-def cabecalho(im, episodio="CONTAS REAIS"):
+def cabecalho(im, episodio="CONTAS REAIS", serie="NEGÓCIO PEÇA POR PEÇA"):
     d = ImageDraw.Draw(im)
     d.rectangle([60, 96, 72, 136], fill=VERDE)
-    d.text((88, 92), "NEGÓCIO PEÇA POR PEÇA", font=fonte(30, "ExtraBold"), fill=BRANCO)
+    d.text((88, 92), serie, font=fonte(30, "ExtraBold"), fill=BRANCO)
     d.text((88, 128), episodio, font=fonte(22, "SemiBold"), fill=CINZA)
     tag = "Conteúdo gerado com IA"
     f = fonte(20, "Medium"); w = d.textlength(tag, font=f)
