@@ -1,0 +1,38 @@
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+Blender 4.2.3 LTS (hash 0e22e4fcea03 built 2024-10-14 23:31:34)
+Fra:1336 Mem:213.11M (Peak 216.77M) | Time:00:03.53 | Rendering 1 / 4 samples
+Fra:1336 Mem:213.11M (Peak 216.77M) | Time:00:05.43 | Rendering 4 / 4 samples
+Fra:1336 Mem:178.93M (Peak 216.77M) | Time:00:05.43 | Compositing
+Fra:1336 Mem:178.93M (Peak 216.77M) | Time:00:05.43 | Compositing | Initializing execution
+Fra:1336 Mem:178.94M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 2-27
+Fra:1336 Mem:178.94M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 3-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 4-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 5-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 6-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 7-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 8-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 9-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 10-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.43 | Compositing | Operation 11-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 12-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 13-27
+Fra:1336 Mem:181.47M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 14-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 15-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 16-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 17-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 18-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 19-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 20-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 21-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 22-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 23-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 24-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 25-27
+Fra:1336 Mem:182.95M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 26-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 27-27
+Fra:1336 Mem:180.98M (Peak 216.77M) | Time:00:05.45 | Compositing | Operation 28-27
+Saved: 'serie-games/producao/2026-11-29_jogo-do-ano/preview/p_044.50.jpg'
+Time: 00:05.49 (Saving: 00:00.04)
+
+
+Blender quit
