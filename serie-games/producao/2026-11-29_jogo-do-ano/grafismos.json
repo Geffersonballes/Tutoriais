@@ -1,0 +1,42 @@
+{
+ "capa": {"linhas": ["COMO SE ESCOLHE O", "JOGO DO ANO?"], "destaque": [1], "dur": 1.3},
+ "rotulos": [
+  {"texto": "QUEM INDICA", "de": [1, "Quem"], "ate": [1, "@fim", 0, 0.3]},
+  {"texto": "A CONTAGEM", "de": [2, "Os"], "ate": [2, "@fim", 0, 0.3]},
+  {"texto": "O PRAZO", "de": [3, "prazo"], "ate": [3, "@fim", 0, 0.3]},
+  {"texto": "QUEM DECIDE", "de": [4, "quem"], "ate": [4, "@fim", 0, 0.3]},
+  {"texto": "SÓ DO PÚBLICO", "de": [5, "Mas"], "ate": [5, "@fim", 0, 0.3]},
+  {"texto": "A FESTA", "de": [6, "votação"], "ate": [6, "@fim", 0, 0.3]}
+ ],
+ "pilulas": [
+  {"texto": "INDICADOS: 17/11", "ponto": "azul", "de": [0, "indicado"], "ate": [0, "dois"], "tam": 42, "y": 0.30},
+  {"texto": "NAS LOJAS: 19/11", "ponto": "vermelho", "de": [0, "dois"], "ate": [0, "@fim", 0, 0.3], "tam": 42, "y": 0.30},
+  {"texto": "JÚRI: +100 VEÍCULOS", "ponto": "azul", "de": [1, "júri"], "ate": [1, "Cada"], "tam": 40, "y": 0.30},
+  {"texto": "CÉDULA SECRETA: TOP 5", "ponto": "azul", "de": [1, "Cada"], "ate": [1, "@fim", 0, 0.3], "tam": 38, "y": 0.30},
+  {"texto": "MAIS CÉDULAS = INDICADO", "ponto": "azul", "de": [2, "Os"], "ate": [2, "Se"], "tam": 38, "y": 0.30},
+  {"texto": "EMPATE NA ÚLTIMA VAGA", "ponto": "vermelho", "de": [2, "Se"], "ate": [2, "Este"], "tam": 38, "y": 0.30},
+  {"texto": "JOGO DO ANO: 6 NA DISPUTA", "ponto": "azul", "de": [2, "Este"], "ate": [2, "@fim", 0, 0.3], "tam": 36, "y": 0.30},
+  {"texto": "PRAZO: À VENDA ATÉ 20/11", "ponto": "vermelho", "de": [3, "precisa"], "ate": [3, "GTA"], "tam": 38, "y": 0.30},
+  {"texto": "GTA 6 SAIU EM 19/11", "ponto": "azul", "de": [3, "GTA"], "ate": [3, "@fim", 0, 0.3], "tam": 40, "y": 0.30},
+  {"texto": "JÚRI = 90%", "ponto": "azul", "de": [4, "júri"], "ate": [4, "Você"], "tam": 44, "y": 0.30},
+  {"texto": "VOTO DO PÚBLICO = 10%", "ponto": "vermelho", "de": [4, "Você"], "ate": [4, "@fim", 0, 0.3], "tam": 38, "y": 0.30},
+  {"texto": "VOZ DOS JOGADORES", "ponto": "azul", "de": [5, "Voz"], "ate": [5, "Ali"], "tam": 40, "y": 0.30},
+  {"texto": "100% VOTO DOS FÃS", "ponto": "azul", "de": [5, "Ali"], "ate": [5, "@fim", 0, 0.3], "tam": 40, "y": 0.30},
+  {"texto": "VOTAÇÃO ATÉ 9/12", "ponto": "vermelho", "de": [6, "votação"], "ate": [6, "resultado"], "tam": 42, "y": 0.30},
+  {"texto": "FESTA: 10/12 · LOS ANGELES", "ponto": "azul", "de": [6, "resultado"], "ate": [6, "GTA"], "tam": 36, "y": 0.30},
+  {"texto": "GTA 6: 8 INDICAÇÕES", "ponto": "azul", "de": [6, "GTA"], "ate": [6, "@fim", 0, 0.3], "tam": 40, "y": 0.30}
+ ],
+ "fontes": [
+  {"texto": "Fontes: Gematsu e Nintendo Life", "de": [0, "indicado"], "ate": [0, "@fim", 0, 0.3]},
+  {"texto": "Regras: GeekChamp e iTechGuides", "de": [1, "Cada"], "ate": [2, "@fim", 0, 0.3]},
+  {"texto": "Datas: Gematsu e Nintendo Life", "de": [3, "precisa"], "ate": [3, "@fim", 0, 0.3]},
+  {"texto": "Regras: GeekChamp e iTechGuides", "de": [4, "júri"], "ate": [5, "@fim", 0, 0.3]},
+  {"texto": "Fontes: Gematsu e Dexerto", "de": [6, "votação"], "ate": [6, "@fim", 0, 0.3]}
+ ],
+ "cta": {"linha1": [7, "Comenta"], "t1a": "MERECE? COMENTE", "t1b": "“MERECE”",
+         "linha2": [7, "Comenta", 1], "t2a": "NÃO MERECE? COMENTE", "t2b": "“NÃO”",
+         "marca_de": [7, "não", 1, 0.3], "marca": "PEÇA POR PEÇA"},
+ "trilha": {"clima": "epico"},
+ "subst": {"GTA seis": "GTA 6", "seis": "6", "dois": "2", "cem por cento": "100%", "noventa por cento": "90%", "cem": "100",
+           "cinco": "5", "vinte": "20", "dezenove": "19", "dez": "10", "nove": "9", "oito": "8"}
+}
