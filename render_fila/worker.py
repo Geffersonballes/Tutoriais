@@ -73,12 +73,16 @@ def render(job):
     url = json.loads(out)["response"]["url"]
     return {"url": url, "quadros": n, "min_render": round(t_render / 60, 1)}
 
+MTIME = os.path.getmtime(os.path.abspath(__file__))
+
 def main():
     ver = subprocess.run([BLENDER, "-b", "--version"], capture_output=True, text=True, errors="ignore").stdout.splitlines()[:1]
     print(f"Renderizador {NOME} | {ver} | Blender: {BLENDER} | repo: {RAIZ}", flush=True)
     while True:
         try:
             job_id, job = pegar()
+            if os.path.getmtime(os.path.abspath(__file__)) != MTIME and not job_id:
+                print("worker.py foi atualizado: reiniciando para carregar a versão nova", flush=True); return
             if not job_id: time.sleep(60); continue
             print(f"\n== {agora()} renderizando {job_id}: {job['pasta']}", flush=True)
             try: res = render(job); job.update(res, fim=agora(), status="ok")
