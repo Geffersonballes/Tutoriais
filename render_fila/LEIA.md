@@ -23,3 +23,4 @@ Deixe o terminal aberto. Blender 4.2 LTS (pela Steam: Propriedades → Betas →
 ## Ligar sozinho quando o PC liga (Windows)
 `render_fila\iniciar_render.bat` atualiza o repositório, liga o worker e o religa se ele parar (inclusive quando o worker.py é atualizado no git — ele sai sozinho e volta com a versão nova).
 Para abrir no login: Win+R → `shell:startup` → crie um atalho para `C:\Render\Tutoriais\render_fila\iniciar_render.bat` nessa pasta.
+Para o Claude Code (Remote Control) abrir junto: crie também um atalho para `C:\Render\Tutoriais\render_fila\iniciar_claude.bat` em `shell:startup`.
