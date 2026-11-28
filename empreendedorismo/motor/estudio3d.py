@@ -2,7 +2,7 @@
 Visual aprovado pelo dono em 27/11: fundo grafite, luz de estúdio com recorte âmbar e verde, EEVEE, profundidade de campo.
 Objetos genéricos (sem marca): maquininha, celular, cartão, nota, moeda, calendário. Texturas de tela vêm de PNGs feitos com PIL.
 Uso: import estudio3d as E; E.limpar(); E.estudio(); m = E.maquininha(...); E.camera(...); E.config_render(...)"""
-import bpy, math, os
+import bpy, os, math
 from mathutils import Vector, Euler
 
 FPS = 30
@@ -173,9 +173,36 @@ def config_render(amostras=16, raytracing=False, res=(1080, 1920)):
     for k, v in (("use_shadows", True), ("use_raytracing", raytracing)):
         try: setattr(s.eevee, k, v)
         except Exception: pass
+    if os.environ.get("QUALIDADE") == "pc": qualidade_pc(s, amostras)
     s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - Medium High Contrast"
     s.render.resolution_x, s.render.resolution_y = res
     s.render.image_settings.file_format = "PNG"; s.render.image_settings.color_mode = "RGB"
+
+def _seta(obj, **kw):
+    for k, v in kw.items():
+        try: setattr(obj, k, v)
+        except Exception: pass
+
+def qualidade_pc(s, amostras):
+    """Perfil para a GTX 1660 Super (QUALIDADE=pc): reflexos e luz rebatida com ray tracing, sombras macias,
+    desfoque de movimento, bokeh mais suave e brilho leve (glare). Na nuvem fica desligado (CPU, lento)."""
+    e = s.eevee
+    _seta(e, taa_render_samples=max(amostras, 64), use_raytracing=True, ray_tracing_method="SCREEN",
+          use_shadows=True, shadow_ray_count=3, shadow_step_count=12, use_shadow_jitter_viewport=True,
+          bokeh_max_size=200, bokeh_overblur=8, use_bokeh_jittered=True, use_gtao=True,
+          fast_gi_method="GLOBAL_ILLUMINATION", fast_gi_resolution="2", use_volumetric_shadows=True,
+          volumetric_tile_size="4")
+    _seta(e.ray_tracing_options, resolution_scale="1", trace_max_roughness=0.6, use_denoise=True,
+          denoise_spatial=True, denoise_temporal=True, denoise_bilateral=True, screen_trace_quality=0.5)
+    _seta(s.render, use_motion_blur=True, motion_blur_shutter=0.35, film_transparent=False)
+    _seta(s.render.image_settings, color_depth="16")
+    # brilho suave nas luzes (glare "Fog Glow") pelo compositor
+    try:
+        s.use_nodes = True; nt = s.node_tree
+        rl = next(n for n in nt.nodes if n.type == "R_LAYERS"); co = next(n for n in nt.nodes if n.type == "COMPOSITE")
+        g = nt.nodes.new("CompositorNodeGlare"); g.glare_type = "FOG_GLOW"; g.quality = "HIGH"; g.mix = -0.85; g.threshold = 0.9
+        nt.links.new(rl.outputs["Image"], g.inputs["Image"]); nt.links.new(g.outputs["Image"], co.inputs["Image"])
+    except Exception as ex: print("glare indisponível:", ex)
 
 def renderizar(pasta, ini, fim, passo=1):
     """Renderiza quadro a quadro, pulando os que já existem (retoma se a máquina reiniciar)."""
