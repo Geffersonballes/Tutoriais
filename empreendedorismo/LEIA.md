@@ -50,3 +50,10 @@ por dia e horário, .txt com legendas e links do Picsart). Passo a passo em COMO
   (número cheio + pergunta), sem contador começando do zero.
 - Toda entrega leva capa.jpg (quadro do gancho, 1080x1920) junto com vídeo e legenda. Dono troca em Reel > ... > Editar > Capa.
 - Postar como Reel. O Facebook pode criar teste A/B automático: deixar rodar.
+
+## PLAYLIST E CONFIGURAÇÕES DO REEL (28/11)
+Todo vídeo da série entra na playlist do Facebook **"Negócio Peça por Peça"** (criada pelo dono; já tem açaí e Pix).
+Na tela "Criar reel > Configurações": rótulo de IA LIGADO (voz realista de IA), Monetização ativa, Compartilhar no story ativo,
+Adicionar à playlist "Negócio Peça por Peça", Turbinar desligado. Produto de afiliado: só se tiver relação com o tema do vídeo
+(link completo do produto ou link do Shopee Afiliados; o link curto s.shopee.com.br do botão Compartilhar dá "URL inválido").
+Incluir este lembrete na entrega de cada vídeo.
