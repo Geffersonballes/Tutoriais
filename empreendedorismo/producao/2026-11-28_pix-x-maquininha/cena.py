@@ -81,7 +81,7 @@ plano(INI[7], INI[8] - 0.5, (1.5, -10.5, 11.5), (0, 0.6, 0.6), (-1.0, -9.5, 10.5
 plano(INI[8], DUR, (MX + 2.2, -4.6, 4.2), (MX, 0.3, 0.5), (MX - 0.8, -4.0, 4.6), (MX, 0.3, 0.5))
 # cortes secos entre planos: deixa a interpolação da câmera constante nas trocas
 for ob in (cam, alvo):
-    for fc in ob.animation_data.action.fcurves:
+    for fc in E._fcurves(ob):
         kps = list(fc.keyframe_points)
         for i, kp in enumerate(kps):
             if i % 2 == 1: kp.interpolation = "CONSTANT"

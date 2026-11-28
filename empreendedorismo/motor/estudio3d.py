@@ -125,13 +125,25 @@ def calendario(nome, loc, paginas):
     return raiz, pl
 
 # ---------------- animação ----------------
+def _fcurves(ob):
+    """F-curves da ação do objeto. Blender 4.2: action.fcurves; Blender 4.4+/5: ficam no channelbag do slot."""
+    ad = ob.animation_data
+    if not ad or not ad.action: return []
+    act = ad.action
+    if hasattr(act, "fcurves"): return list(act.fcurves)
+    try:
+        from bpy_extras.anim_utils import action_get_channelbag_for_slot
+        cb = action_get_channelbag_for_slot(act, ad.action_slot)
+        return list(cb.fcurves) if cb else []
+    except ImportError:
+        return [fc for l in act.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+
 def key(ob, path, t, val, idx=-1, interp="BEZIER"):
     setattr(ob, path, val) if idx < 0 else getattr(ob, path).__setitem__(idx, val)
     ob.keyframe_insert(path, frame=fr(t), index=idx)
-    if ob.animation_data and ob.animation_data.action:
-        for fc in ob.animation_data.action.fcurves:
-            for kp in fc.keyframe_points:
-                if int(kp.co[0]) == fr(t): kp.interpolation = interp
+    for fc in _fcurves(ob):
+        for kp in fc.keyframe_points:
+            if int(kp.co[0]) == fr(t): kp.interpolation = interp
 
 def visivel(ob, janelas):
     """janelas: [(t0, t1)] em que o objeto (e filhos) aparece no render."""
@@ -141,10 +153,9 @@ def visivel(ob, janelas):
         for t0, t1 in janelas:
             o.hide_render = False; o.keyframe_insert("hide_render", frame=fr(t0))
             o.hide_render = True; o.keyframe_insert("hide_render", frame=fr(t1))
-        if o.animation_data and o.animation_data.action:
-            for fc in o.animation_data.action.fcurves:
-                if fc.data_path == "hide_render":
-                    for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
+        for fc in _fcurves(o):
+            if fc.data_path == "hide_render":
+                for kp in fc.keyframe_points: kp.interpolation = "CONSTANT"
 
 def mostrar_tela(planos, agenda, fim):
     """agenda: [(t, chave)] em ordem; cada tela fica visível do seu t até o próximo."""
