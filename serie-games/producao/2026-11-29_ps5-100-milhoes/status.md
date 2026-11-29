@@ -1,0 +1,13 @@
+# Status — 2026-11-29_ps5-100-milhoes (games B, post 29/11 21:30 Cuiabá = 30/11 01:30 UTC; MANTÉM TikTok)
+- [x] Pauta: radar 28/11 (tendências) item 2, nota 6,9 — maior nota livre (Jogo do Ano e glitch GTA 6 em uso; 53 mi do GTA 6 cortado por repetir "vendas do GTA 6")
+- [x] Checagem (checagem.md): Inven Global + GameRiv (+ Shacknews, Gaming.net). APROVADO
+- [x] Roteiro 7 blocos, 168 palavras; CTA TENHO / NA FILA + like automático (curtir.mp3 de produto/vozes)
+- [x] Voz do dono (ElevenLabs eleven_v4, voice Dt3IFiwrxXdZMMFz4Ai0, 1 geração, 1.042 créditos, flow V9oCibC5JjcMLjCEDkzi) → narracao.mp3 (58,2 s; vídeo ≈ 62,5 s com o like)
+- [x] palavras.py (169/172) + alinhar.py → legendas.json
+- [x] Cena tiktok-geopolitica/motor/cena_ps5_100mi.py (estilo C, Pixel, visual nível 2, 6 zonas; FRAMES 1875)
+- [x] Backlog aplicado: texto 3D do topo em z ≤ 4,05 (abaixo das pílulas), nada nasce na capa, rótulos do ranking dentro das barras (fora da faixa da legenda)
+- [x] Prévias (2 rodadas, 14 quadros a 40%): depósito/loja saíram de trás do Pixel; COMPRAS/REMESSAS separados; "4º" maior
+- [x] grafismos.json (capa, rótulos, pílulas, fontes, CTA, trilha "curioso") + legenda_post.txt
+- [ ] Render: SÓ no PC do dono → render_fila/pendente/2026-11-29_ps5-100-milhoes.json (na fila depois do glitch do GTA 6)
+- [ ] QC do final.mp4 (folha de contato, LUFS, like no fim) quando o PC devolver a url
+- Defeitos menores (backlog se persistirem): "NOTA DA SONY" encosta no rótulo "CONTA" do placar (bloco 3); caminhão passa rente à mão do Pixel (bloco 2)
