@@ -111,4 +111,4 @@ e conta ao dono o que é novo.
 ## 2026-11-29 — Alerta do render repete a cada 30 min
 - **O que é:** enquanto o render estiver parado (PC suspenso, Blender travado etc.), o aviso ao dono (PushNotification + linha na conversa) se repete a cada 30 min, e não mais a cada 1 h. Decisão do dono na sessão de guerra.
 - **No que ajuda:** o dono vê os avisos no PC e reage mais rápido.
-- **O que muda:** sessões de games e guerra repetem o alerta 2 vezes por hora.
+- **O que muda:** sessões de games e guerra repetem o alerta 2 vezes por hora (CLAUDE.md, LEIA, skills).
