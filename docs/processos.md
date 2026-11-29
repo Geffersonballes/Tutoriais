@@ -56,7 +56,7 @@ registrado: o `status.md` passa a guardá-lo (P3).
 
 | Entrega | Início → fim | Ciclo | Commits | Voltas / rodadas | Custo | Resultado | Toques manuais do dono |
 |---|---|---|---|---|---|---|---|
-| 01 Açaí no iFood | 27/11 15:20 → 18:45 | 3 h 25 | 4 | 0 voltas no conteúdo; miniatura ruim depois de postar | sem registro de créditos | agendado para 30/11 19h; métricas: sem dados (Windsor: Facebook desconectado, Instagram não ligado) | aprovar, postar |
+| 01 Açaí no iFood | 27/11 15:20 → 18:45 | 3 h 25 | 4 | 0 voltas no conteúdo; miniatura ruim depois de postar | sem registro de créditos | postado pelo dono (confirmado 29/11); métricas: sem dados (Windsor: Facebook desconectado, Instagram não ligado) | aprovar, postar |
 | 02 Bastidores Balles Tech | 27/11 17:54 → 19:00 (reprovado) | 1 h 06 | 4 | 2 correções de dado (fechamento, custo por cliente), depois reprovado | voz grátis; render na nuvem | **descartado (100 % retrabalho)** | passar dados, avaliar |
 | Pix x maquininha | 27/11 19:20 → 28/11 21:06 | 25 h 46 corrido | 11 | 1 volta no gancho; 1 ajuste no ranking; 2 correções de Blender | ElevenLabs 1 geração; render na nuvem | postado pelo dono em 28/11; métricas: sem dados | aprovar roteiro, gancho e prévia; postar; configurar o Reel |
 | Automação 01 WhatsApp 22h | 28/11 21:46 → em andamento | — | 4 | 2 rodadas da demo de qualidade (1ª sem diferença visível); roteiro aprovado de 1ª | voz grátis até agora; prévia na nuvem (~1 h para 765 quadros a 540p) | — | aprovar roteiro; vai colar o comando de render no PC |
