@@ -181,3 +181,6 @@ Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h e
 
 ## GUERRA FORA DO TIKTOK (decisão do dono, 29/11)
 O TikTok fica **só com games**. Os vídeos de guerra (10:00 e 18:00) saem **sem** `{"network":"tiktok"}` e sem `tiktokData`; continuam no YouTube Shorts, Facebook, Instagram e Kwai.
+
+## UM VÍDEO DE GUERRA POR DIA (decisão do dono, 29/11 — vale acima de "2 por dia")
+Só **1 vídeo de guerra por dia, às 18:00**, em YouTube Shorts + Facebook + Instagram + Kwai (TikTok sem guerra). A rotina da manhã (trig_01EQ8z2A6yab8KBWxph1F2va) está desligada; a da tarde (trig_018ZKVhcPBmQZssDAimkcPya) começa às 13:20 de Cuiabá para o render caber na fila do PC.

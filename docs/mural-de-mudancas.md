@@ -97,3 +97,8 @@ e conta ao dono o que é novo.
 - **O que é:** guerra sai do TikTok. No teste até 06/12, o TikTok recebe games C (13:00) e games B (21:30); games A (15:30) sai sem TikTok.
 - **No que ajuda:** um tema só na conta (o algoritmo entende melhor o público) e menos posts por dia.
 - **O que muda:** sessão de guerra tira o TikTok dos 2 posts; sessão de games tira o TikTok só da rotina A.
+
+## 2026-11-29 — Guerra: 1 vídeo por dia (18:00)
+- **O que é:** a série de guerra passa de 2 para 1 vídeo por dia, às 18:00, em YouTube, Facebook, Instagram e Kwai (sem TikTok). Decisão do dono na sessão de guerra.
+- **No que ajuda:** menos posts competindo entre si e mais tempo de render para cada vídeo.
+- **O que muda:** rotina da manhã desligada (não apagada); a da tarde começa às 13:20 de Cuiabá. Total do dia: 3 games + 1 guerra.

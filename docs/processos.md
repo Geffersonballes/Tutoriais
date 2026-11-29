@@ -112,6 +112,7 @@ Só o que vale hoje (29/11). Regra revogada não entra; a revogação aparece em
 | V22 | Ramo `claude/nifty-noether-jtt32a` para todas as sessões, com fetch + merge antes de cada push. Sem PR e sem force-push. | 25/11 | dono, decisoes 25/11 (sessões separadas) | instrução das sessões | não |
 | V23 | Regra nova do dono vai para o `gestor-de-processos`. Toda mudança de processo ganha entrada no mural. | 29/11 | dono, CLAUDE.md | CLAUDE.md, agente gestor-de-processos | **sim**: `ferramentas/conferir_mural.py` |
 | V24 | **TikTok só games, 2/dia** (teste 29/11 a 06/12): só games C (13:00) e games B (21:30) vão ao TikTok; games A sai sem TikTok; **guerra fora do TikTok** (segue YouTube, Facebook, Instagram, Kwai). | 29/11 | dono, diagnóstico especialista-tiktok | skills (TESTE TIKTOK / GUERRA FORA DO TIKTOK) | não |
+| V25 | **Guerra: 1 vídeo por dia**, às 18:00, em YouTube Shorts, Facebook, Instagram e Kwai (TikTok sem guerra). Rotina da manhã desligada; a da tarde começa 13:20 Cuiabá para caber na fila do PC. | 29/11 | dono, na sessão de guerra | skill tiktok-peca-por-peca (UM VÍDEO POR DIA), trigger trig_018ZKVhcPBmQZssDAimkcPya | não |
 
 ## Fluxo atual (resumo, Parte 2)
 
