@@ -158,3 +158,8 @@ e conta ao dono o que é novo.
 - **O que é:** esclarecimento — o fundo nunca usa trechos baixados do YouTube (os termos proíbem); só material dos sites oficiais. Os vídeos de games continuam no YouTube Shorts.
 - **No que ajuda:** evita violar os termos do YouTube.
 - **O que muda:** nada nas redes; só a origem do fundo.
+
+## 2026-11-29 — Prévia na nuvem, final no PC + aprovação do formato novo
+- **O que é:** testes e prévias podem ser renderizados na nuvem em qualidade baixa para o dono ver; o vídeo final aprovado é sempre renderizado completo no PC. Vídeos no formato "fundo do jogo" (ou outro layout novo) vão para o dono aprovar antes de agendar. Decisões do dono na sessão de games.
+- **No que ajuda:** o dono aprova rápido sem ocupar o PC, e nenhum formato novo vai ao ar sem ele ver.
+- **O que muda:** sessão de games manda o vídeo ao dono e espera o ok antes de agendar os vídeos do formato novo.
