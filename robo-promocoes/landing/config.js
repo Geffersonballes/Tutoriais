@@ -28,7 +28,7 @@ window.LANDING = {
 
   // Trava de abertura: enquanto for false, o botão fica em "prévia" mesmo com o link preenchido.
   // Só mude para true com o OK do dono para abrir o grupo ao público.
-  grupoLiberado: false,
+  grupoLiberado: true, // liberado pelo dono em 29/11/2026 ("pode abrir o grupo")
 
   grupos: [
     // { nome: "Grupo 1", link: "https://chat.whatsapp.com/XXXXXXXX", cheio: false },

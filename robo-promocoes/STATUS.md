@@ -20,7 +20,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Olhar o WhatsApp do chip todo dia e responder (o robô não responde) — resp.: dono
 - ⬜ Com a API: `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
-- 👉 Condições que faltam para abrir: dono aprovar os textos do grupo (rascunho), cadastrar landing e grupo nos canais da Amazon, decidir o modo da Amazon — resp.: dono
+- 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
 ## A2. Amazon
 **Próximo passo:** dono cadastra produtos na planilha com a data de hoje; o robô posta sozinho.

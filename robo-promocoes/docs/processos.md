@@ -54,6 +54,7 @@ Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Ev
 | 29/11/2026 | STATUS.md | O cabeçalho dizia "atualizado em 26/11", mas as seções eram de 28/11 | Data corrigida (mudança de baixo risco) |
 | 29/11/2026 | Registro e STATUS | A sessão principal registrou o domínio da landing como pendente, mas a landing está no ar desde 25/11 (a informação ficou só na sessão Landing) | STATUS e indicadores corrigidos. Reforça a proposta P6 (cada sessão atualiza a própria seção do STATUS) |
 | 29/11/2026 | Amazon (fila) | A conformidade apontou que mostrar o preço digitado à mão e a imagem copiada da página contraria os Requisitos da Amazon (2(b), 2(h), 6). 1 oferta já tinha saído assim em 28/11 | Modo seguro como padrão (regra 31), aguardando a decisão final do dono |
+| 29/11/2026 | Abertura do grupo | O dono mandou abrir o grupo antes de cumprir todas as condições da conformidade (textos aprovados, sites cadastrados na Amazon, canal no ML). É decisão do dono, registrada | Condições continuam no STATUS como pendências do dono. A Amazon segue em modo seguro |
 | 29/11/2026 | Produto | O código do produto está em repositório público (regra 19) | Ainda não é desvio (nada foi vendido). Fica como item obrigatório antes do 1º cliente |
 
 ## Indicadores
