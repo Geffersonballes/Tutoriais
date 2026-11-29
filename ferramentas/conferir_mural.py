@@ -8,6 +8,8 @@ docs/mural-de-mudancas.md não ganhou uma linha nova começando com "## ", sai c
 Uso:
   python3 ferramentas/conferir_mural.py                 # base = origin/claude/nifty-noether-jtt32a
   python3 ferramentas/conferir_mural.py --base HEAD~3   # outra base
+  python3 ferramentas/conferir_mural.py HEAD~1          # idem, base como 1º argumento
+Se a base não existir (ex.: sem o ramo remoto), usa HEAD~1.
 """
 import subprocess, sys, os
 
@@ -16,7 +18,9 @@ MURAL = "docs/mural-de-mudancas.md"
 # Arquivos de processo (docs do fluxo das séries desta sessão + regras + agentes + skills + travas)
 VIGIADOS_EXATOS = {"CLAUDE.md", "docs/processos.md", "automacao-ia/LEIA.md", "empreendedorismo/LEIA.md",
                    "empreendedorismo/COMO_AGENDAR.md", "empreendedorismo/BANCOS_DE_MIDIA.md",
-                   "empreendedorismo/PROXIMA_SESSAO.md"}
+                   "empreendedorismo/PROXIMA_SESSAO.md",
+                   # Parte 2 (games e guerra): docs do fluxo de render e do Kwai
+                   "render_fila/LEIA.md", "kwai/LEIA.md"}
 VIGIADOS_PASTAS = (".claude/agents/", ".claude/skills/", "ferramentas/")
 
 def git(*a):
@@ -28,8 +32,16 @@ def vigiado(p):
 
 def main():
     args = sys.argv[1:]
-    base = args[args.index("--base") + 1] if "--base" in args else RAMO
+    if "--base" in args:
+        base = args[args.index("--base") + 1]
+    elif args and not args[0].startswith("-"):
+        base = args[0]
+    else:
+        base = RAMO
     os.chdir(git("rev-parse", "--show-toplevel").strip() or ".")
+    if not git("rev-parse", "--verify", "--quiet", base + "^{commit}").strip():
+        print(f"aviso: base '{base}' não existe; usando HEAD~1")
+        base = "HEAD~1"
     mb = git("merge-base", base, "HEAD").strip() or base
     mudados = set(git("diff", "--name-only", mb).split())            # commits + staged + não staged
     novos = set(git("ls-files", "--others", "--exclude-standard").split())

@@ -1,6 +1,6 @@
 # Decisões do dono (o melhoria-continua NÃO muda sem pedir)
 - Voz: GUERRA = edge-tts Antonio (grátis). GAMES = voz clonada do dono no ElevenLabs (decisão de 25/11, plano Creator).
-- Redes: YouTube Shorts SÓ para games (série 2); TikTok recebe as duas séries por enquanto, para coletar métricas (decisão 23/11). Instagram: não, por enquanto.
+- Redes: YouTube Shorts SÓ para games (série 2); TikTok recebe as duas séries por enquanto, para coletar métricas (decisão 23/11). Instagram: não, por enquanto. **(Revogado em 25/11: guerra liberada no YouTube Shorts; Facebook e Instagram em todo post — ver abaixo.)**
 - Publicação automática (autoPublish true) autorizada.
 - Proporção: 3 vídeos de games + 2 de geopolítica por dia.
 - Visual: série 1 estilo B (maquete), série 2 estilo C (cartoon, mascote Pixel).

@@ -1,6 +1,6 @@
 ---
 name: games-fase-por-fase
-description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + YouTube Shorts — vídeos 3D de 60 a 80 s sobre games (e outro assunto só se estiver mais quente), escolhidos pelo que está com mais engajamento. Use para produzir e agendar um vídeo da série 2 ou quando o usuário pedir um vídeo de games/tendência.
+description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + YouTube Shorts — vídeos 3D de 60 a 80 s sobre games (e outro assunto só se estiver mais quente), escolhidos pelo que está com mais engajamento. Hoje (decisões do dono 25–26/11): marca Metricool 8356514, TikTok + YouTube Shorts + Facebook Reel + Instagram Reel. Use para produzir e agendar um vídeo da série 2 ou quando o usuário pedir um vídeo de games/tendência.
 ---
 # Série 2 — Fase por Fase
 
@@ -44,6 +44,8 @@ servidores, consoles genéricos sem marca). `REALISTA=1 PASSO=2`, 2 processos.
 `grafismos.json` sempre com `"capa"` (título grande nos 1,3 s iniciais) e CTA do config.
 
 ## 7. Publicação
+> ⚠ **Desatualizado (revogado em 25–26/11):** o blogId 8049742 e as redes "tiktok + youtube" deste parágrafo não valem mais. Vale a seção **MARCAS** (só 8356514) e as redes TikTok + YouTube + Facebook + Instagram. Regras vigentes: `docs/processos.md`, Parte 2.
+
 UM post no Metricool (blogId 8049742, America/Cuiaba), providers tiktok + youtube, horário do config
 (15:30 ou 21:30; se já passou, o próximo livre com ≥ 2 h de distância de qualquer post da série 1),
 autoPublish true, `tiktokData.isAigc` true, `youtubeData {type short, category GAMING, madeForKids false,
@@ -58,7 +60,7 @@ que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não 
 **Capa no YouTube (canal verificado em 23/11):** no `createScheduledPost`, envie `"videoCoverMilliseconds": 600` no info (quadro com o título grande da capa). O TikTok pessoal ignora esse campo e usa o 1º quadro, que já é a capa.
 
 ## Pedido de like (obrigatório, decisão do dono 24/11)
-O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (Antonio) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
+O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (nos games, gravada na voz do dono desde 25/11: ver VOZ, item 4) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
 
 ## Áudio (obrigatório desde 24/11)
 O compor.py gera voz tratada + trilha original + efeitos (motor/audio.py). Escolha o clima no grafismos.json ("trilha": {"clima": "curioso|tenso|epico|divertido"}) conforme a emoção do tema. Todo aprendizado novo vai para produto/MANUAL_DA_AUTOMACAO.md.

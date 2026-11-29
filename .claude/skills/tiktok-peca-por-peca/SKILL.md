@@ -1,6 +1,6 @@
 ---
 name: tiktok-peca-por-peca
-description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D low-poly de 2 a 2,5 min sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Use para produzir e agendar o vídeo do dia (meta de 3 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
+description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D low-poly de 2 a 2,5 min sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Hoje (decisões do dono): 75 a 90 s e 2 vídeos de guerra por dia, marca 8356514, TikTok + YouTube Shorts + Facebook + Instagram. Use para produzir e agendar o vídeo do dia (meta de 3 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
 ---
 
 # Série "Peça por Peça" — rotina de produção
@@ -9,7 +9,7 @@ Leia antes de começar: `tiktok-geopolitica/01_analise_video_referencia.md` (o f
 `tiktok-geopolitica/03_pipeline.md` (agentes e portões), `tiktok-geopolitica/config.md` (contas, voz, IDs)
 e o vídeo-modelo já pronto: `tiktok-geopolitica/producao/2026-11-23_defesa-antiaerea/`.
 
-**Meta:** 3 vídeos por dia, cada um produzido numa sessão própria. Uma execução da skill = 1 vídeo.
+**Meta:** 3 vídeos por dia (⚠ desatualizado: desde 24/11 são 2 de guerra por dia, ver `melhorias/decisoes_do_dono.md`), cada um produzido numa sessão própria. Uma execução da skill = 1 vídeo.
 Se já houver 3 vídeos agendados para hoje no Metricool (`getScheduledPosts`), produza para amanhã.
 
 ## 0. Preparar a máquina (≈ 3 min)
@@ -29,7 +29,7 @@ Blender 4.2 (EEVEE em CPU), Mesa EGL, faster-whisper, edge-tts, Pillow, ffmpeg.
 
 ## 2. Checagem e roteiro (`verificador-de-fatos` ⛔, `roteirista`, `critico-de-retencao`, `revisor-de-portugues`)
 - Cada número/data com 2 fontes; grave `producao/<pasta>/checagem.md`. Reprovado → volte ao passo 1.
-- Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30); final
+- Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30) (⚠ revogado em 26/11: 6–8 cenas, 190–230 palavras, 75–90 s — ver DURAÇÃO); final
   "Parabéns. Você construiu/montou ___." + CTA binário (GENERAL/RECRUTA, DIPLOMATA/ESTAGIÁRIO…).
 - Tom neutro: atribua posições ("Moscou diz…", "Kiev afirma…"). Nada de torcer por um lado.
 - Grave `producao/<pasta>/narracao_tts.txt` — UM parágrafo por cena (o motor usa as quebras de linha
@@ -63,7 +63,7 @@ EEVEE, céu HDRI CC0 da Poly Haven, materiais PBR, janelas, grama com textura, d
 ```bash
 REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P preview 3,15,40,80
 ```
-3. Render final a 15 quadros/s (o compor duplica para 30 fps), em 2 processos, em segundo plano (~1h30):
+3. (Desde 28/11 o render completo vai primeiro para a fila do PC do dono — ver RENDER NO PC. Este é o plano B na nuvem.) Render final a 15 quadros/s (o compor duplica para 30 fps), em 2 processos, em segundo plano (~1h30):
 ```bash
 N=$(REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P | grep FRAMES | cut -d' ' -f2)
 H=$(( (N/2/2)*2 + 1 ))
@@ -89,7 +89,7 @@ promessa que o vídeo não cumpre). Ela aparece grande no meio no 1º 1,3 s e vi
 
 ## 6. Controle de qualidade (`controle-de-qualidade` ⛔)
 Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro, nada cortado na área segura
-(fora dos 15 % inferiores e da coluna de botões à direita), sem tela preta, duração 1:50–2:50, áudio −14 LUFS. Mais o **checklist do post**:
+(fora dos 15 % inferiores e da coluna de botões à direita), sem tela preta, duração 1:50–2:50 (⚠ revogado em 26/11: 75–90 s), áudio −14 LUFS. Mais o **checklist do post**:
 - [ ] **Capa:** o 1º quadro (`capa.jpg`) mostra o título grande, legível no tamanho da grade (olhe em 270 px).
 - [ ] **Gancho:** a cena mais forte (explosão, ameaça, número chocante) aparece nos 3 primeiros segundos.
 - [ ] **Título:** curto, curioso e verdadeiro; o vídeo responde à pergunta da capa.
@@ -141,7 +141,7 @@ que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não 
 
 **Capa no YouTube (canal verificado em 23/11):** no `createScheduledPost`, envie `"videoCoverMilliseconds": 600` no info (quadro com o título grande da capa). O TikTok pessoal ignora esse campo e usa o 1º quadro, que já é a capa.
 
-**REDES (decisão do dono, 23/11):** a série de guerra/geopolítica vai SÓ para o TikTok — `providers: [{"network":"tiktok"}]`, sem youtubeData. O YouTube Shorts do canal (público gamer) fica só para a série de games.
+**REDES (decisão do dono, 23/11) — ⚠ REVOGADO em 25/11 (guerra liberada no YouTube Shorts e no Facebook/Instagram; ver MARCA E REDES e YOUTUBE NA GUERRA):** a série de guerra/geopolítica vai SÓ para o TikTok — `providers: [{"network":"tiktok"}]`, sem youtubeData. O YouTube Shorts do canal (público gamer) fica só para a série de games.
 
 ## Pedido de like (obrigatório, decisão do dono 24/11)
 O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (Antonio) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
