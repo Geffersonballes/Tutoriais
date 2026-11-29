@@ -13,6 +13,8 @@ window.LANDING = {
     logo: "logo.webp",
     iniciais: "AL",
     instagram: "", // ex.: "https://instagram.com/achadinhosdalay" (vazio = não aparece)
+    // Número oficial de atendimento (link wa.me). Aparece no rodapé. NÃO é o convite do grupo.
+    atendimento: "https://wa.me/message/7QRFK4X5MWB5H1",
   },
 
     cores: {
@@ -43,7 +45,7 @@ window.LANDING = {
     botao: "Quero entrar no grupo",
     abaixoDoBotao: "Só admins postam · silencie ou saia quando quiser",
     // linha pequena do rodapé (obrigatória: afiliado + frase da Amazon + independência + preço + golpe). Listar só as lojas que o robô usa.
-    aviso: "Links de afiliado (Shopee e Amazon): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee nem a Amazon. Promoção sujeita a alteração de preço e estoque. ⚠️ Nunca pedimos Pix nem chamamos no privado.",
+    aviso: "Links de afiliado (Shopee e Amazon): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee nem a Amazon. Promoção sujeita a alteração de preço e estoque. ⚠️ Só atendemos pelo número oficial abaixo e nunca pedimos Pix.",
     todosCheios: "Os grupos estão cheios. Um novo grupo abre em breve!",
   },
 
