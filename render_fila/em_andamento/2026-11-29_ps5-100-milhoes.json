@@ -7,5 +7,9 @@
  "sessao": "games",
  "criado": "2026-11-29T15:49:51Z",
  "worker": "DESKTOP-60BPRSH",
- "inicio": "2026-11-29T15:50:35Z"
+ "inicio": "2026-11-29T15:50:35Z",
+ "inicio_render": "2026-11-29T15:50:56Z",
+ "batimento": "2026-11-29T15:50:59Z",
+ "quadros_feitos": 0,
+ "quadros_total": 1875
 }
