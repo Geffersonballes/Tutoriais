@@ -10,6 +10,6 @@ Cada lição tem data, o que aconteceu e a mudança de processo que evita repeti
 | 28/11 | O Blender do PC (4.2 e 5) mudou o nome do EEVEE e a API de fcurves. O Blender da Steam confundiu o caminho. | O motor aceita as duas versões (`_fcurves`, try/except). Caminho fixo do 4.2 no LEIA. |
 | 28/11 | Em cena com material fosco, o perfil de qualidade alta quase não aparece. O dono não viu diferença. | Para mostrar qualidade: mesa brilhante, metal, vidro e telas acesas (testes/demo_qualidade.py). |
 | 28/11 | Peças 3D numa fileira horizontal não cabem no 9:16. | Montar em coluna (eixo y), com a câmera acompanhando. |
-| 28/11 | O vidro transparente saiu escuro no EEVEE. | Pendente: ajustar o material (blend, refração e espessura) antes do render final. |
+| 28/11 | O vidro transparente saiu escuro no EEVEE. | Feito 29/11: vidro sem refração (no EEVEE sem ray tracing ela escurece), só reflexo e coat. |
 | 29/11 | O nome das chaves no ambiente (`PIXABAY_KEY`) era diferente do nome usado no agente (`PIXABAY_API_KEY`). | O agente aceita os dois nomes. Ao criar uma chave, registrar o nome exato no LEIA. |
 | 29/11 | A 1ª versão da trava dos portões aprovou um roteiro pendente porque leu a linha inteira do status.md. | A trava lê só as colunas Data e Decisão. Toda trava nova é testada também com o modelo preenchido de verdade, não só com casos feitos à mão. |
