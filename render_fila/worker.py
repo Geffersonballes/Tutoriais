@@ -6,9 +6,16 @@ render_fila/pronto/<pedido>.json com a URL. As sessões da nuvem leem o "pronto"
 
 Pedido (render_fila/pendente/<id>.json):
   {"pasta": "serie-games/producao/2026-11-29_x", "cena": "tiktok-geopolitica/motor/cena_x.py",
-   "env": {"REALISTA": "1"}, "sessao": "games", "criado": "2026-11-29T09:40"}
+   "env": {"REALISTA": "1"}, "sessao": "games", "criado": "2026-11-29T13:40:00Z"}
 Tudo o que a cena e o compor precisam (narracao.mp3, legendas.json, palavras.json, grafismos.json,
-curtir.mp3 se houver, capa) tem que estar commitado na pasta. frames/ e final.mp4 não vão para o git."""
+curtir.mp3 se houver, capa) tem que estar commitado na pasta. frames/ e final.mp4 não vão para o git.
+
+Horários: todos em UTC, ISO com "Z" (desde 29/11, proposta G1).
+Batimento: enquanto o Blender renderiza, a cada BATIMENTO_S segundos (padrão 600 = 10 min) o worker grava
+em em_andamento/<id>.json os campos "batimento", "quadros_feitos" e "quadros_total" e sobe só esse arquivo.
+As sessões da nuvem conferem com ferramentas/vigiar_render.py: 30 min sem batimento = plano B.
+Se o pedido sumir de em_andamento/ (a nuvem assumiu no plano B), o worker termina o Blender e não sobe nada.
+Se ao terminar o pronto/<id>.json já tiver status "plano_b", grava só pronto/<id>__pc.json como registro."""
 import json, os, sys, time, glob, shutil, subprocess, socket, datetime, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,60 +27,146 @@ BLENDER = os.environ.get("BLENDER") or next((p for p in sorted(glob.glob(r"C:\Re
     r"C:\Program Files\Steam\steamapps\common\Blender\blender.exe", shutil.which("blender") or ""] if p and os.path.exists(p)), "blender")
 NOME = socket.gethostname()
 PY = sys.executable
+BATIMENTO_S = int(os.environ.get("BATIMENTO_S", "600"))   # 10 min
+ESPERA_S = int(os.environ.get("ESPERA_S", "60"))          # intervalo do laço quando a fila está vazia
+FILA = os.path.join(RAIZ, "render_fila")
+
+class Assumido(Exception):
+    """A nuvem assumiu o pedido (plano B): ele sumiu de em_andamento/ ou o pronto/ está com status plano_b."""
 
 def sh(cmd, **kw):
     print("  $", " ".join(cmd) if isinstance(cmd, list) else cmd, flush=True)
     return subprocess.run(cmd, cwd=RAIZ, **kw)
 
 def git_sync():
-    sh(["git", "fetch", "-q", "origin", BRANCH]); sh(["git", "merge", "-q", "--no-edit", "FETCH_HEAD"])
+    """fetch + merge. Se o merge der conflito, desfaz o merge (o repositório fica como estava)."""
+    f = sh(["git", "fetch", "-q", "origin", BRANCH])
+    if sh(["git", "merge", "-q", "--no-edit", "FETCH_HEAD"]).returncode != 0:
+        sh(["git", "merge", "--abort"]); return False
+    return f.returncode == 0
 
 def git_push(msg, arquivos):
-    sh(["git", "add", "-A"] + arquivos); sh(["git", "commit", "-q", "-m", msg])
+    sh(["git", "add", "-A", "--"] + arquivos); sh(["git", "commit", "-q", "-m", msg, "--"] + arquivos)
     for _ in range(4):
         if sh(["git", "push", "-q", "origin", "HEAD:" + BRANCH]).returncode == 0: return True
         git_sync(); time.sleep(5)
     return False
 
-def agora(): return datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+def agora(): return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+def caminho(pasta, job_id, sufixo=""):
+    return os.path.join(FILA, pasta, job_id + sufixo + ".json")
+
+def no_remoto(rel):
+    """O arquivo existe na branch remota (FETCH_HEAD do último fetch)? rel com '/' (caminho do git)."""
+    return subprocess.run(["git", "cat-file", "-e", "FETCH_HEAD:" + rel], cwd=RAIZ,
+                          capture_output=True).returncode == 0
+
+def pronto_remoto(job_id):
+    r = subprocess.run(["git", "show", f"FETCH_HEAD:render_fila/pronto/{job_id}.json"], cwd=RAIZ,
+                       capture_output=True, text=True, encoding="utf-8", errors="ignore")
+    if r.returncode != 0: return None
+    try: return json.loads(r.stdout)
+    except ValueError: return {}
+
+def assumido(job_id):
+    """Depois de um git_sync: a nuvem assumiu este pedido?"""
+    if not no_remoto(f"render_fila/em_andamento/{job_id}.json"): return "sumiu de em_andamento"
+    p = pronto_remoto(job_id)
+    if p is not None and p.get("status") == "plano_b": return "pronto com status plano_b"
+    return None
+
+def soltar(job_id):
+    """Plano B: descarta o que o worker tinha de local para este pedido e volta a ficar igual à branch."""
+    extra = subprocess.run(["git", "diff", "--name-only", "FETCH_HEAD...HEAD"], cwd=RAIZ,
+                           capture_output=True, text=True).stdout.split()
+    if all(a.startswith("render_fila/") for a in extra):
+        sh(["git", "reset", "-q", "--keep", "FETCH_HEAD"])
+    else:
+        print("  aviso: há commits locais fora de render_fila/; não mexi no repositório", flush=True)
+    git_sync()
+
+def contar_quadros(pasta):
+    d = os.path.join(pasta, "frames")
+    try: return sum(1 for n in os.listdir(d) if os.path.isfile(os.path.join(d, n)))
+    except OSError: return 0
+
+def bater(job_id, job, pasta, n):
+    """Grava o batimento em em_andamento/<id>.json e sobe só esse arquivo. Levanta Assumido se a nuvem assumiu."""
+    git_sync()
+    motivo = assumido(job_id)
+    if motivo: raise Assumido(motivo)
+    job.update(batimento=agora(), quadros_feitos=contar_quadros(pasta), quadros_total=n)
+    arq = caminho("em_andamento", job_id)
+    json.dump(job, open(arq, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    rel = os.path.relpath(arq, RAIZ)
+    if not git_push(f"render: {job_id} batimento {job['quadros_feitos']}/{n}", [rel]):
+        print("  batimento não subiu (tento de novo no próximo)", flush=True)
 
 def pegar():
     git_sync()
-    for p in sorted(glob.glob(os.path.join(RAIZ, "render_fila", "pendente", "*.json")), key=os.path.getmtime):
+    for p in sorted(glob.glob(os.path.join(FILA, "pendente", "*.json")), key=os.path.getmtime):
         job_id = os.path.splitext(os.path.basename(p))[0]
         job = json.load(open(p, encoding="utf-8")); job["worker"] = NOME; job["inicio"] = agora()
-        dst = os.path.join(RAIZ, "render_fila", "em_andamento", job_id + ".json")
+        dst = caminho("em_andamento", job_id)
         json.dump(job, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.remove(p)
         if git_push(f"render: {NOME} pegou {job_id}", ["render_fila"]): return job_id, job
         git_sync()   # outra máquina pegou antes
     return None, None
 
-def render(job):
+def render(job_id, job):
     pasta = os.path.join(RAIZ, job["pasta"]); cena = os.path.join(RAIZ, job["cena"])
     env = dict(os.environ, RES="1080", PASSO="1", **{k: str(v) for k, v in job.get("env", {}).items()})
     pr = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta], cwd=RAIZ, env=env,
-                        capture_output=True, text=True, errors="ignore")
+                        capture_output=True, text=True, errors="ignore", timeout=1800)
     saida = (pr.stdout or "") + (pr.stderr or "")
     open(os.path.join(pasta, "render_pc_probe.log"), "w", encoding="utf-8").write(saida)
     m = re.search(r"FRAMES (\d+)", saida)
     if not m: raise RuntimeError("a cena nao informou FRAMES. Fim do log: " + saida[-1500:])
     n = int(m.group(1))
     shutil.rmtree(os.path.join(pasta, "frames"), ignore_errors=True)
-    t0 = time.time()
+    t0 = time.time(); job["inicio_render"] = agora()
     with open(os.path.join(pasta, "render_pc.log"), "w") as log:
-        r = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta, "range", f"1,{n}"],
-                           cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
-    if r.returncode != 0: raise RuntimeError("blender falhou (veja render_pc.log)")
+        proc = subprocess.Popen([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta, "range", f"1,{n}"],
+                                cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            proximo = 0.0
+            while proc.poll() is None:
+                if time.time() >= proximo:
+                    bater(job_id, job, pasta, n); proximo = time.time() + BATIMENTO_S
+                time.sleep(5)
+        except BaseException:
+            proc.kill(); proc.wait(); raise
+    if proc.returncode != 0: raise RuntimeError("blender falhou (veja render_pc.log)")
     t_render = time.time() - t0
+    git_sync()
+    motivo = assumido(job_id)
+    if motivo: raise Assumido(motivo)   # a nuvem assumiu bem no fim: não compor nem subir
     r = subprocess.run([PY, os.path.join(RAIZ, "tiktok-geopolitica", "motor", "compor.py"), pasta, os.path.join(pasta, "grafismos.json")], cwd=RAIZ)
     if r.returncode != 0: raise RuntimeError("compor falhou")
     final = os.path.join(pasta, "final.mp4")
     out = subprocess.run(["curl", "-sS", "--fail-with-body", "-F", "file=@" + final + ";type=video/mp4", "-F", "type=picsart-mcp",
                           "https://upload.picsart.com/v2/files"], capture_output=True, text=True).stdout
     url = json.loads(out)["response"]["url"]
-    return {"url": url, "quadros": n, "min_render": round(t_render / 60, 1)}
+    return {"url": url, "quadros": n, "quadros_feitos": contar_quadros(pasta), "min_render": round(t_render / 60, 1)}
 
 MTIME = os.path.getmtime(os.path.abspath(__file__))
+
+def entregar(job_id, job):
+    """Grava o resultado. Se a nuvem já fez o plano B, não sobrescreve: grava pronto/<id>__pc.json como registro."""
+    git_sync()
+    em_and = caminho("em_andamento", job_id)
+    if assumido(job_id):
+        destino = caminho("pronto", job_id, "__pc"); job["obs"] = "registro do PC; a nuvem fez o plano B"
+        soltar(job_id)
+    else:
+        destino = caminho("pronto", job_id)
+        if os.path.exists(em_and): os.remove(em_and)
+    json.dump(job, open(destino, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    capa = os.path.join(job["pasta"], "capa.jpg")
+    git_push(f"render: {job_id} {job['status']}" + (" (registro do PC)" if destino.endswith("__pc.json") else ""),
+             ["render_fila", capa] if os.path.exists(os.path.join(RAIZ, capa)) else ["render_fila"])
+    print(f"== {job_id}: {job['status']} {job.get('url','')} -> {os.path.relpath(destino, RAIZ)}", flush=True)
 
 def main():
     ver = subprocess.run([BLENDER, "-b", "--version"], capture_output=True, text=True, errors="ignore").stdout.splitlines()[:1]
@@ -83,15 +176,17 @@ def main():
             job_id, job = pegar()
             if os.path.getmtime(os.path.abspath(__file__)) != MTIME and not job_id:
                 print("worker.py foi atualizado: reiniciando para carregar a versão nova", flush=True); return
-            if not job_id: time.sleep(60); continue
+            if not job_id:
+                if os.environ.get("UMA_VEZ"): return
+                time.sleep(ESPERA_S); continue
             print(f"\n== {agora()} renderizando {job_id}: {job['pasta']}", flush=True)
-            try: res = render(job); job.update(res, fim=agora(), status="ok")
+            try: res = render(job_id, job); job.update(res, fim=agora(), status="ok")
+            except Assumido as e:
+                print(f"== {job_id}: a nuvem assumiu ({e}); Blender terminado, nada subiu", flush=True)
+                soltar(job_id); continue
             except Exception as e: job.update(fim=agora(), status="erro", erro=str(e)[-1500:]); print("ERRO:", e, flush=True)
-            os.remove(os.path.join(RAIZ, "render_fila", "em_andamento", job_id + ".json"))
-            json.dump(job, open(os.path.join(RAIZ, "render_fila", "pronto", job_id + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            git_push(f"render: {job_id} {job['status']}", ["render_fila", os.path.join(job["pasta"], "capa.jpg")] if os.path.exists(os.path.join(RAIZ, job["pasta"], "capa.jpg")) else ["render_fila"])
-            print(f"== {job_id}: {job['status']} {job.get('url','')}", flush=True)
+            entregar(job_id, job)
         except KeyboardInterrupt: break
-        except Exception as e: print("falha no ciclo:", e, flush=True); time.sleep(60)
+        except Exception as e: print("falha no ciclo:", e, flush=True); time.sleep(ESPERA_S)
 
 if __name__ == "__main__": main()
