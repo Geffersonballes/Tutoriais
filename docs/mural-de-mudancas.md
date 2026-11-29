@@ -127,3 +127,8 @@ e conta ao dono o que é novo.
 - **O que é:** enquanto o render estiver parado (PC suspenso, Blender travado etc.), o aviso ao dono (PushNotification + linha na conversa) se repete a cada 30 min, e não mais a cada 1 h. Decisão do dono na sessão de guerra.
 - **No que ajuda:** o dono vê os avisos no PC e reage mais rápido.
 - **O que muda:** sessões de games e guerra repetem o alerta 2 vezes por hora (CLAUDE.md, LEIA, skills).
+
+## 2026-11-29 — Worker reinicia o Blender congelado
+- **O que é:** se o Blender ficar 20 min sem fazer quadro novo, o worker do PC o encerra e recomeça do quadro seguinte (até 3 vezes). Sugestão da sessão de games, aplicada na Parte 2.
+- **No que ajuda:** Blender travado deixa de parar a fila; só vira ALERTA se travar 3 vezes ou o PC dormir.
+- **O que muda:** nada para as sessões; o dono só precisa reabrir o renderizador uma vez para pegar a versão nova.

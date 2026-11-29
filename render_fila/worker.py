@@ -28,6 +28,8 @@ BLENDER = os.environ.get("BLENDER") or next((p for p in sorted(glob.glob(r"C:\Re
 NOME = socket.gethostname()
 PY = sys.executable
 BATIMENTO_S = int(os.environ.get("BATIMENTO_S", "600"))   # 10 min
+TRAVADO_S = int(os.environ.get("TRAVADO_S", "1200"))     # 20 min sem quadro novo = Blender congelado
+TENTATIVAS = 3                                            # 1ª + 2 reinícios
 ESPERA_S = int(os.environ.get("ESPERA_S", "60"))          # intervalo do laço quando a fila está vazia
 FILA = os.path.join(RAIZ, "render_fila")
 
@@ -126,18 +128,33 @@ def render(job_id, job):
     n = int(m.group(1))
     shutil.rmtree(os.path.join(pasta, "frames"), ignore_errors=True)
     t0 = time.time(); job["inicio_render"] = agora()
-    with open(os.path.join(pasta, "render_pc.log"), "w") as log:
-        proc = subprocess.Popen([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta, "range", f"1,{n}"],
-                                cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
-        try:
-            proximo = 0.0
-            while proc.poll() is None:
-                if time.time() >= proximo:
-                    bater(job_id, job, pasta, n); proximo = time.time() + BATIMENTO_S
-                time.sleep(5)
-        except BaseException:
-            proc.kill(); proc.wait(); raise
-    if proc.returncode != 0: raise RuntimeError("blender falhou (veja render_pc.log)")
+    inicio_q = 1
+    for tentativa in range(1, TENTATIVAS + 1):
+        travou = False
+        with open(os.path.join(pasta, "render_pc.log"), "a" if tentativa > 1 else "w") as log:
+            if tentativa > 1: log.write(f"\n=== reinício {tentativa} a partir do quadro {inicio_q} (Blender congelado) ===\n")
+            proc = subprocess.Popen([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta, "range", f"{inicio_q},{n}"],
+                                    cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                proximo = 0.0; ult_q = contar_quadros(pasta); ult_t = time.time()
+                while proc.poll() is None:
+                    if time.time() >= proximo:
+                        bater(job_id, job, pasta, n); proximo = time.time() + BATIMENTO_S
+                    q = contar_quadros(pasta)
+                    if q != ult_q: ult_q, ult_t = q, time.time()
+                    elif time.time() - ult_t > TRAVADO_S:   # watchdog: nenhum quadro novo em 20 min
+                        print(f"  Blender sem quadro novo há {TRAVADO_S // 60} min: reiniciando ({tentativa}/{TENTATIVAS})", flush=True)
+                        proc.kill(); proc.wait(); travou = True; break
+                    time.sleep(5)
+            except BaseException:
+                proc.kill(); proc.wait(); raise
+        if not travou: break
+        feitos = sorted(int(x[2:6]) for x in os.listdir(os.path.join(pasta, "frames")) if x.startswith("f_") and x.endswith(".jpg")) if os.path.isdir(os.path.join(pasta, "frames")) else []
+        inicio_q = (feitos[-1] + 1) if feitos else 1
+        if inicio_q > n: break
+    else:
+        raise RuntimeError(f"Blender congelou {TENTATIVAS} vezes (veja render_pc.log)")
+    if not travou and proc.returncode != 0: raise RuntimeError("blender falhou (veja render_pc.log)")
     t_render = time.time() - t0
     git_sync()
     motivo = assumido(job_id)

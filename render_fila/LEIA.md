@@ -48,3 +48,6 @@ Rode **uma vez** `render_fila\instalar_automatico.bat` (duplo clique, sem admini
 3. cria a tarefa "PecaPorPeca - vigia do render", que a cada 10 min roda `render_fila\vigia_pc.ps1`: se o `iniciar_render.bat`/`worker.py` não estiver rodando, abre de novo (registro em `render_fila\vigia_pc.log`, fora do git).
 Com isso o atalho em `shell:startup` deixa de ser necessário. Para desfazer: `render_fila\desinstalar_automatico.bat`.
 Limites: só funciona com o Windows logado (depois de reiniciar por atualização, é preciso entrar na conta, ou ligar o login automático); não destrava um Blender congelado (o worker continua vivo) — para isso o vigia da nuvem continua dando ALERTA por falta de batimento.
+
+## Blender congelado: o worker reinicia sozinho (29/11)
+Se não sair quadro novo em 20 min (`TRAVADO_S`), o worker mata o Blender e recomeça do próximo quadro, até 3 tentativas. Só depois disso o pedido volta com erro (e o vigia dá ALERTA). PC suspenso continua sendo ALERTA (o worker não roda com o PC dormindo).
