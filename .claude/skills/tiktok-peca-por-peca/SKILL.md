@@ -20,6 +20,7 @@ Blender 4.2 (EEVEE em CPU), Mesa EGL, faster-whisper, edge-tts, Pillow, ffmpeg.
 
 ## 1. Pauta (agentes `cacador-de-noticias` → `editor-de-pauta`)
 **Antes de tudo, leia `tiktok-geopolitica/pautas_do_dono.md`: pauta `pendente` ali tem prioridade sobre o radar** (sem substituir post já agendado).
+Antes da pauta, leia o TOP 5 de `radar_viral/<data de hoje>.md` (se existir) e prefira um tema dele quando couber no radar da série. (radar viral, 29/11; pedido do dono e notícia urgente continuam na frente.)
 - Rode o `cacador-de-noticias` (ele dispara os 3 subagentes de notícias em paralelo) e grave
   `tiktok-geopolitica/noticias/AAAA-MM-DD_radar.md`. Se o radar de hoje já existir, reaproveite.
 - Leia `tiktok-geopolitica/historico.md` e **não repita** tema dos últimos 14 dias.
