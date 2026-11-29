@@ -3,7 +3,7 @@
 
 BLOQUEIA (exit 2) um `blender ... range` (render completo de cena) das séries de games ou guerra
 (scripts tiktok-geopolitica/motor/cena_*.py; pastas serie-games/producao ou tiktok-geopolitica/producao)
-quando NÃO for prévia. Conta como prévia: `preview`, PCT<=50 ou PASSO>=2 no comando.
+quando NÃO for prévia. Conta como prévia: `preview` ou PCT<=50 no comando (PASSO>=2 sozinho não conta).
 Não mexe com a Parte 1 (empreendedorismo/, automacao-ia/) nem com nada fora dessas pastas.
 No Windows (PC do dono) nunca bloqueia: lá o render final é o certo (o worker chama o Blender por
 subprocess, não pelo Bash do Claude, mas o Claude do PC também não fica preso).
@@ -26,9 +26,7 @@ def eh_previa(trecho, antes):
     for m in re.finditer(r"\bPCT=['\"]?(\d+)", antes + " " + trecho):
         if int(m.group(1)) <= 50:
             return True
-    for m in re.finditer(r"\bPASSO=['\"]?(\d+)", antes + " " + trecho):
-        if int(m.group(1)) >= 2:
-            return True
+    # PASSO>=2 sozinho NÃO é prévia (dono, 29/11): era o antigo plano B na nuvem.
     return False
 
 
@@ -68,7 +66,7 @@ def main():
           "  render_fila/pendente/<id>.json (veja render_fila/LEIA.md), commit + push, e espere com\n"
           "  `python3 ferramentas/vigiar_render.py <id> --post <horário>`. Não existe plano B na nuvem.\n"
           "  Prévia/teste para o dono aprovar pode rodar aqui em qualidade baixa (V27): use `preview`,\n"
-          "  PCT=50 (ou menos) ou PASSO=2 no comando.", file=sys.stderr)
+          "  ou PCT=50 (ou menos) no comando. PASSO=2 sozinho não conta como prévia.", file=sys.stderr)
     return 2
 
 

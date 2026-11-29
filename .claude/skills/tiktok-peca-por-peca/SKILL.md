@@ -65,7 +65,7 @@ REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.
 ```
 3. **Render final: SÓ no PC do dono** (decisão do dono, 29/11): commite a pasta e crie o pedido em
    `render_fila/pendente/<id>.json` (ver RENDER NO PC e `render_fila/LEIA.md`); o PC renderiza 1080×1920 a 30 fps.
-   Na nuvem, só prévias em qualidade baixa (`preview`, PCT≤50 ou PASSO=2) para o dono aprovar (V27).
+   Na nuvem, só prévias em qualidade baixa (`preview` ou PCT≤50; PASSO=2 sozinho não conta) para o dono aprovar (V27).
    (Revogado em 29/11: o render completo na nuvem como plano B — `PASSO=2 nohup blender … range` em 2 processos,
    ~1h30. A trava `ferramentas/bloquear_render_nuvem.py` barra esse comando.)
 

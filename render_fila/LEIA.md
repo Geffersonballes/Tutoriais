@@ -59,4 +59,4 @@ Limites: só funciona com o Windows logado (depois de reiniciar por atualizaçã
 Se não sair quadro novo em 20 min (`TRAVADO_S`), o worker mata o Blender e recomeça do próximo quadro, até 3 tentativas. Só depois disso o pedido volta com erro (e o vigia dá ALERTA). PC suspenso continua sendo ALERTA (o worker não roda com o PC dormindo).
 
 ## PRÉVIA NA NUVEM, FINAL NO PC (dono, 29/11)
-Teste/prévia para o dono aprovar pode ser renderizado na nuvem em qualidade baixa (ex.: PCT=50, PASSO=2). O vídeo final aprovado vai para a fila do PC.
+Teste/prévia para o dono aprovar pode ser renderizado na nuvem em qualidade baixa (`preview` ou PCT=50 ou menos; PASSO=2 sozinho não conta como prévia). O vídeo final aprovado vai para a fila do PC.

@@ -5,6 +5,13 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Render pulando quadros (PASSO=2) não conta mais como prévia; travas levadas para a master
+- **O que é:** o dono decidiu fechar a brecha: `PASSO=2` sozinho era o antigo plano B na nuvem. Agora só `preview` ou
+  PCT≤50 contam como prévia em `ferramentas/bloquear_render_nuvem.py`. As travas e regras também foram levadas para a
+  branch `master`, para valerem nas conversas novas.
+- **No que ajuda:** nenhum vídeo final escapa para a nuvem; conversa nova já nasce com as regras e travas.
+- **O que muda:** prévia na nuvem usa `preview` ou PCT≤50. Conversas novas na `master` já têm CLAUDE.md e hooks.
+
 ## 2026-11-29 — Travas automáticas (hooks) no Claude Code — G2 feita
 - **O que é:** o dono aprovou as 5 recomendações do relatório `melhorias/relatorios/2026-11-29_claude_code_setup.md`.
   O `.claude/settings.json` ganhou hooks que rodam sozinhos (todos por `ferramentas/hook.sh`, que acha `python3` ou
