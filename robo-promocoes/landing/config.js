@@ -42,8 +42,8 @@ window.LANDING = {
     destaques: ["🔥 Ofertas novas todo dia", "🏷️ Desconto + link direto", "🔒 Ninguém chama no privado"],
     botao: "Quero entrar no grupo",
     abaixoDoBotao: "Só admins postam · silencie ou saia quando quiser",
-    // linha pequena do rodapé (transparência obrigatória: afiliado + independência + preço + golpe)
-    aviso: "Ofertas da Shopee divulgadas com links de afiliado: podemos receber comissão, sem custo extra para você. Grupo independente, não somos a Shopee. Preços e estoque podem mudar. ⚠️ A equipe nunca pede Pix nem chama no privado.",
+    // linha pequena do rodapé (obrigatória: afiliado + frase da Amazon + independência + preço + golpe). Listar só as lojas que o robô usa.
+    aviso: "Links de afiliado (Shopee e Amazon): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee nem a Amazon. Preços podem mudar. ⚠️ Nunca pedimos Pix nem chamamos no privado.",
     todosCheios: "Os grupos estão cheios. Um novo grupo abre em breve!",
   },
 
