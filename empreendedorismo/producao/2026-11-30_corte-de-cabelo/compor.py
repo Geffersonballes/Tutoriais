@@ -142,7 +142,7 @@ def cena6(im, t):
     itens = [("Por hora na cadeira (1,5 corte/h*)", 44.10, AZUL)]
     if t >= tw(6, "ninguém") - 0.1: itens.append(("Por hora de porta aberta", 26.73, VERDE))
     barras(im, itens, min(1, (t - tw(6, "dá") + 0.2) / 1.2), y=360, maxv=44.10)
-    if t >= tw(6, "ninguém"): texto_centro(d, 900, "160 cortes* em 176 h* (8 h × 22 dias*)", fonte(38, "SemiBold"), CINZA)
+    if t >= tw(6, "ninguém"): pilula(d, 900, "160 cortes* em 176 h* (8 h × 22 dias*)", fonte(38, "SemiBold"), BRANCO, BG2)
 
 def cena7(im, t):
     d = ImageDraw.Draw(im)

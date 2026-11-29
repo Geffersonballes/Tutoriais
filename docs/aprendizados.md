@@ -13,3 +13,5 @@ Cada lição tem data, o que aconteceu e a mudança de processo que evita repeti
 | 28/11 | O vidro transparente saiu escuro no EEVEE. | Feito 29/11: vidro sem refração (no EEVEE sem ray tracing ela escurece), só reflexo e coat. |
 | 29/11 | O nome das chaves no ambiente (`PIXABAY_KEY`) era diferente do nome usado no agente (`PIXABAY_API_KEY`). | O agente aceita os dois nomes. Ao criar uma chave, registrar o nome exato no LEIA. |
 | 29/11 | A 1ª versão da trava dos portões aprovou um roteiro pendente porque leu a linha inteira do status.md. | A trava lê só as colunas Data e Decisão. Toda trava nova é testada também com o modelo preenchido de verdade, não só com casos feitos à mão. |
+| 29/11 | O vigia do render usou `pgrep -f "a\|b"`, que não casa (pgrep usa regex estendida), e montou uma prévia com 301 de 1126 quadros. | Vigiar pelo trecho comum do comando (`pgrep -f "cena.py -- render"`) e conferir o número de quadros antes de montar. |
+| 29/11 | Texturas reaproveitadas de outro vídeo (maquininha e nota do Pix) mostravam R$ 100 num vídeo de R$ 40. | Ao copiar textura de outro vídeo, conferir valores e textos no 1º teste de quadro. |
