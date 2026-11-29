@@ -315,6 +315,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 29/11/2026 | **Parecer da conformidade antes de abrir o grupo: aprovado com condições.** Principal lição: na Amazon, sem API, não mostrar preço nem imagem copiada (Requisitos 2(b), 2(h), 6). Isso virou o modo seguro padrão. Também: sem desconto real, sem frase de desconto; "preço de" só o da página; textos citando as 3 lojas. |
 | 29/11/2026 | Dono reforçou: na prática, **Amazon e Mercado Livre não têm API de afiliado** disponível para nós (Amazon só depois de vendas; ML não tem pública). Portanto a fila manual é o caminho fixo dessas duas lojas, e a Amazon fica no modo seguro por tempo indeterminado. A busca automática fica só na Shopee. |
 | 29/11/2026 | 🚀 **Grupo aberto ao público**: o botão da landing foi liberado (`grupoLiberado: true` em `landing/config.js`). Para valer na VPS: `cd /opt/tutoriais && git pull`. |
+| 29/11/2026 | ✅ `git pull` na VPS: a landing no ar já serve `grupoLiberado: true` com o convite do grupo (o Claude conferiu por fora com `curl` no config.js publicado). |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |

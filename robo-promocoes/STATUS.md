@@ -46,12 +46,12 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
 
 ## C. Landing page (sessão Landing)
-**Próximo passo:** dono roda `cd /opt/tutoriais && git pull` na VPS para o botão abrir o grupo; depois, privacidade + banner para o Pixel.
+**Próximo passo:** privacidade + banner de consentimento para ligar o Pixel (sessão Landing).
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`), ainda sem divulgação — revisão: dono aprovou o visual 3D, a tela única e a frase (25/11); a conformidade só libera a divulgação com o link do grupo e, depois, o consentimento do Pixel
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
 - ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque" — revisão: travas OK + cabe na tela medido em 360×640, 390×664 e 1440×860
 - 👉 Rodapé com "Atendimento: WhatsApp" (número oficial = chip do robô, link wa.me) e antigolpe "Só atendemos pelo número oficial" — resp.: dono aprova a prévia e roda `git pull` na VPS
-- ✅ Grupo ABERTO ao público: botão da landing liberado (`grupoLiberado: true`, 29/11) — revisão: dono autorizou ("pode abrir o grupo") após o parecer da conformidade
+- ✅ Grupo ABERTO ao público: botão da landing liberado (`grupoLiberado: true`, 29/11) — revisão: dono autorizou ("pode abrir o grupo") após o parecer da conformidade; conferido no ar (config.js publicado com `true`, página 200)
 - 👉 Rodapé e textos com as 3 lojas (Shopee, Amazon, Mercado Livre) e sem promessa de "desconto" (regra 30) — resp.: dono aprova a prévia
 - 👉 Banner "Aceitar / Recusar" + `privacidade.html` prontos (Pixel só carrega depois do Aceitar; testados recusar, mudar escolha, aceitar e retirar) — revisão: em curso no `promo-conformidade` — resp.: dono envia nome + CPF/CNPJ + e-mail do responsável e o número do Pixel; sessão Landing liga
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
