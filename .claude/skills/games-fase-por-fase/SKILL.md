@@ -100,7 +100,10 @@ Vídeo já pronto/repost: `tiktok-geopolitica/motor/anti_borda_video.sh entrada.
 Na cena, evite uma faixa de cor única de ponta a ponta no topo ou na base (céu com degradê/nuvens, chão com textura).
 
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
-Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 6 h em `em_andamento/` (ou antes, se faltar menos de 4 h para o horário do post — tempo do plano B na nuvem), ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
+Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
+
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
+Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
 
@@ -154,5 +157,8 @@ frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mã
   a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
   DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.
 
-## TESTE TIKTOK 2/DIA (decisão do dono, 29/11 → 06/12)
-Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos por dia**: **games C (post 13:00)** e **guerra da tarde (18:00)**. Nas rotinas **games A (15:30)** e **games B (21:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post — o vídeo segue no YouTube, Facebook, Instagram e Kwai. Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara os números e o dono decide.
+## TESTE TIKTOK 2/DIA — SÓ GAMES (decisão do dono, 29/11 → 06/12)
+Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos de GAMES por dia**: **games C (post 13:00)** e **games B (post 21:30)**. Na rotina **games A (15:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). **Guerra não vai ao TikTok.** Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara e o dono decide.
+
+## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
+Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso no máximo a cada 1 h. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.

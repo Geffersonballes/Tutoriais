@@ -5,6 +5,23 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Vigia do render (G1 feita)
+- **O que é:** proposta G1, aprovada pelo dono. Tem três partes:
+  - `ferramentas/vigiar_render.py`, só leitura: diz OK (progresso e previsão), ESPERANDO ou PLANO B, com o texto
+    pronto do aviso ao dono;
+  - o `render_fila/worker.py` grava tudo em UTC com "Z" e um batimento a cada ~10 min (quadros feitos/total);
+  - se a nuvem assumir o pedido, o worker termina o Blender e não sobe nada. Se ele terminar depois do plano B,
+    grava só `pronto/<id>__pc.json`.
+- **No que ajuda:** a noite de 28 para 29/11 (6 h parado sem ninguém ver) não se repete. Com 30 min sem batimento,
+  o vigia já manda fazer o plano B. O aviso ao dono sai sempre com o mesmo texto.
+- **O que muda:**
+  - **Sessão da nuvem:** enquanto espera o render, rodar `python3 ferramentas/vigiar_render.py <id> --post <horário>`
+    a cada ~5 min. Com exit 2, fazer o plano B na hora, gravar `pronto/<id>.json` com status "plano_b" e mandar
+    o aviso (PushNotification + linha na conversa). O "criado" do pedido vai em UTC com "Z".
+  - **Dono (PC):** o worker se atualiza sozinho quando a fila está vazia. Se o `iniciar_render.bat` estiver aberto,
+    não precisa fazer nada. Se não estiver, abra-o.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-29 — Gestor de processos, registro e mural
 - **O que é:** o agente `gestor-de-processos` passa a cuidar das séries Negócio Peça por Peça e Automação Peça por Peça.
   Ele trabalha com estes arquivos:
@@ -75,3 +92,18 @@ e conta ao dono o que é novo.
 - **O que é:** de 29/11 a 06/12 o TikTok recebe só games C (13:00) e guerra da tarde (18:00). Os outros 3 vídeos do dia seguem em YouTube, Facebook, Instagram e Kwai.
 - **No que ajuda:** testa se o volume de 5 posts/dia está derrubando a entrega (queda de 25/11).
 - **O que muda:** rotinas games A, games B e guerra da manhã tiram o TikTok do post; em 07/12 o especialista-tiktok compara e o dono decide.
+
+## 2026-11-29 — TikTok só com games
+- **O que é:** guerra sai do TikTok. No teste até 06/12, o TikTok recebe games C (13:00) e games B (21:30); games A (15:30) sai sem TikTok.
+- **No que ajuda:** um tema só na conta (o algoritmo entende melhor o público) e menos posts por dia.
+- **O que muda:** sessão de guerra tira o TikTok dos 2 posts; sessão de games tira o TikTok só da rotina A.
+
+## 2026-11-29 — Guerra: 1 vídeo por dia (18:00)
+- **O que é:** a série de guerra passa de 2 para 1 vídeo por dia, às 18:00, em YouTube, Facebook, Instagram e Kwai (sem TikTok). Decisão do dono na sessão de guerra.
+- **No que ajuda:** menos posts competindo entre si e mais tempo de render para cada vídeo.
+- **O que muda:** rotina da manhã desligada (não apagada); a da tarde começa às 13:20 de Cuiabá. Total do dia: 3 games + 1 guerra.
+
+## 2026-11-29 — Render só no PC, sem nuvem
+- **O que é:** acabou o plano B na nuvem. Se o PC suspender ou o Blender travar, o vigia dá ALERTA, o dono é avisado e a sessão espera o PC terminar.
+- **No que ajuda:** todo vídeo sai em 30 FPS reais e 1080p, sem gastar horas de render na nuvem.
+- **O que muda:** sessões de games e guerra não renderizam mais na nuvem; avisam o dono (no máximo a cada 1 h) e adiam o post se não der tempo.

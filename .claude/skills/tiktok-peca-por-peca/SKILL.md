@@ -172,9 +172,18 @@ Vídeos de guerra passam a ter **75 a 90 s** (roteiro de ~190 a 230 palavras, 6 
 Guerra continua com a voz **pt-BR-AntonioNeural (edge-tts)**. NÃO use ElevenLabs na guerra. (A voz do dono é só nos games.)
 
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
-Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 6 h em `em_andamento/` (ou antes, se faltar menos de 4 h para o horário do post — tempo do plano B na nuvem), ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
+Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
+
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
+Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
 
-## TESTE TIKTOK 2/DIA (decisão do dono, 29/11 → 06/12)
-Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos por dia**: **guerra da tarde (18:00)** e games C (13:00). Na rotina **guerra da manhã (10:00)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). No vídeo das 18:00 que vai ao TikTok, evite notícia de crise ainda não confirmada (o TikTok restringe no Para Você). Em 07/12 o especialista-tiktok compara e o dono decide.
+## GUERRA FORA DO TIKTOK (decisão do dono, 29/11)
+O TikTok fica **só com games**. Os vídeos de guerra (10:00 e 18:00) saem **sem** `{"network":"tiktok"}` e sem `tiktokData`; continuam no YouTube Shorts, Facebook, Instagram e Kwai.
+
+## UM VÍDEO DE GUERRA POR DIA (decisão do dono, 29/11 — vale acima de "2 por dia")
+Só **1 vídeo de guerra por dia, às 18:00**, em YouTube Shorts + Facebook + Instagram + Kwai (TikTok sem guerra). A rotina da manhã (trig_01EQ8z2A6yab8KBWxph1F2va) está desligada; a da tarde (trig_018ZKVhcPBmQZssDAimkcPya) começa às 13:20 de Cuiabá para o render caber na fila do PC.
+
+## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
+Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso no máximo a cada 1 h. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
