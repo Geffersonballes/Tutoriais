@@ -19,6 +19,13 @@ de ~R$ 120,70~
 _Promoção sujeita a alteração de preço e estoque._
 ```
 
+## Atalho na VPS (recomendado)
+
+```
+cd /opt/tutoriais/robo-promocoes && ./robo.sh            # lista os comandos
+./robo.sh atualizar | status | logs | fila | postar | teste | relatorio | grupos | conectar | trocar-numero | chaves-shopee
+```
+
 ## Comandos
 
 | Comando | O que faz |

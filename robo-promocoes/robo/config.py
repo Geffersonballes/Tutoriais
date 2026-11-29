@@ -55,6 +55,10 @@ FILA_CSV_URL = os.getenv("FILA_CSV_URL", "").strip()
 CUPOM_TEXTO = os.getenv("CUPOM_TEXTO", "").strip()
 CUPOM_VALIDADE = os.getenv("CUPOM_VALIDADE", "").strip()
 
+# Relatório diário para o dono (P2): número com DDI e DDD, só dígitos (ex.: 5565999998888). Vazio = desligado.
+DONO_NUMERO = "".join(c for c in os.getenv("DONO_NUMERO", "") if c.isdigit())
+HORA_RELATORIO = int(_num("HORA_RELATORIO", 8))
+
 # Ritmo
 INTERVALO_MINUTOS = _num("INTERVALO_MINUTOS", 15)   # entre um post e outro
 HORA_INICIO = int(_num("HORA_INICIO", 8))

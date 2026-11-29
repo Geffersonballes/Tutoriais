@@ -31,4 +31,6 @@ Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `
 robô). Quando der, cria uma trava em `robo-promocoes/ferramentas/`. Também escreve no
 `robo-promocoes/docs/mural-de-mudancas.md`, audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. Antes de
 commitar uma mudança de processo, rode `python3 robo-promocoes/ferramentas/conferir_tudo.py --staged`. No começo de cada
-sessão, leia o mural e conte ao dono o que é novo.
+sessão, leia o mural e conte ao dono o que é novo. Antes de criar texto, arte, vídeo ou página da marca, leia
+`robo-promocoes/docs/guia-da-marca.md`. Cada sessão (principal, Instagram, Landing) atualiza a própria seção do
+`robo-promocoes/STATUS.md` no mesmo commit da entrega.

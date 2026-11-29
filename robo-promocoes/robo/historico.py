@@ -33,6 +33,14 @@ def registrar(oferta: dict, grupo: str, formato: str = "") -> None:
                      oferta["preco"], oferta["link"], formato))
 
 
+def postados_periodo(inicio: float, fim: float) -> list[dict]:
+    with _con() as con:
+        linhas = con.execute(
+            "SELECT id, grupo, nome, formato FROM postados WHERE quando>=? AND quando<? ORDER BY quando",
+            (int(inicio), int(fim))).fetchall()
+    return [dict(zip(("id", "grupo", "nome", "formato"), l)) for l in linhas]
+
+
 def postados_desde(inicio: float, grupo: str) -> list[dict]:
     with _con() as con:
         linhas = con.execute(

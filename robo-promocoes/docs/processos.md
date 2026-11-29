@@ -28,6 +28,9 @@ Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
 | 19 | Repositório privado antes de vender o produto | 25/11/2026 | produto | manual §3 | pendente |
 | 20 | Branch compartilhado entre 3 sessões: `git pull --no-edit` antes de cada commit | 25/11/2026 | coordenação | prompts das sessões, gestor | não |
 | 22 | Divulgar Amazon exige a frase "Como Associado da Amazon, ganho com compras qualificadas" em todo lugar com aviso de afiliado (descrição do grupo, Sobre do Facebook, landing) | 29/11/2026 | regra da Amazon (aplicada pela sessão Landing) | textos do grupo, bios, rodapé da landing | `conferir_textos.py` (textos do grupo) |
+| 23 | Com o roteiro já aprovado, gerar 1 versão de voz (2 só se o dono quiser comparar) | 29/11/2026 | dono (aprovou a P5) | `docs/guia-da-marca.md` | não |
+| 24 | Cada sessão (principal, IG, Landing) atualiza a própria seção do `STATUS.md` no mesmo commit da entrega | 29/11/2026 | dono (aprovou a P6) | CLAUDE.md, mural | não |
+| 25 | Todo agente ou sessão que cria texto, arte, vídeo ou página lê o guia da marca no passo 0 | 29/11/2026 | dono (aprovou a P3) | `docs/guia-da-marca.md`, agentes promo-* | não |
 | 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
 
 ## Fluxo atual (resumo)
@@ -69,11 +72,18 @@ Primeira medição em 29/11/2026, tirada do git e do diário. "Sem dado" = ainda
 
 ## Propostas
 
+Aprovadas pelo dono em 29/11/2026 ("aprovo todas") e feitas no mesmo dia:
+- P1: `robo-promocoes/robo.sh`.
+- P2 e P4: `robo/relatorio.py`, com o lembrete da Shopee em dias alternados.
+- P3: `docs/guia-da-marca.md` + passo 0 nos agentes.
+- P5: regra 23.
+- P6: regra 24.
+
 | # | Problema | Proposta | Ganho | Esforço | Status |
 |---|---|---|---|---|---|
-| P1 | ≈ 20 comandos longos colados pelo dono; cada atualização são 3 comandos; 1 erro de pasta | **Eliminar:** script único na VPS, `./robo.sh atualizar \| status \| fila \| postar \| conectar \| trocar-numero` (já entra na pasta, faz pull e build, mostra o log) | 1 comando curto por ação; fim dos erros de pasta; a mesma receita serve para cada cliente | baixo (cerca de 30 min) | proposta |
-| P2 | Para saber se o robô está funcionando, o dono precisa abrir o terminal; a fila exige reconferir a data todo dia, e não há lembrete | **Automatizar:** relatório diário às 8h no WhatsApp **do dono** (enviado pelo robô): robô ligado, WhatsApp conectado, posts de ontem, itens da fila prontos para hoje e itens com data velha, erros | elimina a checagem manual; menos dias sem post; base para o `promo-gerente-de-operacoes` | médio (cerca de 2 h); precisa do número do dono no `.env` | proposta |
-| P3 | 12 versões refeitas porque as regras de marca foram descobertas depois (cores, "amigas", tom) | **Padronizar:** `robo-promocoes/docs/guia-da-marca.md` único (cores, fontes, tom, palavras proibidas, transparência, formatos aprovados), lido no "passo 0" por redator, copywriter, crítico e pelas sessões IG e Landing; vira modelo para cada cliente novo | menos retrabalho; onboarding de cliente mais rápido | baixo (cerca de 40 min) | proposta |
-| P4 | 4+ dias esperando a Shopee sem acompanhamento | Lembrete para o dono conferir a tela da Open API a cada 2 dias | detectar a liberação mais cedo | baixo | proposta |
-| P6 | O STATUS ficou desatualizado sobre a landing (no ar desde 25/11, registrado como pendente): as sessões só se avisam por mensagem | **Padronizar:** cada sessão atualiza a própria seção do `STATUS.md` no mesmo commit da entrega | o status passa a ser confiável para o dono e para o gestor | baixo | proposta |
-| P5 | 2 versões de voz geradas por padrão e só 1 usada | Pedir 1 versão quando o roteiro já estiver aprovado | cerca de 50% menos créditos de voz | baixo | proposta |
+| P1 | ≈ 20 comandos longos colados pelo dono; cada atualização são 3 comandos; 1 erro de pasta | **Eliminar:** script único na VPS, `./robo.sh atualizar \| status \| fila \| postar \| conectar \| trocar-numero` (já entra na pasta, faz pull e build, mostra o log) | 1 comando curto por ação; fim dos erros de pasta; a mesma receita serve para cada cliente | baixo (cerca de 30 min) | feita (aprovada em 29/11) |
+| P2 | Para saber se o robô está funcionando, o dono precisa abrir o terminal; a fila exige reconferir a data todo dia, e não há lembrete | **Automatizar:** relatório diário às 8h no WhatsApp **do dono** (enviado pelo robô): robô ligado, WhatsApp conectado, posts de ontem, itens da fila prontos para hoje e itens com data velha, erros | elimina a checagem manual; menos dias sem post; base para o `promo-gerente-de-operacoes` | médio (cerca de 2 h); precisa do número do dono no `.env` | feita (aprovada em 29/11) |
+| P3 | 12 versões refeitas porque as regras de marca foram descobertas depois (cores, "amigas", tom) | **Padronizar:** `robo-promocoes/docs/guia-da-marca.md` único (cores, fontes, tom, palavras proibidas, transparência, formatos aprovados), lido no "passo 0" por redator, copywriter, crítico e pelas sessões IG e Landing; vira modelo para cada cliente novo | menos retrabalho; onboarding de cliente mais rápido | baixo (cerca de 40 min) | feita (aprovada em 29/11) |
+| P4 | 4+ dias esperando a Shopee sem acompanhamento | Lembrete para o dono conferir a tela da Open API a cada 2 dias | detectar a liberação mais cedo | baixo | feita (aprovada em 29/11) |
+| P6 | O STATUS ficou desatualizado sobre a landing (no ar desde 25/11, registrado como pendente): as sessões só se avisam por mensagem | **Padronizar:** cada sessão atualiza a própria seção do `STATUS.md` no mesmo commit da entrega | o status passa a ser confiável para o dono e para o gestor | baixo | feita (aprovada em 29/11) |
+| P5 | 2 versões de voz geradas por padrão e só 1 usada | Pedir 1 versão quando o roteiro já estiver aprovado | cerca de 50% menos créditos de voz | baixo | feita (aprovada em 29/11) |

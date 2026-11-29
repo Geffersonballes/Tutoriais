@@ -19,7 +19,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, fila, historico, mensagem, shopee, whatsapp
+from . import config, fila, historico, mensagem, relatorio, shopee, whatsapp
 
 
 def log(*a):
@@ -206,6 +206,14 @@ def cmd_postar_agora(args) -> None:
     postar_uma()
 
 
+def cmd_relatorio(args) -> None:
+    if not config.DONO_NUMERO:
+        sys.exit("Defina DONO_NUMERO no .env (55 + DDD + número, só dígitos).")
+    print(relatorio.montar())
+    relatorio.enviar(forcar=True)
+    log("Relatório enviado ao dono.")
+
+
 def cmd_rodar(args) -> None:
     if not config.GRUPOS:
         sys.exit("Defina GRUPOS no .env (use 'python -m robo grupos' para ver os IDs).")
@@ -213,6 +221,11 @@ def cmd_rodar(args) -> None:
     log(f"Robô ligado. Grupos: {len(config.GRUPOS)}. Intervalo: {config.INTERVALO_MINUTOS} min.")
     while True:
         espera = config.INTERVALO_MINUTOS * 60
+        try:
+            if relatorio.enviar():
+                log("Relatório diário enviado ao dono.")
+        except Exception as e:  # noqa: BLE001
+            log(f"ERRO no relatório: {e}")
         if not dentro_do_horario():
             log("Fora do horário de postagem; aguardando.")
             time.sleep(600)
@@ -224,6 +237,7 @@ def cmd_rodar(args) -> None:
                 espera = 120 if config.SHOPEE_APP_ID else 600
         except Exception as e:  # noqa: BLE001 - o robô não pode parar por um erro
             log(f"ERRO: {e}")
+            relatorio.ERROS.append(str(e))
             espera = 300
         # variação aleatória para não postar em ritmo de máquina
         time.sleep(espera + random.uniform(-60, 120))
@@ -237,6 +251,7 @@ def main() -> None:
     t.add_argument("--quantidade", type=int, default=5)
     t.set_defaults(func=cmd_teste)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
+    sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("postar-agora", help="posta 1 oferta de verdade agora").set_defaults(func=cmd_postar_agora)
     sub.add_parser("formatos", help="mostra todos os formatos").set_defaults(func=cmd_formatos)
     e = sub.add_parser("enviar-teste", help="envia mensagem(ns) de teste aos GRUPOS")
