@@ -8,3 +8,8 @@
 - Backlog aplicado (QC mocap 28/11): texto 3D nasce depois da capa e com x <= alvo+1,2
 - [x] Prévias (3 rodadas)
 - [ ] Render: 1º pedido de games pela fila do PC (render_fila/pendente/2026-11-29_jogo-do-ano.json)
+- [x] Fila do PC: pego por DESKTOP-60BPRSH às 22:05 UTC; sem retorno após 6 h (novo limite do dono) → pedido apagado às 04:06 UTC (commit cc1b5dc) e PLANO B na nuvem
+- [x] Render nuvem PASSO=2 AMOSTRAS=8, 2 processos, flock — 04:06 → 06:17 UTC (957 quadros)
+- [x] compor.py → final.mp4 (64,0 s, 1080×1920, 30 fps) + capa.jpg; anti-borda padrão; trilha "epico"
+- [x] QC APROVADO (folha_contato.jpg): capa legível, gancho no 1º s, legendas sincronizadas, rótulos/pílulas/fontes na tela, selo IA, CTA MERECE/NÃO, pedido de like no fim; −14,1 LUFS / −1,5 dBFS; borda: desvio mínimo por linha 6,6 (topo) / 16,3 (base) — sem faixa chapada
+- Defeitos menores (backlog): textos 3D do topo parcialmente atrás das pílulas; caixinhas sob as barras na faixa da legenda
