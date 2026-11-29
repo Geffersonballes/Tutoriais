@@ -15,7 +15,7 @@ Preencher os [COLCHETES] com o dono. Os grupos por nicho só entram quando exist
 Aqui eu compartilho ofertas e cupons da Shopee para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
 
 👥 *Quer chamar alguém?* Envie o link:
-👉 [LINK DO GRUPO]
+👉 https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs
 
 📸 *Siga a Lay no Instagram:*
 https://www.instagram.com/achadinhosdalay40
@@ -73,7 +73,7 @@ Aqui você encontra ofertas da Shopee para casa, beleza, criançada e utilidades
 Este grupo chegou ao limite de participantes. Obrigada por tanto carinho! 🥰
 
 Quem quiser receber os achadinhos pode entrar no novo grupo, com as mesmas ofertas e as mesmas regrinhas:
-👉 [LINK]
+👉 [LINK DO PRÓXIMO GRUPO]
 
 _Pode compartilhar o link com quem quiser_ ✨
 ```
