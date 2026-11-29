@@ -360,10 +360,29 @@ def broll_aplicar(img, t):
 # (relativo à pasta). O vídeo de fundo vem de montar_fundo_jogo.py; o quadro 3D do Pixel vira um cartão menor
 # por cima (recorte/posição em "pixel"); legenda, pílulas, selo IA, marca e anti-borda seguem por cima de tudo.
 # Nesse modo o broll.json é ignorado. Sem a variável, nada muda.
+# Formato padrão dos games desde 29/11 (decisão do dono): liga SOZINHO quando existe <pasta>/fundo_jogo.json, porque o
+# worker do PC chama o compor sem o "env" do pedido. FUNDO_JOGO=0 desliga; "auto": false no json (demos) também.
+# Se o vídeo de "saida" não existir (broll/ fica fora do git), baixa de "url_fundo" (Picsart) antes de compor.
 FUNDO = None
-if os.environ.get("FUNDO_JOGO"):
-    FUNDO = json.load(open(os.path.join(PASTA, os.environ["FUNDO_JOGO"]), encoding="utf-8"))
+_FJ = os.environ.get("FUNDO_JOGO", "")
+if not _FJ and os.path.exists(os.path.join(PASTA, "fundo_jogo.json")):
+    if json.load(open(os.path.join(PASTA, "fundo_jogo.json"), encoding="utf-8")).get("auto", True) is not False:
+        _FJ = "fundo_jogo.json"
+if _FJ and _FJ != "0":
+    FUNDO = json.load(open(os.path.join(PASTA, _FJ), encoding="utf-8"))
     BROLL = []
+    _arq_fundo = os.path.join(PASTA, FUNDO["saida"])
+    if not os.path.exists(_arq_fundo):
+        if not FUNDO.get("url_fundo"):
+            sys.exit(f"FUNDO_JOGO: falta {_arq_fundo} e o {_FJ} não tem url_fundo")
+        import urllib.request
+        os.makedirs(os.path.dirname(_arq_fundo), exist_ok=True)
+        print("FUNDO_JOGO: baixando", FUNDO["url_fundo"], "->", _arq_fundo, flush=True)
+        urllib.request.urlretrieve(FUNDO["url_fundo"], _arq_fundo + ".part")
+        if os.path.getsize(_arq_fundo + ".part") < 10000:
+            os.remove(_arq_fundo + ".part"); sys.exit("FUNDO_JOGO: download do url_fundo veio vazio")
+        os.replace(_arq_fundo + ".part", _arq_fundo)
+    print("FUNDO_JOGO: fundo do jogo ligado com", _FJ, flush=True)
     _FUNDO_TR = _Trecho({"arquivo": FUNDO["saida"], "tipo": "video", "inicio": 0.0, "fim": 1e9})
     _PX = FUNDO.get("pixel")
     _PX_MASK = None

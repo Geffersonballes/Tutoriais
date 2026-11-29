@@ -1,5 +1,6 @@
 {
  "_sobre": "DEMO fundo 100% do jogo (pedido do dono 29/11) — NÃO publicado. Imagens oficiais da Valve, página Steam do CS2 (appid 730). Ver NOTAS_demo_fundo_jogo.md.",
+ "auto": false,
  "saida": "broll/jogo/fundo.mp4",
  "credito": "Imagens: Valve (CS2)",
  "pagina": "https://store.steampowered.com/app/730/",

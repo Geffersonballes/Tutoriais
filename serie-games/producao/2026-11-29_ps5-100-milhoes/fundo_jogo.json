@@ -1,0 +1,345 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO (decisão do dono 29/11). Imagens/vídeos OFICIAIS da Sony em playstation.com (gmedia.playstation.com). Nada do YouTube. O compor.py liga este modo sozinho quando este arquivo existe e baixa o fundo de url_fundo se broll/jogo/fundo.mp4 não existir.",
+ "saida": "broll/jogo/fundo.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/b4cfb5e3-0e6d-4ee9-89e5-afb5fa336984.mp4",
+ "credito": "Imagens: Sony Interactive Entertainment",
+ "pagina": "https://www.playstation.com/en-us/ps5/",
+ "tratamento": {
+  "brilho": -0.07,
+  "desfoque": 1.0,
+  "zoom": 1.12
+ },
+ "pixel": {
+  "recorte": [
+   0,
+   520,
+   1080,
+   1660
+  ],
+  "largura": 330,
+  "x": 36,
+  "y": 690,
+  "de": 1.3,
+  "ate": "narracao"
+ },
+ "fontes": {
+  "V01": {
+   "arquivo": "broll/jogo/v01.mp4",
+   "nome": "PS5 overview hero (console Slim + DualSense)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2025/overview/hero/ps5-overview-evergreen-hero-desktop-video-01-en-16oct25.mp4"
+  },
+  "V04": {
+   "arquivo": "broll/jogo/v04.mp4",
+   "nome": "Gatilhos adaptáveis (Astro Bot + DualSense)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2024/ps5-overview/videos/adaptive-triggers-astro-video-block-01-en-30aug24.mp4"
+  },
+  "V05": {
+   "arquivo": "broll/jogo/v05.mp4",
+   "nome": "Resposta tátil (Astro Bot + DualSense)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2024/ps5-overview/videos/haptic-feedback-astro-video-block-02-en-30aug24.mp4"
+  },
+  "V06": {
+   "arquivo": "broll/jogo/v06.mp4",
+   "nome": "Resposta tátil (God of War + DualSense)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2021/overview/akqa/video/ps5-immersive_controller-haptic_feedback-widescreen.mp4"
+  },
+  "V07": {
+   "arquivo": "broll/jogo/v07.mp4",
+   "nome": "Jogos PS5 Q3 2025 (só o trecho do Marvel's Wolverine 6–8 s)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2025/ps5-games/hero/ps5-games-q3-games-range-video-hero-01-en-23oct25.mp4"
+  },
+  "V08": {
+   "arquivo": "broll/jogo/v08.mp4",
+   "nome": "PS5 Pro ray tracing (formas PlayStation)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5-pro/channel-specific-content/2024/videos/ps5-pro-advanced-ray-tracing-video-01-en-16aug24.mp4"
+  },
+  "V10": {
+   "arquivo": "broll/jogo/v10.mp4",
+   "nome": "PS5 Pro PSSR (cubos)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5-pro/channel-specific-content/2024/videos/ps5-pro-pssr-video-01-en-16aug24.mp4"
+  },
+  "I00": {
+   "arquivo": "broll/jogo/i00.jpg",
+   "nome": "PS5 Slim (edição com disco) + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-edition-left-image-block-01-en-24jun24"
+  },
+  "I01": {
+   "arquivo": "broll/jogo/i01.jpg",
+   "nome": "PS5 Slim Digital + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-digital-edition-right-image-block-01-en-24jun24"
+  },
+  "I06": {
+   "arquivo": "broll/jogo/i06.jpg",
+   "nome": "DualSense e DualSense Edge",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-overview-controllers-image-block-01-en-09jul24"
+  },
+  "I09": {
+   "arquivo": "broll/jogo/i09.jpg",
+   "nome": "Ghost of Yōtei (PS5)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-overview-breath-taking-immersion-image-block-en-27aug26"
+  },
+  "I12": {
+   "arquivo": "broll/jogo/i12.jpg",
+   "nome": "Ratchet & Clank: Em Uma Outra Dimensão (Rivet)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ratchet-and-clank-rift-apart-ps5-overview-image-block-01-en-19jun24"
+  },
+  "I13": {
+   "arquivo": "broll/jogo/i13.jpg",
+   "nome": "God of War Ragnarök (Kratos e Atreus)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/God-of-War-ps5-overview-image-block-01-en-05aug24"
+  },
+  "I14": {
+   "arquivo": "broll/jogo/i14.jpg",
+   "nome": "PS5 Pro (detalhe)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-macro-image-block-01-en-27aug24"
+  },
+  "I16": {
+   "arquivo": "broll/jogo/i16.jpg",
+   "nome": "Interface do PS5 (Desafios / Astro Bot)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-more-features-challenges-image-block-04-en-21oct20"
+  },
+  "I19": {
+   "arquivo": "broll/jogo/i19.jpg",
+   "nome": "PS5 Pro + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-dualsense-image-block-01-en-16aug24"
+  },
+  "I20": {
+   "arquivo": "broll/jogo/i20.jpg",
+   "nome": "Leitor de disco do PS5",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/disc-drive-image-block-01-en-22nov23"
+  },
+  "I21": {
+   "arquivo": "broll/jogo/i21.jpg",
+   "nome": "DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/dualsense-haptic-feedback-image-block-01-en-30aug23"
+  },
+  "I22": {
+   "arquivo": "broll/jogo/i22.jpg",
+   "nome": "PS5 Pro (hero)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-overview-homepage-hero-desktop-background-01-en-16aug24"
+  },
+  "I23": {
+   "arquivo": "broll/jogo/i23.jpg",
+   "nome": "PS5 original + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-product-thumbnail-01-en-14sep21"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0.0,
+   "ate": 3.4,
+   "fonte": "V01",
+   "x": 0.86,
+   "nota": "console Slim — 'a Sony diz que o PS5 passou de cem milhões'",
+   "inicio": 0.0
+  },
+  {
+   "de": 3.4,
+   "ate": 6.5,
+   "fonte": "I09",
+   "x": 0.55,
+   "nota": "Ghost of Yōtei — 'cem milhões de pessoas compraram?'",
+   "kenburns": "in"
+  },
+  {
+   "de": 6.5,
+   "ate": 8.05,
+   "fonte": "I23",
+   "x": 0.5,
+   "nota": "PS5 original — 'não exatamente'",
+   "kenburns": "out"
+  },
+  {
+   "de": 8.05,
+   "ate": 10.6,
+   "fonte": "I16",
+   "x": 0.5,
+   "nota": "interface do PS5 — 'o número saiu em 10 de novembro'",
+   "kenburns": "dir"
+  },
+  {
+   "de": 10.6,
+   "ate": 12.4,
+   "fonte": "I13",
+   "x": 0.5,
+   "nota": "Kratos — 'quase seis anos depois do lançamento'",
+   "kenburns": "in"
+  },
+  {
+   "de": 12.4,
+   "ate": 14.0,
+   "fonte": "V06",
+   "x": 0.5,
+   "nota": "DualSense + God of War — 'não conta compras'",
+   "inicio": 0.0
+  },
+  {
+   "de": 14.0,
+   "ate": 15.4,
+   "fonte": "I20",
+   "x": 0.5,
+   "nota": "leitor de disco — 'conta remessas'",
+   "kenburns": "in"
+  },
+  {
+   "de": 15.4,
+   "ate": 17.2,
+   "fonte": "I19",
+   "x": 0.6,
+   "nota": "PS5 Pro — 'remessa é o console'",
+   "kenburns": "in"
+  },
+  {
+   "de": 17.2,
+   "ate": 19.2,
+   "fonte": "V01",
+   "x": 0.86,
+   "nota": "console — 'sai do depósito da Sony e vai para a loja'",
+   "inicio": 4.0
+  },
+  {
+   "de": 19.2,
+   "ate": 21.9,
+   "fonte": "I00",
+   "x": 0.5,
+   "nota": "PS5 Slim — 'pra Sony o cliente é a loja'",
+   "kenburns": "esq"
+  },
+  {
+   "de": 21.9,
+   "ate": 24.9,
+   "fonte": "I01",
+   "x": 0.5,
+   "nota": "PS5 Digital — 'se a caixa está na prateleira'",
+   "kenburns": "dir"
+  },
+  {
+   "de": 24.9,
+   "ate": 26.3,
+   "fonte": "V08",
+   "x": 0.5,
+   "nota": "formas PlayStation — 'já entrou na conta'",
+   "inicio": 0.0
+  },
+  {
+   "de": 26.3,
+   "ate": 28.8,
+   "fonte": "I14",
+   "x": 0.4,
+   "nota": "PS5 Pro detalhe — 'segundo a nota da própria Sony'",
+   "kenburns": "in"
+  },
+  {
+   "de": 28.8,
+   "ate": 32.4,
+   "fonte": "V04",
+   "x": 0.5,
+   "nota": "DualSense + Astro — 'devolvido ou recondicionado entra na soma'",
+   "inicio": 0.0
+  },
+  {
+   "de": 32.4,
+   "ate": 35.0,
+   "fonte": "I21",
+   "x": 0.5,
+   "nota": "DualSense — 'a venda de verdade, no caixa'",
+   "kenburns": "in"
+  },
+  {
+   "de": 35.0,
+   "ate": 38.7,
+   "fonte": "V05",
+   "x": 0.5,
+   "nota": "DualSense + Astro — 'outra conta, lojas e pesquisa'",
+   "inicio": 0.0
+  },
+  {
+   "de": 38.7,
+   "ate": 41.0,
+   "fonte": "V10",
+   "x": 0.5,
+   "nota": "cubos PSSR — '30 de setembro, quase 98 milhões'",
+   "inicio": 0.0
+  },
+  {
+   "de": 41.0,
+   "ate": 42.7,
+   "fonte": "I06",
+   "x": 0.5,
+   "nota": "controles — '98 milhões'",
+   "kenburns": "in"
+  },
+  {
+   "de": 42.7,
+   "ate": 44.9,
+   "fonte": "V10",
+   "x": 0.5,
+   "nota": "cubos — 'em seis semanas chegou aos cem'",
+   "inicio": 3.0
+  },
+  {
+   "de": 44.9,
+   "ate": 47.0,
+   "fonte": "V08",
+   "x": 0.5,
+   "nota": "formas PlayStation — 'o quarto PlayStation'",
+   "inicio": 2.5
+  },
+  {
+   "de": 47.0,
+   "ate": 48.6,
+   "fonte": "V07",
+   "x": 0.5,
+   "nota": "Wolverine (garras) — 'a passar dessa marca'",
+   "inicio": 6.05
+  },
+  {
+   "de": 48.6,
+   "ate": 50.6,
+   "fonte": "I22",
+   "x": 0.78,
+   "nota": "PS5 Pro hero — 'o campeão ainda é o PS2'",
+   "kenburns": "out"
+  },
+  {
+   "de": 50.6,
+   "ate": 52.7,
+   "fonte": "I13",
+   "x": 0.5,
+   "nota": "Kratos — 'mais de 160 milhões'",
+   "kenburns": "dir"
+  },
+  {
+   "de": 52.7,
+   "ate": 55.0,
+   "fonte": "V06",
+   "x": 0.5,
+   "nota": "DualSense + God of War — 'e você? já tem um PS5?'",
+   "inicio": 1.7
+  },
+  {
+   "de": 55.0,
+   "ate": 57.4,
+   "fonte": "V05",
+   "x": 0.5,
+   "nota": "DualSense + Astro — 'comenta tenho / ainda não?'",
+   "inicio": 3.7
+  },
+  {
+   "de": 57.4,
+   "ate": 60.0,
+   "fonte": "I12",
+   "x": 0.5,
+   "nota": "Rivet — 'comenta na fila'",
+   "kenburns": "in"
+  },
+  {
+   "de": 60.0,
+   "ate": 63.5,
+   "fonte": "V01",
+   "x": 0.86,
+   "nota": "console — pedido de like",
+   "inicio": 6.3
+  }
+ ]
+}

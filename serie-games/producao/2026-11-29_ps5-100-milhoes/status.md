@@ -11,3 +11,6 @@
 - [ ] Render: SÓ no PC do dono → render_fila/pendente/2026-11-29_ps5-100-milhoes.json (na fila depois do glitch do GTA 6)
 - [ ] QC do final.mp4 (folha de contato, LUFS, like no fim) quando o PC devolver a url
 - Defeitos menores (backlog se persistirem): "NOTA DA SONY" encosta no rótulo "CONTA" do placar (bloco 3); caminhão passa rente à mão do Pixel (bloco 2)
+- [x] Render no formato antigo (PC) pronto às 16:31Z: reserva em render_fila/pronto/2026-11-29_ps5-100-milhoes.json (não usar se o fundo do jogo sair a tempo)
+- [x] Formato FUNDO DO JOGO (decisão do dono 29/11): fundo_jogo.json com 27 cortes de material oficial da Sony (playstation.com / gmedia.playstation.com; nada do YouTube), crédito "Imagens: Sony Interactive Entertainment"; fundo.mp4 montado na nuvem e no Picsart (url_fundo). folha_contato_fundo_jogo.jpg = prévia com 12 quadros 3D de prévia.
+- [ ] Render do fundo no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo.json (o compor liga o fundo sozinho e baixa o url_fundo)
