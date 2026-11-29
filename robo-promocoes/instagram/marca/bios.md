@@ -43,7 +43,7 @@ Achadinhos da Shopee que valem a pena 🛍️ Casa, beleza e criançada. Entre n
 
 ⚠️ Ninguém da equipe chama no privado pedindo dados ou pagamento. Se acontecer, é golpe.
 ```
-**Botão da página:** "Enviar mensagem pelo WhatsApp" para o número oficial (quando definido) ou "Saiba mais" → landing.
+**Botão da página:** "Enviar mensagem pelo WhatsApp" para o número oficial (o chip do robô: https://wa.me/message/7QRFK4X5MWB5H1) ou "Saiba mais" → landing.
 
 **Capa:** `capa-facebook-1640x624.png` (fonte editável: `capa-facebook.html`). Os textos ficam no centro, longe do canto
 inferior esquerdo, onde a foto de perfil cobre a capa no computador. v2: identidade da logo (preto `#0B0B0B` + dourado `#FFC21A`,

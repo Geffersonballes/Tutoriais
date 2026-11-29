@@ -16,7 +16,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Relatório diário às 8h no WhatsApp do dono + atalho `./robo.sh` (28/11) — revisão: dono aprovou o relatório recebido
 - 👉 Aquecer o chip novo (conversas, status) — resp.: dono
 - ⬜ Descrição final do grupo (o dono vai alterar o rascunho v2), foto e mensagem de abertura — resp.: dono + `promo-redator`, revisão do `promo-critico`
-- 👉 Definir o número oficial de atendimento (candidato: link wa.me do chip do robô, enviado em 29/11) — resp.: dono confirma
+- ✅ Número oficial de atendimento = chip do robô (`wa.me/message/7QRFK4X5MWB5H1`), já na descrição v2 do grupo e no botão do Facebook (29/11) — revisão: dono aprovou
+- 👉 Olhar o WhatsApp do chip todo dia e responder (o robô não responde) — resp.: dono
 - ⬜ Com a API: `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
 - ⬜ Aval do `promo-conformidade` antes de divulgar o grupo — resp.: sessão principal
 

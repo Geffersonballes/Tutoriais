@@ -18,10 +18,11 @@ Aqui eu compartilho ofertas e cupons da Shopee para casa, beleza, criançada e u
 👉 [LINK DO GRUPO]
 
 📸 *Siga a Lay no Instagram:*
-[LINK DO INSTAGRAM]
+https://www.instagram.com/achadinhosdalay40
 
 📲 *Precisa falar comigo ou pedir um achadinho?*
-Salve e chame no número oficial: [NÚMERO OFICIAL]
+Salve e chame no número oficial:
+https://wa.me/message/7QRFK4X5MWB5H1
 
 ⚠️ Este é o ÚNICO número de atendimento. Ninguém da equipe chama no privado nem adiciona pessoas em grupos. Se acontecer, é golpe: saia e denuncie.
 
