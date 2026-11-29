@@ -11,6 +11,9 @@ Página de ~19 KB, sem fontes externas nem bibliotecas: abre rápido no 4G.
 4. Coloque o arquivo da logo na mesma pasta (ex.: `logo.png`, quadrado, até 512 px, até 60 KB).
 5. Abra o `index.html` no navegador para conferir e envie para a hospedagem.
 
+## Trava de abertura
+`grupoLiberado: false` deixa o botão em "prévia" mesmo com o link preenchido. Assim dá para deixar o convite pronto e só abrir com o OK do cliente: basta trocar para `true` e rodar `git pull` na VPS.
+
 ## Rodízio de grupos
 A página usa o **primeiro grupo da lista com `cheio: false`**. Quando um grupo encher (perto de 1.024 pessoas),
 mude `cheio` para `true` e acrescente o próximo grupo. Se todos estiverem cheios, o botão vira um aviso.

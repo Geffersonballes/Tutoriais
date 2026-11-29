@@ -26,9 +26,13 @@ window.LANDING = {
     botaoTexto: "#111111",
   },
 
+  // Trava de abertura: enquanto for false, o botão fica em "prévia" mesmo com o link preenchido.
+  // Só mude para true com o OK do dono para abrir o grupo ao público.
+  grupoLiberado: false,
+
   grupos: [
     // { nome: "Grupo 1", link: "https://chat.whatsapp.com/XXXXXXXX", cheio: false },
-    { nome: "Grupo 1", link: "", cheio: false },
+    { nome: "Grupo 1", link: "https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs", cheio: false },
   ],
 
   // Pixel da Meta: cole só o número do Pixel. Vazio = nenhum rastreio é carregado.
@@ -39,13 +43,13 @@ window.LANDING = {
     descricao: "Grupo gratuito no WhatsApp com ofertas com desconto selecionadas todo dia. Grupo independente, com links de afiliado.",
     selo: "Grupo gratuito no WhatsApp",
     titulo: "Pare de caçar promoção. [Ela chega até você.]", // o trecho entre [ ] fica dourado
-    subtitulo: "Ofertas com desconto escolhidas a dedo todo dia, direto no seu WhatsApp.",
+    subtitulo: "Achadinhos escolhidos a dedo todo dia na Shopee, na Amazon e no Mercado Livre, direto no seu WhatsApp.",
     // 3 frases curtas de impacto (aparecem como selos embaixo do título)
-    destaques: ["🔥 Ofertas novas todo dia", "🏷️ Desconto + link direto", "🔒 Ninguém chama no privado"],
+    destaques: ["🔥 Ofertas novas todo dia", "🛍️ Link direto da loja", "🔒 Ninguém chama no privado"],
     botao: "Quero entrar no grupo",
     abaixoDoBotao: "Só admins postam · silencie ou saia quando quiser",
     // linha pequena do rodapé (obrigatória: afiliado + frase da Amazon + independência + preço + golpe). Listar só as lojas que o robô usa.
-    aviso: "Links de afiliado (Shopee e Amazon): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee nem a Amazon. Promoção sujeita a alteração de preço e estoque. ⚠️ Só atendemos pelo número oficial abaixo e nunca pedimos Pix.",
+    aviso: "Links de afiliado (Shopee, Amazon e Mercado Livre): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee, a Amazon nem o Mercado Livre. Promoção sujeita a alteração de preço e estoque. ⚠️ Só atendemos pelo número oficial abaixo e nunca pedimos Pix.",
     todosCheios: "Os grupos estão cheios. Um novo grupo abre em breve!",
   },
 

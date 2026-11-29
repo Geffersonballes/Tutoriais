@@ -51,7 +51,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
 - ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque" — revisão: travas OK + cabe na tela medido em 360×640, 390×664 e 1440×860
 - 👉 Rodapé com "Atendimento: WhatsApp" (número oficial = chip do robô, link wa.me) e antigolpe "Só atendemos pelo número oficial" — resp.: dono aprova a prévia e roda `git pull` na VPS
-- 👉 Link de convite do grupo recebido em 29/11 (`chat.whatsapp.com/DelYEeUwDu566ngQewIxgs`): entra no botão depois do aval da conformidade — resp.: sessão Landing aplica; dono aprova a prévia
+- 👉 Link de convite do grupo já em `config.js`, **travado** (`grupoLiberado: false`): o botão segue em prévia — resp.: dono libera a abertura (aprovar textos + cadastrar landing e grupo nos canais da Amazon); sessão Landing troca para `true`
+- 👉 Rodapé e textos com as 3 lojas (Shopee, Amazon, Mercado Livre) e sem promessa de "desconto" (regra 30) — resp.: dono aprova a prévia
 - ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade) — resp.: sessão Landing
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
 
