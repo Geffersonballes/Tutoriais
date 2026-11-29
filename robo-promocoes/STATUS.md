@@ -1,52 +1,60 @@
 # Status do cliente #1: Achadinhos da Lay (atualizado em 29/11/2026)
 
-Sequência revisada. ✅ feito · ⏳ aguardando terceiros · 👉 próximo · ⬜ a fazer
+✅ feito · ⏳ aguardando terceiros · 👉 próximo · ⬜ a fazer
+Regras (26 e 27): todo item pendente tem `resp.:` (quem faz) e cada frente tem **Próximo passo**. Todo ✅ novo traz
+`revisão:` (nota do `promo-critico`, travas OK ou aprovação do dono). Trava: `ferramentas/conferir_status.py`.
+Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organograma.md`.
 
 ## A. Robô e WhatsApp (sessão principal)
+**Próximo passo:** dono aquece o chip e confere a Shopee a cada 2 dias (o relatório lembra).
 - ✅ Afiliado Shopee + informações de pagamento + pedido da Open API enviado
-- ⏳ **Aprovação da Open API pela Shopee** (bloqueia as ofertas reais)
+- ⏳ **Aprovação da Open API pela Shopee** (bloqueia as ofertas automáticas da Shopee) — resp.: Shopee; o dono confere a tela
 - ✅ VPS Hostinger KVM 2 + Docker + Evolution API + robô instalado
 - ✅ Formatos de mensagem aprovados (6 formatos + cupom), frases sem "amigas"
 - ✅ Grupo "Achadinhos da Lay" criado
-- ✅ **Chip exclusivo do robô** conseguido (26/11)
-- ✅ Robô trocado para o chip novo (27/11)
-- ✅ Teste de envio pelo número novo no grupo novo `120363414222856167@g.us` (27/11)
-- 👉 Aquecer o chip novo enquanto a Shopee não libera
-- ⬜ Descrição final do grupo (dono vai alterar), foto, "só admins", mensagem de abertura
-- ⬜ Definir o número oficial de atendimento (pode ser o próprio chip do robô, atendido no celular)
-- ⬜ Com a API: colocar as chaves no `.env` → `python -m robo teste` (ofertas reais) → aprovar → `docker compose up -d robo`
-- ⬜ Teste real alguns dias só no grupo → depois divulgar
+- ✅ Chip exclusivo do robô no grupo novo `120363414222856167@g.us` (27/11) — revisão: dono confirmou o teste no grupo
+- ✅ Relatório diário às 8h no WhatsApp do dono + atalho `./robo.sh` (28/11) — revisão: dono aprovou o relatório recebido
+- 👉 Aquecer o chip novo (conversas, status) — resp.: dono
+- ⬜ Descrição final do grupo (o dono vai alterar o rascunho v2), foto e mensagem de abertura — resp.: dono + `promo-redator`, revisão do `promo-critico`
+- ⬜ Definir o número oficial de atendimento — resp.: dono
+- ⬜ Com a API: `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
+- ⬜ Aval do `promo-conformidade` antes de divulgar o grupo — resp.: sessão principal
 
 ## A2. Amazon
+**Próximo passo:** dono cadastra produtos na planilha com a data de hoje; o robô posta sozinho.
 - ✅ Conta no Amazon Associados (tag laynnerballes-20), canais cadastrados
 - ✅ Fila manual (planilha → robô posta): 1ª oferta real postada em 28/11
 - ✅ Robô no automático (28/11), por enquanto só no grupo de teste
-- ✅ Relatório diário às 8h no WhatsApp do dono + atalho `./robo.sh` (28/11)
-- ⬜ Creators API depois das primeiras vendas → busca automática
+- 👉 Cadastrar produtos na planilha todo dia (e marcar ativo = não no Box de Shakespeare) — resp.: dono
+- ⬜ Creators API depois das primeiras vendas → busca automática — resp.: Amazon (análise); depois sessão principal
 
 ## A3. Mercado Livre
-- 👉 Conta no Programa de Afiliados e Criadores (o dono já tem?)
-- ⬜ Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel)
+**Próximo passo:** dono confirma se já tem conta no Programa de Afiliados e Criadores.
+- 👉 Conta no Programa de Afiliados e Criadores — resp.: dono
+- ⬜ Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel) — resp.: dono
 
 ## B. Instagram e Facebook (sessão Instagram)
+**Próximo passo:** seguir o aquecimento (posts manuais) com a sessão Instagram.
 - ✅ @achadinhosdalay40 profissional + Página do Facebook vinculada
 - ✅ Metricool conectado (marca "laycmballes")
 - ✅ Capa do Facebook v2 e bios (rascunho)
 - ✅ Post 1 "Quem somos" (Dia 1 do aquecimento)
-- 👉 Aquecimento de 1 a 2 semanas (posts manuais)
-- ⬜ Link da landing na bio (quando a landing estiver no ar)
-- ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; a voz só depois da aprovação)
+- 👉 Aquecimento de 1 a 2 semanas (posts manuais) — resp.: dono + sessão Instagram
+- ⬜ Link da landing na bio, com UTM — resp.: dono (quando o grupo puder ser divulgado)
+- ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
 
 ## C. Landing page (sessão Landing)
+**Próximo passo:** dono decide se o link de convite do grupo entra agora.
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`)
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11)
 - ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque"
-- 👉 Link de convite do grupo (dono decide se coloca agora)
-- ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade)
-- ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` (o Caddy lê a pasta direto)
+- 👉 Link de convite do grupo — resp.: dono decide; sessão Landing aplica
+- ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade) — resp.: sessão Landing
+- ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
 
 ## D. Depois que tudo estiver no ar
-- ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade)
-- ⬜ Coleta de métricas (subId por post já pronto; relatório da Shopee, reações, checagem de saúde)
-- ⬜ Frase de efeito por produto via IA; posts de conversa (bom dia, datas)
-- ⬜ Antes de vender: código em repositório **privado**
+**Próximo passo:** nada até o grupo ser divulgado.
+- ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade) — resp.: `promo-divulgacao-instagram` + dono (orçamento)
+- ⬜ Coleta de métricas (relatório da Shopee, reações, checagem de saúde) — resp.: `promo-desenvolvedor`
+- ⬜ Frase de efeito por produto via IA; posts de conversa (bom dia, datas) — resp.: `promo-desenvolvedor` + `promo-redator`
+- ⬜ Antes de vender: código em repositório **privado** — resp.: dono + sessão principal

@@ -31,6 +31,9 @@ Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
 | 23 | Com o roteiro já aprovado, gerar 1 versão de voz (2 só se o dono quiser comparar) | 29/11/2026 | dono (aprovou a P5) | `docs/guia-da-marca.md` | não |
 | 24 | Cada sessão (principal, IG, Landing) atualiza a própria seção do `STATUS.md` no mesmo commit da entrega | 29/11/2026 | dono (aprovou a P6) | CLAUDE.md, mural | não |
 | 25 | Todo agente ou sessão que cria texto, arte, vídeo ou página lê o guia da marca no passo 0 | 29/11/2026 | dono (aprovou a P3) | `docs/guia-da-marca.md`, agentes promo-* | não |
+| 26 | Nenhuma entrega vira ✅ sem revisão: nota 8 ou mais do `promo-critico` (texto, arte, vídeo, página), travas OK + crítico no resultado visível (código) ou aprovação direta do dono; a nota fica no STATUS | 29/11/2026 | dono (vídeo da Amanda Moita) | `promo-critico`, `promo-coordenador`, `docs/organograma.md` | `conferir_status.py` (✅ novo sem `revisão:`) |
+| 27 | Toda pendência do STATUS tem responsável (`resp.:`) e cada frente tem **Próximo passo** | 29/11/2026 | dono (vídeo da Amanda Moita) | `STATUS.md`, `promo-coordenador` | `conferir_status.py` |
+| 28 | Organograma da equipe mantido em `docs/organograma.md` (quem faz, quem revisa) e usado também como material de venda | 29/11/2026 | dono (vídeo da Amanda Moita) | `docs/organograma.md` | não |
 | 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
 
 ## Fluxo atual (resumo)

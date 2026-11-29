@@ -29,7 +29,7 @@ frente), `robo-promocoes/PLANO.md`, `robo-promocoes/instagram/` e `robo-promocoe
 ## Auditar
 A cada passo concluído do `STATUS.md` e na revisão semanal, confira: se as aprovações foram respeitadas (modo teste,
 grupo privado, `promo-conformidade` antes de público, nada publicado sem o dono); se as travas passam
-(`python3 robo-promocoes/ferramentas/conferir_tudo.py`); se o diário e o STATUS têm data, decisão e motivo. Desvios vão
+(`python3 robo-promocoes/ferramentas/conferir_tudo.py`); se o diário e o STATUS têm data, decisão e motivo; se cada ✅ novo tem `revisão:`; se cada pendência tem `resp.:`; quantas rodadas de revisão e qual a nota média de cada entrega (indicador de retrabalho). Desvios vão
 para a seção "Auditoria", com a correção.
 
 ## Medir

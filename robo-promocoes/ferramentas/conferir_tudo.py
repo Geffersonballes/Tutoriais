@@ -23,6 +23,7 @@ def main() -> int:
     ok = all([
         rodar("mural", [sys.executable, str(AQUI / "conferir_mural.py"), *extra], cwd=RAIZ.parent),
         rodar("textos", [sys.executable, str(AQUI / "conferir_textos.py")]),
+        rodar("status", [sys.executable, str(AQUI / "conferir_status.py"), *extra], cwd=RAIZ.parent),
         rodar("formatos", [sys.executable, "-c", "import subprocess,sys;"
               "r=subprocess.run([sys.executable,'-m','robo','formatos'],capture_output=True,text=True);"
               "print('formatos: OK' if r.returncode==0 else 'formatos: FALHOU\\n'+r.stderr);sys.exit(r.returncode)"],

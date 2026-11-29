@@ -3,6 +3,21 @@
 Uma entrada por mudança de processo (mais recente em cima). No começo de cada sessão, o Claude lê este mural e conta ao
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
+## 2026-11-29 — Revisão obrigatória, responsável no STATUS e organograma (vídeo da Amanda Moita)
+
+- **O que é:**
+  - **Regra 26:** nada vira ✅ sem revisão. Vale a nota 8 ou mais do `promo-critico`, as travas OK com o crítico
+    olhando o resultado, ou a aprovação direta do dono. A nota fica no STATUS como `— revisão: …`.
+  - **Regra 27:** toda pendência tem `resp.:` e cada frente tem **Próximo passo**.
+  - **Regra 28:** organograma em `docs/organograma.md`.
+  - Nova trava `ferramentas/conferir_status.py`, que entrou no `conferir_tudo.py`.
+- **No que ajuda:** a qualidade é conferida sempre e não só quando alguém lembra, todo mundo sabe quem faz o quê e
+  qual é o próximo passo, e o cliente vê a equipe por trás do robô.
+- **O que muda para cada um:**
+  - **Dono:** o STATUS mostra o que está com você (`resp.: dono`).
+  - **Sessões Instagram e Landing:** ao marcar ✅ na sua frente, ponha `— revisão: …`; ao criar pendência, ponha `— resp.: …`.
+  - **Agentes:** o crítico vira revisor de todas as entregas; o coordenador só fecha com revisão.
+
 ## 2026-11-29 — Propostas P1 a P6 aprovadas e feitas
 
 - **O que é:**
