@@ -1,0 +1,13 @@
+# Status — 2026-11-29_gta6-glitch-dinheiro (games A — NOTÍCIA, post 29/11 15:30 Cuiabá = 19:30 UTC)
+- [x] Pauta: radar 29/11 item 1 (nota 9) — "Como o GTA 6 duplica dinheiro sozinho?"
+- [x] Checagem (checagem.md): Vice + ComicBook (+ Insider Gaming, PC Gamer). APROVADO com cortes: patch 01.002.002 e "modo história" saíram (nenhuma fonte lida confirma); teto por bolsa fora; sem passo a passo
+- [x] Roteiro 8 blocos, 211 palavras; CTA BUG / LIMPO + like automático (curtir.mp3 copiado de produto/vozes)
+- [x] Voz do dono (ElevenLabs eleven_v4, voice Dt3IFiwrxXdZMMFz4Ai0, 1 geração, 1.315 créditos, flow ZYt4Lkkm6L4CbGHJ6nBl) → narracao.mp3 (72,7 s)
+- [x] palavras.py (213/211) + alinhar.py → legendas.json
+- [x] Cena tiktok-geopolitica/motor/cena_gta6_glitch.py (estilo C, Pixel, visual nível 2, 7 zonas; FRAMES 2314)
+- [x] Prévias rápidas (2 rodadas, 12 quadros a 50%): placas BOLSO/CHÃO legíveis, rótulos em amarelo, chave de fenda gira sem girar o texto PATCH
+- [x] grafismos.json (capa, rótulos, pílulas, fontes, CTA, trilha "divertido") + legenda_post.txt
+- [ ] Render: SÓ no PC do dono → render_fila/pendente/2026-11-29_gta6-glitch-dinheiro.json
+- [ ] QC do final.mp4 (folha de contato, LUFS, like no fim) quando o PC devolver a url
+- Teste TikTok 2/dia: na rotina games A, o post vai SEM TikTok (YouTube, Facebook, Instagram, Kwai)
+- Defeitos menores (backlog se persistirem no final): balança da zona G simples; "-10 MIL" vermelho sobre parede azul com contraste médio
