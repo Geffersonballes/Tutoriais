@@ -29,3 +29,16 @@ e conta ao dono o que é novo.
   "Tutoriais") e também `PIXABAY_API_KEY`/`UNSPLASH_ACCESS_KEY`.
 - **No que ajuda:** a busca de imagens não falha em silêncio na próxima sessão.
 - **O que muda:** nada para o dono. A sessão da nuvem usa `${PIXABAY_API_KEY:-$PIXABAY_KEY}`.
+
+## 2026-11-29 — agente especialista-tiktok
+- **O que é:** agente novo `.claude/agents/especialista-tiktok.md`, que entende do algoritmo do TikTok. Ele lê os
+  números do Metricool (marca 8356514), do Windsor (quando estiver ligado) e os prints do TikTok Studio. Separa o que é
+  FATO do que é HIPÓTESE e cita a fonte de tudo. O 1º diagnóstico está em `melhorias/relatorios/2026-11-29_tiktok_algoritmo.md`.
+- **No que ajuda:**
+  - explica por que um vídeo não foi entregue: se teve desempenho baixo ou se ficou fora do Para Você;
+  - mostra o efeito do volume de posts, do horário, da duração, do gancho e da legenda;
+  - nunca recomenda comprar views nem esconder o selo de IA.
+- **O que muda:**
+  - **Dono:** pode chamar o agente quando o TikTok "não entregar". Precisa mandar os prints do TikTok Studio pedidos
+    no relatório e aprovar ou recusar o plano de ação.
+  - **Sessões:** nada muda. O agente só propõe e não altera rotinas, skills nem agendamentos.
