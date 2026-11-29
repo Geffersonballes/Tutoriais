@@ -29,6 +29,9 @@ Padrão combinado com a sessão do Instagram (`../instagram/PLANO-IG.md`):
 | Anúncio | `https://DOMINIO/?utm_source=instagram&utm_medium=paid_social&utm_campaign=encher-grupo-nov26` |
 | Aviso de grupo cheio | `https://DOMINIO/?utm_source=whatsapp&utm_medium=grupo_cheio&utm_campaign=rodizio` |
 
+## Fonte
+Poppins 500/700/800 (subconjunto latino), servida da própria pasta `fontes/` (sem Google Fonts: mais rápido e sem enviar o IP do visitante a terceiros). Licença SIL Open Font License, uso livre.
+
 ## Formato: uma tela só (pedido do cliente #1)
 Logo 3D + frase de impacto (`titulo`, com o trecho entre `[ ]` em dourado) + `subtitulo` + 3 `destaques` + botão.
 Embaixo, numa linha pequena, vai o `aviso` obrigatório (afiliado, "não somos a Shopee", preço pode mudar, antigolpe).

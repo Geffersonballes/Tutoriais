@@ -39,6 +39,7 @@ Sequência revisada. ✅ feito · ⏳ aguardando terceiros · 👉 próximo · �
 ## C. Landing page (sessão Landing)
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`)
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11)
+- ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque"
 - 👉 Link de convite do grupo (dono decide se coloca agora)
 - ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade)
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` (o Caddy lê a pasta direto)
