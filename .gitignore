@@ -40,3 +40,5 @@ automacao-ia/producao/*/*.wav
 serie-games/producao/*/broll/
 tiktok-geopolitica/producao/*/broll/
 serie-games/producao/*/demo_broll*
+# demo fundo 100% do jogo (29/11): só o jpg da folha de contato vai para o git
+serie-games/producao/*/demo_fundo_jogo*

@@ -356,12 +356,56 @@ def broll_aplicar(img, t):
             return q if a >= 1 else Image.blend(img, q, a)
     return img
 
+# FUNDO 100 % DO JOGO (demo pedida pelo dono em 29/11) — OPCIONAL: só liga com FUNDO_JOGO=<arquivo>.json
+# (relativo à pasta). O vídeo de fundo vem de montar_fundo_jogo.py; o quadro 3D do Pixel vira um cartão menor
+# por cima (recorte/posição em "pixel"); legenda, pílulas, selo IA, marca e anti-borda seguem por cima de tudo.
+# Nesse modo o broll.json é ignorado. Sem a variável, nada muda.
+FUNDO = None
+if os.environ.get("FUNDO_JOGO"):
+    FUNDO = json.load(open(os.path.join(PASTA, os.environ["FUNDO_JOGO"]), encoding="utf-8"))
+    BROLL = []
+    _FUNDO_TR = _Trecho({"arquivo": FUNDO["saida"], "tipo": "video", "inicio": 0.0, "fim": 1e9})
+    _PX = FUNDO.get("pixel")
+    _PX_MASK = None
+
+def _cartao_pixel(q3d):
+    global _PX_MASK
+    x0, y0, x1, y1 = _PX["recorte"]; lw = int(_PX["largura"]); lh = round(lw * (y1 - y0) / (x1 - x0))
+    im = q3d.crop((x0, y0, x1, y1)).resize((lw, lh), Image.LANCZOS)
+    b, rad = 6, 30
+    if _PX_MASK is None:
+        m = Image.new("L", (lw + 2 * b, lh + 2 * b), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, lw + 2 * b - 1, lh + 2 * b - 1), rad + b, fill=255)
+        mi = Image.new("L", (lw, lh), 0); ImageDraw.Draw(mi).rounded_rectangle((0, 0, lw - 1, lh - 1), rad, fill=255)
+        _PX_MASK = (m, mi)
+    m, mi = _PX_MASK
+    c = Image.new("RGBA", (lw + 2 * b + 16, lh + 2 * b + 16), (0, 0, 0, 0))
+    sombra = Image.new("RGBA", m.size, (0, 0, 0, 110)); c.paste(sombra, (10, 12), m)
+    c.paste(Image.new("RGBA", m.size, (255, 255, 255, 240)), (0, 0), m)
+    c.paste(im, (b, b), mi)
+    return c
+
+def fundo_aplicar(q3d, t):
+    base = _FUNDO_TR.quadro(t) or q3d
+    if _PX:
+        a = float(_PX.get("de", 0)); z = _PX.get("ate", "narracao"); z = DUR_NARR if z == "narracao" else float(z)
+        if a <= t < z:
+            f = min(1.0, (t - a) / 0.25, (z - t) / 0.25)
+            c = _cartao_pixel(q3d)
+            if f < 1: c.putalpha(c.getchannel("A").point(lambda v: int(v * f)))
+            base = base.copy(); base.alpha_composite(c, (int(_PX["x"]), int(_PX["y"])))
+    return base
+
 F_CRED = fonte(28, "SemiBold")
 def broll_credito(ov, t):
     """Crédito na tela (obrigatório nos trechos oficiais: "Imagem: <Editora> (trailer oficial)")."""
     for r in BROLL:
         if r["inicio"] <= t < r["fim"] and r.get("credito_tela") and r.get("credito"):
             texto_contorno(ImageDraw.Draw(ov), (W / 2, H * 0.865), r["credito"], F_CRED, (240, 240, 240), 3)
+
+def fundo_credito(ov):
+    """Crédito fixo do fundo oficial (ex.: "Imagens: Valve (CS2)"), o vídeo inteiro."""
+    if FUNDO.get("credito"):
+        texto_contorno(ImageDraw.Draw(ov), (W / 2, H * 0.865), FUNDO["credito"], F_CRED, (240, 240, 240), 3)
 
 if __name__ == "__main__":
     frames = sorted(x for x in os.listdir(os.path.join(PASTA, "frames")) if x.endswith(".jpg"))
@@ -371,9 +415,11 @@ if __name__ == "__main__":
             fr = os.path.join(PASTA, "frames", "f_%04d.jpg" % (int(round(t * FPS)) + 1))
             base = Image.open(fr).convert("RGBA").resize((W, H), Image.LANCZOS) if os.path.exists(fr) else Image.new("RGBA", (W, H), (90, 150, 230, 255))
             if BROLL: base = broll_aplicar(base, t)
+            if FUNDO: base = fundo_aplicar(base, t)
             base = anti_borda(base)
             base.alpha_composite(overlay(t))
             if BROLL: broll_credito(base, t)
+            if FUNDO: fundo_credito(base)
             base.convert("RGB").save(os.path.join(PASTA, "preview", f"c_{t:06.2f}.jpg"), quality=88)
         sys.exit()
     aud = audio()
@@ -393,9 +439,11 @@ if __name__ == "__main__":
         nome = "f_%04d.jpg" % nums[max(0, bisect.bisect_right(nums, k + 1) - 1)]
         quadro = Image.open(os.path.join(PASTA, "frames", nome)).convert("RGBA").resize((W, H), Image.BICUBIC)
         if BROLL: quadro = broll_aplicar(quadro, t)
+        if FUNDO: quadro = fundo_aplicar(quadro, t)
         base = anti_borda(quadro)
         base.alpha_composite(overlay(t))
         if BROLL: broll_credito(base, t)
+        if FUNDO: fundo_credito(base)
         ff.stdin.write(base.convert("RGB").tobytes())
         if k == (0 if CAPA is not None else int(5.6 * FPS)): base.convert("RGB").save(os.path.join(PASTA, capa_jpg), quality=92)
     ff.stdin.close(); ff.wait()
