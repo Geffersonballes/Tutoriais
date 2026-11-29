@@ -107,3 +107,8 @@ e conta ao dono o que é novo.
 - **O que é:** acabou o plano B na nuvem. Se o PC suspender ou o Blender travar, o vigia dá ALERTA, o dono é avisado e a sessão espera o PC terminar.
 - **No que ajuda:** todo vídeo sai em 30 FPS reais e 1080p, sem gastar horas de render na nuvem.
 - **O que muda:** sessões de games e guerra não renderizam mais na nuvem; avisam o dono (no máximo a cada 1 h) e adiam o post se não der tempo.
+
+## 2026-11-29 — Alerta do render repete a cada 30 min
+- **O que é:** enquanto o render estiver parado (PC suspenso, Blender travado etc.), o aviso ao dono (PushNotification + linha na conversa) se repete a cada 30 min, e não mais a cada 1 h. Decisão do dono na sessão de guerra.
+- **No que ajuda:** o dono vê os avisos no PC e reage mais rápido.
+- **O que muda:** sessões de games e guerra repetem o alerta 2 vezes por hora.
