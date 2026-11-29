@@ -24,6 +24,7 @@ entra em `docs/mural-de-mudancas.md` (trava: `ferramentas/conferir_mural.py`). L
 | 15 | Responder sempre em português. | 28/11 | dono | instrução da sessão | não |
 | 16 | Nada que gaste dinheiro ou crédito sem aprovação do dono na conversa. Não apagar nada sem perguntar. | 29/11 | dono | CLAUDE.md, agente gestor-de-processos | não |
 | 17 | Regra nova do dono vai para o agente gestor-de-processos, que registra, aplica, trava e escreve no mural. Toda mudança de processo ganha entrada no mural. | 29/11 | dono | CLAUDE.md | **sim**: `ferramentas/conferir_mural.py` |
+| 18 | Quando um render trocar entre o PC e a nuvem (plano B ou volta), avisar o dono na hora: notificação no celular e uma linha na conversa, com vídeo, de onde para onde, motivo e novo horário. Vale para qualquer sessão. | 29/11 | dono (via outra sessão, CLAUDE.md) | CLAUDE.md, render_fila/LEIA.md | não |
 
 ## Fluxo atual (resumo)
 

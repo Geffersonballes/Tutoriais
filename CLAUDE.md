@@ -20,6 +20,9 @@ confirme com o usuário antes.
 ## Fase do produto
 Quando o dono iniciar a fase de transformar a automação em produto, instale e use automaticamente o pacote **Superpowers** (github.com/obra/superpowers), conforme `melhorias/decisoes_do_dono.md` (25/11). Leia o pacote antes de instalar. Não use na produção diária dos vídeos.
 
+## Render: avisar quando trocar entre o PC e a nuvem
+Os renders dos vídeos vão para a fila do PC do dono (`render_fila/LEIA.md`). **Toda vez** que um vídeo sair do PC e for renderizado na nuvem (plano B: PC não pegou em 20 min, travou mais de 3 h ou voltou com erro) — ou quando um vídeo voltar a ser feito no PC depois de outro ter ido para a nuvem — **avise o dono na hora**: notificação no celular (ferramenta PushNotification, se existir) **e** uma linha na conversa, com qual vídeo, de onde para onde, o motivo e o novo horário previsto. Vale para qualquer sessão ou conversa nova.
+
 ## Gestor de processos (séries Negócio e Automação Peça por Peça)
 Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `gestor-de-processos`: ele registra em `docs/processos.md`, aplica onde precisa ser cumprida (CLAUDE.md, fluxo, skills, agentes), cria uma trava em `ferramentas/` quando der, e escreve no `docs/mural-de-mudancas.md`. Ele também audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. No começo de cada sessão, leia o mural e conte ao dono o que é novo.
 

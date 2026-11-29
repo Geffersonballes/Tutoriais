@@ -24,3 +24,6 @@ Deixe o terminal aberto. Blender 4.2 LTS (pela Steam: Propriedades → Betas →
 `render_fila\iniciar_render.bat` atualiza o repositório, liga o worker e o religa se ele parar (inclusive quando o worker.py é atualizado no git — ele sai sozinho e volta com a versão nova).
 Para abrir no login: Win+R → `shell:startup` → crie um atalho para `C:\Render\Tutoriais\render_fila\iniciar_render.bat` nessa pasta.
 Para o Claude Code (Remote Control) abrir junto: crie também um atalho para `C:\Render\Tutoriais\render_fila\iniciar_claude.bat` em `shell:startup`.
+
+## Aviso obrigatório ao dono
+Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, de onde para onde, motivo, horário previsto. (Regra também no CLAUDE.md.)
