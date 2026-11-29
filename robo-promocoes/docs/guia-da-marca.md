@@ -26,6 +26,10 @@ novo, copie este arquivo e troque os valores. Regras com trava são conferidas p
 - Se citar a Amazon: incluir **"Como Associado da Amazon, ganho com compras qualificadas"** (regra 22, com trava).
 - Preço sempre com "Promoção sujeita a alteração de preço e estoque".
 
+## Lojas
+- **Amazon:** modo seguro (sem preço e sem imagem, só link e a frase de Associado) até liberar a API (regra 31).
+- **Sem desconto real:** nada de frase de "desconto" ou "promoção" (regra 30). O "preço de" é sempre o da página (regra 29).
+
 ## Formatos aprovados
 - Ofertas: os 6 formatos de `robo/mensagem.py` (padrão, economize, achadinho até R$, pergunta, relâmpago só com
   prazo real, Top 5 do dia). Ver com `./robo.sh` ou `python -m robo formatos`.

@@ -167,7 +167,8 @@ def postar_top_se_for_hora() -> None:
         hoje = historico.postados_desde(inicio, grupo)
         if any(p["id"].startswith("top:") for p in hoje):
             continue
-        itens = [p for p in hoje if not p["id"].startswith("top:")]
+        itens = [p for p in hoje if not p["id"].startswith("top:") and p.get("formato") != "amazon"
+                 and not (config.AMAZON_MODO == "seguro" and any(d in (p["link"] or "") for d in ("amazon", "amzn")))]
         if len(itens) < 3:
             continue
         itens = list({p["id"]: p for p in itens}.values())[-5:]
@@ -192,7 +193,10 @@ def postar_uma() -> bool:
         com_link_afiliado(ofertas[0], exemplo=False, formato=formato)
     texto = mensagem.montar(o, formato)
     for grupo in config.GRUPOS:
-        whatsapp.enviar_imagem(grupo, o["imagem"], texto)
+        if o.get("sem_preco") or not o.get("imagem"):
+            whatsapp.enviar_texto(grupo, texto, previa_link=True)
+        else:
+            whatsapp.enviar_imagem(grupo, o["imagem"], texto)
         historico.registrar(o, grupo, formato)
         log(f"Postado em {grupo} [{formato}]: {o['nome'][:60]}")
         time.sleep(config.PAUSA_ENTRE_GRUPOS + random.uniform(0, 10))

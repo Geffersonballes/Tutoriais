@@ -55,6 +55,8 @@ def termina_hoje(oferta: dict) -> bool:
 
 
 def escolher_formato(oferta: dict) -> str:
+    if oferta.get("sem_preco"):
+        return "amazon"
     if termina_hoje(oferta):
         return "relampago"
     opcoes = dict(PESOS)
@@ -100,6 +102,15 @@ def _cupom(o: dict) -> list[str]:
     return [f"🎟️ Cupom: *{c}*"] if c else []
 
 
+def _frases_sem_desconto(sem_preco: bool = False) -> list[str]:
+    """Sem desconto real, não pode falar em desconto/promoção (CDC art. 37). Sem preço na mensagem (Amazon no modo
+    seguro), também não pode elogiar o preço."""
+    proibidas = ["desconto", "promo", "baixou", "economiz"]
+    if sem_preco:
+        proibidas += ["preço", "precinho", "camarada", "valendo a pena"]
+    return [f for f in frases.PADRAO if not any(p in f.lower() for p in proibidas)]
+
+
 def montar(o: dict, formato: str = "padrao", frase: str | None = None) -> str:
     nome = f"🛍️ {nome_curto(o['nome'])}"
     link = o["link"]
@@ -116,7 +127,14 @@ def montar(o: dict, formato: str = "padrao", frase: str | None = None) -> str:
         hora = datetime.fromtimestamp(o["fim"], ZoneInfo(config.FUSO)).strftime("%Hh%M").replace("h00", "h")
         corpo = [f"⚡ *OFERTA RELÂMPAGO*: acaba hoje às {hora} ⏰", "", nome,
                  *_de_por(o), *_cupom(o), "", f"👉 Compre aqui: {link}"]
+    elif formato == "amazon":
+        corpo = [frase or random.choice(_frases_sem_desconto(sem_preco=True)), "", nome, "",
+                 "💰 Confira o preço atualizado no link 👇", *_cupom(o), "", f"👉 {link}",
+                 "", "_Como Associado da Amazon, ganho com compras qualificadas._"]
+        return "\n".join(corpo)
     else:
+        if o.get("desconto", 0) < 5:
+            frase = frase or random.choice(_frases_sem_desconto())
         corpo = [frase or random.choice(frases.PADRAO), "", nome, "", *_de_por(o), *_prova(o),
                  *_cupom(o), "", f"👉 Compre aqui: {link}"]
     return "\n".join(corpo + ["", AVISO])

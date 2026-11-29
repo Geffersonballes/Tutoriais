@@ -10,9 +10,9 @@ Regras seguidas: transparência sobre afiliado, sem urgência falsa, sem promess
 Preencher os [COLCHETES] com o dono. Os grupos por nicho só entram quando existirem.
 
 ```
-✅ *SEJA BEM-VINDA AO ACHADINHOS DA LAY!* 💛
+✅ *BOAS-VINDAS AO ACHADINHOS DA LAY!* 💛
 
-Aqui eu compartilho ofertas e cupons da Shopee para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
+Aqui eu compartilho ofertas e cupons da Shopee, da Amazon e do Mercado Livre para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
 
 👥 *Quer chamar alguém?* Envie o link:
 👉 https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs
@@ -55,9 +55,11 @@ Ofertas da Shopee para casa, beleza, infantil e utilidades 💛
 ## 2. Mensagem fixada de boas-vindas
 
 ```
-💛 *Seja bem-vinda ao Achadinhos da Lay!*
+💛 *Boas-vindas ao Achadinhos da Lay!*
 
-Aqui você encontra ofertas da Shopee para casa, beleza, criançada e utilidades do dia a dia 🏠✨
+Aqui você encontra ofertas da Shopee, da Amazon e do Mercado Livre para casa, beleza, criançada e utilidades do dia a dia 🏠✨
+
+ℹ️ Os links são de afiliado (a Lay pode receber comissão, sem custo extra para você). Como Associado da Amazon, ganho com compras qualificadas.
 
 📌 Leia a _descrição do grupo_ para ver as regrinhas.
 🔕 Pode silenciar à vontade, as ofertas ficam aqui te esperando 😉
@@ -85,13 +87,13 @@ _Pode compartilhar o link com quem quiser_ ✨
 ```
 ✨ *Oi, gente! Que bom ter você aqui!* 💛
 
-Este é o *Achadinhos da Lay*, um cantinho para compartilhar ofertas da Shopee que valem a pena: coisinhas para a casa, beleza, a criançada e utilidades do dia a dia 🏠💄🧸
+Este é o *Achadinhos da Lay*, um cantinho para compartilhar ofertas da Shopee, da Amazon e do Mercado Livre que valem a pena: coisinhas para a casa, beleza, a criançada e utilidades do dia a dia 🏠💄🧸
 
 📌 *Como funciona*
 • Só as admins postam, então o grupo fica organizado
 • Cada oferta vem com o preço e o link para comprar
-• Os links são de afiliado: a Lay pode receber uma comissão da Shopee, *sem nenhum custo extra* para você
-• Preços e estoque mudam na Shopee, então _confira no app antes de finalizar_
+• Os links são de afiliado: a Lay pode receber uma comissão das lojas, *sem nenhum custo extra* para você. Como Associado da Amazon, ganho com compras qualificadas
+• Preços e estoque mudam nas lojas, então _confira na página antes de finalizar_
 
 🔕 Se preferir, silencie o grupo e passe por aqui quando quiser.
 

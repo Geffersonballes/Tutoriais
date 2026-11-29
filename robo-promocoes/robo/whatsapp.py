@@ -26,10 +26,13 @@ def enviar_imagem(grupo: str, url_imagem: str, legenda: str, mimetype: str = "im
     return resp.json()
 
 
-def enviar_texto(grupo: str, texto: str) -> dict:
+def enviar_texto(grupo: str, texto: str, previa_link: bool = False) -> dict:
+    corpo = {"number": grupo, "text": texto}
+    if previa_link:
+        corpo["linkPreview"] = True
     resp = requests.post(
         f"{config.EVOLUTION_URL}/message/sendText/{config.EVOLUTION_INSTANCIA}",
-        json={"number": grupo, "text": texto},
+        json=corpo,
         headers=_headers(),
         timeout=60,
     )

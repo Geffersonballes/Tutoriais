@@ -9,7 +9,7 @@ Aviso de afiliado: não cabe nos 150 caracteres da bio do Instagram → fica no 
 "Sobre" do Facebook.
 
 ## Instagram
-**Nome (campo pesquisável, até 30 caracteres):** `Achadinhos da Lay | Shopee`
+**Nome (campo pesquisável, até 30 caracteres):** `Achadinhos da Lay | Ofertas` (a conformidade aponta indício de que a Shopee proíbe o nome dela no perfil; confirmar no painel)
 
 **Bio (máx. 150 caracteres):**
 ```

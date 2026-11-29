@@ -50,6 +50,10 @@ VENDAS_MINIMAS = _num("VENDAS_MINIMAS", 50)
 # Fila manual (Amazon etc.): link CSV de uma planilha publicada na web. Vazio = desligado.
 FILA_CSV_URL = os.getenv("FILA_CSV_URL", "").strip()
 
+# Amazon (regras dos Associados, item 2(b): preço só via API ou link da Amazon; imagem não pode ser copiada).
+# "seguro" (padrão): posta a Amazon SEM preço e SEM imagem; o WhatsApp gera a prévia do link. "preco": mostra o preço da planilha.
+AMAZON_MODO = os.getenv("AMAZON_MODO", "seguro").strip().lower()
+
 # Cupom (opcional): aparece como "🎟️ Cupom: *TEXTO*" em todas as ofertas até a validade (AAAA-MM-DD).
 # Só use cupom real e vigente. Ex.: CUPOM_TEXTO=resgate R$ 20 OFF na página da oferta
 CUPOM_TEXTO = os.getenv("CUPOM_TEXTO", "").strip()

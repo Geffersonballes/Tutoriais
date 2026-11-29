@@ -3,6 +3,22 @@
 Uma entrada por mudança de processo (mais recente em cima). No começo de cada sessão, o Claude lê este mural e conta ao
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
+## 2026-11-29 — Correções da conformidade antes de abrir o grupo
+
+- **O que é:**
+  - **Regra 31:** a Amazon passa a sair em modo seguro, sem preço e sem imagem, só com o link e a frase de Associado.
+    O Top 5 do dia não inclui a Amazon.
+  - **Regra 30:** sem desconto real, a oferta não usa frase de "desconto".
+  - **Regra 29:** o "preço de" é exatamente o da loja.
+  - Textos do grupo 2 e 4 passam a citar as 3 lojas e a frase da Amazon. "Bem-vinda" virou "Boas-vindas".
+  - O nome sugerido do IG passa a ser "Achadinhos da Lay | Ofertas", por indício de regra da Shopee.
+- **No que ajuda:** protege as comissões da Amazon e evita publicidade enganosa (CDC). Deixa o grupo pronto para abrir.
+- **O que muda para cada um:**
+  - **Dono:** para a Amazon, basta preencher loja, link e nome na planilha. No ML e na Shopee nada muda. O "preço de" é
+    só o da página.
+  - **Redator e crítico:** vale a lista de frases sem desconto.
+  - **Sessão Landing:** incluir o Mercado Livre no rodapé.
+
 ## 2026-11-29 — Revisão obrigatória, responsável no STATUS e organograma (vídeo da Amanda Moita)
 
 - **O que é:**

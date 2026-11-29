@@ -62,6 +62,16 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
             continue
         if l.get("ativo", "").lower() in ("não", "nao", "n", "0"):
             pula(l, "ativo = não"); continue
+        loja = (l.get("loja") or "manual").lower()
+        sem_preco = loja == "amazon" and config.AMAZON_MODO == "seguro"
+        if sem_preco:  # Amazon no modo seguro: só nome + link (sem preço, sem imagem, sem data)
+            if not l.get("link") or not l.get("nome"):
+                pula(l, "falta link ou nome"); continue
+            itens.append({"loja": loja, "id": "fila:" + hashlib.sha1(l["link"].encode()).hexdigest()[:16],
+                          "nome": l["nome"], "preco": 0, "preco_antigo": 0, "desconto": 0, "imagem": "",
+                          "link": l["link"], "link_produto": "", "nota": 0, "vendas": 0, "comissao": 0,
+                          "fim": 0, "cupom": l.get("cupom", ""), "manual": True, "sem_preco": True})
+            continue
         if not l.get("link") or not l.get("nome") or not l.get("imagem"):
             pula(l, "falta link, nome ou imagem"); continue
         data = _data(l.get("conferido_em", ""))
@@ -72,7 +82,7 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
             pula(l, "preco_por vazio ou inválido"); continue
         de = de if de > por else por
         itens.append({
-            "loja": (l.get("loja") or "manual").lower(),
+            "loja": loja,
             "id": "fila:" + hashlib.sha1(l["link"].encode()).hexdigest()[:16],
             "nome": l["nome"], "preco": por, "preco_antigo": de,
             "desconto": round((1 - por / de) * 100) if de > por else 0,

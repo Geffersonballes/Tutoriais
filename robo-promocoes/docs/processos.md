@@ -34,6 +34,9 @@ Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
 | 26 | Nenhuma entrega vira ✅ sem revisão: nota 8 ou mais do `promo-critico` (texto, arte, vídeo, página), travas OK + crítico no resultado visível (código) ou aprovação direta do dono; a nota fica no STATUS | 29/11/2026 | dono (vídeo da Amanda Moita) | `promo-critico`, `promo-coordenador`, `docs/organograma.md` | `conferir_status.py` (✅ novo sem `revisão:`) |
 | 27 | Toda pendência do STATUS tem responsável (`resp.:`) e cada frente tem **Próximo passo** | 29/11/2026 | dono (vídeo da Amanda Moita) | `STATUS.md`, `promo-coordenador` | `conferir_status.py` |
 | 28 | Organograma da equipe mantido em `docs/organograma.md` (quem faz, quem revisa) e usado também como material de venda | 29/11/2026 | dono (vídeo da Amanda Moita) | `docs/organograma.md` | não |
+| 29 | O "preço de" (riscado) é exatamente o da página da loja na conferência, nunca estimado; sem preço riscado, a coluna fica vazia | 29/11/2026 | `promo-conformidade` (CDC) | planilha (aba Como usar), manual | não |
+| 30 | Sem desconto real, a oferta não usa frases de "desconto" ou "promoção" | 29/11/2026 | `promo-conformidade` (CDC art. 37) | `robo/mensagem.py` (`_frases_sem_desconto`) | sim (no código) |
+| 31 | Amazon em **modo seguro** até ter a API: a oferta sai sem preço e sem imagem copiada, só com o link (a prévia é do WhatsApp) e a frase de Associado; o Top 5 não inclui a Amazon | 29/11/2026 | `promo-conformidade` (Requisitos da Amazon 2(b), 2(h), 6) | `AMAZON_MODO=seguro` (padrão), `robo/fila.py`, `robo/mensagem.py` | sim (no código) |
 | 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
 
 ## Fluxo atual (resumo)
@@ -50,6 +53,7 @@ Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Ev
 | 27/11/2026 | Comandos na VPS | Comando sem `cd` falhou depois de um login novo | Manual atualizado; todo comando passado ao dono começa com `cd` |
 | 29/11/2026 | STATUS.md | O cabeçalho dizia "atualizado em 26/11", mas as seções eram de 28/11 | Data corrigida (mudança de baixo risco) |
 | 29/11/2026 | Registro e STATUS | A sessão principal registrou o domínio da landing como pendente, mas a landing está no ar desde 25/11 (a informação ficou só na sessão Landing) | STATUS e indicadores corrigidos. Reforça a proposta P6 (cada sessão atualiza a própria seção do STATUS) |
+| 29/11/2026 | Amazon (fila) | A conformidade apontou que mostrar o preço digitado à mão e a imagem copiada da página contraria os Requisitos da Amazon (2(b), 2(h), 6). 1 oferta já tinha saído assim em 28/11 | Modo seguro como padrão (regra 31), aguardando a decisão final do dono |
 | 29/11/2026 | Produto | O código do produto está em repositório público (regra 19) | Ainda não é desvio (nada foi vendido). Fica como item obrigatório antes do 1º cliente |
 
 ## Indicadores
