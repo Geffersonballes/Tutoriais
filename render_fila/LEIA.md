@@ -6,7 +6,7 @@ O PC do dono renderiza **todos os quadros (30 FPS reais) em 1080x1920** com a GP
 1. Prepare a pasta normalmente (roteiro, narração, palavras, legendas, grafismos, cena `.py`, `curtir.mp3` se for games) e **commite tudo** (menos frames/ e mp4).
 2. Crie `render_fila/pendente/<data>_<tema>.json`: `{"pasta": "...", "cena": "tiktok-geopolitica/motor/cena_x.py", "env": {"REALISTA": "1"}, "sessao": "games", "criado": "<agora>"}`, commit + push.
 3. Espere `render_fila/pronto/<id>.json` (git fetch a cada ~5 min). `status: ok` → use a `url` (Picsart) no Metricool. `status: erro` → renderize na nuvem como antes (PASSO=2).
-4. **Plano B:** se ninguém pegar o pedido em 20 min (ele continua em `pendente/`), apague o pedido e renderize na nuvem como antes. Se ficar em `em_andamento/` por mais de 3 h, idem.
+4. **Plano B:** se ninguém pegar o pedido em 20 min (ele continua em `pendente/`), apague o pedido e renderize na nuvem como antes. Se ficar em `em_andamento/` por mais de 6 h, idem — ou antes, se faltar menos de 4 h para o horário do post (tempo para o plano B na nuvem). Limite subiu de 3 h para 6 h por decisão do dono em 29/11: o PC renderiza o dobro de quadros da nuvem.
 5. QC: baixe a URL e faça a folha de contato como sempre antes de agendar.
 
 ## No PC (uma vez)
