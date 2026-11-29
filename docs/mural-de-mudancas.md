@@ -5,6 +5,27 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Render da Parte 1 no PC pela fila, portões do dono e ficha de status (P1, P2, P3)
+- **O que é:**
+  - **P1:** o `render_fila/worker.py` aceita pedidos `"tipo": "parte1"` (Negócio e Automação). O worker renderiza a cena
+    da pasta, roda o `compor.py` e o `compor.py capa`, sobe no Picsart e devolve a url. O formato dos pedidos de games
+    e guerra continua igual.
+  - **P2:** `ferramentas/conferir_portoes.py <pasta> <producao|voz_final|render_final>` bloqueia a etapa se faltar a
+    aprovação do dono (com data) no `status.md`.
+  - **P3:** modelo `docs/modelo_status.md`.
+  - O pedido de render só é criado por `ferramentas/pedir_render_pc.py <pasta>`, que confere os portões antes.
+- **No que ajuda:** o dono não cola mais comando no PC. Não se gasta crédito nem render em vídeo sem aprovação. O
+  tempo de espera passa a ser medido.
+- **O que muda:**
+  - **Dono:** nada a fazer no PC além de deixar o worker ligado (`iniciar_render.bat`). Continua aprovando roteiro e
+    prévia.
+  - **Sessão da Parte 1:**
+    - antes de voz de teste ou cena, rodar `conferir_portoes.py <pasta> producao`;
+    - antes do ElevenLabs, rodar `voz_final`;
+    - o final vai por `pedir_render_pc.py`.
+  - **Claude do PC:** o worker se reinicia sozinho com a versão nova.
+  - **Sessão principal:** nada muda nos pedidos de games e guerra.
+
 ## 2026-11-29 — Travas automáticas (hooks) no Claude Code — G2 feita
 - **O que é:** o dono aprovou as 5 recomendações do relatório `melhorias/relatorios/2026-11-29_claude_code_setup.md`.
   O `.claude/settings.json` ganhou hooks que rodam sozinhos (todos por `ferramentas/hook.sh`, que acha `python3` ou

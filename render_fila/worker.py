@@ -15,7 +15,13 @@ Batimento: enquanto o Blender renderiza, a cada BATIMENTO_S segundos (padrão 60
 em em_andamento/<id>.json os campos "batimento", "quadros_feitos" e "quadros_total" e sobe só esse arquivo.
 As sessões da nuvem conferem com ferramentas/vigiar_render.py: 30 min sem batimento = plano B.
 Se o pedido sumir de em_andamento/ (a nuvem assumiu no plano B), o worker termina o Blender e não sobe nada.
-Se ao terminar o pronto/<id>.json já tiver status "plano_b", grava só pronto/<id>__pc.json como registro."""
+Se ao terminar o pronto/<id>.json já tiver status "plano_b", grava só pronto/<id>__pc.json como registro.
+Pedido da Parte 1 (Negócio e Automação Peça por Peça, desde 29/11, proposta P1):
+  {"tipo": "parte1", "pasta": "automacao-ia/producao/01-whatsapp-22h", "cena": "automacao-ia/producao/01-whatsapp-22h/cena.py",
+   "env": {"QUALIDADE": "pc"}, "quadros": 1529, "sessao": "negocio-automacao", "criado": "...Z"}
+  O worker roda `blender -b -P cena.py -- render 1 <quadros>` (a cena pula os quadros que já existem, então reiniciar
+  retoma), depois `python compor.py` (gera final.mp4) e `python compor.py capa` (gera capa.jpg) dentro da pasta,
+  sobe o final.mp4 no Picsart e devolve pronto/<id>.json com a url (+ capa.jpg no git)."""
 import json, os, sys, time, glob, shutil, subprocess, socket, datetime, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -116,7 +122,58 @@ def pegar():
         git_sync()   # outra máquina pegou antes
     return None, None
 
+def subir_picsart(final):
+    out = subprocess.run(["curl", "-sS", "--fail-with-body", "-F", "file=@" + final + ";type=video/mp4", "-F", "type=picsart-mcp",
+                          "https://upload.picsart.com/v2/files"], capture_output=True, text=True).stdout
+    return json.loads(out)["response"]["url"]
+
+def contar_png(pasta):
+    d = os.path.join(pasta, "frames")
+    try: return sum(1 for x in os.listdir(d) if x.endswith(".png") and not x.endswith(".tmp.png"))
+    except OSError: return 0
+
+def render_parte1(job_id, job):
+    """Pedido "parte1": cena do motor empreendedorismo/motor/estudio3d.py + compor.py da própria pasta."""
+    pasta = os.path.join(RAIZ, job["pasta"]); cena = os.path.join(RAIZ, job["cena"])
+    n = int(job["quadros"])
+    env = dict(os.environ, **{k: str(v) for k, v in job.get("env", {}).items()})
+    env.pop("PREVIA", None); env.pop("RES", None)          # render final: 1080x1920 cheio, sem passo
+    t0 = time.time(); job["inicio_render"] = agora()
+    for tentativa in range(1, TENTATIVAS + 1):
+        travou = False
+        with open(os.path.join(pasta, "render_pc.log"), "a" if tentativa > 1 else "w") as log:
+            if tentativa > 1: log.write(f"\n=== reinício {tentativa} (Blender congelado); a cena pula os quadros prontos ===\n")
+            proc = subprocess.Popen([BLENDER, "-b", "-P", cena, "--", "render", "1", str(n)],
+                                    cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT)
+            try:
+                proximo = 0.0; ult_q = contar_png(pasta); ult_t = time.time()
+                while proc.poll() is None:
+                    if time.time() >= proximo:
+                        bater(job_id, job, pasta, n); proximo = time.time() + BATIMENTO_S
+                    q = contar_png(pasta)
+                    if q != ult_q: ult_q, ult_t = q, time.time()
+                    elif time.time() - ult_t > TRAVADO_S:
+                        print(f"  Blender sem quadro novo há {TRAVADO_S // 60} min: reiniciando ({tentativa}/{TENTATIVAS})", flush=True)
+                        proc.kill(); proc.wait(); travou = True; break
+                    time.sleep(5)
+            except BaseException:
+                proc.kill(); proc.wait(); raise
+        if not travou: break
+    else:
+        raise RuntimeError(f"Blender congelou {TENTATIVAS} vezes (veja render_pc.log)")
+    if proc.returncode != 0: raise RuntimeError("blender falhou (veja render_pc.log)")
+    if contar_png(pasta) < n: raise RuntimeError(f"faltam quadros: {contar_png(pasta)}/{n}")
+    t_render = time.time() - t0
+    git_sync()
+    motivo = assumido(job_id)
+    if motivo: raise Assumido(motivo)
+    if subprocess.run([PY, "compor.py"], cwd=pasta).returncode != 0: raise RuntimeError("compor falhou")
+    subprocess.run([PY, "compor.py", "capa"], cwd=pasta)   # capa.jpg (opcional)
+    url = subir_picsart(os.path.join(pasta, "final.mp4"))
+    return {"url": url, "quadros": n, "quadros_feitos": contar_png(pasta), "min_render": round(t_render / 60, 1)}
+
 def render(job_id, job):
+    if job.get("tipo") == "parte1": return render_parte1(job_id, job)
     pasta = os.path.join(RAIZ, job["pasta"]); cena = os.path.join(RAIZ, job["cena"])
     env = dict(os.environ, RES="1080", PASSO="1", **{k: str(v) for k, v in job.get("env", {}).items()})
     pr = subprocess.run([BLENDER, "-b", "--factory-startup", "-P", cena, "--", pasta], cwd=RAIZ, env=env,

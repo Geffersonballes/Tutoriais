@@ -1,12 +1,15 @@
-# Status — Automação 01: WhatsApp às 22h
+# Status — Automação 01: WhatsApp às 22h (modelo docs/modelo_status.md)
 
-| Etapa | Data | Decisão | Motivo / observação |
-|---|---|---|---|
-| Teste de qualidade (demo simples x realista) | 28/11 21:50 | aprovado ("esta bom de teste") | 1ª comparação sem diferença visível; refeita com vidro/metal |
-| Roteiro com fontes | 28/11 21:59 | **aprovado pelo dono** ("aprovado") | 1ª rodada |
-| Voz de teste edge-tts + legendas | 28/11 22:11 | feita | 50,3 s, 6 segmentos |
-| Prévia 540x960 (nuvem, passo 2) | 28–29/11 | renderizando | ~765 quadros |
-| Aprovação da prévia | — | pendente (dono) | |
-| Voz final ElevenLabs (1 geração) | — | aguarda aprovação da prévia | conferir saldo ≥ 15 mil créditos |
-| Render final PC QUALIDADE=pc | — | pendente | ajustar vidro escuro antes |
-| Entrega (vídeo, capa, legenda com "Comenta AUTOMAÇÃO") | — | pendente | |
+| Etapa | Dono da etapa | Entrada → saída | Pronto quando | Data | Decisão | Motivo / custo |
+|---|---|---|---|---|---|---|
+| Pauta | nuvem | tema → roteiro.md | 2 fontes por número | 28/11 | pronta | CX Trends 2026, Opinion Box, MLabs |
+| Teste de qualidade | dono | demo simples x realista | dono aprovou | 28/11 | aprovado | "esta bom de teste"; 1ª comparação sem diferença visível |
+| Roteiro (dono) | dono aprova | pauta → roteiro.md | "aprovado" | 28/11 | aprovado | 1ª rodada |
+| Voz de teste e legendas | nuvem | roteiro → narracao.mp3, legendas.json | palavras batem | 28/11 | feita | edge-tts, 50,3 s, grátis |
+| Cena 3D e 2D | nuvem | cena.py, tex/, compor.py | quadros conferidos | 28/11 | feita | |
+| Prévia (dono) | dono aprova | previa.mp4 (540x960) | dono aprovou | 29/11 | pendente | "vamos dar sequência" foi lido como aprovação, mas a geração paga foi barrada; falta o "pode gerar a voz". ~3 h de render na nuvem (24 amostras; 8 amostras no fim) |
+| Correções da prévia | nuvem | cena.py | quadros de teste ok | 29/11 | feitas | encaixes na bancada, notebook fora do título, vidro sem refração |
+| Voz final ElevenLabs | nuvem, com "ok" do dono | narracao.mp3 | 1 geração | | aguarda o dono | saldo 79 mil créditos (29/11) |
+| Render final (PC) | worker do PC | pedido em render_fila/ | QC ok | | | python3 ferramentas/pedir_render_pc.py automacao-ia/producao/01-whatsapp-22h |
+| Entrega | nuvem | Picsart + .txt | links no .txt | | | |
+| Postagem (dono) | dono | Reel | dono confirmou | | | |

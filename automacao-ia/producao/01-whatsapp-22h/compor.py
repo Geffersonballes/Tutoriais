@@ -2,6 +2,7 @@
 Uso:
   python3 compor.py previa          -> usa frames_previa/ (540x960, passo 2), gera previa.mp4
   python3 compor.py                 -> usa frames/ (1080x1920), gera final.mp4
+  python3 compor.py capa           -> capa.jpg (gancho em 3 s, sem legenda)
   python3 compor.py teste 1.5 12    -> salva teste2d_<s>.png"""
 import os, sys, subprocess, math
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -122,6 +123,9 @@ def quadro(t):
     return V.transicao(im, t, range(1, 6))
 
 if __name__ == "__main__":
+    if MODO == "capa":  # capa do Reel: gancho completo (3 s), sem a legenda falada
+        t = 3.0; im = base3d(t); sombra_topo(im); cabecalho(im, "ATENDIMENTO 24 h", serie=SERIE); cena0(im, t)
+        im.save(f"{AQUI}/capa.jpg", quality=92); print("ok capa.jpg"); sys.exit()
     if MODO == "teste":
         for s in sys.argv[2:]: quadro(float(s)).save(f"{AQUI}/teste2d_{s}.png")
         sys.exit()

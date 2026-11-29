@@ -60,3 +60,14 @@ Se não sair quadro novo em 20 min (`TRAVADO_S`), o worker mata o Blender e reco
 
 ## PRÉVIA NA NUVEM, FINAL NO PC (dono, 29/11)
 Teste/prévia para o dono aprovar pode ser renderizado na nuvem em qualidade baixa (ex.: PCT=50, PASSO=2). O vídeo final aprovado vai para a fila do PC.
+
+## Parte 1: Negócio e Automação Peça por Peça (P1, dono 29/11)
+- Pedido: `python3 ferramentas/pedir_render_pc.py <pasta>` (por exemplo `automacao-ia/producao/01-whatsapp-22h`). Ele confere
+  os portões do dono no `status.md` (`ferramentas/conferir_portoes.py`), pergunta à cena o total de quadros
+  (`cena.py -- quadros`) e grava `pendente/<data>_<pasta>.json` com `"tipo": "parte1"` e `QUALIDADE=pc`. Depois é só
+  commit e push.
+- No PC, o worker roda `blender -b -P cena.py -- render 1 N` dentro da pasta (a cena pula os quadros prontos), depois
+  `python compor.py` e `python compor.py capa`. Ele sobe o `final.mp4` no Picsart e devolve `pronto/<id>.json` com a url
+  e o `capa.jpg`.
+- Prévia continua na nuvem (540x960, passo 2). Vale a regra "final só no PC": sem plano B na nuvem; se der alerta,
+  avisar o dono.

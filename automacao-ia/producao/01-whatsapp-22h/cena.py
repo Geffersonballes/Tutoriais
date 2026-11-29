@@ -121,6 +121,7 @@ for ob in (cam, alvo, foco):  # cortes secos entre os planos
         for i, kp in enumerate(fc.keyframe_points):
             if i % 2 == 1: kp.interpolation = "CONSTANT"
 
+if ARGS[0] == "quadros": print("FRAMES", s.frame_end); sys.exit(0)
 if ARGS[0] == "teste":
     E.config_render(amostras=int(os.environ.get("AMOSTRAS", "16")), res=RES)
     for t in ARGS[1:]:

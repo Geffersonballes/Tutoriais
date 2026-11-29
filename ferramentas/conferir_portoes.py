@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Trava dos portões do dono (P2, aprovada em 29/11) para a Parte 1 (Negócio e Automação Peça por Peça).
+
+Lê o status.md da pasta da entrega (modelo em docs/modelo_status.md) e BLOQUEIA (exit 1) a etapa pedida
+se faltar a aprovação do dono, com data, na linha certa:
+  producao     → precisa "Roteiro (dono)" aprovado       (antes de voz de teste e cena)
+  voz_final    → precisa Roteiro + "Prévia (dono)" aprovados  (antes do ElevenLabs)
+  render_final → precisa Roteiro + Prévia aprovados e a linha "Voz final ElevenLabs" com data
+Uso: python3 ferramentas/conferir_portoes.py <pasta> <producao|voz_final|render_final>
+"""
+import os, re, sys
+
+EXIGE = {"producao": ["roteiro (dono)"],
+         "voz_final": ["roteiro (dono)", "prévia (dono)"],
+         "render_final": ["roteiro (dono)", "prévia (dono)", "voz final elevenlabs"]}
+DATA = re.compile(r"\b\d{1,2}/\d{1,2}\b")
+
+def linhas(status):
+    for l in open(status, encoding="utf-8"):
+        if l.startswith("|") and not l.startswith("|---"):
+            yield [c.strip() for c in l.strip().strip("|").split("|")]
+
+def conferir(pasta, etapa):
+    status = os.path.join(pasta, "status.md")
+    if not os.path.exists(status): return [f"falta {status} (copie docs/modelo_status.md)"]
+    tab = list(linhas(status)); faltas = []
+    for nome in EXIGE[etapa]:
+        lin = next((c for c in tab if c and c[0].lower().startswith(nome)), None)
+        if lin is None: faltas.append(f"sem a linha '{nome}'"); continue
+        resto = " ".join(lin[1:]).lower()
+        if not DATA.search(resto): faltas.append(f"'{nome}' sem data"); continue
+        if nome.endswith("(dono)") and not re.search(r"\baprovad[oa]\b", resto):
+            faltas.append(f"'{nome}' ainda não aprovado pelo dono")
+    return faltas
+
+def main():
+    if len(sys.argv) != 3 or sys.argv[2] not in EXIGE:
+        print(__doc__); return 2
+    faltas = conferir(sys.argv[1], sys.argv[2])
+    if faltas:
+        print(f"BLOQUEADO ({sys.argv[2]}):"); [print("  -", f) for f in faltas]; return 1
+    print(f"ok: portões de '{sys.argv[2]}' liberados"); return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
