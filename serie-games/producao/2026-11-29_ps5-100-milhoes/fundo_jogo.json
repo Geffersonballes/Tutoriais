@@ -1,28 +1,17 @@
 {
  "_sobre": "Formato FUNDO DO JOGO (decisão do dono 29/11). Imagens/vídeos OFICIAIS da Sony em playstation.com (gmedia.playstation.com). Nada do YouTube. O compor.py liga este modo sozinho quando este arquivo existe e baixa o fundo de url_fundo se o arquivo de saida não existir.",
- "versao": 3,
- "_encaixe": "versao 3 = material OFICIAL já VERTICAL (pedido do dono 29/11: 'imagens da mesma resolução do celular'): versões mobile/retrato do playstation.com (gmedia). 'cortar'+'recorte' = janela 9:16 do print vertical, sem zoom de HUD, Ken Burns ≤ 5 %; 'estender' = print/vídeo 4:5 ou 3:4 de fundo liso, inteiro, com a própria borda esticada (sem faixa desfocada); só 5 de 27 cortes (19 %) seguem horizontais em 'inteiro'. Reserva: fundo_jogo_v2.json.",
- "saida": "broll/jogo/fundo_v3.mp4",
- "url_fundo": "https://gcdn.picsart.com/picsart-mcp/bc09b77c-0647-45b2-a745-d1c0ae6ec2de.mp4",
+ "versao": 4,
+ "_encaixe": "versao 4 = layout DIVIDIDA (pedido do dono 29/11: 'tela dividida'): metade de cima 1080x960 = este fundo (\"tamanho\" [1080, 960], encaixe \"caber\": objeto INTEIRO, \"corte\" só tira o céu/degradê vazio dos prints mobile, Ken Burns ≤ 5 %); metade de baixo = cena 3D recortada em cena_y_centro. Reservas: fundo_jogo_v3.json, fundo_jogo_v2.json.",
+ "saida": "broll/jogo/fundo_v4_topo.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/5d8efa9c-773f-42aa-b16f-330f1fea91c5.mp4",
  "credito": "Imagens: Sony Interactive Entertainment",
  "pagina": "https://www.playstation.com/en-us/ps5/",
  "tratamento": {
-  "brilho": -0.07,
-  "desfoque": 1.0,
-  "zoom": 1.12
- },
- "pixel": {
-  "recorte": [
-   0,
-   520,
-   1080,
-   1660
-  ],
-  "largura": 330,
-  "x": 36,
-  "y": 690,
-  "de": 1.3,
-  "ate": "narracao"
+  "brilho": -0.04,
+  "desfoque": 0.0,
+  "altura_max": 0.6,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
  },
  "fontes": {
   "V01": {
@@ -176,275 +165,299 @@
    "de": 0.0,
    "ate": 3.4,
    "fonte": "R01",
-   "encaixe": "cortar",
-   "recorte": [
-    0.07,
-    0,
-    0.9
-   ],
+   "encaixe": "caber",
    "kenburns": "in",
-   "nota": "PS5 Pro + DualSense — 'a Sony diz que o PS5 passou de cem milhões'"
+   "nota": "PS5 Pro + DualSense — 'a Sony diz que o PS5 passou de cem milhões'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.03,
+    1,
+    0.44
+   ]
   },
   {
    "de": 3.4,
    "ate": 6.5,
    "fonte": "R02",
-   "encaixe": "estender",
-   "escala": 1.0,
-   "y": 0.42,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "dir",
-   "nota": "Astro Bot — 'cem milhões de pessoas compraram?'"
+   "nota": "Astro Bot — 'cem milhões de pessoas compraram?'",
+   "fundo": "borda"
   },
   {
    "de": 6.5,
    "ate": 8.05,
    "fonte": "R03",
-   "encaixe": "estender",
-   "escala": 0.85,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "out",
-   "nota": "Ratchet — 'não exatamente'"
+   "nota": "Ratchet — 'não exatamente'",
+   "fundo": "borda"
   },
   {
    "de": 8.05,
    "ate": 10.6,
    "fonte": "R04",
-   "encaixe": "cortar",
-   "recorte": [
-    0.04,
-    0,
-    0.92
-   ],
+   "encaixe": "caber",
    "kenburns": "dir",
-   "nota": "Monitor + DualSense — 'o número saiu em 10 de novembro'"
+   "nota": "Monitor + DualSense — 'o número saiu em 10 de novembro'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.36
+   ]
   },
   {
    "de": 10.6,
    "ate": 12.4,
    "fonte": "R05",
-   "encaixe": "cortar",
-   "recorte": [
-    0.2,
-    0,
-    0.7
-   ],
+   "encaixe": "caber",
    "kenburns": "in",
-   "nota": "Kratos — 'quase seis anos depois do lançamento'"
+   "nota": "Kratos — 'quase seis anos depois do lançamento'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.52
+   ]
   },
   {
    "de": 12.4,
    "ate": 14.0,
    "fonte": "R06",
-   "encaixe": "estender",
-   "ancora": "base",
+   "encaixe": "caber",
    "inicio": 0.0,
-   "nota": "Resposta tátil, God of War + DualSense — 'não conta compras'"
+   "nota": "Resposta tátil, God of War + DualSense — 'não conta compras'",
+   "y": 0.555
   },
   {
    "de": 14.0,
    "ate": 15.4,
    "fonte": "I20",
-   "x": 0.5,
-   "nota": "leitor de disco — 'conta remessas' [horizontal]",
+   "nota": "leitor de disco — 'conta remessas'",
    "kenburns": "in",
-   "escala": 1.25,
-   "encaixe": "inteiro"
+   "encaixe": "caber",
+   "y": 0.555,
+   "fundo": "borda"
   },
   {
    "de": 15.4,
    "ate": 17.2,
    "fonte": "I19",
-   "x": 0.5,
-   "nota": "PS5 Pro — 'remessa é o console' [horizontal]",
+   "nota": "PS5 Pro — 'remessa é o console'",
    "kenburns": "in",
-   "encaixe": "inteiro"
+   "encaixe": "caber",
+   "y": 0.555,
+   "fundo": "borda"
   },
   {
    "de": 17.2,
    "ate": 19.2,
    "fonte": "V01",
-   "x": 0.95,
-   "nota": "console — 'sai do depósito da Sony e vai para a loja' [horizontal]",
+   "nota": "console — 'sai do depósito da Sony e vai para a loja'",
    "inicio": 4.0,
-   "escala": 2.0,
-   "encaixe": "inteiro"
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.45,
+    0,
+    1,
+    1
+   ]
   },
   {
    "de": 19.2,
    "ate": 21.9,
    "fonte": "I00",
-   "x": 0.5,
-   "nota": "PS5 Slim — 'pra Sony o cliente é a loja' [horizontal]",
+   "nota": "PS5 Slim — 'pra Sony o cliente é a loja'",
    "kenburns": "esq",
-   "y": 0.47,
-   "encaixe": "inteiro"
+   "y": 0.555,
+   "encaixe": "caber",
+   "fundo": "borda"
   },
   {
    "de": 21.9,
    "ate": 24.9,
    "fonte": "R07",
-   "encaixe": "cortar",
-   "recorte": [
-    0.09,
-    0,
-    0.82
-   ],
+   "encaixe": "caber",
    "kenburns": "esq",
-   "nota": "DualSense coleção Prism — 'se a caixa está na prateleira'"
+   "nota": "DualSense coleção Prism — 'se a caixa está na prateleira'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.34
+   ]
   },
   {
    "de": 24.9,
    "ate": 26.3,
    "fonte": "R08",
-   "encaixe": "estender",
-   "escala": 0.85,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "in",
-   "nota": "Venom, Marvel's Spider-Man 2 — 'já entrou na conta'"
+   "nota": "Venom, Marvel's Spider-Man 2 — 'já entrou na conta'",
+   "fundo": "borda"
   },
   {
    "de": 26.3,
    "ate": 28.8,
    "fonte": "R09",
-   "encaixe": "cortar",
-   "recorte": [
-    0.2,
-    0,
-    0.6
-   ],
+   "encaixe": "caber",
    "kenburns": "in",
-   "nota": "DualSense — 'segundo a nota da própria Sony'"
+   "nota": "DualSense — 'segundo a nota da própria Sony'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.4
+   ]
   },
   {
    "de": 28.8,
    "ate": 32.4,
    "fonte": "R10",
-   "encaixe": "cortar",
-   "recorte": [
-    0.13,
-    0,
-    0.72
-   ],
+   "encaixe": "caber",
    "kenburns": "in",
-   "nota": "DualSense — 'devolvido ou recondicionado entra na soma'"
+   "nota": "DualSense — 'devolvido ou recondicionado entra na soma'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.4
+   ]
   },
   {
    "de": 32.4,
    "ate": 35.0,
    "fonte": "R11",
-   "encaixe": "estender",
-   "ancora": "topo",
+   "encaixe": "caber",
    "inicio": 0.2,
-   "nota": "Gatilhos adaptáveis, Horizon + DualSense — 'a venda de verdade, no caixa'"
+   "nota": "Gatilhos adaptáveis, Horizon + DualSense — 'a venda de verdade, no caixa'",
+   "y": 0.555
   },
   {
    "de": 35.0,
    "ate": 38.7,
    "fonte": "R12",
-   "encaixe": "cortar",
-   "recorte": [
-    0.08,
-    0,
-    0.8
-   ],
+   "encaixe": "caber",
    "kenburns": "dir",
-   "nota": "PS5 + DualSense coleção Prism — 'outra conta, lojas e pesquisa'"
+   "nota": "PS5 + DualSense coleção Prism — 'outra conta, lojas e pesquisa'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.36
+   ]
   },
   {
    "de": 38.7,
    "ate": 41.0,
    "fonte": "R13",
-   "encaixe": "estender",
-   "escala": 1.0,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "in",
-   "nota": "Atreus — '30 de setembro, quase 98 milhões'"
+   "nota": "Atreus — '30 de setembro, quase 98 milhões'",
+   "fundo": "borda"
   },
   {
    "de": 41.0,
    "ate": 42.7,
    "fonte": "R14",
-   "encaixe": "cortar",
-   "recorte": [
-    0.132,
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "Controle Access — '98 milhões'",
+   "y": 0.555,
+   "corte": [
     0,
-    0.736
-   ],
-   "kenburns": "parado",
-   "nota": "Controle Access — '98 milhões'"
+    0.04,
+    1,
+    0.62
+   ]
   },
   {
    "de": 42.7,
    "ate": 44.9,
    "fonte": "R15",
-   "encaixe": "cortar",
-   "recorte": [
-    0.06,
-    0,
-    0.88
-   ],
+   "encaixe": "caber",
    "kenburns": "out",
-   "nota": "FlexStrike — 'em seis semanas chegou aos cem'"
+   "nota": "FlexStrike — 'em seis semanas chegou aos cem'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.02,
+    1,
+    0.42
+   ]
   },
   {
    "de": 44.9,
    "ate": 47.0,
    "fonte": "R16",
-   "encaixe": "cortar",
-   "recorte": [
-    0.08,
-    0,
-    0.84
-   ],
+   "encaixe": "caber",
    "kenburns": "in",
-   "nota": "Formas PlayStation — 'o quarto PlayStation'"
+   "nota": "Formas PlayStation — 'o quarto PlayStation'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.75
+   ]
   },
   {
    "de": 47.0,
    "ate": 48.6,
    "fonte": "V07",
-   "x": 0.5,
-   "nota": "Wolverine (garras) — 'a passar dessa marca' [horizontal]",
-   "inicio": 6.05,
-   "encaixe": "inteiro"
+   "nota": "Wolverine (garras) — 'a passar dessa marca'",
+   "inicio": 5.9,
+   "encaixe": "caber",
+   "y": 0.555
   },
   {
    "de": 48.6,
    "ate": 50.6,
    "fonte": "R17",
-   "encaixe": "estender",
-   "escala": 1.0,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "out",
-   "nota": "PS5 Digital original + DualSense — 'o campeão ainda é o PS2'"
+   "nota": "PS5 Digital original + DualSense — 'o campeão ainda é o PS2'",
+   "fundo": "borda"
   },
   {
    "de": 50.6,
    "ate": 52.7,
    "fonte": "R18",
-   "encaixe": "estender",
-   "escala": 1.0,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "in",
-   "ancora": "base",
-   "nota": "Kratos — 'mais de 160 milhões'"
+   "nota": "Kratos — 'mais de 160 milhões'",
+   "fundo": "borda"
   },
   {
    "de": 52.7,
    "ate": 55.0,
    "fonte": "R06",
-   "encaixe": "estender",
-   "ancora": "base",
+   "encaixe": "caber",
    "inicio": 1.7,
-   "nota": "Resposta tátil, God of War + DualSense — 'e você? já tem um PS5?'"
+   "nota": "Resposta tátil, God of War + DualSense — 'e você? já tem um PS5?'",
+   "y": 0.555
   },
   {
    "de": 55.0,
    "ate": 57.4,
    "fonte": "R19",
-   "encaixe": "estender",
-   "escala": 1.0,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "in",
    "nota": "Marvel's Spider-Man 2 — 'comenta tenho / ainda não?'"
   },
@@ -452,24 +465,47 @@
    "de": 57.4,
    "ate": 60.0,
    "fonte": "R20",
-   "encaixe": "estender",
-   "escala": 0.85,
-   "y": 0.45,
+   "encaixe": "caber",
+   "y": 0.555,
    "kenburns": "in",
-   "nota": "Rivet — 'comenta na fila'"
+   "nota": "Rivet — 'comenta na fila'",
+   "fundo": "borda"
   },
   {
    "de": 60.0,
    "ate": 63.5,
    "fonte": "R01",
-   "encaixe": "cortar",
-   "recorte": [
-    0.07,
-    0,
-    0.9
-   ],
+   "encaixe": "caber",
    "kenburns": "out",
-   "nota": "PS5 Pro + DualSense — pedido de like"
+   "nota": "PS5 Pro + DualSense — pedido de like",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.03,
+    1,
+    0.44
+   ]
   }
- ]
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "px no quadro 3D 1080x1920: janela 630–1590 pega o texto 3D do alto (~680) até os pés do Pixel (~1550) em todos os blocos (prévias 29/11)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "frações de 1920: legenda logo ACIMA da emenda (não cobre o texto 3D do alto da metade de baixo), crédito no rodapé da metade de cima, rótulo/pílula no alto"
 }

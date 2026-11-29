@@ -16,6 +16,8 @@ def fonte(tam, peso="ExtraBold", italico=False):
 
 F_LEG = fonte(84); F_ROT = fonte(96, "Black", True); F_PIL = fonte(38, "ExtraBold"); F_SELO = fonte(26, "SemiBold")
 F_CTA1 = fonte(46, "ExtraBold"); F_CTA2 = fonte(104, "Black"); F_FONTE = fonte(26, "Medium")
+# posições (fração da altura) que o layout "dividida" do fundo_jogo.json troca; sem ele ficam estas
+Y_LEG, Y_FONTE, Y_CRED, Y_ROT, Y_PIL = 0.63, 0.80, 0.865, None, None
 AMARELO = (255, 214, 10); VERM = (230, 45, 40); AZUL = (40, 140, 255); BRANCO = (255, 255, 255); PRETO = (0, 0, 0)
 
 # ---------- palavras da legenda ----------
@@ -179,18 +181,18 @@ def overlay(t):
     for r in G["rotulos"]:
         if r["_a"] <= t < r["_b"]:
             s = escala_pop(t, r["_a"], 0.25)
-            colar_centro(ov, camada_texto(r["texto"], F_ROT if len(r["texto"]) < 14 else fonte(74, "Black", True), AMARELO, 9, s), W / 2, H * r.get("y", 0.22))
+            colar_centro(ov, camada_texto(r["texto"], F_ROT if len(r["texto"]) < 14 else fonte(74, "Black", True), AMARELO, 9, s), W / 2, H * (Y_ROT or r.get("y", 0.22)))
     # pílulas
     for p in G["pilulas"]:
         if p["_a"] <= t < p["_b"]:
             s = escala_pop(t, p["_a"])
             im = pilula(p["texto"], p["ponto"], s, fonte(p["tam"], "ExtraBold") if "tam" in p else None)
-            colar_centro(ov, im, W * p.get("x", 0.5), H * p.get("y", 0.34))
+            colar_centro(ov, im, W * p.get("x", 0.5), H * (Y_PIL or p.get("y", 0.34)))
     # fontes
     for fo in G.get("fontes", []):
         a, b = resolver(fo["de"]), resolver(fo["ate"])
         if a <= t < b:
-            texto_contorno(d, (W / 2, H * 0.80), fo["texto"], F_FONTE, (235, 235, 235), 3)
+            texto_contorno(d, (W / 2, H * Y_FONTE), fo["texto"], F_FONTE, (235, 235, 235), 3)
     # balão de comentário (formato resposta ao comentário): sem nome, foto nem @
     com = G.get("comentario")
     if com and resolver(com["de"]) <= t < resolver(com["ate"]):
@@ -229,7 +231,7 @@ def overlay(t):
         prox = palavras[atual + 1]["s"] if atual + 1 < len(palavras) else p["e"] + 1.0
         if t < max(p["e"] + 0.35, prox - 0.02) and t < prox:
             cor = AMARELO if atual in amarelas else BRANCO
-            colar_centro(ov, camada_texto(p["w"], F_LEG, cor, 9, escala_pop(t, p["s"], 0.12)), W / 2, H * 0.63)
+            colar_centro(ov, camada_texto(p["w"], F_LEG, cor, 9, escala_pop(t, p["s"], 0.12)), W / 2, H * Y_LEG)
     return ov
 
 # ---------- áudio: narração + whooshes nos cortes ----------
@@ -310,7 +312,7 @@ class _Trecho:
     """Lê um insert quadro a quadro (vídeo via ffmpeg, foto com Ken Burns leve)."""
     def __init__(self, r):
         self.r = r; self.arq = os.path.join(PASTA, r["arquivo"]); self.proc = None; self.pos = 0; self.ult = None
-        self.foto = r["tipo"] == "foto"
+        self.foto = r["tipo"] == "foto"; self.w, self.h = r.get("tam", (W, H))
         if self.foto:
             M = 1.10   # margem para o zoom/pan: a foto cobre 110 % do quadro
             im = Image.open(self.arq).convert("RGB"); s = max(W * M / im.width, H * M / im.height)
@@ -319,7 +321,7 @@ class _Trecho:
             self.img = im.crop((l, t, l + round(W * M), t + round(H * M))); self.M = M
     def _abrir(self, i):
         if self.proc: self.proc.kill()
-        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"
+        vf = f"scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h},fps={FPS}"
         self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{i / FPS:.3f}", "-i", self.arq, "-an", "-vf", vf,
                                       "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -337,11 +339,11 @@ class _Trecho:
         i = int(round((t - self.r["inicio"]) * FPS))
         if self.proc is None or i < self.pos or i > self.pos + 45: self._abrir(i)
         while self.pos <= i:
-            b = self.proc.stdout.read(W * H * 3)
-            if len(b) < W * H * 3: break                           # acabou o arquivo: segura o último quadro
+            b = self.proc.stdout.read(self.w * self.h * 3)
+            if len(b) < self.w * self.h * 3: break                           # acabou o arquivo: segura o último quadro
             self.ult = b; self.pos += 1
         if self.ult is None: return None
-        return Image.frombytes("RGB", (W, H), self.ult).convert("RGBA")
+        return Image.frombytes("RGB", (self.w, self.h), self.ult).convert("RGBA")
 
 _TRECHOS = [_Trecho(r) for r in BROLL]
 
@@ -363,7 +365,7 @@ def broll_aplicar(img, t):
 # Formato padrão dos games desde 29/11 (decisão do dono): liga SOZINHO quando existe <pasta>/fundo_jogo.json, porque o
 # worker do PC chama o compor sem o "env" do pedido. FUNDO_JOGO=0 desliga; "auto": false no json (demos) também.
 # Se o vídeo de "saida" não existir (broll/ fica fora do git), baixa de "url_fundo" (Picsart) antes de compor.
-FUNDO = None
+FUNDO = None; LAYOUT = None
 _FJ = os.environ.get("FUNDO_JOGO", "")
 if not _FJ and os.path.exists(os.path.join(PASTA, "fundo_jogo.json")):
     if json.load(open(os.path.join(PASTA, "fundo_jogo.json"), encoding="utf-8")).get("auto", True) is not False:
@@ -383,9 +385,23 @@ if _FJ and _FJ != "0":
             os.remove(_arq_fundo + ".part"); sys.exit("FUNDO_JOGO: download do url_fundo veio vazio")
         os.replace(_arq_fundo + ".part", _arq_fundo)
     print("FUNDO_JOGO: fundo do jogo ligado com", _FJ, flush=True)
-    _FUNDO_TR = _Trecho({"arquivo": FUNDO["saida"], "tipo": "video", "inicio": 0.0, "fim": 1e9})
     _PX = FUNDO.get("pixel")
     _PX_MASK = None
+    # LAYOUT "DIVIDIDA" (pedido do dono 29/11: "tela dividida"): "layout": "dividida" no fundo_jogo.json.
+    # Metade de cima (1080x960) = vídeo de fundo oficial (montar_fundo_jogo.py com "tamanho": [1080, 960]);
+    # metade de baixo (1080x960) = recorte da cena 3D centrado em "cena_y_centro" (px no quadro 1080x1920; por
+    # trecho com "cena_y": [{"de": s, "ate": s, "y": px}]); linha fina na emenda ("linha": px, "cor_linha");
+    # legenda na emenda; rótulos/pílulas no alto da metade de cima; crédito no rodapé dela; sem cartão do Pixel.
+    LAYOUT = FUNDO.get("layout")
+    if LAYOUT == "dividida":
+        _PX = None
+        _DV = {"yc": int(FUNDO.get("cena_y_centro", 1110)), "trechos": FUNDO.get("cena_y", []),
+               "linha": int(FUNDO.get("linha", 3)), "cor": tuple(FUNDO.get("cor_linha", AMARELO))}
+        _dv = FUNDO.get("posicoes", {})
+        Y_LEG, Y_FONTE, Y_CRED = _dv.get("legenda", 0.5), _dv.get("fontes", 0.80), _dv.get("credito", 0.466)
+        Y_ROT, Y_PIL = _dv.get("rotulo", 0.086), _dv.get("pilula", 0.136)
+    _FUNDO_TR = _Trecho({"arquivo": FUNDO["saida"], "tipo": "video", "inicio": 0.0, "fim": 1e9,
+                         "tam": (W, H // 2) if LAYOUT == "dividida" else (W, H)})
 
 def _cartao_pixel(q3d):
     global _PX_MASK
@@ -403,7 +419,18 @@ def _cartao_pixel(q3d):
     c.paste(im, (b, b), mi)
     return c
 
+def _dividida(q3d, t):
+    yc = next((int(c["y"]) for c in _DV["trechos"] if c["de"] <= t < c["ate"]), _DV["yc"])
+    yc = max(H // 4, min(H - H // 4, yc))
+    base = q3d.crop((0, yc - H // 4, W, yc + H // 4)); out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    out.paste(base, (0, H // 2))
+    topo = _FUNDO_TR.quadro(t)
+    if topo is not None: out.paste(topo, (0, 0))
+    lw = _DV["linha"]; ImageDraw.Draw(out).rectangle((0, H // 2 - lw // 2, W, H // 2 - lw // 2 + lw - 1), fill=_DV["cor"])
+    return out
+
 def fundo_aplicar(q3d, t):
+    if LAYOUT == "dividida": return _dividida(q3d, t)
     base = _FUNDO_TR.quadro(t) or q3d
     if _PX:
         a = float(_PX.get("de", 0)); z = _PX.get("ate", "narracao"); z = DUR_NARR if z == "narracao" else float(z)
@@ -421,10 +448,13 @@ def broll_credito(ov, t):
         if r["inicio"] <= t < r["fim"] and r.get("credito_tela") and r.get("credito"):
             texto_contorno(ImageDraw.Draw(ov), (W / 2, H * 0.865), r["credito"], F_CRED, (240, 240, 240), 3)
 
-def fundo_credito(ov):
-    """Crédito fixo do fundo oficial (ex.: "Imagens: Valve (CS2)"), o vídeo inteiro."""
+def fundo_credito(ov, t=None):
+    """Crédito fixo do fundo oficial (ex.: "Imagens: Valve (CS2)"), o vídeo inteiro (no layout "dividida", fora da
+    capa e do pedido de like, que passam por cima da emenda)."""
+    if LAYOUT == "dividida" and t is not None and ((CAPA is not None and t < CAPA_DUR) or (CURTIR and t >= DUR_NARR + 0.1)):
+        return
     if FUNDO.get("credito"):
-        texto_contorno(ImageDraw.Draw(ov), (W / 2, H * 0.865), FUNDO["credito"], F_CRED, (240, 240, 240), 3)
+        texto_contorno(ImageDraw.Draw(ov), (W / 2, H * Y_CRED), FUNDO["credito"], F_CRED, (240, 240, 240), 3)
 
 if __name__ == "__main__":
     frames = sorted(x for x in os.listdir(os.path.join(PASTA, "frames")) if x.endswith(".jpg"))
@@ -438,7 +468,7 @@ if __name__ == "__main__":
             base = anti_borda(base)
             base.alpha_composite(overlay(t))
             if BROLL: broll_credito(base, t)
-            if FUNDO: fundo_credito(base)
+            if FUNDO: fundo_credito(base, t)
             base.convert("RGB").save(os.path.join(PASTA, "preview", f"c_{t:06.2f}.jpg"), quality=88)
         sys.exit()
     aud = audio()
@@ -462,7 +492,7 @@ if __name__ == "__main__":
         base = anti_borda(quadro)
         base.alpha_composite(overlay(t))
         if BROLL: broll_credito(base, t)
-        if FUNDO: fundo_credito(base)
+        if FUNDO: fundo_credito(base, t)
         ff.stdin.write(base.convert("RGB").tobytes())
         if k == (0 if CAPA is not None else int(5.6 * FPS)): base.convert("RGB").save(os.path.join(PASTA, capa_jpg), quality=92)
     ff.stdin.close(); ff.wait()

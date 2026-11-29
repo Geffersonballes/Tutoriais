@@ -5,6 +5,14 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Fundo do jogo: opção de tela dividida ("layout": "dividida")
+- **O que é:** `compor.py` ganhou o layout opcional `"layout": "dividida"` no `fundo_jogo.json`: em cima (1080x960), as
+  imagens/vídeos oficiais; embaixo (1080x960), a cena 3D do Pixel recortada em `"cena_y_centro"`; linha amarela na
+  emenda e legenda logo acima dela. `montar_fundo_jogo.py` ganhou `"tamanho"` e o encaixe `"caber"` (objeto inteiro).
+- **No que ajuda:** pedido do dono ("tela dividida"); o objeto oficial aparece inteiro e o Pixel/a ação aparecem grandes.
+- **O que muda:** **Sessões de games:** é só uma opção (o padrão continua o cartão do Pixel); sem o campo, nada muda
+  (md5 conferido). **Dono:** aprova a `folha_contato_dividida.jpg` do PS5 antes de qualquer pedido no PC.
+
 ## 2026-11-29 — Fundo do jogo: material oficial já vertical primeiro
 - **O que é:** `montar_fundo_jogo.py` ganhou `"versao": 3` com dois encaixes para material vertical: `"cortar"` +
   `"recorte"` (janela 9:16 de um print vertical) e `"estender"` (4:5/3:4 de fundo liso, com a cor da própria borda
