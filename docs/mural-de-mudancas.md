@@ -65,3 +65,8 @@ e conta ao dono o que é novo.
     skill, agente, CLAUDE.md, `render_fila/LEIA.md`, `kwai/LEIA.md` ou `ferramentas/`, escreva aqui e rode
     `python3 ferramentas/conferir_mural.py`.
   - **Claude do PC:** nada muda.
+
+## 2026-11-29 — Limite do render no PC: 3 h → 6 h
+- **O que é:** o pedido pode ficar até 6 h em `render_fila/em_andamento/` antes do plano B na nuvem (ou menos, se faltar menos de 4 h para o post). Decisão do dono, aplicada pela sessão de games em LEIA.md, CLAUDE.md e skills.
+- **No que ajuda:** evita mandar para a nuvem um vídeo que o PC ainda está terminando.
+- **O que muda:** sessões de games e guerra esperam até 6 h; o aviso ao dono continua obrigatório na troca.
