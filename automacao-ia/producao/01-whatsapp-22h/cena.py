@@ -48,13 +48,13 @@ E.mostrar_tela(telas, [(0, "noite"), (INI[2] - 0.2, "visto"), (INI[3], "noite"),
 # vidro de verdade na frente da tela
 vid = E.mat("vidro_cel", (255, 255, 255), 0.02)
 b = vid.node_tree.nodes["Principled BSDF"]; b.inputs["Coat Weight"].default_value = 1.0; b.inputs["Alpha"].default_value = 0.08
-for k, v in (("surface_render_method", "BLENDED"), ("use_raytrace_refraction", True)):
+for k, v in (("surface_render_method", "BLENDED"), ("use_raytrace_refraction", False), ("use_transparency_overlap", False)):
     try: setattr(vid, k, v)
     except Exception: pass
 E.plano("cel_vidro", (0, 0, 0.175), (1.6, 3.25), vid, cel)
 # notebook de alumínio atrás, com o painel da automação
 alu = E.mat("aluminio", (165, 170, 178), 0.28, 1.0)
-note = E.vazio("note", (0.6, 4.6, 0)); note.rotation_euler[2] = math.radians(-8)
+note = E.vazio("note", (2.6, 5.6, 0)); note.rotation_euler[2] = math.radians(-22)
 E.caixa("note_base", (0, 0, 0.06), (5.2, 3.4, 0.12), alu, 0.06, note)
 E.caixa("note_teclado", (0, 0.25, 0.125), (4.6, 1.6, 0.01), E.mat("teclado", (20, 21, 24), 0.5), 0.0, note)
 tampa = E.vazio("note_tampa", (0, 1.7, 0.12)); tampa.parent = note; tampa.rotation_euler[0] = math.radians(100)
@@ -74,6 +74,10 @@ NOMES = ["whats", "ia", "planilha", "resposta", "sino"]
 T_PECA = [tw(3, "whatsapp"), tw(3, "inteligência"), tw(3, "confere"), tw(3, "responde", 1), tw(4, "avisa")]
 CORES = [(37, 211, 102), (170, 120, 255), (60, 200, 120), (80, 170, 255), (255, 197, 61)]
 corpo = E.mat("peca", (22, 26, 32), 0.18, 0.3)
+encaixe = E.mat("encaixe", (30, 34, 40), 0.35, 0.5); borda = E.mat("encaixe_borda", (70, 78, 88), 0.3, 0.8)
+for k, x in enumerate(XS):  # base com 5 encaixes esperando as peças
+    E.caixa(f"enc_b{k}", (0, x, 0.02), (1.5, 1.5, 0.04), borda, 0.12)
+    E.caixa(f"enc_{k}", (0, x, 0.03), (1.36, 1.36, 0.05), encaixe, 0.1)
 for k, (x, nome, t0, cor) in enumerate(zip(XS, NOMES, T_PECA, CORES)):
     r = E.vazio("p_" + nome, (0, x, 6.0))
     E.caixa(f"p_{nome}_c", (0, 0, 0.3), (1.25, 1.25, 0.6), corpo, 0.16, r)
