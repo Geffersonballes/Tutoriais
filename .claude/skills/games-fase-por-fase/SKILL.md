@@ -8,6 +8,7 @@ Mesmo pipeline da skill `tiktok-peca-por-peca` (leia-a: máquina, narração, Bl
 Picsart, Metricool), com estas diferenças. Configuração em `serie-games/config.md`.
 
 ## 1. Pauta — `cacador-de-tendencias`
+Antes da pauta, leia o TOP 5 de `radar_viral/<data de hoje>.md` (se existir) e prefira um tema dele quando couber no radar da série. (radar viral, 29/11; pedido direto do dono e notícia urgente continuam na frente.)
 Rode o agente (ele dispara `tendencias-games`, `tendencias-plataformas` e `analista-de-desempenho`).
 Escolha a pauta de maior nota que ainda não está em `serie-games/historico.md`. Prefira ângulos de
 mecanismo: custo, tecnologia, economia, bastidores, recordes ("Por que GTA 6 custou tanto?",

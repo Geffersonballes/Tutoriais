@@ -5,6 +5,23 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Radar viral diário + desmontar viral
+- **O que é:** pedido do dono ("precisamos bombar e viralizar também"). Nova skill `radar-viral`, rodada às 07:30 na
+  sessão do YouTube. O `ferramentas/radar_viral.py` lê o YouTube público (vídeos da semana com mais views: games
+  ≥ 1 mi, guerra ≥ 300 mil, tecnologia ≥ 500 mil, lives fora) e grava o TOP 5 DO DIA em `radar_viral/AAAA-MM-DD.md`
+  e os padrões em `radar_viral/padroes.md`. Quando o dono manda o arquivo de um viral, o
+  `ferramentas/desmontar_viral.py` gera a ficha de estilo em `referencias/estilos/<nome>/`.
+- **Regras:** copiar só a estrutura (nunca imagem, voz, personagem ou texto de terceiros); não baixar vídeo de
+  terceiros do YouTube ou do TikTok; formato novo só vai ao ar com aprovação do dono.
+- **No que ajuda:** as pautas passam a partir do que já está bombando, sem ninguém procurar à mão.
+- **O que muda:**
+  - **Dono:** pode mandar o arquivo de um viral ("olha esse viral") e aprova a ficha antes de um formato novo ir ao ar.
+  - **Sessão do YouTube:** roda o radar às 07:30, faz commit e push e manda 1 linha com os 2 melhores temas à
+    sessão principal.
+  - **Sessões de games e guerra:** leem `radar_viral/<data de hoje>.md` antes de escolher a pauta e preferem um tema
+    do TOP 5 quando couber na série. Pedido direto do dono e notícia urgente continuam na frente.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-29 — Trava dos portões lê só as colunas Data e Decisão
 - **O que é:** `ferramentas/conferir_portoes.py` agora procura "aprovado" só na coluna Decisão e a data só na coluna Data do
   `status.md`. Antes, o texto "dono escreveu aprovado" da coluna "Pronto quando" liberava um roteiro pendente.
