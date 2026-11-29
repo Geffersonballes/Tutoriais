@@ -1,6 +1,6 @@
 # Decisões do dono (o melhoria-continua NÃO muda sem pedir)
 - Voz: GUERRA = edge-tts Antonio (grátis). GAMES = voz clonada do dono no ElevenLabs (decisão de 25/11, plano Creator).
-- Redes: YouTube Shorts SÓ para games (série 2); TikTok recebe as duas séries por enquanto, para coletar métricas (decisão 23/11). Instagram: não, por enquanto.
+- Redes: YouTube Shorts SÓ para games (série 2); TikTok recebe as duas séries por enquanto, para coletar métricas (decisão 23/11). Instagram: não, por enquanto. **(Revogado em 25/11: guerra liberada no YouTube Shorts; Facebook e Instagram em todo post — ver abaixo.)**
 - Publicação automática (autoPublish true) autorizada.
 - Proporção: 3 vídeos de games + 2 de geopolítica por dia.
 - Visual: série 1 estilo B (maquete), série 2 estilo C (cartoon, mascote Pixel).
@@ -37,3 +37,12 @@
 - 27/11: a sessão principal fica DESVINCULADA da série de empreendedorismo — não acompanha, não comenta e não troca mensagens com ela. A série é tratada só na sessão própria, direto com o dono.
 - 28/11: renders vão para a fila do PC do dono (render_fila/, worker.py na GTX 1660 Super, 30 FPS reais 1080p). Nuvem é plano B automático (20 min sem pegar, 3 h travado ou erro).
 - 28/11: avisar o dono SEMPRE que um render trocar do PC para a nuvem ou vice-versa (regra geral no CLAUDE.md).
+- 29/11: **B-roll real + trechos oficiais do jogo nos games (Fase por Fase).** Para melhorar o gancho, misturar à animação 3D do Pixel (estilo C) vídeos/fotos REAIS do Pixabay e do Unsplash e TRECHOS OFICIAIS CURTOS do jogo (trailer/prints oficiais), mesmo com o risco de reivindicação de direitos — opção escolhida pelo dono. Camada opcional: `motor/buscar_broll.py` + `broll.json` no compor. Regras: oficial ≤ 3 s cada e ~8 s no total, sempre com narração por cima (nunca o áudio original), crédito "Imagem: <Editora> (trailer oficial)" na tela e na legenda, só fontes oficiais (Steam/site/press kit da editora, canal oficial); sem rostos de famosos; o Pixel segue como fio condutor. Detalhes e riscos na skill games-fase-por-fase, seção B-ROLL REAL E TRECHOS DO JOGO.
+- 29/11: TESTE TikTok 2/dia (29/11 a 06/12): só games C 13:00 e guerra 18:00 vão ao TikTok.
+- 29/11: TikTok SÓ GAMES — guerra fora do TikTok. Teste 2/dia até 06/12: games C 13:00 e games B 21:30.
+- 29/11: GUERRA com 1 vídeo por dia (18:00), sem TikTok. Rotina da manhã desligada; tarde começa 13:20.
+- 29/11: render SÓ no PC — sem plano B na nuvem. Alerta ao dono quando o PC suspender/travar; esperar e adiar o post se preciso.
+- 29/11: alerta do render repete a cada 30 min enquanto durar (antes: no máximo 1 h).
+- 29/11: GAMES no formato 'fundo do jogo' (imagens/trechos oficiais do assunto, Pixel em cartão, crédito na tela). Substitui o limite ≤3 s/≤8 s. Dono aceitou o risco de Content ID.
+- 29/11: prévias/testes podem ser na nuvem (qualidade baixa); final aprovado sempre no PC. Formato novo (fundo do jogo / tela dividida) vai ao dono aprovar antes de postar.
+- 29/11: TESTE tela dividida nos games (29/11 a 06/12, todas as redes). Guerra segue no formato atual.

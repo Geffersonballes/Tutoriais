@@ -1,0 +1,6 @@
+misseis 84.9
+refinaria 83.9
+bloqueio 83.9
+libia 83.9
+moldavia 83.9
+tnp 84.9

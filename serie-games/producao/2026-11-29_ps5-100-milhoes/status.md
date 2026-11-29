@@ -1,0 +1,26 @@
+# Status — 2026-11-29_ps5-100-milhoes (games B, post 29/11 21:30 Cuiabá = 30/11 01:30 UTC; MANTÉM TikTok)
+- [x] Pauta: radar 28/11 (tendências) item 2, nota 6,9 — maior nota livre (Jogo do Ano e glitch GTA 6 em uso; 53 mi do GTA 6 cortado por repetir "vendas do GTA 6")
+- [x] Checagem (checagem.md): Inven Global + GameRiv (+ Shacknews, Gaming.net). APROVADO
+- [x] Roteiro 7 blocos, 168 palavras; CTA TENHO / NA FILA + like automático (curtir.mp3 de produto/vozes)
+- [x] Voz do dono (ElevenLabs eleven_v4, voice Dt3IFiwrxXdZMMFz4Ai0, 1 geração, 1.042 créditos, flow V9oCibC5JjcMLjCEDkzi) → narracao.mp3 (58,2 s; vídeo ≈ 62,5 s com o like)
+- [x] palavras.py (169/172) + alinhar.py → legendas.json
+- [x] Cena tiktok-geopolitica/motor/cena_ps5_100mi.py (estilo C, Pixel, visual nível 2, 6 zonas; FRAMES 1875)
+- [x] Backlog aplicado: texto 3D do topo em z ≤ 4,05 (abaixo das pílulas), nada nasce na capa, rótulos do ranking dentro das barras (fora da faixa da legenda)
+- [x] Prévias (2 rodadas, 14 quadros a 40%): depósito/loja saíram de trás do Pixel; COMPRAS/REMESSAS separados; "4º" maior
+- [x] grafismos.json (capa, rótulos, pílulas, fontes, CTA, trilha "curioso") + legenda_post.txt
+- [ ] Render: SÓ no PC do dono → render_fila/pendente/2026-11-29_ps5-100-milhoes.json (na fila depois do glitch do GTA 6)
+- [ ] QC do final.mp4 (folha de contato, LUFS, like no fim) quando o PC devolver a url
+- Defeitos menores (backlog se persistirem): "NOTA DA SONY" encosta no rótulo "CONTA" do placar (bloco 3); caminhão passa rente à mão do Pixel (bloco 2)
+- [x] Render no formato antigo (PC) pronto às 16:31Z: reserva em render_fila/pronto/2026-11-29_ps5-100-milhoes.json (não usar se o fundo do jogo sair a tempo)
+- [x] Formato FUNDO DO JOGO (decisão do dono 29/11): fundo_jogo.json com 27 cortes de material oficial da Sony (playstation.com / gmedia.playstation.com; nada do YouTube), crédito "Imagens: Sony Interactive Entertainment"; fundo.mp4 montado na nuvem e no Picsart (url_fundo). folha_contato_fundo_jogo.jpg = prévia com 12 quadros 3D de prévia.
+- [ ] Render do fundo no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo.json (o compor liga o fundo sozinho e baixa o url_fundo)
+- [x] Render fundo v1 pronto no PC (17:27Z, final_fundo.mp4) — dono: "muito próximo, zoom grande, não aparece o console/controle inteiro"
+- [x] Fundo v2 (fundo_jogo.json "versao": 2 = encaixe INTEIRO: imagem inteira sobre a mesma imagem desfocada, Ken Burns ≤ 5 %, sem zoom de HUD; controles mais baixos para não ficar atrás do cartão do Pixel). saida = broll/jogo/fundo_v2.mp4 (nome novo para o PC baixar, não usar o cache do v1), url_fundo novo no Picsart. Conferência: folha_contato_fundo_v2.jpg (12 quadros do fundo puro) + checagem dos 27 cortes
+- [ ] Render do fundo v2 no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo2.json
+- [x] Render fundo v1 pronto no PC (17:27Z, final_fundo.mp4) — dono: "muito próximo, zoom grande, não aparece o console/controle inteiro"
+- [x] Fundo v2 (fundo_jogo.json "versao": 2 = encaixe INTEIRO: imagem inteira sobre a mesma imagem desfocada, Ken Burns ≤ 5 %, sem zoom de HUD; controles mais baixos para não ficar atrás do cartão do Pixel). saida = broll/jogo/fundo_v2.mp4 (nome novo para o PC baixar, não usar o cache do v1), url_fundo novo no Picsart. Conferência: folha_contato_fundo_v2.jpg (12 quadros do fundo puro) + checagem dos 27 cortes
+- [ ] Render do fundo v2 no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo2.json
+- [x] Fundo v3 (pedido do dono 29/11: "imagens da mesma resolução do celular"): fundo_jogo.json "versao": 3 = material OFICIAL já VERTICAL do playstation.com (versões mobile/retrato da gmedia: 18 imagens + 2 vídeos mobile 1080x1314). 22 de 27 cortes verticais ("cortar"+"recorte" 9:16 ou "estender" com a cor lisa da própria foto); só 5 (19 %) horizontais em "inteiro" (disco, PS5 Pro, Slim vídeo, Slim foto, Wolverine). saida = broll/jogo/fundo_v3.mp4, url_fundo novo no Picsart. Conferência: folha_contato_fundo_v3.jpg. Reserva: fundo_jogo_v2.json
+- [ ] Dono olha a folha do v3 → só então criar pedido no PC (não criado)
+- [x] Layout TELA DIVIDIDA (pedido do dono 29/11): fundo_jogo.json "versao": 4, "layout": "dividida" — em cima 1080x960 o fundo oficial (fundo_v4_topo.mp4, encaixe "caber", objeto inteiro, url_fundo novo no Picsart), embaixo a cena 3D recortada em cena_y_centro 1110 (janela 630–1590), linha amarela 4 px na emenda, legenda logo acima dela. Conferência: folha_contato_dividida.jpg (12 quadros de prévia 540x960). Reservas: fundo_jogo_v3.json, fundo_jogo_v2.json
+- [ ] Dono aprova a folha dividida → só então criar pedido no PC (não criado)

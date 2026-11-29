@@ -1,0 +1,7 @@
+{"inserts": [
+ {"de": 0.0,  "ate": 2.4,  "tipo": "video", "fonte": "pixabay",  "termo": "gaming keyboard", "transicao": 0},
+ {"de": 17.9, "ate": 19.9, "tipo": "foto",  "fonte": "unsplash", "termo": "chess pieces board", "kenburns": "in"},
+ {"de": 28.2, "ate": 30.2, "tipo": "video", "fonte": "steam", "appid": 730, "inicio": 7.0},
+ {"de": 44.4, "ate": 46.2, "tipo": "video", "fonte": "pixabay",  "termo": "gaming mouse rgb"},
+ {"de": 59.2, "ate": 60.9, "tipo": "foto",  "fonte": "pixabay",  "termo": "gold trophy cup", "kenburns": "out"}
+]}

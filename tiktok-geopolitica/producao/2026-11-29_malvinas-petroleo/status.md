@@ -1,0 +1,12 @@
+# Status — 2026-11-29_malvinas-petroleo (série 1 "Peça por Peça", guerra)
+- [x] Pauta: sem pauta pendente; notícia de 28/11 (ITLOS nega 18 x 3 o pedido da Argentina contra o petróleo Sea Lion). Mecanismo: por que as Malvinas ainda dividem dois países.
+- [x] Checagem (checagem.md) — APROVADA, 10 afirmações com 2 fontes; conformidade APROVADA
+- [x] Roteiro cascata + narracao_tts.txt (217 palavras, 7 elos + parabéns + CTA GENERAL/RECRUTA)
+- [x] Voz edge-tts pt-BR-AntonioNeural +12% (84,1 s) + palavras/legendas
+- [x] Cena Blender `motor/cena_malvinas.py` (REALISTA=1): mapa estilizado (continente a oeste, 2 ilhas, vila, plataforma ao norte). Modelos novos em lowpoly.py: `plataforma_petroleo` (pernas com contraventamento, torre em treliça, heliponto, tocha) e `martelo_juiz`. Backlog bloqueio-naval: mar menos espelhado (roughness 0,62) contra o reflexo estourado
+- [x] grafismos.json (capa "18 VOTOS A 3 / E AS MALVINAS?", 7 rótulos, 18 pílulas, 3 fontes, CTA, trilha "tenso")
+- [x] titulo.txt, legenda_post.txt, kwai_produto.txt
+- [x] Render: PLANO B direto na NUVEM (faltavam < 4 h para o post das 10:00 Cuiabá); sem pedido em render_fila/. REALISTA=1 PASSO=2, 2 processos em flock /tmp/render.lock
+- [x] Render na nuvem concluído (1.343 quadros, PASSO=2, ~63 min, 10:31–11:45 UTC) + compor → final.mp4
+- [x] QC APROVADO (qc_sheet.jpg): 89,7 s; 1080x1920; 30 fps; −14,2 LUFS; pico −1,4 dBFS; sem tela preta; capa "18 VOTOS A 3 / E AS MALVINAS?" legível em 270 px; gancho com martelo batendo e "18 × 3" nos 3 primeiros s; legenda sincronizada (18, 600, 1833, 1982, 74, 907, 2013); rótulos/pílulas acima do objeto; fontes na tela; selo de IA; CTA GENERAL/RECRUTA completo; "Deixa o like" no fim. Defeitos menores no backlog
+- [ ] Agendamento/Kwai/histórico: NÃO feito nesta sessão (pedido) — fica com a sessão que chamou

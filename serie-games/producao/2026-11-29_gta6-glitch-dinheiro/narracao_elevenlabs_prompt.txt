@@ -1,0 +1,15 @@
+[surprised] Agachar, soltar uma bolsa de dinheiro e pegar de volta. Segundo jogadores, no GTA seis, isso faz o valor da bolsa subir a cada repetição. Como?
+
+[curious] Os relatos, repercutidos por sites como Vice e ComicBook, falam em mais de um milhão em poucos minutos. Dinheiro do jogo, não dinheiro de verdade.
+
+[curious] Pra entender, pensa que o jogo anota a bolsa em dois lugares: no seu bolso e no chão. Ninguém de fora viu o código, mas esse tipo de falha, o famoso dupe, costuma funcionar assim.
+
+[curious] Quando você solta a bolsa, o jogo deveria fazer duas contas: tirar o valor do bolso e colocar no chão. Uma transferência.
+
+[dramatically] O bug pula a primeira conta. O chão ganha a bolsa, mas o bolso não perde nada. Quando você pega de volta, o valor do chão é somado ao do bolso. Dez mil viram vinte mil.
+
+[excited] Repete, e o número sobe de novo. É dinheiro criado do nada, sem missão nenhuma.
+
+[mischievously] Mas por que os estúdios costumam corrigir esse tipo de falha? Porque dinheiro infinito desequilibra a economia do jogo: tudo fica barato e a graça de juntar dinheiro some. Até agora, a Rockstar não comentou o caso.
+
+[excited] E você? Já achou um bug em algum jogo? Comenta bug. Nunca achou? Comenta limpo.

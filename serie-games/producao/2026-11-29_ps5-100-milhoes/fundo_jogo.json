@@ -1,0 +1,511 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO (decisão do dono 29/11). Imagens/vídeos OFICIAIS da Sony em playstation.com (gmedia.playstation.com). Nada do YouTube. O compor.py liga este modo sozinho quando este arquivo existe e baixa o fundo de url_fundo se o arquivo de saida não existir.",
+ "versao": 4,
+ "_encaixe": "versao 4 = layout DIVIDIDA (pedido do dono 29/11: 'tela dividida'): metade de cima 1080x960 = este fundo (\"tamanho\" [1080, 960], encaixe \"caber\": objeto INTEIRO, \"corte\" só tira o céu/degradê vazio dos prints mobile, Ken Burns ≤ 5 %); metade de baixo = cena 3D recortada em cena_y_centro. Reservas: fundo_jogo_v3.json, fundo_jogo_v2.json.",
+ "saida": "broll/jogo/fundo_v4_topo.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/5d8efa9c-773f-42aa-b16f-330f1fea91c5.mp4",
+ "credito": "Imagens: Sony Interactive Entertainment",
+ "pagina": "https://www.playstation.com/en-us/ps5/",
+ "tratamento": {
+  "brilho": -0.04,
+  "desfoque": 0.0,
+  "altura_max": 0.6,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "V01": {
+   "arquivo": "broll/jogo/v01.mp4",
+   "nome": "PS5 overview hero (console Slim + DualSense)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2025/overview/hero/ps5-overview-evergreen-hero-desktop-video-01-en-16oct25.mp4"
+  },
+  "V07": {
+   "arquivo": "broll/jogo/v07.mp4",
+   "nome": "Jogos PS5 Q3 2025 (só o trecho do Marvel's Wolverine 6–8 s)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2025/ps5-games/hero/ps5-games-q3-games-range-video-hero-01-en-23oct25.mp4"
+  },
+  "I00": {
+   "arquivo": "broll/jogo/i00.jpg",
+   "nome": "PS5 Slim (edição com disco) + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-edition-left-image-block-01-en-24jun24"
+  },
+  "I19": {
+   "arquivo": "broll/jogo/i19.jpg",
+   "nome": "PS5 Pro + DualSense",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-dualsense-image-block-01-en-16aug24"
+  },
+  "I20": {
+   "arquivo": "broll/jogo/i20.jpg",
+   "nome": "Leitor de disco do PS5",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/disc-drive-image-block-01-en-22nov23"
+  },
+  "R01": {
+   "arquivo": "broll/jogo/r01.jpg",
+   "nome": "PS5 Pro + DualSense (hero mobile 720x1638)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-overview-hero-mobile-background-01-en-v2-13feb25",
+   "proporcao": "vertical"
+  },
+  "R02": {
+   "arquivo": "broll/jogo/r02.jpg",
+   "nome": "Astro Bot (retrato 1141x1554)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/Astro-Bot-Overview-Image-Block-01-en-23may24",
+   "proporcao": "vertical"
+  },
+  "R03": {
+   "arquivo": "broll/jogo/r03.jpg",
+   "nome": "Ratchet (retrato 3069x4000)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ratchet-and-clank-rift-apart-ratchet-character-01-en-11may21",
+   "proporcao": "vertical"
+  },
+  "R04": {
+   "arquivo": "broll/jogo/r04.jpg",
+   "nome": "Monitor + DualSense (hero mobile 1728x3726)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/Loid-hero-mobile-01-en-05nov26",
+   "proporcao": "vertical"
+  },
+  "R05": {
+   "arquivo": "broll/jogo/r05.jpg",
+   "nome": "Kratos (mobile 1728x2423)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/god-of-war-ragnarok-ngplus-background-mobile-01-en-31mar23",
+   "proporcao": "vertical"
+  },
+  "R07": {
+   "arquivo": "broll/jogo/r07.jpg",
+   "nome": "DualSense coleção Prism (mobile 1728x3200)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/prism-collection-controllers-xf-background-mobile-01-en-12oct26",
+   "proporcao": "vertical"
+  },
+  "R08": {
+   "arquivo": "broll/jogo/r08.jpg",
+   "nome": "Venom, Marvel's Spider-Man 2 (retrato 810x1080)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/spider-man-2-venom-image-block-01-en-28sep23",
+   "proporcao": "vertical"
+  },
+  "R09": {
+   "arquivo": "broll/jogo/r09.jpg",
+   "nome": "DualSense (hero mobile 1728x3200)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/PCReady-hero-mobile-01-en-28Jan26",
+   "proporcao": "vertical"
+  },
+  "R10": {
+   "arquivo": "broll/jogo/r10.jpg",
+   "nome": "DualSense (PS5 Pro, mobile 2048x3567)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-pro-dualsense-background-mobile-01-en-15aug24",
+   "proporcao": "vertical"
+  },
+  "R12": {
+   "arquivo": "broll/jogo/r12.jpg",
+   "nome": "PS5 + DualSense coleção Prism (mobile 1728x3200)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/prism-collection-range-xf-background-mobile-01-en-12oct26",
+   "proporcao": "vertical"
+  },
+  "R13": {
+   "arquivo": "broll/jogo/r13.jpg",
+   "nome": "Atreus (retrato 1392x2034)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/god-of-war-ragnarok-atreus-fade-en-16may23",
+   "proporcao": "vertical"
+  },
+  "R14": {
+   "arquivo": "broll/jogo/r14.jpg",
+   "nome": "Controle Access (mobile 1728x2261)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/accessibility-controller-hero-banner-mobile-01-en-01sep23",
+   "proporcao": "vertical"
+  },
+  "R15": {
+   "arquivo": "broll/jogo/r15.jpg",
+   "nome": "FlexStrike (mobile 1728x3200)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/FlexStrike-hero-mobile-01-en-11may26",
+   "proporcao": "vertical"
+  },
+  "R16": {
+   "arquivo": "broll/jogo/r16.jpg",
+   "nome": "Formas PlayStation (mobile 1302x1964)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/black-friday-2024-ps-plus-offer-background-block-mobile-02-en-31oct24",
+   "proporcao": "vertical"
+  },
+  "R17": {
+   "arquivo": "broll/jogo/r17.jpg",
+   "nome": "PS5 Digital original + DualSense (retrato 1596x2000)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/playstation-5-digital-edition-with-dualsense-front-product-shot-01-ps5-en-30jul20",
+   "proporcao": "vertical"
+  },
+  "R18": {
+   "arquivo": "broll/jogo/r18.jpg",
+   "nome": "Kratos (retrato 757x930)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-games-god-of-war-image-block-01-en-28jul21",
+   "proporcao": "vertical"
+  },
+  "R19": {
+   "arquivo": "broll/jogo/r19.jpg",
+   "nome": "Marvel's Spider-Man 2 (retrato 757x930)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ps5-game-carousel-spider-man-3-15jan24",
+   "proporcao": "vertical"
+  },
+  "R20": {
+   "arquivo": "broll/jogo/r20.jpg",
+   "nome": "Rivet (retrato 2908x4000)",
+   "url": "https://gmedia.playstation.com/is/image/SIEPDC/ratchet-and-clank-rift-apart-rivet-character-01-en-11may21",
+   "proporcao": "vertical"
+  },
+  "R06": {
+   "arquivo": "broll/jogo/r06.mp4",
+   "nome": "Resposta tátil, God of War + DualSense (vídeo mobile 1080x1314)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2021/overview/akqa/video/ps5-immersive_controller-haptic_feedback-mobile.mp4",
+   "proporcao": "vertical"
+  },
+  "R11": {
+   "arquivo": "broll/jogo/r11.mp4",
+   "nome": "Gatilhos adaptáveis, Horizon + DualSense (vídeo mobile 1080x1314; usar só 0-3 s)",
+   "url": "https://gmedia.playstation.com/is/content/SIEPDC/global_pdc/en/hardware/ps5/channel-specific-content/pdc/2021/overview/akqa/video/ps5-immersive_controller-adaptive_triggers-mobile.mp4",
+   "proporcao": "vertical"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0.0,
+   "ate": 3.4,
+   "fonte": "R01",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "PS5 Pro + DualSense — 'a Sony diz que o PS5 passou de cem milhões'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.03,
+    1,
+    0.44
+   ]
+  },
+  {
+   "de": 3.4,
+   "ate": 6.5,
+   "fonte": "R02",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "dir",
+   "nota": "Astro Bot — 'cem milhões de pessoas compraram?'",
+   "fundo": "borda"
+  },
+  {
+   "de": 6.5,
+   "ate": 8.05,
+   "fonte": "R03",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "out",
+   "nota": "Ratchet — 'não exatamente'",
+   "fundo": "borda"
+  },
+  {
+   "de": 8.05,
+   "ate": 10.6,
+   "fonte": "R04",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "nota": "Monitor + DualSense — 'o número saiu em 10 de novembro'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.36
+   ]
+  },
+  {
+   "de": 10.6,
+   "ate": 12.4,
+   "fonte": "R05",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "Kratos — 'quase seis anos depois do lançamento'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.52
+   ]
+  },
+  {
+   "de": 12.4,
+   "ate": 14.0,
+   "fonte": "R06",
+   "encaixe": "caber",
+   "inicio": 0.0,
+   "nota": "Resposta tátil, God of War + DualSense — 'não conta compras'",
+   "y": 0.555
+  },
+  {
+   "de": 14.0,
+   "ate": 15.4,
+   "fonte": "I20",
+   "nota": "leitor de disco — 'conta remessas'",
+   "kenburns": "in",
+   "encaixe": "caber",
+   "y": 0.555,
+   "fundo": "borda"
+  },
+  {
+   "de": 15.4,
+   "ate": 17.2,
+   "fonte": "I19",
+   "nota": "PS5 Pro — 'remessa é o console'",
+   "kenburns": "in",
+   "encaixe": "caber",
+   "y": 0.555,
+   "fundo": "borda"
+  },
+  {
+   "de": 17.2,
+   "ate": 19.2,
+   "fonte": "V01",
+   "nota": "console — 'sai do depósito da Sony e vai para a loja'",
+   "inicio": 4.0,
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.45,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "de": 19.2,
+   "ate": 21.9,
+   "fonte": "I00",
+   "nota": "PS5 Slim — 'pra Sony o cliente é a loja'",
+   "kenburns": "esq",
+   "y": 0.555,
+   "encaixe": "caber",
+   "fundo": "borda"
+  },
+  {
+   "de": 21.9,
+   "ate": 24.9,
+   "fonte": "R07",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "nota": "DualSense coleção Prism — 'se a caixa está na prateleira'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.34
+   ]
+  },
+  {
+   "de": 24.9,
+   "ate": 26.3,
+   "fonte": "R08",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "in",
+   "nota": "Venom, Marvel's Spider-Man 2 — 'já entrou na conta'",
+   "fundo": "borda"
+  },
+  {
+   "de": 26.3,
+   "ate": 28.8,
+   "fonte": "R09",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "DualSense — 'segundo a nota da própria Sony'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.4
+   ]
+  },
+  {
+   "de": 28.8,
+   "ate": 32.4,
+   "fonte": "R10",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "DualSense — 'devolvido ou recondicionado entra na soma'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.4
+   ]
+  },
+  {
+   "de": 32.4,
+   "ate": 35.0,
+   "fonte": "R11",
+   "encaixe": "caber",
+   "inicio": 0.2,
+   "nota": "Gatilhos adaptáveis, Horizon + DualSense — 'a venda de verdade, no caixa'",
+   "y": 0.555
+  },
+  {
+   "de": 35.0,
+   "ate": 38.7,
+   "fonte": "R12",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "nota": "PS5 + DualSense coleção Prism — 'outra conta, lojas e pesquisa'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.36
+   ]
+  },
+  {
+   "de": 38.7,
+   "ate": 41.0,
+   "fonte": "R13",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "in",
+   "nota": "Atreus — '30 de setembro, quase 98 milhões'",
+   "fundo": "borda"
+  },
+  {
+   "de": 41.0,
+   "ate": 42.7,
+   "fonte": "R14",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "Controle Access — '98 milhões'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.04,
+    1,
+    0.62
+   ]
+  },
+  {
+   "de": 42.7,
+   "ate": 44.9,
+   "fonte": "R15",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "nota": "FlexStrike — 'em seis semanas chegou aos cem'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.02,
+    1,
+    0.42
+   ]
+  },
+  {
+   "de": 44.9,
+   "ate": 47.0,
+   "fonte": "R16",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "nota": "Formas PlayStation — 'o quarto PlayStation'",
+   "y": 0.555,
+   "corte": [
+    0,
+    0,
+    1,
+    0.75
+   ]
+  },
+  {
+   "de": 47.0,
+   "ate": 48.6,
+   "fonte": "V07",
+   "nota": "Wolverine (garras) — 'a passar dessa marca'",
+   "inicio": 5.9,
+   "encaixe": "caber",
+   "y": 0.555
+  },
+  {
+   "de": 48.6,
+   "ate": 50.6,
+   "fonte": "R17",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "out",
+   "nota": "PS5 Digital original + DualSense — 'o campeão ainda é o PS2'",
+   "fundo": "borda"
+  },
+  {
+   "de": 50.6,
+   "ate": 52.7,
+   "fonte": "R18",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "in",
+   "nota": "Kratos — 'mais de 160 milhões'",
+   "fundo": "borda"
+  },
+  {
+   "de": 52.7,
+   "ate": 55.0,
+   "fonte": "R06",
+   "encaixe": "caber",
+   "inicio": 1.7,
+   "nota": "Resposta tátil, God of War + DualSense — 'e você? já tem um PS5?'",
+   "y": 0.555
+  },
+  {
+   "de": 55.0,
+   "ate": 57.4,
+   "fonte": "R19",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "in",
+   "nota": "Marvel's Spider-Man 2 — 'comenta tenho / ainda não?'"
+  },
+  {
+   "de": 57.4,
+   "ate": 60.0,
+   "fonte": "R20",
+   "encaixe": "caber",
+   "y": 0.555,
+   "kenburns": "in",
+   "nota": "Rivet — 'comenta na fila'",
+   "fundo": "borda"
+  },
+  {
+   "de": 60.0,
+   "ate": 63.5,
+   "fonte": "R01",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "nota": "PS5 Pro + DualSense — pedido de like",
+   "y": 0.555,
+   "corte": [
+    0,
+    0.03,
+    1,
+    0.44
+   ]
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "px no quadro 3D 1080x1920: janela 630–1590 pega o texto 3D do alto (~680) até os pés do Pixel (~1550) em todos os blocos (prévias 29/11)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "frações de 1920: legenda logo ACIMA da emenda (não cobre o texto 3D do alto da metade de baixo), crédito no rodapé da metade de cima, rótulo/pílula no alto"
+}

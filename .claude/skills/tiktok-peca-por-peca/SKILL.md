@@ -1,6 +1,6 @@
 ---
 name: tiktok-peca-por-peca
-description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D low-poly de 2 a 2,5 min sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Use para produzir e agendar o vídeo do dia (meta de 3 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
+description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D low-poly de 2 a 2,5 min sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Hoje (decisões do dono): 75 a 90 s e 2 vídeos de guerra por dia, marca 8356514, TikTok + YouTube Shorts + Facebook + Instagram. Use para produzir e agendar o vídeo do dia (meta de 3 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
 ---
 
 # Série "Peça por Peça" — rotina de produção
@@ -9,7 +9,7 @@ Leia antes de começar: `tiktok-geopolitica/01_analise_video_referencia.md` (o f
 `tiktok-geopolitica/03_pipeline.md` (agentes e portões), `tiktok-geopolitica/config.md` (contas, voz, IDs)
 e o vídeo-modelo já pronto: `tiktok-geopolitica/producao/2026-11-23_defesa-antiaerea/`.
 
-**Meta:** 3 vídeos por dia, cada um produzido numa sessão própria. Uma execução da skill = 1 vídeo.
+**Meta:** 3 vídeos por dia (⚠ desatualizado: desde 24/11 são 2 de guerra por dia, ver `melhorias/decisoes_do_dono.md`), cada um produzido numa sessão própria. Uma execução da skill = 1 vídeo.
 Se já houver 3 vídeos agendados para hoje no Metricool (`getScheduledPosts`), produza para amanhã.
 
 ## 0. Preparar a máquina (≈ 3 min)
@@ -29,7 +29,7 @@ Blender 4.2 (EEVEE em CPU), Mesa EGL, faster-whisper, edge-tts, Pillow, ffmpeg.
 
 ## 2. Checagem e roteiro (`verificador-de-fatos` ⛔, `roteirista`, `critico-de-retencao`, `revisor-de-portugues`)
 - Cada número/data com 2 fontes; grave `producao/<pasta>/checagem.md`. Reprovado → volte ao passo 1.
-- Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30); final
+- Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30) (⚠ revogado em 26/11: 6–8 cenas, 190–230 palavras, 75–90 s — ver DURAÇÃO); final
   "Parabéns. Você construiu/montou ___." + CTA binário (GENERAL/RECRUTA, DIPLOMATA/ESTAGIÁRIO…).
 - Tom neutro: atribua posições ("Moscou diz…", "Kiev afirma…"). Nada de torcer por um lado.
 - Grave `producao/<pasta>/narracao_tts.txt` — UM parágrafo por cena (o motor usa as quebras de linha
@@ -63,7 +63,7 @@ EEVEE, céu HDRI CC0 da Poly Haven, materiais PBR, janelas, grama com textura, d
 ```bash
 REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P preview 3,15,40,80
 ```
-3. Render final a 15 quadros/s (o compor duplica para 30 fps), em 2 processos, em segundo plano (~1h30):
+3. (Desde 28/11 o render completo vai primeiro para a fila do PC do dono — ver RENDER NO PC. Este é o plano B na nuvem.) Render final a 15 quadros/s (o compor duplica para 30 fps), em 2 processos, em segundo plano (~1h30):
 ```bash
 N=$(REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P | grep FRAMES | cut -d' ' -f2)
 H=$(( (N/2/2)*2 + 1 ))
@@ -89,7 +89,7 @@ promessa que o vídeo não cumpre). Ela aparece grande no meio no 1º 1,3 s e vi
 
 ## 6. Controle de qualidade (`controle-de-qualidade` ⛔)
 Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro, nada cortado na área segura
-(fora dos 15 % inferiores e da coluna de botões à direita), sem tela preta, duração 1:50–2:50, áudio −14 LUFS. Mais o **checklist do post**:
+(fora dos 15 % inferiores e da coluna de botões à direita), sem tela preta, duração 1:50–2:50 (⚠ revogado em 26/11: 75–90 s), áudio −14 LUFS. Mais o **checklist do post**:
 - [ ] **Capa:** o 1º quadro (`capa.jpg`) mostra o título grande, legível no tamanho da grade (olhe em 270 px).
 - [ ] **Gancho:** a cena mais forte (explosão, ameaça, número chocante) aparece nos 3 primeiros segundos.
 - [ ] **Título:** curto, curioso e verdadeiro; o vídeo responde à pergunta da capa.
@@ -141,7 +141,7 @@ que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não 
 
 **Capa no YouTube (canal verificado em 23/11):** no `createScheduledPost`, envie `"videoCoverMilliseconds": 600` no info (quadro com o título grande da capa). O TikTok pessoal ignora esse campo e usa o 1º quadro, que já é a capa.
 
-**REDES (decisão do dono, 23/11):** a série de guerra/geopolítica vai SÓ para o TikTok — `providers: [{"network":"tiktok"}]`, sem youtubeData. O YouTube Shorts do canal (público gamer) fica só para a série de games.
+**REDES (decisão do dono, 23/11) — ⚠ REVOGADO em 25/11 (guerra liberada no YouTube Shorts e no Facebook/Instagram; ver MARCA E REDES e YOUTUBE NA GUERRA):** a série de guerra/geopolítica vai SÓ para o TikTok — `providers: [{"network":"tiktok"}]`, sem youtubeData. O YouTube Shorts do canal (público gamer) fica só para a série de games.
 
 ## Pedido de like (obrigatório, decisão do dono 24/11)
 O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (Antonio) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
@@ -172,6 +172,20 @@ Vídeos de guerra passam a ter **75 a 90 s** (roteiro de ~190 a 230 palavras, 6 
 Guerra continua com a voz **pt-BR-AntonioNeural (edge-tts)**. NÃO use ElevenLabs na guerra. (A voz do dono é só nos games.)
 
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
-Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 3 h em `em_andamento/`, ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
+Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
+
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
+Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
+
+## GUERRA FORA DO TIKTOK (decisão do dono, 29/11)
+O TikTok fica **só com games**. Os vídeos de guerra (10:00 e 18:00) saem **sem** `{"network":"tiktok"}` e sem `tiktokData`; continuam no YouTube Shorts, Facebook, Instagram e Kwai.
+
+## UM VÍDEO DE GUERRA POR DIA (decisão do dono, 29/11 — vale acima de "2 por dia")
+Só **1 vídeo de guerra por dia, às 18:00**, em YouTube Shorts + Facebook + Instagram + Kwai (TikTok sem guerra). A rotina da manhã (trig_01EQ8z2A6yab8KBWxph1F2va) está desligada; a da tarde (trig_018ZKVhcPBmQZssDAimkcPya) começa às 13:20 de Cuiabá para o render caber na fila do PC.
+
+## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
+Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso a cada 30 min. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
+
+**Prévia x final (dono, 29/11):** prévias e testes para aprovação podem ser renderizados na nuvem em qualidade baixa; o final aprovado é sempre no PC.

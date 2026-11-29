@@ -4,9 +4,19 @@ O PC do dono renderiza **todos os quadros (30 FPS reais) em 1080x1920** com a GP
 
 ## Sessões da nuvem (games / guerra)
 1. Prepare a pasta normalmente (roteiro, narração, palavras, legendas, grafismos, cena `.py`, `curtir.mp3` se for games) e **commite tudo** (menos frames/ e mp4).
-2. Crie `render_fila/pendente/<data>_<tema>.json`: `{"pasta": "...", "cena": "tiktok-geopolitica/motor/cena_x.py", "env": {"REALISTA": "1"}, "sessao": "games", "criado": "<agora>"}`, commit + push.
-3. Espere `render_fila/pronto/<id>.json` (git fetch a cada ~5 min). `status: ok` → use a `url` (Picsart) no Metricool. `status: erro` → renderize na nuvem como antes (PASSO=2).
-4. **Plano B:** se ninguém pegar o pedido em 20 min (ele continua em `pendente/`), apague o pedido e renderize na nuvem como antes. Se ficar em `em_andamento/` por mais de 3 h, idem.
+2. Crie `render_fila/pendente/<data>_<tema>.json`: `{"pasta": "...", "cena": "tiktok-geopolitica/motor/cena_x.py", "env": {"REALISTA": "1"}, "sessao": "games", "criado": "<agora em UTC, ex. 2026-11-29T13:40:00Z>"}`, commit + push. **Todos os horários dos .json são UTC com "Z".**
+3. **Enquanto espera, rode o vigia a cada ~5 min** (só leitura; ele faz o `git fetch`):
+   `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM do post, horário de Cuiabá>`
+   - exit 0 → `ESPERANDO`, `OK` (progresso e previsão) ou `PRONTO`. `PRONTO` com `status: ok` → use a `url` (Picsart) no Metricool.
+   - **exit 2 → `PLANO B` na hora** (passo 4).
+4. **Plano B** (o vigia decide; os limites são estes):
+   - o pedido não foi pego em **20 min** (continua em `pendente/`);
+   - está em `em_andamento/` há mais de **6 h** (limite subiu de 3 h para 6 h por decisão do dono em 29/11: o PC renderiza o dobro de quadros da nuvem);
+   - **sem batimento há mais de 30 min** (o worker grava `batimento` a cada ~10 min; parado = PC suspenso ou Blender travado);
+   - faltam menos de **4 h** para o horário do post (tempo do plano B na nuvem);
+   - voltou com `status: erro`.
+   O que fazer: apague o pedido de `pendente/` ou `em_andamento/`, grave `render_fila/pronto/<id>.json` com `{"status": "plano_b", "motivo": "...", "quando": "<UTC Z>"}`, commit + push, renderize na nuvem como antes (PASSO=2) e **mande o aviso** que o vigia imprime (PushNotification + uma linha na conversa).
+   O worker do PC percebe que o pedido sumiu, termina o Blender e não sobe nada. Se ele terminar depois, grava só `pronto/<id>__pc.json` como registro, sem mexer no seu `pronto/<id>.json`.
 5. QC: baixe a URL e faça a folha de contato como sempre antes de agendar.
 
 ## No PC (uma vez)
@@ -26,4 +36,21 @@ Para abrir no login: Win+R → `shell:startup` → crie um atalho para `C:\Rende
 Para o Claude Code (Remote Control) abrir junto: crie também um atalho para `C:\Render\Tutoriais\render_fila\iniciar_claude.bat` em `shell:startup`.
 
 ## Aviso obrigatório ao dono
-Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, de onde para onde, motivo, horário previsto. (Regra também no CLAUDE.md.)
+Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, de onde para onde, motivo, horário previsto. O `vigiar_render.py` imprime esse texto pronto quando dá PLANO B. (Regra também no CLAUDE.md.)
+
+## SÓ PC — sem nuvem (decisão do dono, 29/11 — vale acima do "plano B" acima)
+**Não existe mais plano B na nuvem.** Quando o vigia der exit 2 (**ALERTA**), a sessão avisa o dono (PushNotification + linha na conversa, com o texto que o vigia imprime) e **continua esperando** o PC. Repete o aviso a cada 30 min enquanto o alerta continuar. Se o post não der tempo, adie-o no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário ao dono.
+
+## Automático no PC (29/11, sessão games)
+Rode **uma vez** `render_fila\instalar_automatico.bat` (duplo clique, sem administrador). Ele:
+1. tira a suspensão e a hibernação com o PC na tomada (a tela ainda apaga em 15 min);
+2. cria a tarefa agendada "PecaPorPeca - abrir render", que abre o renderizador 1 min depois de entrar no Windows;
+3. cria a tarefa "PecaPorPeca - vigia do render", que a cada 10 min roda `render_fila\vigia_pc.ps1`: se o `iniciar_render.bat`/`worker.py` não estiver rodando, abre de novo (registro em `render_fila\vigia_pc.log`, fora do git).
+Com isso o atalho em `shell:startup` deixa de ser necessário. Para desfazer: `render_fila\desinstalar_automatico.bat`.
+Limites: só funciona com o Windows logado (depois de reiniciar por atualização, é preciso entrar na conta, ou ligar o login automático); não destrava um Blender congelado (o worker continua vivo) — para isso o vigia da nuvem continua dando ALERTA por falta de batimento.
+
+## Blender congelado: o worker reinicia sozinho (29/11)
+Se não sair quadro novo em 20 min (`TRAVADO_S`), o worker mata o Blender e recomeça do próximo quadro, até 3 tentativas. Só depois disso o pedido volta com erro (e o vigia dá ALERTA). PC suspenso continua sendo ALERTA (o worker não roda com o PC dormindo).
+
+## PRÉVIA NA NUVEM, FINAL NO PC (dono, 29/11)
+Teste/prévia para o dono aprovar pode ser renderizado na nuvem em qualidade baixa (ex.: PCT=50, PASSO=2). O vídeo final aprovado vai para a fila do PC.

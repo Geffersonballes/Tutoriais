@@ -8,7 +8,7 @@ Tudo usa ferramentas gratuitas e conteúdo 100% próprio (sem música, arte ou p
 1. **Radar** — agente caça tendências/notícias (`cacador-de-tendencias`, `cacador-de-noticias`).
 2. **Pauta** — maior nota, sem repetir o `historico.md`.
 3. **Checagem** — 2 fontes por afirmação (`verificador-de-fatos`).
-4. **Roteiro** — 60–80 s (games) ou 2–2,5 min (geo), gancho nos 3 primeiros segundos.
+4. **Roteiro** — 60–80 s (games) ou 75–90 s (geo, desde 26/11; antes 2–2,5 min), gancho nos 3 primeiros segundos.
 5. **Voz** — games: voz clonada do dono no ElevenLabs (eleven_v4, com emoção); geo: edge-tts `pt-BR-AntonioNeural --rate=+12%` (grátis). Tempos por palavra com faster-whisper.
 6. **Cena 3D** — Blender headless (estilo B miniatura realista ou C cartoon com mascote próprio). PASSO=2, 2 processos.
 7. **Composição** — `motor/compor.py`: capa, legenda palavra a palavra, rótulos, pílulas, fontes, CTA, selo de IA,

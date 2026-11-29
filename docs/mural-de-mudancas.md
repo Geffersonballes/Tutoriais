@@ -5,6 +5,62 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Fundo do jogo: opção de tela dividida ("layout": "dividida")
+- **O que é:** `compor.py` ganhou o layout opcional `"layout": "dividida"` no `fundo_jogo.json`: em cima (1080x960), as
+  imagens/vídeos oficiais; embaixo (1080x960), a cena 3D do Pixel recortada em `"cena_y_centro"`; linha amarela na
+  emenda e legenda logo acima dela. `montar_fundo_jogo.py` ganhou `"tamanho"` e o encaixe `"caber"` (objeto inteiro).
+- **No que ajuda:** pedido do dono ("tela dividida"); o objeto oficial aparece inteiro e o Pixel/a ação aparecem grandes.
+- **O que muda:** **Sessões de games:** é só uma opção (o padrão continua o cartão do Pixel); sem o campo, nada muda
+  (md5 conferido). **Dono:** aprova a `folha_contato_dividida.jpg` do PS5 antes de qualquer pedido no PC.
+
+## 2026-11-29 — Fundo do jogo: material oficial já vertical primeiro
+- **O que é:** `montar_fundo_jogo.py` ganhou `"versao": 3` com dois encaixes para material vertical: `"cortar"` +
+  `"recorte"` (janela 9:16 de um print vertical) e `"estender"` (4:5/3:4 de fundo liso, com a cor da própria borda
+  completando a tela). Horizontal só em "inteiro" e no máximo ~25 % dos cortes.
+- **No que ajuda:** o dono pediu "imagens da mesma resolução do celular": tela cheia, objeto inteiro, sem faixa desfocada.
+- **O que muda:** **Sessões de games:** buscar antes as versões mobile/retrato oficiais (skill games-fase-por-fase).
+  **Dono:** nada.
+
+## 2026-11-29 — Fundo do jogo: encaixe inteiro é o padrão
+- **O que é:** `montar_fundo_jogo.py` ganhou o encaixe "inteiro" (`"versao": 2` no `fundo_jogo.json`): a foto/trailer
+  aparece inteira sobre uma cópia desfocada e escura dela mesma, com Ken Burns de no máximo 5 % e sem zoom de HUD.
+  O modo antigo segue como `"encaixe": "cortar"` (e é o que vale sem `"versao"`, como na demo do CS2).
+- **No que ajuda:** o dono viu no PS5 takes com zoom grande e o console/controle cortados.
+- **O que muda:** **Sessões de games:** fundo novo com `"versao": 2`; ao refazer um fundo, troque o nome em `"saida"`
+  para o PC não usar o cache. **Dono:** nada.
+
+## 2026-11-29 — Render no PC reabre sozinho (instalar_automatico.bat)
+- **O que é:** três arquivos novos em `render_fila/`:
+  - `instalar_automatico.bat`, para rodar uma vez no PC. Ele tira a suspensão e a hibernação na tomada e cria duas
+    tarefas agendadas do Windows: uma abre o renderizador ao entrar na conta, a outra confere a cada 10 min se ele
+    está aberto e, se não estiver, abre;
+  - `vigia_pc.ps1`, a conferência que a tarefa roda;
+  - `desinstalar_automatico.bat`, que desfaz tudo.
+- **No que ajuda:** em 28–29/11 o PC parou de noite e o pedido do glitch do GTA 6 ficou mais de 1 h sem ser pego.
+  Agora o PC não suspende, e a janela fechada ou o worker caído voltam sozinhos em até 10 min.
+- **O que muda:**
+  - **Dono (PC):** rodar `render_fila\instalar_automatico.bat` uma vez. O atalho em `shell:startup` deixa de ser
+    necessário. Ainda é preciso entrar na conta do Windows depois de reiniciar.
+  - **Sessões da nuvem:** nada muda; o vigia da nuvem continua avisando se faltar batimento, que é o caso de Blender
+    congelado.
+
+## 2026-11-29 — Vigia do render (G1 feita)
+- **O que é:** proposta G1, aprovada pelo dono. Tem três partes:
+  - `ferramentas/vigiar_render.py`, só leitura: diz OK (progresso e previsão), ESPERANDO ou PLANO B, com o texto
+    pronto do aviso ao dono;
+  - o `render_fila/worker.py` grava tudo em UTC com "Z" e um batimento a cada ~10 min (quadros feitos/total);
+  - se a nuvem assumir o pedido, o worker termina o Blender e não sobe nada. Se ele terminar depois do plano B,
+    grava só `pronto/<id>__pc.json`.
+- **No que ajuda:** a noite de 28 para 29/11 (6 h parado sem ninguém ver) não se repete. Com 30 min sem batimento,
+  o vigia já manda fazer o plano B. O aviso ao dono sai sempre com o mesmo texto.
+- **O que muda:**
+  - **Sessão da nuvem:** enquanto espera o render, rodar `python3 ferramentas/vigiar_render.py <id> --post <horário>`
+    a cada ~5 min. Com exit 2, fazer o plano B na hora, gravar `pronto/<id>.json` com status "plano_b" e mandar
+    o aviso (PushNotification + linha na conversa). O "criado" do pedido vai em UTC com "Z".
+  - **Dono (PC):** o worker se atualiza sozinho quando a fila está vazia. Se o `iniciar_render.bat` estiver aberto,
+    não precisa fazer nada. Se não estiver, abra-o.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-29 — Gestor de processos, registro e mural
 - **O que é:** o agente `gestor-de-processos` passa a cuidar das séries Negócio Peça por Peça e Automação Peça por Peça.
   Ele trabalha com estes arquivos:
@@ -29,3 +85,94 @@ e conta ao dono o que é novo.
   "Tutoriais") e também `PIXABAY_API_KEY`/`UNSPLASH_ACCESS_KEY`.
 - **No que ajuda:** a busca de imagens não falha em silêncio na próxima sessão.
 - **O que muda:** nada para o dono. A sessão da nuvem usa `${PIXABAY_API_KEY:-$PIXABAY_KEY}`.
+
+## 2026-11-29 — agente especialista-tiktok
+- **O que é:** agente novo `.claude/agents/especialista-tiktok.md`, que entende do algoritmo do TikTok. Ele lê os
+  números do Metricool (marca 8356514), do Windsor (quando estiver ligado) e os prints do TikTok Studio. Separa o que é
+  FATO do que é HIPÓTESE e cita a fonte de tudo. O 1º diagnóstico está em `melhorias/relatorios/2026-11-29_tiktok_algoritmo.md`.
+- **No que ajuda:**
+  - explica por que um vídeo não foi entregue: se teve desempenho baixo ou se ficou fora do Para Você;
+  - mostra o efeito do volume de posts, do horário, da duração, do gancho e da legenda;
+  - nunca recomenda comprar views nem esconder o selo de IA.
+- **O que muda:**
+  - **Dono:** pode chamar o agente quando o TikTok "não entregar". Precisa mandar os prints do TikTok Studio pedidos
+    no relatório e aprovar ou recusar o plano de ação.
+  - **Sessões:** nada muda. O agente só propõe e não altera rotinas, skills nem agendamentos.
+
+## 2026-11-29 — Gestor de processos também para games e guerra (Parte 2)
+- **O que é:** o mesmo agente `gestor-de-processos` agora tem duas partes. A Parte 2 cobre as séries de games
+  ("Fase por Fase") e de guerra ("Peça por Peça"), a publicação no Metricool (marca 8356514), o Kwai, o YouTube longo
+  e o render no PC do dono. Ela fica na sessão principal e não mexe na Parte 1 (Negócio e Automação), nem a Parte 1
+  nela. Junto vieram:
+  - a Parte 2 de `docs/processos.md`: 23 regras vigentes (sem as revogadas), o fluxo de cada série, a 1ª auditoria,
+    os indicadores e as propostas G1 a G4;
+  - a trava `ferramentas/conferir_mural.py` passa a vigiar também `render_fila/LEIA.md` e `kwai/LEIA.md`, aceita a
+    base como 1º argumento (ex.: `HEAD~1`) e usa `HEAD~1` quando a base não existe;
+  - uma linha no `melhoria-continua`: ele cuida de conteúdo e métricas; processo é com o gestor;
+  - avisos ⚠ em 15 trechos de regra revogada nas skills de games e de guerra, nos dois `config.md`, em
+    `decisoes_do_dono.md` e no manual. Nada foi apagado.
+- **No que ajuda:**
+  - as regras que valem hoje ficam numa tabela só, em vez de espalhadas em 6 arquivos com decisões revogadas no meio;
+  - quem lê a skill não segue mais regra velha (por exemplo, marca 8049742 ou guerra com 2 a 2,5 min);
+  - custo de crédito, tempo de render, retrabalho e toques do dono passam a ter número.
+- **O que muda:**
+  - **Dono:** aprove ou recuse as propostas G1 a G4 (Parte 2). Regra nova continua sendo dita na conversa.
+  - **Sessões de games, de guerra e do YouTube:** onde a skill tiver ⚠, vale a regra atual. Antes de push que mexa em
+    skill, agente, CLAUDE.md, `render_fila/LEIA.md`, `kwai/LEIA.md` ou `ferramentas/`, escreva aqui e rode
+    `python3 ferramentas/conferir_mural.py`.
+  - **Claude do PC:** nada muda.
+
+## 2026-11-29 — Limite do render no PC: 3 h → 6 h
+- **O que é:** o pedido pode ficar até 6 h em `render_fila/em_andamento/` antes do plano B na nuvem (ou menos, se faltar menos de 4 h para o post). Decisão do dono, aplicada pela sessão de games em LEIA.md, CLAUDE.md e skills.
+- **No que ajuda:** evita mandar para a nuvem um vídeo que o PC ainda está terminando.
+- **O que muda:** sessões de games e guerra esperam até 6 h; o aviso ao dono continua obrigatório na troca.
+
+## 2026-11-29 — Teste de 7 dias: TikTok com 2 vídeos por dia
+- **O que é:** de 29/11 a 06/12 o TikTok recebe só games C (13:00) e guerra da tarde (18:00). Os outros 3 vídeos do dia seguem em YouTube, Facebook, Instagram e Kwai.
+- **No que ajuda:** testa se o volume de 5 posts/dia está derrubando a entrega (queda de 25/11).
+- **O que muda:** rotinas games A, games B e guerra da manhã tiram o TikTok do post; em 07/12 o especialista-tiktok compara e o dono decide.
+
+## 2026-11-29 — TikTok só com games
+- **O que é:** guerra sai do TikTok. No teste até 06/12, o TikTok recebe games C (13:00) e games B (21:30); games A (15:30) sai sem TikTok.
+- **No que ajuda:** um tema só na conta (o algoritmo entende melhor o público) e menos posts por dia.
+- **O que muda:** sessão de guerra tira o TikTok dos 2 posts; sessão de games tira o TikTok só da rotina A.
+
+## 2026-11-29 — Guerra: 1 vídeo por dia (18:00)
+- **O que é:** a série de guerra passa de 2 para 1 vídeo por dia, às 18:00, em YouTube, Facebook, Instagram e Kwai (sem TikTok). Decisão do dono na sessão de guerra.
+- **No que ajuda:** menos posts competindo entre si e mais tempo de render para cada vídeo.
+- **O que muda:** rotina da manhã desligada (não apagada); a da tarde começa às 13:20 de Cuiabá. Total do dia: 3 games + 1 guerra.
+
+## 2026-11-29 — Render só no PC, sem nuvem
+- **O que é:** acabou o plano B na nuvem. Se o PC suspender ou o Blender travar, o vigia dá ALERTA, o dono é avisado e a sessão espera o PC terminar.
+- **No que ajuda:** todo vídeo sai em 30 FPS reais e 1080p, sem gastar horas de render na nuvem.
+- **O que muda:** sessões de games e guerra não renderizam mais na nuvem; avisam o dono (no máximo a cada 1 h) e adiam o post se não der tempo.
+
+## 2026-11-29 — Alerta do render repete a cada 30 min
+- **O que é:** enquanto o render estiver parado (PC suspenso, Blender travado etc.), o aviso ao dono (PushNotification + linha na conversa) se repete a cada 30 min, e não mais a cada 1 h. Decisão do dono na sessão de guerra.
+- **No que ajuda:** o dono vê os avisos no PC e reage mais rápido.
+- **O que muda:** sessões de games e guerra repetem o alerta 2 vezes por hora (CLAUDE.md, LEIA, skills).
+
+## 2026-11-29 — Worker reinicia o Blender congelado
+- **O que é:** se o Blender ficar 20 min sem fazer quadro novo, o worker do PC o encerra e recomeça do quadro seguinte (até 3 vezes). Sugestão da sessão de games, aplicada na Parte 2.
+- **No que ajuda:** Blender travado deixa de parar a fila; só vira ALERTA se travar 3 vezes ou o PC dormir.
+- **O que muda:** nada para as sessões; o dono só precisa reabrir o renderizador uma vez para pegar a versão nova.
+
+## 2026-11-29 — Games: formato "fundo do jogo"
+- **O que é:** os vídeos de games passam a ter fundo com imagens e trechos oficiais do jogo/aparelho do assunto, com o Pixel num cartão pequeno e crédito na tela. Decisão do dono na sessão de games.
+- **No que ajuda:** o espectador reconhece o jogo na hora; gancho visual mais forte.
+- **O que muda:** a sessão de games baixa o fundo oficial e cria `fundo_jogo.json`; o compor.py liga o modo sozinho. Risco aceito pelo dono: Content ID/direitos autorais (pode limitar monetização de algum vídeo).
+
+## 2026-11-29 — Fundo do jogo: só sites oficiais
+- **O que é:** esclarecimento — o fundo nunca usa trechos baixados do YouTube (os termos proíbem); só material dos sites oficiais. Os vídeos de games continuam no YouTube Shorts.
+- **No que ajuda:** evita violar os termos do YouTube.
+- **O que muda:** nada nas redes; só a origem do fundo.
+
+## 2026-11-29 — Prévia na nuvem, final no PC + aprovação do formato novo
+- **O que é:** testes e prévias podem ser renderizados na nuvem em qualidade baixa para o dono ver; o vídeo final aprovado é sempre renderizado completo no PC. Vídeos no formato "fundo do jogo" (ou outro layout novo) vão para o dono aprovar antes de agendar. Decisões do dono na sessão de games.
+- **No que ajuda:** o dono aprova rápido sem ocupar o PC, e nenhum formato novo vai ao ar sem ele ver.
+- **O que muda:** sessão de games manda o vídeo ao dono e espera o ok antes de agendar os vídeos do formato novo.
+
+## 2026-11-29 — Teste "tela dividida" nos games (até 06/12)
+- **O que é:** os vídeos de games da semana usam a tela dividida — imagens oficiais em cima, Pixel em 3D embaixo, linha amarela na emenda e legenda logo acima dela —, em todas as redes. Decisão do dono na sessão de games.
+- **No que ajuda:** o espectador vê o jogo de verdade e o Pixel explicando ao mesmo tempo; testa se segura mais que o formato atual.
+- **O que muda:** a sessão de games monta `fundo_jogo.json` com `"layout": "dividida"` e manda cada vídeo ao dono antes de postar. Guerra continua no formato atual.

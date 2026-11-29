@@ -1,0 +1,15 @@
+{
+ "pasta": "serie-games/producao/2026-11-29_ps5-100-milhoes",
+ "cena": "tiktok-geopolitica/motor/cena_ps5_100mi.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-11-29T18:49:36Z",
+ "worker": "DESKTOP-60BPRSH",
+ "inicio": "2026-11-29T18:50:11Z",
+ "inicio_render": "2026-11-29T18:50:47Z",
+ "batimento": "2026-11-29T18:50:51Z",
+ "quadros_feitos": 0,
+ "quadros_total": 1875
+}

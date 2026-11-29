@@ -1,6 +1,6 @@
 ---
 name: games-fase-por-fase
-description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + YouTube Shorts — vídeos 3D de 60 a 80 s sobre games (e outro assunto só se estiver mais quente), escolhidos pelo que está com mais engajamento. Use para produzir e agendar um vídeo da série 2 ou quando o usuário pedir um vídeo de games/tendência.
+description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + YouTube Shorts — vídeos 3D de 60 a 80 s sobre games (e outro assunto só se estiver mais quente), escolhidos pelo que está com mais engajamento. Hoje (decisões do dono 25–26/11): marca Metricool 8356514, TikTok + YouTube Shorts + Facebook Reel + Instagram Reel. Use para produzir e agendar um vídeo da série 2 ou quando o usuário pedir um vídeo de games/tendência.
 ---
 # Série 2 — Fase por Fase
 
@@ -44,6 +44,8 @@ servidores, consoles genéricos sem marca). `REALISTA=1 PASSO=2`, 2 processos.
 `grafismos.json` sempre com `"capa"` (título grande nos 1,3 s iniciais) e CTA do config.
 
 ## 7. Publicação
+> ⚠ **Desatualizado (revogado em 25–26/11):** o blogId 8049742 e as redes "tiktok + youtube" deste parágrafo não valem mais. Vale a seção **MARCAS** (só 8356514) e as redes TikTok + YouTube + Facebook + Instagram. Regras vigentes: `docs/processos.md`, Parte 2.
+
 UM post no Metricool (blogId 8049742, America/Cuiaba), providers tiktok + youtube, horário do config
 (15:30 ou 21:30; se já passou, o próximo livre com ≥ 2 h de distância de qualquer post da série 1),
 autoPublish true, `tiktokData.isAigc` true, `youtubeData {type short, category GAMING, madeForKids false,
@@ -58,7 +60,7 @@ que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não 
 **Capa no YouTube (canal verificado em 23/11):** no `createScheduledPost`, envie `"videoCoverMilliseconds": 600` no info (quadro com o título grande da capa). O TikTok pessoal ignora esse campo e usa o 1º quadro, que já é a capa.
 
 ## Pedido de like (obrigatório, decisão do dono 24/11)
-O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (Antonio) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
+O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúdo? Então deixa o seu like!" (nos games, gravada na voz do dono desde 25/11: ver VOZ, item 4) e a tela GOSTOU DO CONTEÚDO? / DEIXA O LIKE. Não desligue. No QC, confira que aparece no fim.
 
 ## Áudio (obrigatório desde 24/11)
 O compor.py gera voz tratada + trilha original + efeitos (motor/audio.py). Escolha o clima no grafismos.json ("trilha": {"clima": "curioso|tenso|epico|divertido"}) conforme a emoção do tema. Todo aprendizado novo vai para produto/MANUAL_DA_AUTOMACAO.md.
@@ -98,6 +100,78 @@ Vídeo já pronto/repost: `tiktok-geopolitica/motor/anti_borda_video.sh entrada.
 Na cena, evite uma faixa de cor única de ponta a ponta no topo ou na base (céu com degradê/nuvens, chão com textura).
 
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
-Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 3 h em `em_andamento/`, ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
+Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
+
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
+Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
+
+## B-ROLL REAL E TRECHOS DO JOGO (decisão do dono, 29/11) — camada OPCIONAL
+Para reforçar o gancho, o dono mandou misturar à animação do Pixel (1) vídeos/fotos REAIS do Pixabay e do
+Unsplash e (2) TRECHOS OFICIAIS CURTOS do jogo, sabendo do risco de reivindicação de direitos.
+**O Pixel continua o fio condutor:** o b-roll é tempero, não o prato.
+
+**Quando usar:** gancho dos 2 primeiros segundos (pode ficar por baixo do título da capa) + 2 a 4 inserts de
+1 a 3 s nos pontos de virada (número forte, comparação com o mundo real, nome do jogo). Nunca durante o
+pedido de like nem por cima de uma cena em que o Pixel está explicando o mecanismo.
+
+**Como ativar num vídeo novo** (antes do compor; o render 3D não muda — a fila do PC também serve):
+1. Escreva `<pasta>/plano_broll.json` (`{"inserts": [{"de", "ate", "tipo": "video|foto", "fonte":
+   "pixabay|unsplash|steam|arquivo", "termo" em INGLÊS ...}]}`; tempos em segundos ou `[seg, "palavra"]` como no
+   grafismos.json). Exemplo completo no topo de `tiktok-geopolitica/motor/buscar_broll.py` e em
+   `serie-games/producao/2026-11-28_cs2-major-suico/plano_broll.json`.
+2. `python3 tiktok-geopolitica/motor/buscar_broll.py <pasta> <pasta>/plano_broll.json` → baixa para
+   `<pasta>/broll/` (vídeo recortado em 1080x1920/30 fps SEM áudio; foto inteira) e grava `<pasta>/broll.json`
+   (início/fim, arquivo, tipo, fonte, autor, licença, crédito, página). Fotos ganham Ken Burns leve no compor.
+3. `compor.py` normal: se existir `broll.json`, os trechos entram por cima do 3D (fusão de 0,12 s; `"transicao": 0`
+   = corte seco), e legenda karaokê, pílulas, rótulos, selo IA, marca e anti-borda continuam por cima.
+   Sem `broll.json` a saída é idêntica à de antes. `BROLL=0` desliga; `COMPOR_SAIDA=x.mp4` grava noutro arquivo.
+4. Cole `creditos_post` do broll.json na legenda do post (Unsplash exige; Pixabay é cortesia; oficial é obrigatório).
+
+**Banco de imagens (Pixabay/Unsplash):** chaves `$PIXABAY_KEY` e `$UNSPLASH_KEY`; o script já pinga o
+`download_location` do Unsplash, prefere vídeo vertical com 1080 de largura (senão corta o centro de um 4K),
+descarta material gerado por IA/desenho e não repete clipe. **Pessoas:** evite rostos em primeiro plano (o filtro
+por tags/descrição já pula "man, woman, face, portrait..."; `"pessoas": true` só se o rosto não aparecer de
+frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mãos, teclado, plateia de longe, ok.
+
+**Trechos oficiais do jogo — regras fixas:**
+- cada trecho **≤ 3 s**, **no máximo ~8 s somados** por vídeo (o buscar_broll.py recusa acima disso);
+- sempre com narração/comentário por cima — **nunca o áudio original** (o compor só usa a imagem);
+- crédito na tela "Imagem: <Editora> (trailer oficial)" (automático, `credito_tela`) **e** na legenda do post;
+- fontes **só oficiais**: página da loja Steam do jogo (trailers e prints enviados pela própria editora),
+  site/newsroom/press kit da editora (Rockstar Newswire, Xbox Wire, PlayStation Blog, EA, Ubisoft...), canal oficial.
+  Nada de vídeo de outro criador, review, gameplay de streamer, leak nem build vazada.
+- **Como obter aqui (testado em 29/11):** `"fonte": "steam", "appid": <id>, "inicio": <s>` baixa só os blocos
+  de 3 s do trailer oficial da página Steam (HLS 1080p, akamai) — funciona da nuvem; `"tipo": "foto",
+  "screenshot": n` pega o print oficial 1920x1080 (vira Ken Burns). Jogo sem página Steam (ex.: GTA 6):
+  print/wallpaper oficial baixado do site/newsroom da editora, ou o dono envia o arquivo do press kit/trailer →
+  `"fonte": "arquivo", "arquivo": "...", "editora": "...", "oficial": true`.
+  **YouTube: não baixar** (os termos do YouTube proíbem download fora do app e IP de nuvem costuma ser bloqueado);
+  se o trailer só existir lá, use prints oficiais com Ken Burns ou peça o arquivo ao dono.
+- **Risco (aceito pelo dono em 29/11):** material oficial NÃO tem licença para nós. Pode gerar reivindicação de
+  Content ID no YouTube (anúncio/receita indo para a editora, bloqueio em países ou remoção), aviso de direitos no
+  TikTok/Facebook/Instagram (vídeo silenciado, sem distribuição ou removido) e, em casos repetidos, strike na conta.
+  Trechos curtos, comentados, sem o áudio original e com crédito REDUZEM o risco mas não o eliminam. Se um vídeo
+  receber reivindicação: anote em `melhorias/backlog.md` (jogo, editora, rede, segundos usados) e, se repetir com
+  a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
+  DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.
+
+## TESTE TIKTOK 2/DIA — SÓ GAMES (decisão do dono, 29/11 → 06/12)
+Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos de GAMES por dia**: **games C (post 13:00)** e **games B (post 21:30)**. Na rotina **games A (15:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). **Guerra não vai ao TikTok.** Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara e o dono decide.
+
+## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
+Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso a cada 30 min. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
+
+## FORMATO "FUNDO DO JOGO" (decisão do dono, 29/11 — vale acima do limite de ≤3 s/≤8 s de material de terceiros)
+Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio assunto** (CS2 → Valve/Steam; GTA 6 → site e Newswire da Rockstar; PS5 → Sony), com o **Pixel num cartão pequeno à esquerda** e **crédito na tela**. **Nunca** usar trechos baixados do YouTube (os termos proíbem): só material dos sites oficiais. Os vídeos continuam indo para o YouTube Shorts normalmente. Liga sozinho no compor.py quando existir `fundo_jogo.json` na pasta (baixa por `url_fundo`). O dono aceitou o risco de Content ID. Continua proibido: material de criador/streamer de terceiros e qualquer coisa enganosa.
+- **Padrão: encaixe inteiro** (objeto inteiro sobre fundo desfocado), Ken Burns suave; nada de cortar console/controle/personagem. No `fundo_jogo.json` use `"versao": 2` (encaixe "inteiro"; `"escala"` > 1 só se o objeto continuar inteiro; `"y"` para tirar o objeto de trás do cartão do Pixel, x 36–372 / y 690–1044). Ao refazer um fundo, troque o nome em `"saida"` (ex.: `fundo_v2.mp4`) para o PC não usar o cache antigo.
+- **Prioridade (dono, 29/11 — "imagens da mesma resolução do celular"): material oficial já vertical** (9:16; 2:3/4:5 com corte mínimo); horizontal só em "inteiro" e no máximo ~25 % dos cortes. Onde achar (PS5/Sony): versões *mobile*/retrato das imagens do playstation.com (nomes `...-mobile-...` na gmedia; baixe com `?$native$` e confira a proporção), image blocks em retrato (personagens/produto em fundo branco), vídeos `...-mobile.mp4`; PORTRAIT_BANNER da PS Store tem logo grande (evitar). No json `"versao": 3`: `"encaixe": "cortar"` + `"recorte": [x0, y0, largura]` (janela 9:16 do print vertical, Ken Burns ≤ 5 %, `"parado"` se o objeto encosta na borda) ou `"encaixe": "estender"` (4:5/3:4 de fundo liso: imagem inteira e a cor da própria borda completando a tela, sem faixa desfocada). Exemplo: `serie-games/producao/2026-11-29_ps5-100-milhoes/fundo_jogo_v3.json`.
+- **Opção (ainda NÃO é o padrão) — layout "dividida" (pedido do dono 29/11: "tela dividida")**: `"layout": "dividida"` no `fundo_jogo.json` → metade de cima 1080x960 = fundo oficial, metade de baixo 1080x960 = recorte da cena 3D do Pixel (`"cena_y_centro"`, px no quadro 1080x1920, padrão 1110 = janela 630–1590, do texto 3D do alto aos pés do Pixel; por trecho com `"cena_y": [{"de", "ate", "y"}]`), linha amarela de 4 px na emenda (`"linha"`, `"cor_linha"`), legenda logo acima da emenda, rótulo/pílula no alto da metade de cima, crédito no rodapé dela (some na capa e no like), sem cartão do Pixel; `"posicoes"` ajusta as alturas. O fundo de cima sai do `montar_fundo_jogo.py` com `"tamanho": [1080, 960]` e `"encaixe": "caber"` (objeto INTEIRO; `"corte": [x0, y0, x1, y1]` tira só o céu/degradê vazio dos prints mobile; `"fundo": "borda"` = cor lisa da borda para produto/personagem no branco; `"altura_max"` em "tratamento"). Sem `"layout"` nada muda (md5 conferido). Exemplo: `serie-games/producao/2026-11-29_ps5-100-milhoes/fundo_jogo.json` (v4) e `folha_contato_dividida.jpg`.
+
+**Prévia x final (dono, 29/11):** prévias e testes para aprovação podem ser renderizados na nuvem em qualidade baixa; o final aprovado é sempre no PC.
+
+**Aprovação do formato novo (dono, 29/11):** todo vídeo no formato "fundo do jogo" (ou outro layout novo, como a tela dividida) vai para o dono APROVAR antes de agendar — mande o vídeo (ou prévia) na conversa e espere o ok.
+
+## TESTE "TELA DIVIDIDA" — padrão dos games de 29/11 a 06/12 (decisão do dono)
+Em **todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai): **metade de cima** = imagens/vídeos **oficiais** do assunto (prioridade a material já vertical, objeto inteiro; nada baixado do YouTube); **metade de baixo** = cena 3D do Pixel; **linha amarela** na emenda; **legenda logo acima da emenda**. Técnica: `fundo_jogo.json` com `"layout": "dividida"` (compor.py e montar_fundo_jogo.py já suportam — exemplo: serie-games/producao/2026-11-29_ps5-100-milhoes). Continua valendo: **mandar o vídeo ao dono aprovar antes de agendar**. Em 07/12 avaliar junto com o teste do TikTok.

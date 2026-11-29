@@ -9,8 +9,8 @@
 | TikTok para métricas | Windsor `tiktok_organic`, conta "Gefferson Balles" | conectado (só leitura) |
 | Fuso | America/Cuiaba | ok |
 | Voz | **pt-BR-AntonioNeural** (Microsoft, via edge-tts, gratuita), `--rate=+12%` | ✅ escolhida pelo dono |
-| ElevenLabs | Plano gratuito — **não usar** na rotina (decisão do dono) | — |
-| Visual | Estilo B: ilustrações 3D realistas em miniatura (ElevenLabs gpt-image-2.5-sunburst, 9:16 2K, referência `assets/estilo/referencia_B.png`) animadas por `motor/ilustrado.py` | ✅ aprovado |
+| ElevenLabs | Plano gratuito — **não usar** na rotina (decisão do dono) | — (desde 25/11 o dono tem o plano Creator, só para a voz dos games; a guerra continua sem ElevenLabs) |
+| Visual | Estilo B: ilustrações 3D realistas em miniatura (ElevenLabs gpt-image-2.5-sunburst, 9:16 2K, referência `assets/estilo/referencia_B.png`) animadas por `motor/ilustrado.py` | ✅ aprovado (⚠ desatualizado: os vídeos de guerra são feitos em vídeo no Blender, `REALISTA=1`, sem imagens do ElevenLabs — ver skill tiktok-peca-por-peca, passo 4) |
 | Plano B visual | Blender 4.2 LTS low-poly (`motor/lowpoly.py`) | reserva |
 | Custo por vídeo | ~16 imagens × 518 + voz ~2.200 ≈ 10.500 créditos ElevenLabs (≈ US$ 1,05) | estimativa |
 | Fonte | Montserrat (OFL), em `assets/fonts/` | ✅ |
