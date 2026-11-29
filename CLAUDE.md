@@ -20,8 +20,8 @@ confirme com o usuário antes.
 ## Fase do produto
 Quando o dono iniciar a fase de transformar a automação em produto, instale e use automaticamente o pacote **Superpowers** (github.com/obra/superpowers), conforme `melhorias/decisoes_do_dono.md` (25/11). Leia o pacote antes de instalar. Não use na produção diária dos vídeos.
 
-## Render: avisar quando trocar entre o PC e a nuvem
-Os renders dos vídeos vão para a fila do PC do dono (`render_fila/LEIA.md`). **Toda vez** que um vídeo sair do PC e for renderizado na nuvem (plano B: PC não pegou em 20 min, passou de 6 h em andamento ou faltam menos de 4 h para o post ou voltou com erro) — ou quando um vídeo voltar a ser feito no PC depois de outro ter ido para a nuvem — **avise o dono na hora**: notificação no celular (ferramenta PushNotification, se existir) **e** uma linha na conversa, com qual vídeo, de onde para onde, o motivo e o novo horário previsto. Vale para qualquer sessão ou conversa nova.
+## Render: SÓ no PC do dono (decisão de 29/11)
+Os renders dos vídeos são feitos **somente** no PC do dono (`render_fila/LEIA.md`). **Não renderize na nuvem**, nem como plano B. Enquanto espera, rode `python3 ferramentas/vigiar_render.py <id> --post <horário>`. Se ele der **ALERTA** (não pego em 20 min, sem batimento há 30 min — PC suspenso ou Blender travado —, mais de 6 h, erro ou pouco tempo para o post), **avise o dono na hora** (PushNotification, se existir, **e** uma linha na conversa) com o vídeo, o motivo e o que conferir no PC, e **continue esperando**. Se o post não der tempo, adie-o para assim que o vídeo ficar pronto (+15 min). Vale para qualquer sessão ou conversa nova.
 
 ## Gestor de processos
 Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `gestor-de-processos`: ele registra em `docs/processos.md`, aplica onde precisa ser cumprida (CLAUDE.md, fluxo, skills, agentes), cria uma trava em `ferramentas/` quando der, e escreve no `docs/mural-de-mudancas.md`. Ele também audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. No começo de cada sessão, leia o mural e conte ao dono o que é novo.

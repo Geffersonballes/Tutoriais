@@ -102,3 +102,8 @@ e conta ao dono o que é novo.
 - **O que é:** a série de guerra passa de 2 para 1 vídeo por dia, às 18:00, em YouTube, Facebook, Instagram e Kwai (sem TikTok). Decisão do dono na sessão de guerra.
 - **No que ajuda:** menos posts competindo entre si e mais tempo de render para cada vídeo.
 - **O que muda:** rotina da manhã desligada (não apagada); a da tarde começa às 13:20 de Cuiabá. Total do dia: 3 games + 1 guerra.
+
+## 2026-11-29 — Render só no PC, sem nuvem
+- **O que é:** acabou o plano B na nuvem. Se o PC suspender ou o Blender travar, o vigia dá ALERTA, o dono é avisado e a sessão espera o PC terminar.
+- **No que ajuda:** todo vídeo sai em 30 FPS reais e 1080p, sem gastar horas de render na nuvem.
+- **O que muda:** sessões de games e guerra não renderizam mais na nuvem; avisam o dono (no máximo a cada 1 h) e adiam o post se não der tempo.

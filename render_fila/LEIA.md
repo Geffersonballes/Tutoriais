@@ -37,3 +37,6 @@ Para o Claude Code (Remote Control) abrir junto: crie também um atalho para `C:
 
 ## Aviso obrigatório ao dono
 Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, de onde para onde, motivo, horário previsto. O `vigiar_render.py` imprime esse texto pronto quando dá PLANO B. (Regra também no CLAUDE.md.)
+
+## SÓ PC — sem nuvem (decisão do dono, 29/11 — vale acima do "plano B" acima)
+**Não existe mais plano B na nuvem.** Quando o vigia der exit 2 (**ALERTA**), a sessão avisa o dono (PushNotification + linha na conversa, com o texto que o vigia imprime) e **continua esperando** o PC. Repete o aviso no máximo a cada 1 h enquanto o alerta continuar. Se o post não der tempo, adie-o no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário ao dono.

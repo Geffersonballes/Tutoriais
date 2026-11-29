@@ -5,7 +5,7 @@ Lê render_fila/ da branch remota (git fetch + git show FETCH_HEAD:...) e imprim
   OK          o PC está renderizando, com progresso e previsão (ETA)
   ESPERANDO   o pedido está em pendente/ há X min (ainda dentro dos 20 min)
   PRONTO      o PC devolveu com status ok (use a url)
-  PLANO B     renderizar na nuvem AGORA. Motivos:
+  ALERTA      avisar o dono AGORA (desde 29/11 o dono decidiu: SÓ PC, NUNCA nuvem — espere o PC terminar). Motivos:
                 - não pego em 20 min (continua em pendente/)
                 - em andamento há mais de 6 h
                 - sem batimento há mais de 30 min (PC suspenso ou Blender travado)
@@ -17,7 +17,7 @@ Uso:
   python3 ferramentas/vigiar_render.py                          # todos os pedidos em pendente/ e em_andamento/
   python3 ferramentas/vigiar_render.py <id> --post 2026-11-29T13:00   # post no horário de Cuiabá
   opções de teste: --local (lê a árvore local, sem fetch), --raiz <pasta>, --agora 2026-11-29T12:00:00Z
-Código de saída: 0 = ok/esperando/pronto; 2 = PLANO B; 1 = pedido não encontrado ou erro de uso.
+Código de saída: 0 = ok/esperando/pronto; 2 = ALERTA (avisar o dono, não renderizar na nuvem); 1 = pedido não encontrado ou erro de uso.
 
 Horários: o worker grava tudo em UTC com "Z" (desde 29/11). Para os .json antigos sem "Z": "criado" é UTC e
 "inicio"/"fim"/"batimento" são horário de Cuiabá (UTC-4)."""
@@ -133,20 +133,16 @@ def avaliar(job_id, onde, job, agora, post):
         motivos.append(f"faltam {dur(max(falta_post, 0))} para o post das {hm(post)} (limite 4 h)")
 
     if not motivos: return ("ESPERANDO" if onde == "pendente" else "OK"), linha_ok, None
-    return "PLANO B", f"PLANO B {job_id} ({onde}): " + "; ".join(motivos), "; ".join(motivos)
+    return "ALERTA", f"ALERTA {job_id} ({onde}): " + "; ".join(motivos), "; ".join(motivos)
 
 
 def aviso(job_id, job, motivo, agora, post):
-    nuvem = NUVEM_MIN.get(job.get("sessao"), NUVEM_MIN["games"])
-    previsto = agora + datetime.timedelta(minutes=nuvem)
-    de = f"do PC do dono ({job['worker']})" if job.get("worker") else "da fila do PC do dono"
-    txt = (f"Render PC → nuvem: o vídeo {job_id} ({job.get('pasta', '?')}) saiu {de} e vai ser renderizado na nuvem. "
-           f"Motivo: {motivo}. Novo horário previsto: vídeo pronto por volta de {hm(previsto)}")
-    if post:
-        txt += (f"; o post das {hm(post)} fica mantido." if previsto <= post - datetime.timedelta(minutes=15)
-                else f"; o post das {hm(post)} não dá tempo e precisa ser adiado (sugestão: depois de {hm(previsto + datetime.timedelta(minutes=15))}).")
-    else:
-        txt += "."
+    # Decisão do dono (29/11): só PC. O alerta pede que o dono confira o PC; o vídeo NÃO vai para a nuvem.
+    pc = f"no PC do dono ({job['worker']})" if job.get("worker") else "na fila do PC do dono"
+    txt = (f"⚠ Render parado {pc}: vídeo {job_id} ({job.get('pasta', '?')}). Motivo: {motivo}. "
+           "Confira se o PC entrou em suspensão ou se o Blender travou (janela 'Renderizador Peca por Peca'); "
+           "se preciso, feche e abra o iniciar_render.bat. O vídeo continua esperando o PC — não vai para a nuvem")
+    txt += (f"; o post das {hm(post)} será adiado para assim que o vídeo ficar pronto." if post else ".")
     return txt
 
 
@@ -181,7 +177,7 @@ def main():
     for job_id, onde, job in alvos:
         estado, linha, motivo = avaliar(job_id, onde, job or {}, agora, post)
         print(linha)
-        if estado == "PLANO B":
+        if estado == "ALERTA":
             codigo = 2
             print("  AVISO AO DONO (PushNotification + uma linha na conversa):")
             print("  " + aviso(job_id, job or {}, motivo, agora, post))

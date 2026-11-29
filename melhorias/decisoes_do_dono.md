@@ -41,3 +41,4 @@
 - 29/11: TESTE TikTok 2/dia (29/11 a 06/12): só games C 13:00 e guerra 18:00 vão ao TikTok.
 - 29/11: TikTok SÓ GAMES — guerra fora do TikTok. Teste 2/dia até 06/12: games C 13:00 e games B 21:30.
 - 29/11: GUERRA com 1 vídeo por dia (18:00), sem TikTok. Rotina da manhã desligada; tarde começa 13:20.
+- 29/11: render SÓ no PC — sem plano B na nuvem. Alerta ao dono quando o PC suspender/travar; esperar e adiar o post se preciso.
