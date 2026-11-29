@@ -42,16 +42,16 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Capa do Facebook v2 e bios: rascunho pronto, falta a aprovação — resp.: dono
 - ✅ Post 1 "Quem somos" (Dia 1 do aquecimento) — revisão: aprovado pelo dono (25/11) + travas OK; data da postagem a confirmar
 - 👉 Aquecimento de 1 a 2 semanas (posts manuais) — resp.: dono + sessão Instagram
-- ⬜ Link da landing na bio, com UTM — resp.: dono (quando o grupo puder ser divulgado)
+- 👉 Link da landing na bio, com UTM (o grupo já está aberto) — resp.: dono + sessão Instagram
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
 
 ## C. Landing page (sessão Landing)
-**Próximo passo:** dono decide se o link de convite do grupo entra agora.
+**Próximo passo:** dono roda `cd /opt/tutoriais && git pull` na VPS para o botão abrir o grupo; depois, privacidade + banner para o Pixel.
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`), ainda sem divulgação — revisão: dono aprovou o visual 3D, a tela única e a frase (25/11); a conformidade só libera a divulgação com o link do grupo e, depois, o consentimento do Pixel
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
 - ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque" — revisão: travas OK + cabe na tela medido em 360×640, 390×664 e 1440×860
 - 👉 Rodapé com "Atendimento: WhatsApp" (número oficial = chip do robô, link wa.me) e antigolpe "Só atendemos pelo número oficial" — resp.: dono aprova a prévia e roda `git pull` na VPS
-- 👉 Link de convite do grupo já em `config.js`, **travado** (`grupoLiberado: false`): o botão segue em prévia — resp.: dono libera a abertura (aprovar textos + cadastrar landing e grupo nos canais da Amazon); sessão Landing troca para `true`
+- ✅ Grupo ABERTO ao público: botão da landing liberado (`grupoLiberado: true`, 29/11) — revisão: dono autorizou ("pode abrir o grupo") após o parecer da conformidade
 - 👉 Rodapé e textos com as 3 lojas (Shopee, Amazon, Mercado Livre) e sem promessa de "desconto" (regra 30) — resp.: dono aprova a prévia
 - ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade) — resp.: sessão Landing
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono

@@ -3,6 +3,18 @@
 Uma entrada por mudança de processo (mais recente em cima). No começo de cada sessão, o Claude lê este mural e conta ao
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
+## 2026-11-29 — Grupo aberto ao público
+
+- **O que é:** o dono autorizou abrir o grupo. O botão da landing foi liberado (`grupoLiberado: true`). A abertura
+  ficou registrada na auditoria como decisão do dono, tomada antes de cumprir todas as condições da conformidade.
+- **No que ajuda:** o funil Instagram → landing → grupo passa a funcionar de ponta a ponta.
+- **O que muda para cada um:**
+  - **Dono:** rodar `git pull` na VPS e concluir as condições abertas no STATUS.
+  - **Sessão Instagram:** pode pôr o link da landing na bio.
+  - **Todos:** daqui em diante o grupo tem público real, então os posts passam a contar nos indicadores.
+  - **Lição de processo:** não esconder a saída do `conferir_tudo.py` com `| tail`. A falha passou despercebida e o commit
+    saiu sem a entrada no mural. Esta entrada corrige isso.
+
 ## 2026-11-29 — Correções da conformidade antes de abrir o grupo
 
 - **O que é:**
