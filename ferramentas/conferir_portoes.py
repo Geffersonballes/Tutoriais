@@ -24,13 +24,18 @@ def conferir(pasta, etapa):
     status = os.path.join(pasta, "status.md")
     if not os.path.exists(status): return [f"falta {status} (copie docs/modelo_status.md)"]
     tab = list(linhas(status)); faltas = []
+    cab = next((c for c in tab if c and c[0].lower() == "etapa"), None)
+    if not cab or "Data" not in cab or "Decisão" not in cab: return ["status.md sem as colunas Data e Decisão (modelo docs/modelo_status.md)"]
+    i_data, i_dec = cab.index("Data"), cab.index("Decisão")
     for nome in EXIGE[etapa]:
         lin = next((c for c in tab if c and c[0].lower().startswith(nome)), None)
         if lin is None: faltas.append(f"sem a linha '{nome}'"); continue
-        resto = " ".join(lin[1:]).lower()
-        if not DATA.search(resto): faltas.append(f"'{nome}' sem data"); continue
-        if nome.endswith("(dono)") and not re.search(r"\baprovad[oa]\b", resto):
-            faltas.append(f"'{nome}' ainda não aprovado pelo dono")
+        data = lin[i_data] if len(lin) > i_data else ""; dec = (lin[i_dec] if len(lin) > i_dec else "").lower()
+        if not DATA.search(data): faltas.append(f"'{nome}' sem data"); continue
+        if nome.endswith("(dono)") and (not re.search(r"\baprovad[oa]\b", dec) or "/" in dec):
+            faltas.append(f"'{nome}' ainda não aprovado pelo dono (decisão: '{dec or 'vazia'}')")
+        elif not nome.endswith("(dono)") and not dec:
+            faltas.append(f"'{nome}' sem decisão")
     return faltas
 
 def main():

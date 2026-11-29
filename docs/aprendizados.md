@@ -12,3 +12,4 @@ Cada lição tem data, o que aconteceu e a mudança de processo que evita repeti
 | 28/11 | Peças 3D numa fileira horizontal não cabem no 9:16. | Montar em coluna (eixo y), com a câmera acompanhando. |
 | 28/11 | O vidro transparente saiu escuro no EEVEE. | Pendente: ajustar o material (blend, refração e espessura) antes do render final. |
 | 29/11 | O nome das chaves no ambiente (`PIXABAY_KEY`) era diferente do nome usado no agente (`PIXABAY_API_KEY`). | O agente aceita os dois nomes. Ao criar uma chave, registrar o nome exato no LEIA. |
+| 29/11 | A 1ª versão da trava dos portões aprovou um roteiro pendente porque leu a linha inteira do status.md. | A trava lê só as colunas Data e Decisão. Toda trava nova é testada também com o modelo preenchido de verdade, não só com casos feitos à mão. |

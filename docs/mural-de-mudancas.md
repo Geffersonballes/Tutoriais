@@ -5,6 +5,13 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Trava dos portões lê só as colunas Data e Decisão
+- **O que é:** `ferramentas/conferir_portoes.py` agora procura "aprovado" só na coluna Decisão e a data só na coluna Data do
+  `status.md`. Antes, o texto "dono escreveu aprovado" da coluna "Pronto quando" liberava um roteiro pendente.
+- **No que ajuda:** a trava não deixa passar etapa pendente.
+- **O que muda:** nada para o dono. Na sessão da Parte 1, as decisões das linhas "(dono)" devem ser exatamente
+  "aprovado", "pendente" ou "volta".
+
 ## 2026-11-29 — Render pulando quadros (PASSO=2) não conta mais como prévia; travas levadas para a master
 - **O que é:** o dono decidiu fechar a brecha: `PASSO=2` sozinho era o antigo plano B na nuvem. Agora só `preview` ou
   PCT≤50 contam como prévia em `ferramentas/bloquear_render_nuvem.py`. As travas e regras também foram levadas para a
