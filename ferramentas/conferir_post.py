@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Trava do post no Metricool (G2, hook PreToolUse da Parte 2).
+
+Roda antes de createScheduledPost e updateScheduledPost. Lê o JSON do hook na entrada padrão
+e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr) quando:
+  - o blogId não é a marca da Parte 2 (8356514);
+  - falta a declaração de IA de uma rede usada (tiktokData.isAigc, youtubeData.isAiGeneratedContent,
+    instagramData.isAiGenerated);
+  - há TikTok num post de guerra (texto/hashtags #geopolitica #guerra ou YouTube NEWS_POLITICS);
+  - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá).
+Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
+Erro inesperado na própria trava: avisa e deixa passar (nunca trava por bug).
+
+Teste à mão:  echo '{"tool_input": {...}}' | python3 ferramentas/conferir_post.py ; echo $?
+"""
+import json, os, re, sys, unicodedata
+from datetime import datetime, timedelta, timezone
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+
+
+def sem_acento(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower()
+
+
+def fuso(regras):
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(regras.get("fuso", "America/Cuiaba"))
+    except Exception:  # Windows sem tzdata: Cuiabá é UTC-4 o ano todo (sem horário de verão desde 2019)
+        sinal, hh, mm = re.match(r"([+-])(\d\d):(\d\d)", regras.get("fuso_offset_reserva", "-04:00")).groups()
+        d = timedelta(hours=int(hh), minutes=int(mm))
+        return timezone(-d if sinal == "-" else d)
+
+
+def data_do_post(ti, info, tz):
+    """datetime do post no fuso de Cuiabá, ou None."""
+    pd = info.get("publicationDate") or {}
+    bruto = pd.get("dateTime") if isinstance(pd, dict) else None
+    if bruto:
+        try:
+            dt = datetime.fromisoformat(bruto.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                tzp = tz
+                nome = pd.get("timezone")
+                if nome and nome != "America/Cuiaba":
+                    try:
+                        from zoneinfo import ZoneInfo
+                        tzp = ZoneInfo(nome)
+                    except Exception:
+                        pass
+                dt = dt.replace(tzinfo=tzp)
+            return dt.astimezone(tz)
+        except ValueError:
+            pass
+    if ti.get("date"):
+        try:
+            dt = datetime.fromisoformat(str(ti["date"]).replace("Z", "+00:00"))
+            return (dt if dt.tzinfo else dt.replace(tzinfo=tz)).astimezone(tz)
+        except ValueError:
+            pass
+    return None
+
+
+def classificar(info, regras):
+    """'guerra', 'games' ou None (+ explicação)."""
+    det = regras["deteccao"]
+    yt = info.get("youtubeData") or {}
+    cat = str(yt.get("category") or "").upper()
+    for serie in ("guerra", "games"):
+        if cat and cat in det[serie]["categorias_youtube"]:
+            return serie, f"categoria do YouTube {cat}"
+    textos = [info.get("text") or "", info.get("firstCommentText") or "", yt.get("title") or "",
+              (info.get("tiktokData") or {}).get("title") or "", (info.get("facebookData") or {}).get("title") or ""]
+    texto = sem_acento(" ".join(str(t) for t in textos))
+    tags = set(re.findall(r"#([\w-]+)", texto))
+    achou = {s: sorted(tags & set(det[s]["hashtags"])) for s in ("guerra", "games")}
+    if achou["guerra"] and not achou["games"]:
+        return "guerra", "hashtags " + " ".join("#" + t for t in achou["guerra"])
+    if achou["games"] and not achou["guerra"]:
+        return "games", "hashtags " + " ".join("#" + t for t in achou["games"])
+    if achou["guerra"] and achou["games"]:
+        return None, "hashtags de games e de guerra ao mesmo tempo"
+    palavras = {s: [p for p in det[s]["palavras"] if re.search(r"\b" + re.escape(p) + r"\b", texto)]
+                for s in ("guerra", "games")}
+    if palavras["guerra"] and not palavras["games"]:
+        return "guerra", "palavras no texto: " + ", ".join(palavras["guerra"])
+    if palavras["games"] and not palavras["guerra"]:
+        return "games", "palavras no texto: " + ", ".join(palavras["games"])
+    return None, "sem categoria do YouTube, hashtag ou palavra que diga a série"
+
+
+def vale(regra, dt):
+    ate = regra.get("ate")
+    if not ate:
+        return True
+    if dt is None:
+        return True  # sem data do post: na dúvida, a regra vale
+    return dt.date() <= datetime.strptime(ate, "%Y-%m-%d").date()
+
+
+def conferir(ti, regras):
+    """Devolve (lista de bloqueios, lista de avisos)."""
+    bloqueios, avisos = [], []
+    blog = str(ti.get("blogId", "")).strip()
+    info = ti.get("info")
+    if isinstance(info, str):
+        try:
+            info = json.loads(info)
+        except ValueError:
+            avisos.append("o campo info não é JSON válido; não deu para conferir redes nem flags de IA")
+            info = {}
+    info = info if isinstance(info, dict) else {}
+
+    if blog in regras.get("marcas_liberadas_sem_conferencia", []):
+        return [], [f"marca {blog} liberada em regras_post.json; nada conferido"]
+    if blog != regras["marca"]:
+        nome = regras.get("marcas_conhecidas", {}).get(blog, "marca fora da regra")
+        bloqueios.append(f"blogId {blog or '(vazio)'} = {nome}. A Parte 2 publica SÓ na marca geffersonballes1, "
+                         f"blogId {regras['marca']} (V1). Troque o blogId para \"{regras['marca']}\".")
+        return bloqueios, avisos  # o resto é regra da marca 8356514
+
+    redes = [str((p or {}).get("network", "")).lower() for p in info.get("providers") or [] if isinstance(p, dict)]
+    for rede, (bloco, campo) in regras["declaracao_ia"].items():
+        if rede in redes and (info.get(bloco) or {}).get(campo) is not True:
+            bloqueios.append(f"falta a declaração de IA do {rede}: \"{bloco}\": {{\"{campo}\": true}} (V8).")
+
+    tz = fuso(regras)
+    dt = data_do_post(ti, info, tz)
+    serie, porque = classificar(info, regras)
+    if serie is None:
+        if "tiktok" in redes:
+            avisos.append(f"não deu para saber se o post é de games ou de guerra ({porque}); as regras de TikTok "
+                          f"por série NÃO foram conferidas. Ponha a categoria do YouTube (GAMING/NEWS_POLITICS) "
+                          f"ou as hashtags da série.")
+        return bloqueios, avisos
+
+    for r in regras["regras"]:
+        if r.get("serie") != serie or r.get("rede") not in redes or not vale(r, dt):
+            continue
+        if r.get("proibir"):
+            bloqueios.append(f"post de {serie} ({porque}) com {r['rede']}: proibido ({r['origem']}). "
+                             f"Corrija: {r['corrigir']}.")
+        elif r.get("horarios"):
+            if dt is None:
+                avisos.append(f"sem data do post: a regra {r['id']} não foi conferida")
+            elif dt.strftime("%H:%M") not in r["horarios"]:
+                bloqueios.append(f"post de {serie} ({porque}) com {r['rede']} às {dt.strftime('%d/%m %H:%M')} "
+                                 f"(Cuiabá): até {r['ate']} o {r['rede']} dos games só aceita "
+                                 f"{' e '.join(r['horarios'])} ({r['origem']}). Corrija: {r['corrigir']}.")
+    return bloqueios, avisos
+
+
+def main():
+    try:
+        dados = json.load(sys.stdin)
+        with open(os.path.join(AQUI, "regras_post.json"), encoding="utf-8") as f:
+            regras = json.load(f)
+        bloqueios, avisos = conferir(dados.get("tool_input") or {}, regras)
+    except Exception as e:  # bug ou JSON estranho: não trava a sessão
+        print(f"aviso (conferir_post): a trava não conseguiu conferir o post ({e!r}); deixei passar.", file=sys.stderr)
+        return 0
+    for a in avisos:
+        print("aviso (conferir_post): " + a, file=sys.stderr)
+    if bloqueios:
+        print("BLOQUEADO pela trava do post (ferramentas/conferir_post.py, regras em ferramentas/regras_post.json):",
+              file=sys.stderr)
+        for b in bloqueios:
+            print(" - " + b, file=sys.stderr)
+        print("Corrija o post e chame de novo. Se a regra mudou, o gestor-de-processos atualiza "
+              "ferramentas/regras_post.json (e docs/processos.md + mural).", file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

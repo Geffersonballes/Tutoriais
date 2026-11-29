@@ -1,0 +1,49 @@
+{
+  "_leia": "Regras da trava ferramentas/conferir_post.py (hook antes de createScheduledPost/updateScheduledPost no Metricool). Parte 2 (games e guerra). Mudou a regra do dono? Mude aqui (gestor-de-processos), registre em docs/processos.md e no mural. 'ate' = último dia (data do post, horário de Cuiabá) em que a regra vale; null = sem prazo.",
+  "marca": "8356514",
+  "marcas_conhecidas": {
+    "8049742": "ballestech (revogada em 25-26/11: duplicaria o post)",
+    "8357037": "laycmballes (não usar, 26/11)",
+    "8368938": "marca 4 (não usar, 26/11)"
+  },
+  "marcas_liberadas_sem_conferencia": [],
+  "fuso": "America/Cuiaba",
+  "fuso_offset_reserva": "-04:00",
+  "declaracao_ia": {
+    "tiktok": ["tiktokData", "isAigc"],
+    "youtube": ["youtubeData", "isAiGeneratedContent"],
+    "instagram": ["instagramData", "isAiGenerated"]
+  },
+  "deteccao": {
+    "guerra": {
+      "categorias_youtube": ["NEWS_POLITICS"],
+      "hashtags": ["geopolitica", "guerra"],
+      "palavras": ["guerra", "geopolitica", "missil", "misseis", "otan", "nuclear", "invasao", "bombardeio", "exercito", "cessar-fogo"]
+    },
+    "games": {
+      "categorias_youtube": ["GAMING"],
+      "hashtags": ["games", "gamer", "gamesnotiktok"],
+      "palavras": []
+    }
+  },
+  "regras": [
+    {
+      "id": "guerra_sem_tiktok",
+      "serie": "guerra",
+      "rede": "tiktok",
+      "proibir": true,
+      "ate": null,
+      "origem": "V24/V25 (dono, 29/11): guerra fora do TikTok; o especialista-tiktok mede o teste em 07/12",
+      "corrigir": "tire {\"network\":\"tiktok\"} de providers e o tiktokData; a guerra segue em YouTube, Facebook, Instagram e Kwai"
+    },
+    {
+      "id": "games_tiktok_so_13h_21h30",
+      "serie": "games",
+      "rede": "tiktok",
+      "horarios": ["13:00", "21:30"],
+      "ate": "2026-12-06",
+      "origem": "V24 (dono, 29/11): teste TikTok 2/dia de 29/11 a 06/12, só games C (13:00) e games B (21:30)",
+      "corrigir": "games A (15:30) e post adiado saem sem TikTok: tire {\"network\":\"tiktok\"} de providers e o tiktokData, ou use 13:00/21:30"
+    }
+  ]
+}

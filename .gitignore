@@ -43,3 +43,5 @@ serie-games/producao/*/demo_broll*
 # demo fundo 100% do jogo (29/11): só o jpg da folha de contato vai para o git
 serie-games/producao/*/demo_fundo_jogo*
 render_fila/vigia_pc.log
+ferramentas/.geracoes.json
+ferramentas/.liberar_geracao

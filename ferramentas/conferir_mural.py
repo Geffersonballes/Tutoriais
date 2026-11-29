@@ -20,7 +20,9 @@ VIGIADOS_EXATOS = {"CLAUDE.md", "docs/processos.md", "automacao-ia/LEIA.md", "em
                    "empreendedorismo/COMO_AGENDAR.md", "empreendedorismo/BANCOS_DE_MIDIA.md",
                    "empreendedorismo/PROXIMA_SESSAO.md",
                    # Parte 2 (games e guerra): docs do fluxo de render e do Kwai
-                   "render_fila/LEIA.md", "kwai/LEIA.md"}
+                   "render_fila/LEIA.md", "kwai/LEIA.md",
+                   # hooks (travas automáticas) do Claude Code
+                   ".claude/settings.json"}
 VIGIADOS_PASTAS = (".claude/agents/", ".claude/skills/", "ferramentas/")
 
 def git(*a):

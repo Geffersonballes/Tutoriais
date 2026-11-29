@@ -63,14 +63,11 @@ EEVEE, céu HDRI CC0 da Poly Haven, materiais PBR, janelas, grama com textura, d
 ```bash
 REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P preview 3,15,40,80
 ```
-3. (Desde 28/11 o render completo vai primeiro para a fila do PC do dono — ver RENDER NO PC. Este é o plano B na nuvem.) Render final a 15 quadros/s (o compor duplica para 30 fps), em 2 processos, em segundo plano (~1h30):
-```bash
-N=$(REALISTA=1 blender -b --factory-startup -P tiktok-geopolitica/motor/cena_<slug>.py -- $P | grep FRAMES | cut -d' ' -f2)
-H=$(( (N/2/2)*2 + 1 ))
-REALISTA=1 PASSO=2 nohup blender -b --factory-startup -P .../cena_<slug>.py -- $P range 1,$((H-1)) > $P/render_a.log 2>&1 &
-REALISTA=1 PASSO=2 nohup blender -b --factory-startup -P .../cena_<slug>.py -- $P range $H,$N > $P/render_b.log 2>&1 &
-```
-   Espere com um comando em segundo plano que termina quando o Blender acabar (você é avisado).
+3. **Render final: SÓ no PC do dono** (decisão do dono, 29/11): commite a pasta e crie o pedido em
+   `render_fila/pendente/<id>.json` (ver RENDER NO PC e `render_fila/LEIA.md`); o PC renderiza 1080×1920 a 30 fps.
+   Na nuvem, só prévias em qualidade baixa (`preview`, PCT≤50 ou PASSO=2) para o dono aprovar (V27).
+   (Revogado em 29/11: o render completo na nuvem como plano B — `PASSO=2 nohup blender … range` em 2 processos,
+   ~1h30. A trava `ferramentas/bloquear_render_nuvem.py` barra esse comando.)
 
 **Alternativa só para cenas-chave:** imagens de IA do Canva (`generate-image`) animadas com `motor/ilustrado.py`,
 se o limite de IA do Canva permitir. Nunca use ElevenLabs.
@@ -103,7 +100,8 @@ Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro
    pelo caminho do vídeo. O link (`response.url`) é temporário, mas o Metricool copia o vídeo para o servidor dele
    no agendamento, então basta usá-lo logo em seguida.
 2. Envie o vídeo ao usuário (SendUserFile) com a legenda do post.
-3. Agende no Metricool **um post só** para **TikTok + YouTube Shorts + Facebook Reel + Instagram Reel**
+3. Agende no Metricool **um post só** para **YouTube Shorts + Facebook Reel + Instagram Reel** — **sem TikTok** desde
+   29/11 (V24; antes ia também ao TikTok). Declaração de IA ligada em cada rede (`isAiGeneratedContent`, `isAiGenerated`)
    (marca `geffersonballes1`, **blogId `8356514`** — nunca a antiga `ballestech` 8049742, que duplicaria o post;
    fuso `America/Cuiaba`). Não precisa de aprovação do dono a cada post (publicação automática autorizada em 23/11).
    **Horários fixos aprovados pelo dono:**
@@ -113,11 +111,11 @@ Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro
    | tarde (14:20) | **18:00** do mesmo dia |
    | noite (17:50) | agora é da série 2 (games), post 13:00 do dia seguinte — ver skill games-fase-por-fase |
    Se o horário já passou quando o vídeo ficar pronto, agende para **assim que ficar pronto** (agora + ~15 min); não espere o próximo horário fixo (decisão do dono, 26/11).
-   - `providers: [{"network":"tiktok"},{"network":"youtube"},{"network":"facebook"},{"network":"instagram"}]`,
-     **`autoPublish: true`** (com `false` o TikTok fica parado na caixa de entrada do app), `draft: false`,
+   - `providers: [{"network":"youtube"},{"network":"facebook"},{"network":"instagram"}]` (sem TikTok desde 29/11),
+     **`autoPublish: true`**, `draft: false`,
      `videoCoverMilliseconds: 600`. Por isso os portões (fatos, conformidade, qualidade) são obrigatórios:
      se algum reprovar, NÃO agende e avise o dono.
-   - `tiktokData`: `isAigc: true`, `privacyOption: PUBLIC_TO_EVERYONE`, comentários/dueto/stitch liberados, `title` = tema.
+   - `tiktokData`: (revogado em 29/11 — guerra não vai ao TikTok; se um dia voltar: `isAigc: true`, `privacyOption: PUBLIC_TO_EVERYONE`, `title` = tema).
    - `youtubeData`: `{"title": "<título curto> #shorts" (≤ 100 caracteres), "type": "short", "privacy": "public",
      "category": "NEWS_POLITICS", "madeForKids": false, "isAiGeneratedContent": true}`.
    - `facebookData`: `{"type": "REEL", "title": "<título curto>"}`.
@@ -149,7 +147,7 @@ O compor.py acrescenta sozinho, depois da narração, a fala "Gostou do conteúd
 ## Áudio (obrigatório desde 24/11)
 O compor.py gera voz tratada + trilha original + efeitos (motor/audio.py). Escolha o clima no grafismos.json ("trilha": {"clima": "curioso|tenso|epico|divertido"}) conforme a emoção do tema. Todo aprendizado novo vai para produto/MANUAL_DA_AUTOMACAO.md.
 
-**MARCA E REDES (decisão do dono, 25/11 — vale acima do que estiver escrito antes):** agende na marca nova do Metricool `geffersonballes1`, **blogId `8356514`** (fuso America/Cuiaba). Não use mais a `ballestech` (8049742) — ela tem o mesmo TikTok e YouTube, e agendar nas duas duplicaria o post. Todo vídeo vai também para o **Facebook como Reel** (página Peça por Peça): acrescente `{"network":"facebook"}` em `providers` e `"facebookData": {"type": "REEL", "title": "<título curto>"}`. Guerra = TikTok + Facebook + Instagram + **YouTube Shorts** (decisão do dono 25/11, a partir do post dos inspetores nucleares); games = TikTok + YouTube + Facebook.
+**MARCA E REDES (decisão do dono, 25/11 — vale acima do que estiver escrito antes):** agende na marca nova do Metricool `geffersonballes1`, **blogId `8356514`** (fuso America/Cuiaba). Não use mais a `ballestech` (8049742) — ela tem o mesmo TikTok e YouTube, e agendar nas duas duplicaria o post. Todo vídeo vai também para o **Facebook como Reel** (página Peça por Peça): acrescente `{"network":"facebook"}` em `providers` e `"facebookData": {"type": "REEL", "title": "<título curto>"}`. Hoje (29/11): **guerra = YouTube Shorts (NEWS_POLITICS) + Facebook + Instagram, SEM TikTok** (V24/V25); games = YouTube + Facebook + Instagram, mais TikTok só às 13:00 e 21:30. ("Guerra = TikTok + Facebook + Instagram + YouTube", de 25/11, revogado em 29/11.) A trava `ferramentas/conferir_post.py` barra guerra com TikTok.
 
 **YOUTUBE NA GUERRA (25/11):** acrescente `{"network":"youtube"}` em `providers` e `"youtubeData": {"title": "<título curto> #shorts", "type": "short", "privacy": "public", "category": "NEWS_POLITICS", "madeForKids": false, "isAiGeneratedContent": true}`. Os vídeos de guerra antigos vão ao YouTube pela sessão do YouTube, não pela rotina diária.
 
@@ -174,10 +172,10 @@ Guerra continua com a voz **pt-BR-AntonioNeural (edge-tts)**. NÃO use ElevenLab
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
 Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
 
-**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
-Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = ALERTA:** avise o dono na hora (PushNotification, se houver, + uma linha na conversa) com o texto que o vigia imprime — vídeo, motivo e o que conferir no PC — e **continue esperando o PC**. Repita o aviso a cada 30 min enquanto o alerta durar. **Não renderize na nuvem** (a trava `ferramentas/bloquear_render_nuvem.py` barra o `range` completo).
+Motivos de ALERTA: não pego em 20 min; mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); pouco tempo para o post; ou `status: erro`. Se o post não der tempo, adie-o para assim que o vídeo ficar pronto (+15 min) e avise o novo horário. Faça o QC do final.mp4 baixado da url antes de agendar.
 
-**Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
+(Revogado em 29/11: o "plano B na nuvem" de 28/11 — apagar o pedido, gravar `status: "plano_b"` e renderizar aqui com PASSO=2 — e o aviso de troca PC → nuvem. Hoje o render final é só no PC.)
 
 ## GUERRA FORA DO TIKTOK (decisão do dono, 29/11)
 O TikTok fica **só com games**. Os vídeos de guerra (10:00 e 18:00) saem **sem** `{"network":"tiktok"}` e sem `tiktokData`; continuam no YouTube Shorts, Facebook, Instagram e Kwai.

@@ -5,6 +5,33 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Travas automáticas (hooks) no Claude Code — G2 feita
+- **O que é:** o dono aprovou as 5 recomendações do relatório `melhorias/relatorios/2026-11-29_claude_code_setup.md`.
+  O `.claude/settings.json` ganhou hooks que rodam sozinhos (todos por `ferramentas/hook.sh`, que acha `python3` ou
+  `python` e roda o script uma vez só):
+  - **Metricool** (`ferramentas/conferir_post.py`, regras em `ferramentas/regras_post.json`): antes de criar ou mudar
+    um post, barra blogId ≠ 8356514, falta de `isAigc`/`isAiGeneratedContent`/`isAiGenerated` na rede usada, guerra com
+    TikTok e, até 06/12, games com TikTok fora das 13:00 e 21:30. Post que não dá para classificar passa com aviso;
+  - **Render** (`ferramentas/bloquear_render_nuvem.py`): barra `blender … range` completo de games/guerra na nuvem.
+    Prévia passa (`preview`, PCT≤50 ou PASSO≥2). Não mexe com empreendedorismo/ nem automacao-ia/; no PC (Windows) nunca barra;
+  - **ElevenLabs** (`ferramentas/trava_elevenlabs.py`, voz, imagem e vídeo, as duas partes): barra `generations_count` > 1
+    (sem o campo, o padrão da voz é 2 e da imagem é 4) e o mesmo texto já gerado em 24 h (registro local
+    `ferramentas/.geracoes.json`, fora do git). Com o ok do dono: `echo ok > ferramentas/.liberar_geracao` libera UMA chamada;
+  - **git push** (`ferramentas/antes_do_push.py`): roda o `conferir_mural.py` e barra o push se faltar entrada no mural.
+    O `conferir_mural.py` agora vigia também o `.claude/settings.json`;
+  - **Sintaxe** (`ferramentas/checar_sintaxe.py`): depois de editar um `.py`, avisa se houver erro de sintaxe (não barra).
+  Também: `controle-de-qualidade` e `roteirista` com a duração certa (games 60–80 s, guerra 75–90 s); skills e
+  `render_fila/LEIA.md` sem o plano B na nuvem e sem a marca 8049742 como uso (trechos antigos marcados "revogado em 29/11").
+- **No que ajuda:** marca errada, post duplicado, guerra no TikTok, falta do selo de IA, render final na nuvem, crédito
+  gasto duas vezes e push sem mural deixam de depender de alguém lembrar. O QC para de reprovar vídeo certo.
+- **O que muda:**
+  - **Sessões de games e guerra:** se um hook barrar, leia o motivo e corrija (ele diz como). Regra mudou? O gestor
+    atualiza `ferramentas/regras_post.json`. Hooks novos valem em sessões novas (ou depois de reabrir a sessão).
+  - **Sessão de empreendedorismo (Parte 1):** só a trava do ElevenLabs e a do push valem para ela; render e Metricool não.
+  - **Dono:** pedidos de "gerar de novo" no ElevenLabs passam a precisar do seu ok na conversa.
+  - **Claude do PC:** o worker já puxa o git sozinho; para o Claude do PC carregar os hooks, feche e abra o
+    `iniciar_claude.bat` uma vez. A trava de render nunca barra no Windows.
+
 ## 2026-11-29 — Fundo do jogo: opção de tela dividida ("layout": "dividida")
 - **O que é:** `compor.py` ganhou o layout opcional `"layout": "dividida"` no `fundo_jogo.json`: em cima (1080x960), as
   imagens/vídeos oficiais; embaixo (1080x960), a cena 3D do Pixel recortada em `"cena_y_centro"`; linha amarela na
