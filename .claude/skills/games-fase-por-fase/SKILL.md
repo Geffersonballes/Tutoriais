@@ -162,3 +162,6 @@ Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos de GAMES por dia**: *
 
 ## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
 Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso a cada 30 min. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
+
+## FORMATO "FUNDO DO JOGO" (decisão do dono, 29/11 — vale acima do limite de ≤3 s/≤8 s de material de terceiros)
+Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio assunto** (CS2 → Valve/Steam; GTA 6 → site e Newswire da Rockstar; PS5 → Sony), com o **Pixel num cartão pequeno à esquerda** e **crédito na tela**. Liga sozinho no compor.py quando existir `fundo_jogo.json` na pasta (baixa por `url_fundo`). O dono aceitou o risco de Content ID. Continua proibido: material de criador/streamer de terceiros e qualquer coisa enganosa.

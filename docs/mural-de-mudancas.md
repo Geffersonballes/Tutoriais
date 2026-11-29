@@ -132,3 +132,8 @@ e conta ao dono o que é novo.
 - **O que é:** se o Blender ficar 20 min sem fazer quadro novo, o worker do PC o encerra e recomeça do quadro seguinte (até 3 vezes). Sugestão da sessão de games, aplicada na Parte 2.
 - **No que ajuda:** Blender travado deixa de parar a fila; só vira ALERTA se travar 3 vezes ou o PC dormir.
 - **O que muda:** nada para as sessões; o dono só precisa reabrir o renderizador uma vez para pegar a versão nova.
+
+## 2026-11-29 — Games: formato "fundo do jogo"
+- **O que é:** os vídeos de games passam a ter fundo com imagens e trechos oficiais do jogo/aparelho do assunto, com o Pixel num cartão pequeno e crédito na tela. Decisão do dono na sessão de games.
+- **No que ajuda:** o espectador reconhece o jogo na hora; gancho visual mais forte.
+- **O que muda:** a sessão de games baixa o fundo oficial e cria `fundo_jogo.json`; o compor.py liga o modo sozinho. Risco aceito pelo dono: Content ID/direitos autorais (pode limitar monetização de algum vídeo).

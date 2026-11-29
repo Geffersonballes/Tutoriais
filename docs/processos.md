@@ -113,6 +113,7 @@ Só o que vale hoje (29/11). Regra revogada não entra; a revogação aparece em
 | V23 | Regra nova do dono vai para o `gestor-de-processos`. Toda mudança de processo ganha entrada no mural. | 29/11 | dono, CLAUDE.md | CLAUDE.md, agente gestor-de-processos | **sim**: `ferramentas/conferir_mural.py` |
 | V24 | **TikTok só games, 2/dia** (teste 29/11 a 06/12): só games C (13:00) e games B (21:30) vão ao TikTok; games A sai sem TikTok; **guerra fora do TikTok** (segue YouTube, Facebook, Instagram, Kwai). | 29/11 | dono, diagnóstico especialista-tiktok | skills (TESTE TIKTOK / GUERRA FORA DO TIKTOK) | não |
 | V25 | **Guerra: 1 vídeo por dia**, às 18:00, em YouTube Shorts, Facebook, Instagram e Kwai (TikTok sem guerra). Rotina da manhã desligada; a da tarde começa 13:20 Cuiabá para caber na fila do PC. | 29/11 | dono, na sessão de guerra | skill tiktok-peca-por-peca (UM VÍDEO POR DIA), trigger trig_018ZKVhcPBmQZssDAimkcPya | não |
+| V26 | **Games: formato "fundo do jogo"** — fundo com imagens/trechos oficiais do próprio assunto (CS2 → Valve/Steam; GTA 6 → site/Newswire da Rockstar; PS5 → Sony), Pixel num cartão pequeno à esquerda e crédito na tela. Substitui o limite antigo (≤3 s por trecho, ≤8 s no total). Dono aceitou o risco de Content ID. | 29/11 | dono, na sessão de games | skill games-fase-por-fase (FUNDO DO JOGO), compor.py (fundo_jogo.json) | não |
 
 ## Fluxo atual (resumo, Parte 2)
 
