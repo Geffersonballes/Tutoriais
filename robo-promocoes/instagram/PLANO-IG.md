@@ -71,3 +71,4 @@ A bio do IG não tem espaço para avisar que os links são de afiliado. Por isso
 |---|---|
 | 25/11/2026 | ✅ Post 1 "Quem somos" (carrossel de 4 imagens) **aprovado** pelo dono, para postar à mão (`posts/01-quem-somos/`). |
 | 25/11/2026 | O dono decidiu: o **vídeo de teste com a voz da Laynner não será postado**. Os roteiros ficam em `criativos/ROTEIROS.md` como modelo. |
+| 29/11/2026 | A landing está no ar (https://achadinhosdalay.ballestech.com.br), mas o botão do grupo ainda está **sem link de convite** (`config.js`). Por isso o link na bio só entra quando o dono colocar o convite. Link da bio: `https://achadinhosdalay.ballestech.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`. Passo 0 agora: ler `docs/guia-da-marca.md`. |
