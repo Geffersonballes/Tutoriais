@@ -1,0 +1,436 @@
+{
+ "capa": {
+  "linhas": [
+   "18 VOTOS A 3",
+   "E AS MALVINAS?"
+  ],
+  "destaque": [
+   0
+  ],
+  "dur": 1.3
+ },
+ "trilha": {
+  "clima": "tenso"
+ },
+ "subst": {
+  "dezoito": "18",
+  "três": "3",
+  "seiscentos": "600",
+  "treze": "13",
+  "mil oitocentos e trinta e três": "1833",
+  "mil novecentos e oitenta e dois": "1982",
+  "setenta e quatro": "74",
+  "novecentas e sete": "907",
+  "dois mil e treze": "2013"
+ },
+ "rotulos": [
+  {
+   "texto": "A DISPUTA",
+   "de": [
+    1,
+    "Essas"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A RAIZ",
+   "de": [
+    2,
+    "Essa"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A GUERRA",
+   "de": [
+    3,
+    "Essa"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O PLEBISCITO",
+   "de": [
+    4,
+    "Esse"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O PETRÓLEO",
+   "de": [
+    5,
+    "Esse"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O LIMITE",
+   "de": [
+    6,
+    "Esse"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O IMPASSE",
+   "de": [
+    7,
+    "Esse"
+   ],
+   "ate": [
+    7,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "18 VOTOS A 3",
+   "ponto": "azul",
+   "de": [
+    0,
+    "Dezoito"
+   ],
+   "ate": [
+    0,
+    "Por"
+   ],
+   "y": 0.18,
+   "tam": 44
+  },
+  {
+   "texto": "PEDIDO NEGADO",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "negou"
+   ],
+   "ate": [
+    0,
+    "Por"
+   ],
+   "y": 0.24,
+   "tam": 42
+  },
+  {
+   "texto": "600 KM DA ARGENTINA",
+   "ponto": "azul",
+   "de": [
+    1,
+    "seiscentos"
+   ],
+   "ate": [
+    1,
+    "Essas"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "13 MIL KM DO REINO UNIDO",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "treze"
+   ],
+   "ate": [
+    1,
+    "Essas"
+   ],
+   "y": 0.24,
+   "tam": 36
+  },
+  {
+   "texto": "DESDE 1833: LONDRES",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "Londres"
+   ],
+   "ate": [
+    2,
+    "Essa"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "BUENOS AIRES: \"TOMADAS\"",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Buenos"
+   ],
+   "ate": [
+    2,
+    "Essa"
+   ],
+   "y": 0.24,
+   "tam": 36
+  },
+  {
+   "texto": "1982: INVASÃO",
+   "ponto": "azul",
+   "de": [
+    3,
+    "Em"
+   ],
+   "ate": [
+    3,
+    "retomou"
+   ],
+   "y": 0.18,
+   "tam": 40
+  },
+  {
+   "texto": "RETOMADA EM 74 DIAS",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "retomou"
+   ],
+   "ate": [
+    3,
+    "Essa"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "907 MORTOS",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "Morreram"
+   ],
+   "ate": [
+    3,
+    "Essa"
+   ],
+   "y": 0.24,
+   "tam": 42
+  },
+  {
+   "texto": "2013: FICAR BRITÂNICO",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "Em"
+   ],
+   "ate": [
+    4,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "ARGENTINA NÃO RECONHECE",
+   "ponto": "azul",
+   "de": [
+    4,
+    "Argentina"
+   ],
+   "ate": [
+    4,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 36
+  },
+  {
+   "texto": "CAMPO SEA LION",
+   "ponto": "azul",
+   "de": [
+    5,
+    "Sea"
+   ],
+   "ate": [
+    5,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 42
+  },
+  {
+   "texto": "AO NORTE DAS ILHAS",
+   "ponto": "azul",
+   "de": [
+    5,
+    "norte"
+   ],
+   "ate": [
+    5,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 38
+  },
+  {
+   "texto": "PEDIDO: SUSPENDER",
+   "ponto": "azul",
+   "de": [
+    6,
+    "pediu"
+   ],
+   "ate": [
+    6,
+    "Os"
+   ],
+   "y": 0.18,
+   "tam": 40
+  },
+  {
+   "texto": "SOBERANIA? FORA DO ALCANCE",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "dono"
+   ],
+   "ate": [
+    6,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 34
+  },
+  {
+   "texto": "OBRA NÃO PARA",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "parar"
+   ],
+   "ate": [
+    6,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 40
+  },
+  {
+   "texto": "MILEI: \"NÃO É O FIM\"",
+   "ponto": "azul",
+   "de": [
+    7,
+    "Milei"
+   ],
+   "ate": [
+    7,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "PRÓXIMO PASSO: ARBITRAGEM",
+   "ponto": "vermelho",
+   "de": [
+    7,
+    "arbitragem"
+   ],
+   "ate": [
+    7,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 34
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fonte: ITLOS via Buenos Aires Times e TRT World (28/11)",
+   "de": [
+    0,
+    "Dezoito"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Imperial War Museums; Britannica; Blesma",
+   "de": [
+    3,
+    "Em"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Buenos Aires Times; TRT World (28/11)",
+   "de": [
+    4,
+    "Em"
+   ],
+   "ate": [
+    7,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   9,
+   "Se"
+  ],
+  "t1a": "JÁ SABIA? COMENTE",
+  "t1b": "“GENERAL”",
+  "linha2": [
+   9,
+   "Se",
+   1
+  ],
+  "t2a": "NÃO SABIA? COMENTE",
+  "t2b": "“RECRUTA”",
+  "marca_de": [
+   9,
+   "recruta",
+   0,
+   0.4
+  ],
+  "marca": "PEÇA POR PEÇA · siga pra próxima"
+ }
+}

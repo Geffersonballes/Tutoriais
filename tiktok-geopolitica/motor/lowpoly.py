@@ -1012,3 +1012,55 @@ def guindaste_porto(nome, loc, h=9.0, cor=(0.85, 0.20, 0.15, 1)):
     lanca = caixa(_id("lancaGP"), (0, 0, 0), (0.7, 11.0, 0.5), cor); filho(base, lanca); lanca.location = (0, 3.5, 0.5)
     cab = caixa(_id("cabGP"), (0, 0, 0), (1.0, 1.2, 0.8), C["branco"]); filho(base, cab); cab.location = (0, 2.0, -0.6)
     return base
+
+# ---------- 29/11 (Malvinas): plataforma de petróleo offshore e martelo de juiz ----------
+def plataforma_petroleo(nome, escala=1.0, cor=(0.88, 0.62, 0.16, 1)):
+    """Plataforma offshore genérica: 4 pernas com contraventamento em X, convés duplo, torre de perfuração em treliça
+    (afinando no topo), heliponto com 'H', guindaste, módulo de alojamento com janelas e tocha (flare) num braço.
+    Devolve (base, chama): a chama (cone laranja) fica à parte para animar. Base no nível do mar."""
+    e = escala; cinza = (0.55, 0.57, 0.60, 1)
+    base = caixa(nome, (0, 0, 6.0 * e), (9.0 * e, 9.0 * e, 0.6 * e), cinza)
+    for dx in (-3.6, 3.6):
+        for dy in (-3.6, 3.6):
+            p = cilindro(_id("pernaPl"), (0, 0, 0), 0.55 * e, 9.0 * e, cor, seg=10, unico="pernaPl"); filho(base, p); p.location = (dx * e, dy * e, -4.2 * e)
+    for (a, b) in (((-3.6, -3.6), (3.6, -3.6)), ((3.6, -3.6), (3.6, 3.6)), ((3.6, 3.6), (-3.6, 3.6)), ((-3.6, 3.6), (-3.6, -3.6))):
+        for z0, z1 in ((-7.5, -3.0), (-3.0, -7.5)):
+            filho(base, cabo(_id("travaPl"), ((a[0]) * e, (a[1]) * e, z0 * e), ((b[0]) * e, (b[1]) * e, z1 * e), r=0.12 * e, cor=cor, unico="travaPl"))
+    c2 = caixa(_id("convPl2"), (0, 0, 0), (8.0 * e, 8.0 * e, 0.4 * e), (0.40, 0.42, 0.45, 1)); filho(base, c2); c2.location = (0, 0, 2.4 * e)
+    for dx in (-3.4, 3.4):
+        for dy in (-3.4, 3.4):
+            col = caixa(_id("colPl"), (0, 0, 0), (0.35 * e, 0.35 * e, 2.0 * e), cinza, unico="colPl"); filho(base, col); col.location = (dx * e, dy * e, 1.3 * e)
+    aloj = caixa(_id("alojPl"), (0, 0, 0), (3.6 * e, 2.4 * e, 2.0 * e), C["branco"]); filho(base, aloj); aloj.location = (-2.2 * e, -2.6 * e, 1.3 * e)
+    for z in (0.9, 1.7):
+        j = caixa(_id("janPl"), (0, 0, 0), (3.0 * e, 0.06 * e, 0.22 * e), (0.10, 0.14, 0.20, 1), unico="janPl"); filho(base, j); j.location = (-2.2 * e, -3.82 * e, z * e)
+    hp = cilindro(_id("heliPl"), (0, 0, 0), 2.2 * e, 0.2 * e, (0.22, 0.40, 0.30, 1), seg=8); filho(base, hp); hp.location = (-2.2 * e, -2.6 * e, 2.45 * e)
+    for (dx, dy, w, d) in ((-0.6, 0, 0.2, 1.4), (0.6, 0, 0.2, 1.4), (0, 0, 1.0, 0.2)):
+        h = caixa(_id("hPl"), (0, 0, 0), (w * e, d * e, 0.05 * e), C["branco"], unico="hPl"); filho(base, h); h.location = ((-2.2 + dx) * e, (-2.6 + dy) * e, 2.58 * e)
+    torre = vazio(_id("torrePl")); filho(base, torre); torre.location = (1.8 * e, 1.6 * e, 2.6 * e)
+    for (x0, y0) in ((-1.2, -1.2), (1.2, -1.2), (1.2, 1.2), (-1.2, 1.2)):
+        filho(torre, cabo(_id("trelPl"), (x0 * e, y0 * e, 0), (x0 * 0.25 * e, y0 * 0.25 * e, 11.0 * e), r=0.12 * e, cor=(0.92, 0.92, 0.90, 1), unico="trelPl"))
+    for k in range(5):
+        z = (1.5 + k * 2.0) * e; s = 1.2 - 0.95 * (z / (11.0 * e))
+        filho(torre, anel(_id("cintaPl"), (0, 0, z), s * 1.45 * e, 0.07 * e, (0.92, 0.92, 0.90, 1), seg=4, unico="trelPl"))
+    topo = caixa(_id("topoPl"), (0, 0, 11.2 * e), (0.9 * e, 0.9 * e, 0.5 * e), (0.85, 0.20, 0.15, 1)); filho(torre, topo)
+    gc = cilindro(_id("guindPl"), (0, 0, 0), 0.3 * e, 2.0 * e, (0.95, 0.78, 0.18, 1), seg=8); filho(base, gc); gc.location = (3.2 * e, -3.0 * e, 1.3 * e)
+    gl = caixa(_id("lancaPl"), (0, 0, 0), (0.22 * e, 6.0 * e, 0.22 * e), (0.95, 0.78, 0.18, 1)); filho(base, gl); gl.location = (4.0 * e, -5.2 * e, 3.2 * e); gl.rotation_euler = (math.radians(-25), 0, math.radians(20))
+    braco = caixa(_id("bracoPl"), (0, 0, 0), (7.0 * e, 0.35 * e, 0.35 * e), cinza); filho(base, braco); braco.location = (7.6 * e, 2.6 * e, 2.0 * e); braco.rotation_euler = (0, math.radians(-18), 0)
+    chama = cilindro(_id("chamaPl"), (0, 0, 0), 0.6 * e, 2.4 * e, C["laranja"], seg=8, r2=0.0); chama.location = (11.2 * e, 2.6 * e, 9.8 * e)
+    filho(base, chama)
+    return base, chama
+
+def martelo_juiz(nome, escala=1.0, madeira=(0.45, 0.26, 0.14, 1)):
+    """Martelo de juiz sobre a base redonda. Devolve (base, pivo): gire o pivô no eixo X para a batida."""
+    e = escala
+    base = cilindro(nome, (0, 0, 0.3 * e), 2.2 * e, 0.6 * e, madeira, seg=24)
+    filho(base, anel(_id("aroMJ"), (0, 0, 0.3 * e), 2.2 * e, 0.08 * e, (0.85, 0.68, 0.25, 1), seg=24))
+    pivo = vazio(_id("pivoMJ")); filho(base, pivo); pivo.location = (0, -3.4 * e, 0.6 * e)
+    cabo_m = cilindro(_id("caboMJ"), (0, 0, 0), 0.16 * e, 4.0 * e, madeira, seg=10); filho(pivo, cabo_m)
+    cabo_m.location = (0, 2.0 * e, 0.9 * e); cabo_m.rotation_euler = (math.radians(90), 0, 0)
+    cab = cilindro(_id("cabecaMJ"), (0, 0, 0), 0.75 * e, 2.6 * e, madeira, seg=14); filho(pivo, cab)
+    cab.location = (0, 3.6 * e, 0.9 * e); cab.rotation_euler = (0, math.radians(90), 0)
+    for sx in (-1, 1):
+        a = anel(_id("aroCab"), (0, 0, 0), 0.76 * e, 0.07 * e, (0.85, 0.68, 0.25, 1), seg=14); filho(pivo, a)
+        a.location = (sx * 0.9 * e, 3.6 * e, 0.9 * e); a.rotation_euler = (0, math.radians(90), 0)
+    return base, pivo
