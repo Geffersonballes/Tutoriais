@@ -45,9 +45,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 
 ## C. Landing page (sessão Landing)
 **Próximo passo:** dono decide se o link de convite do grupo entra agora.
-- ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`)
-- ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11)
-- ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque"
+- ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`), ainda sem divulgação — revisão: dono aprovou o visual 3D, a tela única e a frase (25/11); a conformidade só libera a divulgação com o link do grupo e, depois, o consentimento do Pixel
+- ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
+- ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque" — revisão: travas OK + cabe na tela medido em 360×640, 390×664 e 1440×860
 - 👉 Link de convite do grupo — resp.: dono decide; sessão Landing aplica
 - ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade) — resp.: sessão Landing
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
