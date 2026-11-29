@@ -36,3 +36,7 @@ automacao-ia/producao/*/frames_previa/
 automacao-ia/producao/*/teste*.png
 automacao-ia/producao/*/*.log
 automacao-ia/producao/*/*.wav
+# b-roll baixado (29/11): só o plano_broll.json e o broll.json vão para o git
+serie-games/producao/*/broll/
+tiktok-geopolitica/producao/*/broll/
+serie-games/producao/*/demo_broll*

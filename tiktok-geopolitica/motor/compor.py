@@ -298,6 +298,71 @@ def anti_borda(img):
     out = Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGB").convert("RGBA")
     return out
 
+# B-ROLL REAL E TRECHOS DO JOGO (decisão do dono, 29/11) — camada OPCIONAL. Só liga se existir <pasta>/broll.json
+# (gerado por buscar_broll.py). Os trechos entram POR CIMA do quadro 3D e POR BAIXO de tudo o mais (anti-borda,
+# legenda, pílulas, selo IA, marca). Sem broll.json nada muda. Áudio dos trechos nunca é usado.
+BROLL = []
+_BR_ARQ = os.path.join(PASTA, "broll.json")
+if os.path.exists(_BR_ARQ) and os.environ.get("BROLL", "1") != "0":
+    BROLL = json.load(open(_BR_ARQ, encoding="utf-8"))["inserts"]
+
+class _Trecho:
+    """Lê um insert quadro a quadro (vídeo via ffmpeg, foto com Ken Burns leve)."""
+    def __init__(self, r):
+        self.r = r; self.arq = os.path.join(PASTA, r["arquivo"]); self.proc = None; self.pos = 0; self.ult = None
+        self.foto = r["tipo"] == "foto"
+        if self.foto:
+            M = 1.10   # margem para o zoom/pan: a foto cobre 110 % do quadro
+            im = Image.open(self.arq).convert("RGB"); s = max(W * M / im.width, H * M / im.height)
+            im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+            l, t = (im.width - round(W * M)) // 2, (im.height - round(H * M)) // 2
+            self.img = im.crop((l, t, l + round(W * M), t + round(H * M))); self.M = M
+    def _abrir(self, i):
+        if self.proc: self.proc.kill()
+        vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}"
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{i / FPS:.3f}", "-i", self.arq, "-an", "-vf", vf,
+                                      "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                     stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.pos = i
+    def quadro(self, t):
+        u = min(1.0, max(0.0, (t - self.r["inicio"]) / max(0.01, self.r["fim"] - self.r["inicio"])))
+        if self.foto:
+            u = u * u * (3 - 2 * u); kb = self.r.get("kenburns", "in"); M = self.M
+            z = 1 + 0.08 * (u if kb != "out" else 1 - u)          # zoom 1,00 -> 1,08 (leve)
+            bw, bh = W * M / z, H * M / z; fw, fh = W * M, H * M
+            px = {"esq": 0.65 - 0.3 * u, "dir": 0.35 + 0.3 * u}.get(kb, 0.5)
+            cx = bw / 2 + (fw - bw) * px; cy = fh / 2
+            return self.img.transform((W, H), Image.EXTENT, (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2),
+                                      Image.BICUBIC).convert("RGBA")
+        i = int(round((t - self.r["inicio"]) * FPS))
+        if self.proc is None or i < self.pos or i > self.pos + 45: self._abrir(i)
+        while self.pos <= i:
+            b = self.proc.stdout.read(W * H * 3)
+            if len(b) < W * H * 3: break                           # acabou o arquivo: segura o último quadro
+            self.ult = b; self.pos += 1
+        if self.ult is None: return None
+        return Image.frombytes("RGB", (W, H), self.ult).convert("RGBA")
+
+_TRECHOS = [_Trecho(r) for r in BROLL]
+
+def broll_aplicar(img, t):
+    for tr in _TRECHOS:
+        r = tr.r
+        if r["inicio"] <= t < r["fim"]:
+            q = tr.quadro(t)
+            if q is None: return img
+            tf = float(r.get("transicao", 0.12))   # fusão curta na entrada e na saída; 0 = corte seco
+            a = 1.0 if tf <= 0 else min(1.0, (t - r["inicio"]) / tf, (r["fim"] - t) / tf)
+            return q if a >= 1 else Image.blend(img, q, a)
+    return img
+
+F_CRED = fonte(28, "SemiBold")
+def broll_credito(ov, t):
+    """Crédito na tela (obrigatório nos trechos oficiais: "Imagem: <Editora> (trailer oficial)")."""
+    for r in BROLL:
+        if r["inicio"] <= t < r["fim"] and r.get("credito_tela") and r.get("credito"):
+            texto_contorno(ImageDraw.Draw(ov), (W / 2, H * 0.865), r["credito"], F_CRED, (240, 240, 240), 3)
+
 if __name__ == "__main__":
     frames = sorted(x for x in os.listdir(os.path.join(PASTA, "frames")) if x.endswith(".jpg"))
     so_preview = len(sys.argv) > 3
@@ -305,11 +370,17 @@ if __name__ == "__main__":
         for t in [float(v) for v in sys.argv[3].split(",")]:
             fr = os.path.join(PASTA, "frames", "f_%04d.jpg" % (int(round(t * FPS)) + 1))
             base = Image.open(fr).convert("RGBA").resize((W, H), Image.LANCZOS) if os.path.exists(fr) else Image.new("RGBA", (W, H), (90, 150, 230, 255))
+            if BROLL: base = broll_aplicar(base, t)
             base = anti_borda(base)
-            base.alpha_composite(overlay(t)); base.convert("RGB").save(os.path.join(PASTA, "preview", f"c_{t:06.2f}.jpg"), quality=88)
+            base.alpha_composite(overlay(t))
+            if BROLL: broll_credito(base, t)
+            base.convert("RGB").save(os.path.join(PASTA, "preview", f"c_{t:06.2f}.jpg"), quality=88)
         sys.exit()
     aud = audio()
-    out = os.path.join(PASTA, "final.mp4")
+    # COMPOR_SAIDA=demo_broll.mp4 grava noutro arquivo (e a capa em demo_broll_capa.jpg), sem tocar no final.mp4
+    nome_saida = os.environ.get("COMPOR_SAIDA", "final.mp4")
+    out = os.path.join(PASTA, nome_saida)
+    capa_jpg = "capa.jpg" if nome_saida == "final.mp4" else os.path.splitext(nome_saida)[0] + "_capa.jpg"
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-i", aud, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
@@ -320,9 +391,12 @@ if __name__ == "__main__":
     for k in range(int(dur_audio * FPS)):
         t = k / FPS
         nome = "f_%04d.jpg" % nums[max(0, bisect.bisect_right(nums, k + 1) - 1)]
-        base = anti_borda(Image.open(os.path.join(PASTA, "frames", nome)).convert("RGBA").resize((W, H), Image.BICUBIC))
+        quadro = Image.open(os.path.join(PASTA, "frames", nome)).convert("RGBA").resize((W, H), Image.BICUBIC)
+        if BROLL: quadro = broll_aplicar(quadro, t)
+        base = anti_borda(quadro)
         base.alpha_composite(overlay(t))
+        if BROLL: broll_credito(base, t)
         ff.stdin.write(base.convert("RGB").tobytes())
-        if k == (0 if CAPA is not None else int(5.6 * FPS)): base.convert("RGB").save(os.path.join(PASTA, "capa.jpg"), quality=92)
+        if k == (0 if CAPA is not None else int(5.6 * FPS)): base.convert("RGB").save(os.path.join(PASTA, capa_jpg), quality=92)
     ff.stdin.close(); ff.wait()
     print("OK", out)

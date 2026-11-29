@@ -103,3 +103,53 @@ Na cena, evite uma faixa de cor única de ponta a ponta no topo ou na base (céu
 Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 6 h em `em_andamento/` (ou antes, se faltar menos de 4 h para o horário do post — tempo do plano B na nuvem), ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
+
+## B-ROLL REAL E TRECHOS DO JOGO (decisão do dono, 29/11) — camada OPCIONAL
+Para reforçar o gancho, o dono mandou misturar à animação do Pixel (1) vídeos/fotos REAIS do Pixabay e do
+Unsplash e (2) TRECHOS OFICIAIS CURTOS do jogo, sabendo do risco de reivindicação de direitos.
+**O Pixel continua o fio condutor:** o b-roll é tempero, não o prato.
+
+**Quando usar:** gancho dos 2 primeiros segundos (pode ficar por baixo do título da capa) + 2 a 4 inserts de
+1 a 3 s nos pontos de virada (número forte, comparação com o mundo real, nome do jogo). Nunca durante o
+pedido de like nem por cima de uma cena em que o Pixel está explicando o mecanismo.
+
+**Como ativar num vídeo novo** (antes do compor; o render 3D não muda — a fila do PC também serve):
+1. Escreva `<pasta>/plano_broll.json` (`{"inserts": [{"de", "ate", "tipo": "video|foto", "fonte":
+   "pixabay|unsplash|steam|arquivo", "termo" em INGLÊS ...}]}`; tempos em segundos ou `[seg, "palavra"]` como no
+   grafismos.json). Exemplo completo no topo de `tiktok-geopolitica/motor/buscar_broll.py` e em
+   `serie-games/producao/2026-11-28_cs2-major-suico/plano_broll.json`.
+2. `python3 tiktok-geopolitica/motor/buscar_broll.py <pasta> <pasta>/plano_broll.json` → baixa para
+   `<pasta>/broll/` (vídeo recortado em 1080x1920/30 fps SEM áudio; foto inteira) e grava `<pasta>/broll.json`
+   (início/fim, arquivo, tipo, fonte, autor, licença, crédito, página). Fotos ganham Ken Burns leve no compor.
+3. `compor.py` normal: se existir `broll.json`, os trechos entram por cima do 3D (fusão de 0,12 s; `"transicao": 0`
+   = corte seco), e legenda karaokê, pílulas, rótulos, selo IA, marca e anti-borda continuam por cima.
+   Sem `broll.json` a saída é idêntica à de antes. `BROLL=0` desliga; `COMPOR_SAIDA=x.mp4` grava noutro arquivo.
+4. Cole `creditos_post` do broll.json na legenda do post (Unsplash exige; Pixabay é cortesia; oficial é obrigatório).
+
+**Banco de imagens (Pixabay/Unsplash):** chaves `$PIXABAY_KEY` e `$UNSPLASH_KEY`; o script já pinga o
+`download_location` do Unsplash, prefere vídeo vertical com 1080 de largura (senão corta o centro de um 4K),
+descarta material gerado por IA/desenho e não repete clipe. **Pessoas:** evite rostos em primeiro plano (o filtro
+por tags/descrição já pula "man, woman, face, portrait..."; `"pessoas": true` só se o rosto não aparecer de
+frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mãos, teclado, plateia de longe, ok.
+
+**Trechos oficiais do jogo — regras fixas:**
+- cada trecho **≤ 3 s**, **no máximo ~8 s somados** por vídeo (o buscar_broll.py recusa acima disso);
+- sempre com narração/comentário por cima — **nunca o áudio original** (o compor só usa a imagem);
+- crédito na tela "Imagem: <Editora> (trailer oficial)" (automático, `credito_tela`) **e** na legenda do post;
+- fontes **só oficiais**: página da loja Steam do jogo (trailers e prints enviados pela própria editora),
+  site/newsroom/press kit da editora (Rockstar Newswire, Xbox Wire, PlayStation Blog, EA, Ubisoft...), canal oficial.
+  Nada de vídeo de outro criador, review, gameplay de streamer, leak nem build vazada.
+- **Como obter aqui (testado em 29/11):** `"fonte": "steam", "appid": <id>, "inicio": <s>` baixa só os blocos
+  de 3 s do trailer oficial da página Steam (HLS 1080p, akamai) — funciona da nuvem; `"tipo": "foto",
+  "screenshot": n` pega o print oficial 1920x1080 (vira Ken Burns). Jogo sem página Steam (ex.: GTA 6):
+  print/wallpaper oficial baixado do site/newsroom da editora, ou o dono envia o arquivo do press kit/trailer →
+  `"fonte": "arquivo", "arquivo": "...", "editora": "...", "oficial": true`.
+  **YouTube: não baixar** (os termos do YouTube proíbem download fora do app e IP de nuvem costuma ser bloqueado);
+  se o trailer só existir lá, use prints oficiais com Ken Burns ou peça o arquivo ao dono.
+- **Risco (aceito pelo dono em 29/11):** material oficial NÃO tem licença para nós. Pode gerar reivindicação de
+  Content ID no YouTube (anúncio/receita indo para a editora, bloqueio em países ou remoção), aviso de direitos no
+  TikTok/Facebook/Instagram (vídeo silenciado, sem distribuição ou removido) e, em casos repetidos, strike na conta.
+  Trechos curtos, comentados, sem o áudio original e com crédito REDUZEM o risco mas não o eliminam. Se um vídeo
+  receber reivindicação: anote em `melhorias/backlog.md` (jogo, editora, rede, segundos usados) e, se repetir com
+  a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
+  DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.

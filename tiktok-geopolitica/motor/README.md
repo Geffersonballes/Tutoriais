@@ -9,6 +9,7 @@ Pré-requisitos no container: Blender 4.2 LTS (`/opt/blender-4.2.3-linux-x64`), 
 | `alinhar.py` | Alinha o texto da narração com os tempos do Whisper → `legendas.json` (palavra a palavra, com índice da cena). |
 | `cena_<tema>.py` | A "decupagem" de um vídeo em código: o que aparece em cada cena, sincronizado com as palavras da narração. |
 | `compor.py` | Junta os quadros do Blender + legenda palavra a palavra + rótulos amarelos + pílulas + CTA + selo de IA + áudio → `final.mp4`. |
+| `buscar_broll.py` | (Opcional, 29/11) Baixa b-roll real (Pixabay/Unsplash) e trechos oficiais curtos (Steam/arquivo da editora) a partir de `plano_broll.json` → `broll/` + `broll.json`; o `compor.py` insere sozinho se o `broll.json` existir. Regras na skill games-fase-por-fase. |
 
 ## Passo a passo de um vídeo
 ```bash
