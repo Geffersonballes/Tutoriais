@@ -9,5 +9,9 @@
  "sessao": "negocio-automacao",
  "criado": "2026-11-29T20:33:18Z",
  "worker": "DESKTOP-60BPRSH",
- "inicio": "2026-11-29T20:34:07Z"
+ "inicio": "2026-11-29T20:34:07Z",
+ "inicio_render": "2026-11-29T20:34:13Z",
+ "batimento": "2026-11-29T20:34:15Z",
+ "quadros_feitos": 0,
+ "quadros_total": 1534
 }
