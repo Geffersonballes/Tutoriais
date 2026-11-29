@@ -171,3 +171,8 @@ e conta ao dono o que é novo.
 - **O que é:** testes e prévias podem ser renderizados na nuvem em qualidade baixa para o dono ver; o vídeo final aprovado é sempre renderizado completo no PC. Vídeos no formato "fundo do jogo" (ou outro layout novo) vão para o dono aprovar antes de agendar. Decisões do dono na sessão de games.
 - **No que ajuda:** o dono aprova rápido sem ocupar o PC, e nenhum formato novo vai ao ar sem ele ver.
 - **O que muda:** sessão de games manda o vídeo ao dono e espera o ok antes de agendar os vídeos do formato novo.
+
+## 2026-11-29 — Teste "tela dividida" nos games (até 06/12)
+- **O que é:** os vídeos de games da semana usam a tela dividida — imagens oficiais em cima, Pixel em 3D embaixo, linha amarela na emenda e legenda logo acima dela —, em todas as redes. Decisão do dono na sessão de games.
+- **No que ajuda:** o espectador vê o jogo de verdade e o Pixel explicando ao mesmo tempo; testa se segura mais que o formato atual.
+- **O que muda:** a sessão de games monta `fundo_jogo.json` com `"layout": "dividida"` e manda cada vídeo ao dono antes de postar. Guerra continua no formato atual.

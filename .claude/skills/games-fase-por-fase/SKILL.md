@@ -172,3 +172,6 @@ Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio a
 **Prévia x final (dono, 29/11):** prévias e testes para aprovação podem ser renderizados na nuvem em qualidade baixa; o final aprovado é sempre no PC.
 
 **Aprovação do formato novo (dono, 29/11):** todo vídeo no formato "fundo do jogo" (ou outro layout novo, como a tela dividida) vai para o dono APROVAR antes de agendar — mande o vídeo (ou prévia) na conversa e espere o ok.
+
+## TESTE "TELA DIVIDIDA" — padrão dos games de 29/11 a 06/12 (decisão do dono)
+Em **todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai): **metade de cima** = imagens/vídeos **oficiais** do assunto (prioridade a material já vertical, objeto inteiro; nada baixado do YouTube); **metade de baixo** = cena 3D do Pixel; **linha amarela** na emenda; **legenda logo acima da emenda**. Técnica: `fundo_jogo.json` com `"layout": "dividida"` (compor.py e montar_fundo_jogo.py já suportam — exemplo: serie-games/producao/2026-11-29_ps5-100-milhoes). Continua valendo: **mandar o vídeo ao dono aprovar antes de agendar**. Em 07/12 avaliar junto com o teste do TikTok.

@@ -45,3 +45,4 @@
 - 29/11: alerta do render repete a cada 30 min enquanto durar (antes: no máximo 1 h).
 - 29/11: GAMES no formato 'fundo do jogo' (imagens/trechos oficiais do assunto, Pixel em cartão, crédito na tela). Substitui o limite ≤3 s/≤8 s. Dono aceitou o risco de Content ID.
 - 29/11: prévias/testes podem ser na nuvem (qualidade baixa); final aprovado sempre no PC. Formato novo (fundo do jogo / tela dividida) vai ao dono aprovar antes de postar.
+- 29/11: TESTE tela dividida nos games (29/11 a 06/12, todas as redes). Guerra segue no formato atual.
