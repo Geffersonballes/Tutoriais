@@ -187,3 +187,5 @@ Só **1 vídeo de guerra por dia, às 18:00**, em YouTube Shorts + Facebook + In
 
 ## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
 Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso a cada 30 min. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
+
+**Prévia x final (dono, 29/11):** prévias e testes para aprovação podem ser renderizados na nuvem em qualidade baixa; o final aprovado é sempre no PC.
