@@ -47,3 +47,4 @@
 - 29/11: prévias/testes podem ser na nuvem (qualidade baixa); final aprovado sempre no PC. Formato novo (fundo do jogo / tela dividida) vai ao dono aprovar antes de postar.
 - 29/11: TESTE tela dividida nos games (29/11 a 06/12, todas as redes). Guerra segue no formato atual.
 - 29/11: APROVADAS as 5 recomendações do relatório melhorias/relatorios/2026-11-29_claude_code_setup.md (trava do post no Metricool, bloquear render final na nuvem, duração no QC, 1 geração no ElevenLabs, mural antes do push) + aviso de sintaxe e a limpeza dos trechos de plano B na nuvem e da marca 8049742 nas skills e no render_fila/LEIA.md (G2 feita).
+- 29/11: PASSO=2 sozinho deixa de contar como prévia no bloqueio de render (brecha do antigo plano B fechada); travas e regras levadas para a branch master, para valerem nas conversas novas (dono: "Pode seguir").

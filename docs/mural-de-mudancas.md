@@ -5,6 +5,13 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Render pulando quadros (PASSO=2) não conta mais como prévia; travas levadas para a master
+- **O que é:** o dono decidiu fechar a brecha: `PASSO=2` sozinho era o antigo plano B na nuvem. Agora só `preview` ou
+  PCT≤50 contam como prévia em `ferramentas/bloquear_render_nuvem.py`. As travas e regras também foram levadas para a
+  branch `master`, para valerem nas conversas novas.
+- **No que ajuda:** nenhum vídeo final escapa para a nuvem; conversa nova já nasce com as regras e travas.
+- **O que muda:** prévia na nuvem usa `preview` ou PCT≤50. Conversas novas na `master` já têm CLAUDE.md e hooks.
+
 ## 2026-11-29 — Render da Parte 1 no PC pela fila, portões do dono e ficha de status (P1, P2, P3)
 - **O que é:**
   - **P1:** o `render_fila/worker.py` aceita pedidos `"tipo": "parte1"` (Negócio e Automação). O worker renderiza a cena

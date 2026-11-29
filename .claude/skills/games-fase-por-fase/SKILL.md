@@ -27,7 +27,7 @@ sem incentivo a pirataria ou builds vazadas, sem apostas/loot box como promoçã
 - Linguagem de câmera do formato "Como funciona": o Pixel em primeiro plano reage/explica em cada bloco
   (gesto no verbo principal), cenas FECHADAS (quarto gamer, servidor, estádio, mapa em miniatura) e cortes a
   cada bloco. Mostre o mecanismo em objetos simples e coloridos.
-- Prévias na nuvem: `samples=8`, 540×960, `preview` ou PASSO=2 (~7 s/quadro). O vídeo final é renderizado SÓ no PC
+- Prévias na nuvem: `samples=8`, 540×960, `preview` ou PCT≤50 (PASSO=2 sozinho não conta). O vídeo final é renderizado SÓ no PC
   (1080×1920, 30 fps), pela fila `render_fila/` — ver RENDER NO PC.
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
@@ -41,7 +41,7 @@ Formato que mais rende no nicho: "Como ___ funciona?" (ex.: "Como o servidor sab
 ## 3–6. Narração, cena, composição, QC
 Igual à série 1, pasta `serie-games/producao/AAAA-MM-DD_slug/`. Cena em
 `tiktok-geopolitica/motor/cena_<slug>.py` usando `lowpoly.py` (cidade, carros, prédios, moedas, setas,
-servidores, consoles genéricos sem marca). Prévias na nuvem (`preview`, PCT≤50 ou PASSO=2); render final SÓ no PC
+servidores, consoles genéricos sem marca). Prévias na nuvem (`preview` ou PCT≤50); render final SÓ no PC
 (`render_fila/`, ver RENDER NO PC). A trava `ferramentas/bloquear_render_nuvem.py` barra o `range` completo na nuvem.
 `grafismos.json` sempre com `"capa"` (título grande nos 1,3 s iniciais) e CTA do config.
 
