@@ -42,3 +42,26 @@ e conta ao dono o que é novo.
   - **Dono:** pode chamar o agente quando o TikTok "não entregar". Precisa mandar os prints do TikTok Studio pedidos
     no relatório e aprovar ou recusar o plano de ação.
   - **Sessões:** nada muda. O agente só propõe e não altera rotinas, skills nem agendamentos.
+
+## 2026-11-29 — Gestor de processos também para games e guerra (Parte 2)
+- **O que é:** o mesmo agente `gestor-de-processos` agora tem duas partes. A Parte 2 cobre as séries de games
+  ("Fase por Fase") e de guerra ("Peça por Peça"), a publicação no Metricool (marca 8356514), o Kwai, o YouTube longo
+  e o render no PC do dono. Ela fica na sessão principal e não mexe na Parte 1 (Negócio e Automação), nem a Parte 1
+  nela. Junto vieram:
+  - a Parte 2 de `docs/processos.md`: 23 regras vigentes (sem as revogadas), o fluxo de cada série, a 1ª auditoria,
+    os indicadores e as propostas G1 a G4;
+  - a trava `ferramentas/conferir_mural.py` passa a vigiar também `render_fila/LEIA.md` e `kwai/LEIA.md`, aceita a
+    base como 1º argumento (ex.: `HEAD~1`) e usa `HEAD~1` quando a base não existe;
+  - uma linha no `melhoria-continua`: ele cuida de conteúdo e métricas; processo é com o gestor;
+  - avisos ⚠ em 15 trechos de regra revogada nas skills de games e de guerra, nos dois `config.md`, em
+    `decisoes_do_dono.md` e no manual. Nada foi apagado.
+- **No que ajuda:**
+  - as regras que valem hoje ficam numa tabela só, em vez de espalhadas em 6 arquivos com decisões revogadas no meio;
+  - quem lê a skill não segue mais regra velha (por exemplo, marca 8049742 ou guerra com 2 a 2,5 min);
+  - custo de crédito, tempo de render, retrabalho e toques do dono passam a ter número.
+- **O que muda:**
+  - **Dono:** aprove ou recuse as propostas G1 a G4 (Parte 2). Regra nova continua sendo dita na conversa.
+  - **Sessões de games, de guerra e do YouTube:** onde a skill tiver ⚠, vale a regra atual. Antes de push que mexa em
+    skill, agente, CLAUDE.md, `render_fila/LEIA.md`, `kwai/LEIA.md` ou `ferramentas/`, escreva aqui e rode
+    `python3 ferramentas/conferir_mural.py`.
+  - **Claude do PC:** nada muda.
