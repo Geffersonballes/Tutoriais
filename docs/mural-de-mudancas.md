@@ -5,6 +5,23 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Vigia do render (G1 feita)
+- **O que é:** proposta G1, aprovada pelo dono. Tem três partes:
+  - `ferramentas/vigiar_render.py`, só leitura: diz OK (progresso e previsão), ESPERANDO ou PLANO B, com o texto
+    pronto do aviso ao dono;
+  - o `render_fila/worker.py` grava tudo em UTC com "Z" e um batimento a cada ~10 min (quadros feitos/total);
+  - se a nuvem assumir o pedido, o worker termina o Blender e não sobe nada. Se ele terminar depois do plano B,
+    grava só `pronto/<id>__pc.json`.
+- **No que ajuda:** a noite de 28 para 29/11 (6 h parado sem ninguém ver) não se repete. Com 30 min sem batimento,
+  o vigia já manda fazer o plano B. O aviso ao dono sai sempre com o mesmo texto.
+- **O que muda:**
+  - **Sessão da nuvem:** enquanto espera o render, rodar `python3 ferramentas/vigiar_render.py <id> --post <horário>`
+    a cada ~5 min. Com exit 2, fazer o plano B na hora, gravar `pronto/<id>.json` com status "plano_b" e mandar
+    o aviso (PushNotification + linha na conversa). O "criado" do pedido vai em UTC com "Z".
+  - **Dono (PC):** o worker se atualiza sozinho quando a fila está vazia. Se o `iniciar_render.bat` estiver aberto,
+    não precisa fazer nada. Se não estiver, abra-o.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-29 — Gestor de processos, registro e mural
 - **O que é:** o agente `gestor-de-processos` passa a cuidar das séries Negócio Peça por Peça e Automação Peça por Peça.
   Ele trabalha com estes arquivos:

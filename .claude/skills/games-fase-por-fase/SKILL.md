@@ -100,7 +100,10 @@ Vídeo já pronto/repost: `tiktok-geopolitica/motor/anti_borda_video.sh entrada.
 Na cena, evite uma faixa de cor única de ponta a ponta no topo ou na base (céu com degradê/nuvens, chão com textura).
 
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
-Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. **Plano B automático:** se o pedido não for pego em 20 min (continua em `pendente/`) ou ficar mais de 6 h em `em_andamento/` (ou antes, se faltar menos de 4 h para o horário do post — tempo do plano B na nuvem), ou voltar com `status: erro`, apague o pedido e renderize na nuvem como antes (PASSO=2). Faça o QC do final.mp4 baixado da url antes de agendar.
+Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
+
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
+Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
 
