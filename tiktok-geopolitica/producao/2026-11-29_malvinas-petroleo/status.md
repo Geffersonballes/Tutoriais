@@ -7,3 +7,6 @@
 - [x] grafismos.json (capa "18 VOTOS A 3 / E AS MALVINAS?", 7 rótulos, 18 pílulas, 3 fontes, CTA, trilha "tenso")
 - [x] titulo.txt, legenda_post.txt, kwai_produto.txt
 - [x] Render: PLANO B direto na NUVEM (faltavam < 4 h para o post das 10:00 Cuiabá); sem pedido em render_fila/. REALISTA=1 PASSO=2, 2 processos em flock /tmp/render.lock
+- [x] Render na nuvem concluído (1.343 quadros, PASSO=2, ~63 min, 10:31–11:45 UTC) + compor → final.mp4
+- [x] QC APROVADO (qc_sheet.jpg): 89,7 s; 1080x1920; 30 fps; −14,2 LUFS; pico −1,4 dBFS; sem tela preta; capa "18 VOTOS A 3 / E AS MALVINAS?" legível em 270 px; gancho com martelo batendo e "18 × 3" nos 3 primeiros s; legenda sincronizada (18, 600, 1833, 1982, 74, 907, 2013); rótulos/pílulas acima do objeto; fontes na tela; selo de IA; CTA GENERAL/RECRUTA completo; "Deixa o like" no fim. Defeitos menores no backlog
+- [ ] Agendamento/Kwai/histórico: NÃO feito nesta sessão (pedido) — fica com a sessão que chamou
