@@ -23,3 +23,12 @@ Vai virar um produto para vender a outras contas. A cada passo ou descoberta
 (tela diferente, erro, ajuste), registre o aprendizado e o status em
 `robo-promocoes/MANUAL-DE-REPLICACAO.md` e faça commit, para que montar o
 próximo cliente seja só seguir a receita.
+
+## Gestor de processos (robô de promoções)
+
+Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `gestor-de-processos`. Ele registra a regra em
+`robo-promocoes/docs/processos.md` e a aplica onde precisa ser cumprida (CLAUDE.md, manual, agentes `promo-*`, código do
+robô). Quando der, cria uma trava em `robo-promocoes/ferramentas/`. Também escreve no
+`robo-promocoes/docs/mural-de-mudancas.md`, audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. Antes de
+commitar uma mudança de processo, rode `python3 robo-promocoes/ferramentas/conferir_tudo.py --staged`. No começo de cada
+sessão, leia o mural e conte ao dono o que é novo.

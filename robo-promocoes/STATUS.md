@@ -1,4 +1,4 @@
-# Status do cliente #1: Achadinhos da Lay (atualizado em 26/11/2026)
+# Status do cliente #1: Achadinhos da Lay (atualizado em 29/11/2026)
 
 Sequência revisada. ✅ feito · ⏳ aguardando terceiros · 👉 próximo · ⬜ a fazer
 

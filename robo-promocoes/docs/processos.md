@@ -1,0 +1,76 @@
+# Registro de processos: Robô de Promoções (Achadinhos da Lay)
+
+Mantido pelo agente `gestor-de-processos`. As regras vêm do dono; aqui fica onde cada uma é cumprida e conferida.
+Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
+
+## Regras vigentes
+
+| # | Regra | Desde | Origem | Onde está aplicada | Trava |
+|---|---|---|---|---|---|
+| 1 | O Claude pode ler e gravar na Área de Trabalho do OneDrive; excluir lá exige confirmação do dono | antes de 23/11/2026 | CLAUDE.md | CLAUDE.md | não |
+| 2 | A cada passo ou descoberta, registrar o aprendizado e o status no manual e fazer commit | 25/11/2026 | dono (CLAUDE.md) | CLAUDE.md, `promo-documentador` | parcial (mural para mudança de processo) |
+| 3 | Credenciais (Shopee, VPS, Evolution, Amazon) nunca no chat nem no Git; vão direto no `.env` da VPS | 23/11/2026 | PLANO | PLANO, manual §2, agentes promo-* | `.gitignore` (`.env`) |
+| 4 | Conduzir o dono um passo por vez, em português simples, esperando a confirmação | 23/11/2026 | PLANO | PLANO, `promo-coordenador` | não |
+| 5 | Nada vai para grupo público sem modo teste aprovado + teste em grupo privado + aval do `promo-conformidade` | 25/11/2026 | PLANO / coordenador | `promo-coordenador`, `promo-conformidade` | não |
+| 6 | O robô usa chip exclusivo, nunca número pessoal ou da empresa | 25/11/2026 (ativo em 27/11) | manual §1 | manual, `conectar-whatsapp.sh --trocar` | não |
+| 7 | O robô só posta nos `GRUPOS` do `.env` e só se o número participar deles | 27/11/2026 | lição do grupo duplicado | `robo/__main__.py` (`conferir_grupos`) | sim (no código) |
+| 8 | Sem urgência ou escassez falsa nos textos | 25/11/2026 | dono / CDC | `frases.py`, `promo-redator`, `promo-critico` | `conferir_textos.py` |
+| 9 | Transparência: avisar que os links são de afiliado (descrição do grupo, Sobre do Facebook, landing, destaque do IG) | 25/11/2026 | conformidade | textos do grupo, bios, landing | `conferir_textos.py` (só textos do grupo) |
+| 10 | Não usar "amigas" (público aberto a todos) | 25/11/2026 | dono | `frases.py`, textos, sessão IG | `conferir_textos.py` |
+| 11 | Frases genéricas (servem para qualquer produto) e sem insinuar que a dona testou o produto | 25/11/2026 | `promo-critico` aprovado pelo dono | `frases.py` (docstring) | não |
+| 12 | Fila manual (Amazon e ML) só posta o preço conferido no mesmo dia | 27/11/2026 | regra da Amazon | `robo/fila.py` | sim (no código) |
+| 13 | Cupom só real e com data de validade | 25/11/2026 | dono | `CUPOM_TEXTO` / `CUPOM_VALIDADE` | sim (no código) |
+| 14 | Nada que gaste dinheiro ou crédito sem o dono aprovar na conversa | 23/11/2026 (escrita em 29/11) | dono | este registro, `gestor-de-processos` | não |
+| 15 | Não apagar nada sem perguntar | 23/11/2026 (escrita em 29/11) | dono | CLAUDE.md (OneDrive), `gestor-de-processos` | não |
+| 16 | Bio e anúncios apontam para a landing, com UTM por rede e posição | 25/11/2026 | dono + sessões IG e Landing | `instagram/marca/bios.md`, `landing/README.md` | não |
+| 17 | Identidade visual preto `#0B0B0B` + dourado `#FFC21A` + creme `#FFF6DD`, com a logo oficial | 25/11/2026 | dono | `landing/config.js`, capa, criativos | não |
+| 18 | O link da planilha ou do CSV da fila não vai para o repositório (ele é público) | 27/11/2026 | segurança | manual §3.4 | não |
+| 19 | Repositório privado antes de vender o produto | 25/11/2026 | produto | manual §3 | pendente |
+| 20 | Branch compartilhado entre 3 sessões: `git pull --no-edit` antes de cada commit | 25/11/2026 | coordenação | prompts das sessões, gestor | não |
+| 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
+
+## Fluxo atual (resumo)
+
+Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Evolution, robô) → conectar o chip → formatos aprovados (modo teste) → **fontes de oferta** (fila manual Amazon/ML ✅; Shopee API ⏳) → robô no automático em grupo privado ✅ → marca e Instagram (aquecimento) → landing (domínio ⏳) → conformidade → divulgação (link do grupo na landing e no IG, anúncios) → métricas e melhoria.
+
+## Auditoria
+
+| Data | Entrega | Desvio | Correção |
+|---|---|---|---|
+| 25/11/2026 | Instagram | O diário registrou @achadinhosdalay, mas o certo era @achadinhosdalay40 | Corrigido pela sessão IG. Lição: conferir no conector (Metricool) logo depois de conectar |
+| 25/11/2026 | Textos e criativo | Frases, textos do grupo e narração com "amigas" antes da regra | Corrigido. Em 29/11 a regra ganhou a trava `conferir_textos.py` |
+| 27/11/2026 | Troca de chip | Dois grupos com o mesmo nome; o teste apareceu como "enviado", mas não chegou | `GRUPOS` corrigido. Trava `conferir_grupos` no código |
+| 27/11/2026 | Comandos na VPS | Comando sem `cd` falhou depois de um login novo | Manual atualizado; todo comando passado ao dono começa com `cd` |
+| 29/11/2026 | STATUS.md | O cabeçalho dizia "atualizado em 26/11", mas as seções eram de 28/11 | Data corrigida (mudança de baixo risco) |
+| 29/11/2026 | Produto | O código do produto está em repositório público (regra 19) | Ainda não é desvio (nada foi vendido). Fica como item obrigatório antes do 1º cliente |
+
+## Indicadores
+
+Primeira medição em 29/11/2026, tirada do git e do diário. "Sem dado" = ainda não coletado.
+
+| Indicador | Valor | Fonte |
+|---|---|---|
+| Início do projeto até a 1ª oferta real postada | 5 dias (23/11 → 28/11) | diário |
+| Commits no projeto | 76 (61 só em 25/11) | git log |
+| Tempo parado esperando terceiros: Shopee Open API | 4+ dias (pedido em 25/11, sem resposta até 29/11) | diário |
+| Tempo parado esperando o dono: domínio da landing | 4 dias (rascunho pronto desde 25/11) | sessão Landing |
+| Retrabalho: versões refeitas | criativo em vídeo 3 (e não será postado), frases 3, capa do Facebook 2, descrição do grupo 2 (ainda rascunho), script de conexão 3 ajustes | diário, git |
+| Retrabalho: configuração | 1 grupo duplicado, 1 troca de chip (pessoal → exclusivo) | diário |
+| Erros que chegaram ao dono | 2 (pasta errada; teste enviado ao grupo errado) | diário |
+| Custo em créditos ElevenLabs | 894 créditos ≈ US$ 0,15 (4 versões de voz, 2 nunca usadas) | ElevenLabs |
+| Custo fixo: VPS Hostinger KVM 2 | US$ 210,96 por 24 meses (≈ US$ 8,79/mês) | Hostinger |
+| Toques manuais do dono no terminal | ≈ 20 comandos longos colados (estimativa) | conversa |
+| Horas do dono | sem dado | proposta: anotar no STATUS |
+| Resultado: ofertas reais postadas | 1 (28/11) | diário |
+| Resultado: vendas e comissão | 0 / R$ 0,00 (Amazon) | painel Amazon |
+| Resultado: membros do grupo | 2 (dono + robô; o grupo ainda não foi divulgado) | `robo grupos` |
+
+## Propostas
+
+| # | Problema | Proposta | Ganho | Esforço | Status |
+|---|---|---|---|---|---|
+| P1 | ≈ 20 comandos longos colados pelo dono; cada atualização são 3 comandos; 1 erro de pasta | **Eliminar:** script único na VPS, `./robo.sh atualizar \| status \| fila \| postar \| conectar \| trocar-numero` (já entra na pasta, faz pull e build, mostra o log) | 1 comando curto por ação; fim dos erros de pasta; a mesma receita serve para cada cliente | baixo (cerca de 30 min) | proposta |
+| P2 | Para saber se o robô está funcionando, o dono precisa abrir o terminal; a fila exige reconferir a data todo dia, e não há lembrete | **Automatizar:** relatório diário às 8h no WhatsApp **do dono** (enviado pelo robô): robô ligado, WhatsApp conectado, posts de ontem, itens da fila prontos para hoje e itens com data velha, erros | elimina a checagem manual; menos dias sem post; base para o `promo-gerente-de-operacoes` | médio (cerca de 2 h); precisa do número do dono no `.env` | proposta |
+| P3 | 12 versões refeitas porque as regras de marca foram descobertas depois (cores, "amigas", tom) | **Padronizar:** `robo-promocoes/docs/guia-da-marca.md` único (cores, fontes, tom, palavras proibidas, transparência, formatos aprovados), lido no "passo 0" por redator, copywriter, crítico e pelas sessões IG e Landing; vira modelo para cada cliente novo | menos retrabalho; onboarding de cliente mais rápido | baixo (cerca de 40 min) | proposta |
+| P4 | 4+ dias esperando a Shopee sem acompanhamento | Lembrete para o dono conferir a tela da Open API a cada 2 dias | detectar a liberação mais cedo | baixo | proposta |
+| P5 | 2 versões de voz geradas por padrão e só 1 usada | Pedir 1 versão quando o roteiro já estiver aprovado | cerca de 50% menos créditos de voz | baixo | proposta |
