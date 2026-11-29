@@ -44,6 +44,12 @@ Cabe numa tela em celulares de 360×640 para cima. A versão longa (passos, regr
 Fundo com piso em grade em perspectiva, anéis girando em volta da logo, cartões de vidro que inclinam com o mouse, botão com brilho correndo e entrada das seções em 3D.
 Feito **só com CSS** (sem three.js), então a página continua leve. Tudo desliga com "reduzir movimento". No título, o trecho entre `[colchetes]` em `config.js` fica dourado.
 
+## Privacidade e Pixel (LGPD)
+- `privacidade.html` puxa o nome da marca, o `responsavel` (nome, CPF ou CNPJ, e-mail) e o atendimento do `config.js`. O que estiver vazio aparece como **[a preencher]**.
+- Com `pixelId` preenchido, aparece o aviso **Aceitar / Recusar**. O Pixel **só carrega depois do Aceitar**. A escolha fica no aparelho (`localStorage`) e pode ser desfeita pelo "Mudar minha escolha" (rodapé) ou pelo botão da página de privacidade, que também apagam os cookies `_fbp` e `_fbc`.
+- O evento `Lead`/`EntrarNoGrupo` só sai para quem aceitou.
+- Antes de ligar: preencher `responsavel`, revisão da conformidade e de um advogado.
+
 ## Antes de divulgar (parecer da conformidade, 25/11/2026)
 - Link real do grupo em `grupos`.
 - "Shopee" não pode aparecer como título nem como nome. Só serve para descrever a origem, junto com "não somos a Shopee".

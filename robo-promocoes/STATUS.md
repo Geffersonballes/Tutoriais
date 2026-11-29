@@ -53,7 +53,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Rodapé com "Atendimento: WhatsApp" (número oficial = chip do robô, link wa.me) e antigolpe "Só atendemos pelo número oficial" — resp.: dono aprova a prévia e roda `git pull` na VPS
 - ✅ Grupo ABERTO ao público: botão da landing liberado (`grupoLiberado: true`, 29/11) — revisão: dono autorizou ("pode abrir o grupo") após o parecer da conformidade
 - 👉 Rodapé e textos com as 3 lojas (Shopee, Amazon, Mercado Livre) e sem promessa de "desconto" (regra 30) — resp.: dono aprova a prévia
-- ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade) — resp.: sessão Landing
+- 👉 Banner "Aceitar / Recusar" + `privacidade.html` prontos (Pixel só carrega depois do Aceitar; testados recusar, mudar escolha, aceitar e retirar) — revisão: em curso no `promo-conformidade` — resp.: dono envia nome + CPF/CNPJ + e-mail do responsável e o número do Pixel; sessão Landing liga
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
 
 ## D. Depois que tudo estiver no ar

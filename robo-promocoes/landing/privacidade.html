@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidade</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<script src="config.js"></script>
+<style>
+  @font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(fontes/poppins-500.woff2) format("woff2")}
+  @font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(fontes/poppins-700.woff2) format("woff2")}
+  :root{--fundo:#0B0B0B;--texto:#FFF6DD;--destaque:#FFC21A;
+    --suave:color-mix(in srgb,var(--texto) 72%,var(--fundo));--linha:color-mix(in srgb,var(--destaque) 24%,transparent)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font:500 16px/1.65 "Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+  a{color:var(--destaque)}
+  .voltar{display:inline-block;font-size:14px;margin-bottom:24px;text-decoration:none}
+  h1{font-size:28px;line-height:1.2;font-weight:700;margin-bottom:6px}
+  .data{color:var(--suave);font-size:13px;margin-bottom:28px}
+  h2{font-size:18px;font-weight:700;color:var(--destaque);margin:28px 0 8px}
+  p,li{color:var(--suave)}
+  ul{padding-left:20px}
+  li+li{margin-top:4px}
+  .falta{color:#111;background:var(--destaque);padding:0 6px;border-radius:4px;font-weight:700}
+  .caixa{border:1px solid var(--linha);border-radius:14px;padding:16px;margin-top:12px}
+  button{font:700 14px/1 "Poppins",system-ui,sans-serif;padding:11px 18px;border-radius:99px;border:1px solid var(--linha);background:transparent;color:var(--texto);cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <a class="voltar" href="./">← Voltar</a>
+  <h1>Política de privacidade</h1>
+  <p class="data">Atualizada em 29/11/2026</p>
+
+  <h2>Quem é o responsável</h2>
+  <p><b data-c="marca"></b>. Responsável: <span data-c="nome"></span> · <span data-c="documento"></span> · contato: <span data-c="email"></span>.</p>
+
+  <h2>O que esta página faz</h2>
+  <p>Esta página só apresenta o grupo de ofertas no WhatsApp e tem um botão que abre o convite do grupo. Ela não tem formulário e não pede nome, telefone, e-mail nem nenhum outro dado seu.</p>
+
+  <h2>Pixel da Meta (só se você aceitar)</h2>
+  <p>Se você tocar em <b>Aceitar</b> no aviso da página, carregamos o Pixel da Meta (empresa dona do Facebook e do Instagram). Ele registra:</p>
+  <ul>
+    <li>que você visitou a página;</li>
+    <li>se você tocou no botão de entrar no grupo;</li>
+    <li>de onde você veio (por exemplo, a bio ou um anúncio do Instagram, pelas etiquetas do link);</li>
+    <li>dados técnicos que a própria Meta coleta, como os cookies <code>_fbp</code> e <code>_fbc</code>, o navegador e o endereço IP.</li>
+  </ul>
+  <p><b>Para quê:</b> só para medir se os nossos anúncios funcionam e mostrá-los a quem tem interesse em ofertas. <b>Base legal:</b> o seu consentimento (LGPD, art. 7º, I). Se você tocar em <b>Recusar</b> ou ignorar o aviso, o Pixel não é carregado.</p>
+
+  <h2>Com quem os dados são compartilhados</h2>
+  <p>Os dados do Pixel vão para a Meta Platforms, que pode tratá-los fora do Brasil, conforme a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política de privacidade da Meta</a>. Nós não vendemos nem repassamos dados a mais ninguém.</p>
+
+  <h2>Por quanto tempo</h2>
+  <p>Os relatórios de anúncios são guardados pela Meta conforme as regras dela. A sua escolha (aceitar ou recusar) fica guardada só no seu aparelho, até você mudar ou limpar os dados do navegador.</p>
+
+  <h2>Como mudar a sua escolha</h2>
+  <div class="caixa">
+    <p>Você pode retirar o consentimento a qualquer momento, com a mesma facilidade com que deu. Toque abaixo, ou em "Mudar minha escolha" no rodapé da página.</p>
+    <button type="button" id="limpar">Retirar meu consentimento</button>
+    <p id="ok" hidden>Pronto: o Pixel não será carregado e os cookies da Meta desta página foram apagados.</p>
+  </div>
+  <p>Também dá para limitar anúncios nas configurações de anúncios do Facebook e do Instagram.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Pela LGPD (art. 18) você pode pedir confirmação de tratamento, acesso, correção, anonimização ou eliminação, informação sobre compartilhamento e revogação do consentimento. Fale com a gente pelo contato acima<span id="at-txt" hidden> ou pelo <a id="at-link" href="#" target="_blank" rel="noopener">WhatsApp oficial</a></span>.</p>
+
+  <h2>No grupo de WhatsApp</h2>
+  <p>Ao entrar no grupo, os outros participantes podem ver o seu número, como em qualquer grupo do WhatsApp. Não usamos os números do grupo para nada além do próprio grupo e nunca chamamos ninguém no privado para pedir Pix ou dados.</p>
+
+  <h2>Links de afiliado</h2>
+  <p>As ofertas usam links de afiliado das lojas. A loja pode saber que a compra veio do nosso link, conforme a política de privacidade dela. A compra, a entrega e a troca são feitas direto na loja.</p>
+</main>
+<script>
+(function(){
+  var C = window.LANDING || {}, M = C.marca || {}, R = C.responsavel || {};
+  var v = { marca: M.nome, nome: R.nome, documento: R.documento, email: R.email };
+  document.querySelectorAll("[data-c]").forEach(function(el){
+    var x = v[el.dataset.c];
+    if (x) el.textContent = x; else { el.textContent = "[a preencher]"; el.className = "falta"; }
+  });
+  if (M.nome) document.title = "Política de privacidade | " + M.nome;
+  if (M.atendimento) { document.getElementById("at-txt").hidden = false; document.getElementById("at-link").href = M.atendimento; }
+  document.getElementById("limpar").addEventListener("click", function(){
+    try { localStorage.removeItem("consentimento-pixel"); } catch (e) {}
+    ["_fbp","_fbc"].forEach(function(n){ var h = location.hostname;
+      document.cookie = n + "=; Max-Age=0; path=/"; document.cookie = n + "=; Max-Age=0; path=/; domain=." + h; document.cookie = n + "=; Max-Age=0; path=/; domain=" + h; });
+    document.getElementById("ok").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

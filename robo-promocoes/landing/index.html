@@ -131,6 +131,14 @@
   @media (min-width:860px){ .hero-txt{align-items:flex-start} }
   @media (max-width:859px){ .hero-txt{align-items:center} }
   @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+  .consent{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;
+    padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--fundo) 86%,transparent);border:1px solid var(--linha);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px rgba(0,0,0,.5);font-size:13.5px;line-height:1.45}
+  .consent-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+  .consent button{font:700 14px/1 var(--fonte);padding:11px 18px;border-radius:99px;cursor:pointer;border:1px solid var(--linha);background:transparent;color:var(--texto)}
+  .consent #c-sim{background:var(--botao);color:var(--botao-texto);border-color:transparent}
+  .consent #c-nao{background:color-mix(in srgb,var(--texto) 12%,transparent)}
+  .consent a{color:var(--destaque);font-size:13px}
   .oculto{display:none!important}
 </style>
 </head>
@@ -155,10 +163,15 @@
   </div>
   <footer class="aviso">
     <p data-t="aviso"></p>
-    <p><span id="aviso-pixel" class="oculto">Usamos o Pixel da Meta para medir visitas e cliques dos nossos anúncios. </span>Esta página não pede nenhum dado seu.
+    <p>Esta página não pede nenhum dado seu. <a href="privacidade.html">Privacidade</a><span id="mudar-escolha" class="oculto"> · <a href="#" id="btn-mudar">Mudar minha escolha</a></span>
       <span id="link-at" class="oculto">· <a href="#" target="_blank" rel="noopener">Atendimento: WhatsApp</a> </span><span id="link-ig" class="oculto">· <a href="#" target="_blank" rel="noopener">Instagram</a></span> · © <span id="ano"></span> <span data-t="marca"></span></p>
   </footer>
 </main>
+
+<div class="consent oculto" id="consent" role="dialog" aria-label="Escolha sobre o Pixel da Meta">
+  <p>Usamos o Pixel da Meta só para medir visitas e cliques dos nossos anúncios. Você escolhe:</p>
+  <div class="consent-botoes"><button type="button" id="c-sim">Aceitar</button><button type="button" id="c-nao">Recusar</button><a href="privacidade.html">Política de privacidade</a></div>
+</div>
 
 <script>
 (function(){
@@ -202,13 +215,26 @@
     a.addEventListener("click", function(e){ e.preventDefault(); });
   }
 
-  // Pixel da Meta (só carrega se houver ID) — ATENÇÃO: antes de preencher pixelId, criar o banner de consentimento (parecer da conformidade)
-  if (C.pixelId) {
+  // Pixel da Meta: só carrega se houver pixelId E a pessoa tocar em "Aceitar" (LGPD + termos da Meta). A escolha fica no aparelho.
+  var CHAVE = "consentimento-pixel";
+  function lerEscolha(){ try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function gravarEscolha(v){ try { if (v) localStorage.setItem(CHAVE, v); else localStorage.removeItem(CHAVE); } catch (e) {} }
+  function apagaCookiesMeta(){ ["_fbp","_fbc"].forEach(function(n){ var h = location.hostname;
+    document.cookie = n + "=; Max-Age=0; path=/"; document.cookie = n + "=; Max-Age=0; path=/; domain=." + h; document.cookie = n + "=; Max-Age=0; path=/; domain=" + h; }); }
+  function ligaPixel(){
+    if (window.fbq) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
     s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', C.pixelId); fbq('track', 'PageView');
-    document.getElementById("aviso-pixel").classList.remove("oculto");
+  }
+  if (C.pixelId) {
+    var caixa = document.getElementById("consent"), escolha = lerEscolha();
+    document.getElementById("mudar-escolha").classList.remove("oculto");
+    if (escolha === "sim") ligaPixel(); else if (escolha !== "nao") caixa.classList.remove("oculto");
+    document.getElementById("c-sim").addEventListener("click", function(){ gravarEscolha("sim"); caixa.classList.add("oculto"); ligaPixel(); });
+    document.getElementById("c-nao").addEventListener("click", function(){ gravarEscolha("nao"); apagaCookiesMeta(); caixa.classList.add("oculto"); });
+    document.getElementById("btn-mudar").addEventListener("click", function(e){ e.preventDefault(); gravarEscolha(""); apagaCookiesMeta(); location.reload(); });
   }
 
   // Clique no botão → evento "Lead" no Pixel (com a origem UTM e o grupo), depois abre o WhatsApp

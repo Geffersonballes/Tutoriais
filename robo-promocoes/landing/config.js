@@ -35,7 +35,11 @@ window.LANDING = {
     { nome: "Grupo 1", link: "https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs", cheio: false },
   ],
 
+  // Responsável pelos dados (aparece em privacidade.html). Preencher ANTES de ligar o Pixel.
+  responsavel: { nome: "", documento: "", email: "" }, // documento = CPF ou CNPJ (o advogado define)
+
   // Pixel da Meta: cole só o número do Pixel. Vazio = nenhum rastreio é carregado.
+  // Com número, a página mostra o aviso "Aceitar / Recusar" e só carrega o Pixel depois do "Aceitar".
   pixelId: "",
 
   textos: {
