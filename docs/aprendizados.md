@@ -1,0 +1,14 @@
+# Aprendizados — Negócio Peça por Peça e Automação Peça por Peça
+
+Cada lição tem data, o que aconteceu e a mudança de processo que evita repetir. Mantido pelo `gestor-de-processos`.
+
+| Data | Lição | Mudança de processo |
+|---|---|---|
+| 27/11 | O Facebook usa o 1º quadro como miniatura. O açaí saiu com "R$ 0,00". | Regra 8: o 1º quadro mostra o gancho completo e toda entrega leva capa.jpg. |
+| 27/11 | O bastidores foi produzido inteiro e reprovado. | Roteiro aprovado antes de voz e render (feito na automação 01; formalizar: P2). |
+| 27/11 | A prévia em 540x960 com passo 2 economiza horas antes da aprovação. | `PREVIA=1 RES=540x960` no cena.py e `compor.py previa`. |
+| 28/11 | O Blender do PC (4.2 e 5) mudou o nome do EEVEE e a API de fcurves. O Blender da Steam confundiu o caminho. | O motor aceita as duas versões (`_fcurves`, try/except). Caminho fixo do 4.2 no LEIA. |
+| 28/11 | Em cena com material fosco, o perfil de qualidade alta quase não aparece. O dono não viu diferença. | Para mostrar qualidade: mesa brilhante, metal, vidro e telas acesas (testes/demo_qualidade.py). |
+| 28/11 | Peças 3D numa fileira horizontal não cabem no 9:16. | Montar em coluna (eixo y), com a câmera acompanhando. |
+| 28/11 | O vidro transparente saiu escuro no EEVEE. | Pendente: ajustar o material (blend, refração e espessura) antes do render final. |
+| 29/11 | O nome das chaves no ambiente (`PIXABAY_KEY`) era diferente do nome usado no agente (`PIXABAY_API_KEY`). | O agente aceita os dois nomes. Ao criar uma chave, registrar o nome exato no LEIA. |

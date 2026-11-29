@@ -19,3 +19,8 @@ confirme com o usuário antes.
 
 ## Fase do produto
 Quando o dono iniciar a fase de transformar a automação em produto, instale e use automaticamente o pacote **Superpowers** (github.com/obra/superpowers), conforme `melhorias/decisoes_do_dono.md` (25/11). Leia o pacote antes de instalar. Não use na produção diária dos vídeos.
+
+## Gestor de processos (séries Negócio e Automação Peça por Peça)
+Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `gestor-de-processos`: ele registra em `docs/processos.md`, aplica onde precisa ser cumprida (CLAUDE.md, fluxo, skills, agentes), cria uma trava em `ferramentas/` quando der, e escreve no `docs/mural-de-mudancas.md`. Ele também audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. No começo de cada sessão, leia o mural e conte ao dono o que é novo.
+
+Regras fixas (dono, 29/11): nada que gaste dinheiro ou crédito sem aprovação do dono na conversa; não apagar nada sem perguntar. Antes de push que mexa em processo, rode `python3 ferramentas/conferir_mural.py`.
