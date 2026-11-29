@@ -70,3 +70,8 @@ e conta ao dono o que é novo.
 - **O que é:** o pedido pode ficar até 6 h em `render_fila/em_andamento/` antes do plano B na nuvem (ou menos, se faltar menos de 4 h para o post). Decisão do dono, aplicada pela sessão de games em LEIA.md, CLAUDE.md e skills.
 - **No que ajuda:** evita mandar para a nuvem um vídeo que o PC ainda está terminando.
 - **O que muda:** sessões de games e guerra esperam até 6 h; o aviso ao dono continua obrigatório na troca.
+
+## 2026-11-29 — Teste de 7 dias: TikTok com 2 vídeos por dia
+- **O que é:** de 29/11 a 06/12 o TikTok recebe só games C (13:00) e guerra da tarde (18:00). Os outros 3 vídeos do dia seguem em YouTube, Facebook, Instagram e Kwai.
+- **No que ajuda:** testa se o volume de 5 posts/dia está derrubando a entrega (queda de 25/11).
+- **O que muda:** rotinas games A, games B e guerra da manhã tiram o TikTok do post; em 07/12 o especialista-tiktok compara e o dono decide.

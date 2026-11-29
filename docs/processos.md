@@ -111,6 +111,7 @@ Só o que vale hoje (29/11). Regra revogada não entra; a revogação aparece em
 | V21 | Superpowers só na fase do produto (ler o pacote antes), nunca na produção diária. | 25/11 | dono, decisoes 25/11 | CLAUDE.md | não |
 | V22 | Ramo `claude/nifty-noether-jtt32a` para todas as sessões, com fetch + merge antes de cada push. Sem PR e sem force-push. | 25/11 | dono, decisoes 25/11 (sessões separadas) | instrução das sessões | não |
 | V23 | Regra nova do dono vai para o `gestor-de-processos`. Toda mudança de processo ganha entrada no mural. | 29/11 | dono, CLAUDE.md | CLAUDE.md, agente gestor-de-processos | **sim**: `ferramentas/conferir_mural.py` |
+| V24 | **Teste TikTok 2/dia** (29/11 a 06/12): só games C (13:00) e guerra da tarde (18:00) vão ao TikTok; games A, games B e guerra da manhã saem sem TikTok. Guerra das 18:00 sem notícia de crise não confirmada. | 29/11 | dono, diagnóstico especialista-tiktok | skills (TESTE TIKTOK 2/DIA) | não |
 
 ## Fluxo atual (resumo, Parte 2)
 

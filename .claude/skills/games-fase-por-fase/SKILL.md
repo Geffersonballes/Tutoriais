@@ -153,3 +153,6 @@ frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mã
   receber reivindicação: anote em `melhorias/backlog.md` (jogo, editora, rede, segundos usados) e, se repetir com
   a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
   DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.
+
+## TESTE TIKTOK 2/DIA (decisão do dono, 29/11 → 06/12)
+Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos por dia**: **games C (post 13:00)** e **guerra da tarde (18:00)**. Nas rotinas **games A (15:30)** e **games B (21:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post — o vídeo segue no YouTube, Facebook, Instagram e Kwai. Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara os números e o dono decide.
