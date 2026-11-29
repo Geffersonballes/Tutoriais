@@ -35,10 +35,10 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 
 ## B. Instagram e Facebook (sessão Instagram)
 **Próximo passo:** seguir o aquecimento (posts manuais) com a sessão Instagram.
-- ✅ @achadinhosdalay40 profissional + Página do Facebook vinculada
-- ✅ Metricool conectado (marca "laycmballes")
-- ✅ Capa do Facebook v2 e bios (rascunho)
-- ✅ Post 1 "Quem somos" (Dia 1 do aquecimento)
+- ✅ @achadinhosdalay40 profissional + Página do Facebook vinculada — revisão: dono confirmou (25/11) e conferido no Metricool
+- ✅ Metricool conectado (marca "laycmballes") — revisão: conferido pelo conector (`getBrandSettings`, 25/11)
+- 👉 Capa do Facebook v2 e bios: rascunho pronto, falta a aprovação — resp.: dono
+- ✅ Post 1 "Quem somos" (Dia 1 do aquecimento) — revisão: aprovado pelo dono (25/11) + travas OK; data da postagem a confirmar
 - 👉 Aquecimento de 1 a 2 semanas (posts manuais) — resp.: dono + sessão Instagram
 - ⬜ Link da landing na bio, com UTM — resp.: dono (quando o grupo puder ser divulgado)
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
