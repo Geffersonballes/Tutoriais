@@ -137,3 +137,8 @@ e conta ao dono o que é novo.
 - **O que é:** os vídeos de games passam a ter fundo com imagens e trechos oficiais do jogo/aparelho do assunto, com o Pixel num cartão pequeno e crédito na tela. Decisão do dono na sessão de games.
 - **No que ajuda:** o espectador reconhece o jogo na hora; gancho visual mais forte.
 - **O que muda:** a sessão de games baixa o fundo oficial e cria `fundo_jogo.json`; o compor.py liga o modo sozinho. Risco aceito pelo dono: Content ID/direitos autorais (pode limitar monetização de algum vídeo).
+
+## 2026-11-29 — Fundo do jogo: só sites oficiais
+- **O que é:** esclarecimento — o fundo nunca usa trechos baixados do YouTube (os termos proíbem); só material dos sites oficiais. Os vídeos de games continuam no YouTube Shorts.
+- **No que ajuda:** evita violar os termos do YouTube.
+- **O que muda:** nada nas redes; só a origem do fundo.
