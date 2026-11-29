@@ -25,6 +25,15 @@ ENCAIXE (pedido do dono 29/11: "não aparecia o console inteiro, o controle inte
  - "cortar" (padrão sem "versao" ou com "versao": 1 — ex.: a demo do CS2): o modo antigo, 16:9 cortado em 9:16
    + zoom de HUD + Ken Burns 8 %. Qualquer trecho pode trocar com "encaixe": "inteiro"/"cortar".
  Opções do fundo desfocado em "tratamento": "fundo_desfoque" (padrão 12, na escala 1/4) e "fundo_luz" (0,45).
+
+MATERIAL JÁ VERTICAL (versao 3, pedido do dono 29/11: "imagens da mesma resolução do celular"):
+ - "cortar" + "recorte": [x0, y0, largura] (frações da largura/altura da fonte) num print VERTICAL (9:16, 2:3,
+   4:5...): recorta uma janela 9:16 começando em (x0, y0) com largura = largura × a da fonte (altura = 16/9 da
+   largura, limitada à fonte). Tela cheia, sem faixas, sem zoom de HUD; Ken Burns ≤ 5 % (deixe margem; "kenburns":
+   "parado" quando o objeto encosta nas bordas da janela).
+ - "estender" (prints/vídeos 4:5 ou 3:4 com fundo liso — produto no branco, parede): a imagem inteira com largura
+   1080 × "escala", presa em cima ("ancora": "topo"), embaixo ("base") ou no "y"; o resto da tela é a própria
+   borda da imagem esticada e suavizada (mesma cor do fundo da foto, não aparece faixa). Ken Burns ≤ 5 %.
 """
 import json, os, subprocess, sys, tempfile
 from PIL import Image, ImageFilter, ImageEnhance
@@ -54,7 +63,14 @@ def principal():
         x = float(t.get("x", 0.5)); parte = os.path.join(tmp, f"p{n:03d}.mp4")
         enc = t.get("encaixe", enc_padrao)
         esc, yc = float(t.get("escala", 1.0)), float(t.get("y", 0.45))
-        if enc == "inteiro" and arq.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+        foto_arq = arq.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))
+        if enc == "cortar" and foto_arq and "recorte" in t:
+            foto_recorte(arq, parte, nq, t.get("kenburns", "in"), t["recorte"], brilho, desf)
+        elif enc == "estender" and foto_arq:
+            foto_estender(arq, parte, nq, t.get("kenburns", "in"), esc, t.get("ancora"), yc, brilho, desf)
+        elif enc == "estender":
+            video_estender(arq, parte, nq, t, esc, yc, brilho, desf)
+        elif enc == "inteiro" and foto_arq:
             foto_inteira(arq, parte, nq, t.get("kenburns", "in"), x, esc, yc, brilho, desf, fb, fl)
         elif enc == "inteiro":
             fwid = int(round(W * esc / 2) * 2)
@@ -140,6 +156,89 @@ def foto_inteira(arq, parte, nq, kb, x, esc, yc, brilho, desf, fb, fl):
         q.paste(f, (round((W - f.width) / 2 + dx), round(H * yc - f.height / 2)))
         ff.stdin.write(q.tobytes())
     ff.stdin.close(); ff.wait()
+
+
+def kb_quadros(im, parte, nq, kb):
+    """im já em 9:16 (>= 1080x1920). Ken Burns de no máx. 5 % (in/out/esq/dir), quadro a quadro, sem tremedeira."""
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                           "-pix_fmt", "yuv420p", parte], stdin=subprocess.PIPE)
+    fw, fh = im.size
+    for k in range(nq):
+        u = k / max(1, nq - 1); u = u * u * (3 - 2 * u)
+        if kb == "parado": z = 1.0; px = 0.5   # objeto encosta nas bordas da janela: sem zoom
+        elif kb in ("esq", "dir"): z = 1.03; px = 0.5 + (0.5 if kb == "dir" else -0.5) * (2 * u - 1)
+        else: z = 1 + 0.05 * (u if kb != "out" else 1 - u); px = 0.5
+        bw, bh = fw / z, fh / z
+        cx = bw / 2 + (fw - bw) * px; cy = fh / 2
+        q = im.transform((W, H), Image.EXTENT, (cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), Image.BICUBIC)
+        ff.stdin.write(q.tobytes())
+    ff.stdin.close(); ff.wait()
+
+
+def tratar(im, brilho, desf):
+    im = ImageEnhance.Brightness(im).enhance(1 + brilho * 1.6)
+    return im.filter(ImageFilter.GaussianBlur(desf)) if desf > 0 else im
+
+
+def foto_recorte(arq, parte, nq, kb, rec, brilho, desf):
+    """Print VERTICAL oficial: janela 9:16 em (x0, y0) com largura = rec[2] × largura da fonte."""
+    im = Image.open(arq).convert("RGB")
+    x0, y0, lf = (float(v) for v in rec)
+    bw = im.width * lf; bh = bw * 16 / 9
+    if bh > im.height: bh = im.height; bw = bh * 9 / 16
+    l = min(max(0, x0 * im.width), im.width - bw); tp = min(max(0, y0 * im.height), im.height - bh)
+    s = max(1.0, W / bw)
+    q = im.crop((round(l), round(tp), round(l + bw), round(tp + bh))).resize((round(bw * s), round(bw * s * 16 / 9)), Image.LANCZOS)
+    kb_quadros(tratar(q, brilho, desf), parte, nq, kb)
+
+
+def _estende(fg, top, alto):
+    """Tela 9:16 com fg (largura W) em y=top; acima/abaixo, a cor do fundo liso da própria foto (mediana das
+    linhas da borda, 4–16 px para dentro), costura suave de 48 px — sem faixa desfocada nem listras."""
+    from PIL import ImageDraw, ImageStat
+    fg = fg.crop((0, 3, W, fg.height - 3)); fim = top + fg.height
+    cor = lambda y0, y1: tuple(int(v) for v in ImageStat.Stat(fg.crop((0, y0, W, y1))).median)
+    q = Image.new("RGB", (W, alto), cor(4, 16))
+    q.paste(Image.new("RGB", (W, alto - top - fg.height // 2), cor(fg.height - 16, fg.height - 4)), (0, top + fg.height // 2))
+    m = Image.new("L", fg.size, 255); d = 48; dr = ImageDraw.Draw(m)
+    for i in range(d):
+        a = round(255 * ((i + 1) / (d + 1)) ** 1.5)
+        if top > 0: dr.line([(0, i), (W, i)], fill=a)
+        if fim < alto: dr.line([(0, fg.height - 1 - i), (W, fg.height - 1 - i)], fill=a)
+    q.paste(fg, (0, top), m)
+    return q
+
+
+def foto_estender(arq, parte, nq, kb, esc, ancora, yc, brilho, desf):
+    im = Image.open(arq).convert("RGB")
+    s = W * esc / im.width; fg = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    if fg.width != W:   # escala < 1: completa as laterais com a própria borda (fundo liso)
+        from PIL import ImageStat
+        lado = tuple(int(v) for v in ImageStat.Stat(fg.crop((0, 0, 6, fg.height))).median)
+        base = Image.new("RGB", (W, fg.height), lado); base.paste(fg, ((W - fg.width) // 2, 0)); fg = base
+    if fg.height >= H:   # já mais alto que a tela: corta em cima/embaixo pela âncora
+        tp = {"topo": 0, "base": fg.height - H}.get(ancora, round((fg.height - H) * yc)); q = fg.crop((0, tp, W, tp + H))
+    else:
+        top = {"topo": 0, "base": H - fg.height}.get(ancora, round(H * yc - fg.height / 2))
+        q = _estende(fg, max(0, min(H - fg.height, top)), H)
+    kb_quadros(tratar(q, brilho, desf), parte, nq, kb)
+
+
+def video_estender(arq, parte, nq, t, esc, yc, brilho, desf):
+    """Vídeo oficial 4:5/3:4: largura 1080, borda de cima/baixo esticada (fillborders smear) e desfocada por baixo."""
+    pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                         "-of", "csv=p=0", arq], capture_output=True, text=True, check=True).stdout.split(",")
+    vh = int(round(int(pr[1]) * W / int(pr[0]) / 2) * 2)
+    top = {"topo": 0, "base": H - vh}.get(t.get("ancora"), int(round((H * yc - vh / 2) / 2) * 2))
+    top = max(0, min(H - vh, top)); bot = H - vh - top
+    vf = (f"[0:v]fps={FPS},setsar=1,scale={W}:{vh}:flags=lanczos,eq=brightness={brilho}:saturation=1.05"
+          + (f",gblur=sigma={desf}" if desf > 0 else "") + ",split[a][b];"
+          f"[a]pad={W}:{H}:0:{top},fillborders=top={top}:bottom={bot}:mode=smear,gblur=sigma=40[bg];"
+          f"[bg][b]overlay=0:{top},format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t['inicio']:.3f}", "-i", arq, "-an",
+                    "-filter_complex", vf, "-map", "[v]", "-frames:v", str(nq), "-c:v", "libx264", "-preset",
+                    "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", str(FPS), parte], check=True)
 
 
 if __name__ == "__main__":

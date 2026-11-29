@@ -5,6 +5,14 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Fundo do jogo: material oficial já vertical primeiro
+- **O que é:** `montar_fundo_jogo.py` ganhou `"versao": 3` com dois encaixes para material vertical: `"cortar"` +
+  `"recorte"` (janela 9:16 de um print vertical) e `"estender"` (4:5/3:4 de fundo liso, com a cor da própria borda
+  completando a tela). Horizontal só em "inteiro" e no máximo ~25 % dos cortes.
+- **No que ajuda:** o dono pediu "imagens da mesma resolução do celular": tela cheia, objeto inteiro, sem faixa desfocada.
+- **O que muda:** **Sessões de games:** buscar antes as versões mobile/retrato oficiais (skill games-fase-por-fase).
+  **Dono:** nada.
+
 ## 2026-11-29 — Fundo do jogo: encaixe inteiro é o padrão
 - **O que é:** `montar_fundo_jogo.py` ganhou o encaixe "inteiro" (`"versao": 2` no `fundo_jogo.json`): a foto/trailer
   aparece inteira sobre uma cópia desfocada e escura dela mesma, com Ken Burns de no máximo 5 % e sem zoom de HUD.
