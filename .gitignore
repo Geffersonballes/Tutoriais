@@ -47,3 +47,10 @@ automacao-ia/producao/*/previa.mp4
 # travas (29/11): registro local do ElevenLabs e chave de liberação única
 ferramentas/.geracoes.json
 ferramentas/.liberar_geracao
+empreendedorismo/producao/*/fotos_busca/
+empreendedorismo/producao/*/frames/
+empreendedorismo/producao/*/frames_previa/
+empreendedorismo/producao/*/teste*.png
+empreendedorismo/producao/*/*.log
+empreendedorismo/producao/*/*.wav
+empreendedorismo/producao/*/previa.mp4
