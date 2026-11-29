@@ -14,3 +14,9 @@
 - [x] Render no formato antigo (PC) pronto às 16:31Z: reserva em render_fila/pronto/2026-11-29_ps5-100-milhoes.json (não usar se o fundo do jogo sair a tempo)
 - [x] Formato FUNDO DO JOGO (decisão do dono 29/11): fundo_jogo.json com 27 cortes de material oficial da Sony (playstation.com / gmedia.playstation.com; nada do YouTube), crédito "Imagens: Sony Interactive Entertainment"; fundo.mp4 montado na nuvem e no Picsart (url_fundo). folha_contato_fundo_jogo.jpg = prévia com 12 quadros 3D de prévia.
 - [ ] Render do fundo no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo.json (o compor liga o fundo sozinho e baixa o url_fundo)
+- [x] Render fundo v1 pronto no PC (17:27Z, final_fundo.mp4) — dono: "muito próximo, zoom grande, não aparece o console/controle inteiro"
+- [x] Fundo v2 (fundo_jogo.json "versao": 2 = encaixe INTEIRO: imagem inteira sobre a mesma imagem desfocada, Ken Burns ≤ 5 %, sem zoom de HUD; controles mais baixos para não ficar atrás do cartão do Pixel). saida = broll/jogo/fundo_v2.mp4 (nome novo para o PC baixar, não usar o cache do v1), url_fundo novo no Picsart. Conferência: folha_contato_fundo_v2.jpg (12 quadros do fundo puro) + checagem dos 27 cortes
+- [ ] Render do fundo v2 no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo2.json
+- [x] Render fundo v1 pronto no PC (17:27Z, final_fundo.mp4) — dono: "muito próximo, zoom grande, não aparece o console/controle inteiro"
+- [x] Fundo v2 (fundo_jogo.json "versao": 2 = encaixe INTEIRO: imagem inteira sobre a mesma imagem desfocada, Ken Burns ≤ 5 %, sem zoom de HUD; controles mais baixos para não ficar atrás do cartão do Pixel). saida = broll/jogo/fundo_v2.mp4 (nome novo para o PC baixar, não usar o cache do v1), url_fundo novo no Picsart. Conferência: folha_contato_fundo_v2.jpg (12 quadros do fundo puro) + checagem dos 27 cortes
+- [ ] Render do fundo v2 no PC: render_fila/pendente/2026-11-29_ps5-100-milhoes-fundo2.json

@@ -5,6 +5,14 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Fundo do jogo: encaixe inteiro é o padrão
+- **O que é:** `montar_fundo_jogo.py` ganhou o encaixe "inteiro" (`"versao": 2` no `fundo_jogo.json`): a foto/trailer
+  aparece inteira sobre uma cópia desfocada e escura dela mesma, com Ken Burns de no máximo 5 % e sem zoom de HUD.
+  O modo antigo segue como `"encaixe": "cortar"` (e é o que vale sem `"versao"`, como na demo do CS2).
+- **No que ajuda:** o dono viu no PS5 takes com zoom grande e o console/controle cortados.
+- **O que muda:** **Sessões de games:** fundo novo com `"versao": 2`; ao refazer um fundo, troque o nome em `"saida"`
+  para o PC não usar o cache. **Dono:** nada.
+
 ## 2026-11-29 — Render no PC reabre sozinho (instalar_automatico.bat)
 - **O que é:** três arquivos novos em `render_fila/`:
   - `instalar_automatico.bat`, para rodar uma vez no PC. Ele tira a suspensão e a hibernação na tomada e cria duas

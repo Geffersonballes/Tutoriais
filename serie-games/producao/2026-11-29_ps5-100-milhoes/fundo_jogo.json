@@ -1,7 +1,9 @@
 {
- "_sobre": "Formato FUNDO DO JOGO (decisão do dono 29/11). Imagens/vídeos OFICIAIS da Sony em playstation.com (gmedia.playstation.com). Nada do YouTube. O compor.py liga este modo sozinho quando este arquivo existe e baixa o fundo de url_fundo se broll/jogo/fundo.mp4 não existir.",
- "saida": "broll/jogo/fundo.mp4",
- "url_fundo": "https://gcdn.picsart.com/picsart-mcp/b4cfb5e3-0e6d-4ee9-89e5-afb5fa336984.mp4",
+ "_sobre": "Formato FUNDO DO JOGO (decisão do dono 29/11). Imagens/vídeos OFICIAIS da Sony em playstation.com (gmedia.playstation.com). Nada do YouTube. O compor.py liga este modo sozinho quando este arquivo existe e baixa o fundo de url_fundo se o arquivo de saida não existir.",
+ "versao": 2,
+ "_encaixe": "versao 2 = encaixe INTEIRO (pedido do dono 29/11: console/controle inteiros, sem zoom grande): objeto inteiro sobre a mesma imagem desfocada; escala > 1 só onde o objeto é pequeno na foto larga e continua inteiro. \"y\" mais baixo nos controles para eles ficarem inteiros abaixo do cartão do Pixel (x 36-372, y 690-1044).",
+ "saida": "broll/jogo/fundo_v2.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/0c6e886e-8670-4d03-b25e-18eb478f97c1.mp4",
  "credito": "Imagens: Sony Interactive Entertainment",
  "pagina": "https://www.playstation.com/en-us/ps5/",
  "tratamento": {
@@ -129,15 +131,16 @@
    "de": 0.0,
    "ate": 3.4,
    "fonte": "V01",
-   "x": 0.86,
+   "x": 0.95,
    "nota": "console Slim — 'a Sony diz que o PS5 passou de cem milhões'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "escala": 2.0
   },
   {
    "de": 3.4,
    "ate": 6.5,
    "fonte": "I09",
-   "x": 0.55,
+   "x": 0.5,
    "nota": "Ghost of Yōtei — 'cem milhões de pessoas compraram?'",
    "kenburns": "in"
   },
@@ -147,7 +150,8 @@
    "fonte": "I23",
    "x": 0.5,
    "nota": "PS5 original — 'não exatamente'",
-   "kenburns": "out"
+   "kenburns": "out",
+   "escala": 1.2
   },
   {
    "de": 8.05,
@@ -171,7 +175,8 @@
    "fonte": "V06",
    "x": 0.5,
    "nota": "DualSense + God of War — 'não conta compras'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "y": 0.53
   },
   {
    "de": 14.0,
@@ -179,13 +184,14 @@
    "fonte": "I20",
    "x": 0.5,
    "nota": "leitor de disco — 'conta remessas'",
-   "kenburns": "in"
+   "kenburns": "in",
+   "escala": 1.25
   },
   {
    "de": 15.4,
    "ate": 17.2,
    "fonte": "I19",
-   "x": 0.6,
+   "x": 0.5,
    "nota": "PS5 Pro — 'remessa é o console'",
    "kenburns": "in"
   },
@@ -193,9 +199,10 @@
    "de": 17.2,
    "ate": 19.2,
    "fonte": "V01",
-   "x": 0.86,
+   "x": 0.95,
    "nota": "console — 'sai do depósito da Sony e vai para a loja'",
-   "inicio": 4.0
+   "inicio": 4.0,
+   "escala": 2.0
   },
   {
    "de": 19.2,
@@ -203,7 +210,8 @@
    "fonte": "I00",
    "x": 0.5,
    "nota": "PS5 Slim — 'pra Sony o cliente é a loja'",
-   "kenburns": "esq"
+   "kenburns": "esq",
+   "y": 0.47
   },
   {
    "de": 21.9,
@@ -219,13 +227,14 @@
    "fonte": "V08",
    "x": 0.5,
    "nota": "formas PlayStation — 'já entrou na conta'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "escala": 1.2
   },
   {
    "de": 26.3,
    "ate": 28.8,
    "fonte": "I14",
-   "x": 0.4,
+   "x": 0.5,
    "nota": "PS5 Pro detalhe — 'segundo a nota da própria Sony'",
    "kenburns": "in"
   },
@@ -235,7 +244,8 @@
    "fonte": "V04",
    "x": 0.5,
    "nota": "DualSense + Astro — 'devolvido ou recondicionado entra na soma'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "y": 0.53
   },
   {
    "de": 32.4,
@@ -243,7 +253,8 @@
    "fonte": "I21",
    "x": 0.5,
    "nota": "DualSense — 'a venda de verdade, no caixa'",
-   "kenburns": "in"
+   "kenburns": "in",
+   "y": 0.655
   },
   {
    "de": 35.0,
@@ -251,7 +262,8 @@
    "fonte": "V05",
    "x": 0.5,
    "nota": "DualSense + Astro — 'outra conta, lojas e pesquisa'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "y": 0.53
   },
   {
    "de": 38.7,
@@ -259,7 +271,8 @@
    "fonte": "V10",
    "x": 0.5,
    "nota": "cubos PSSR — '30 de setembro, quase 98 milhões'",
-   "inicio": 0.0
+   "inicio": 0.0,
+   "escala": 1.2
   },
   {
    "de": 41.0,
@@ -267,7 +280,8 @@
    "fonte": "I06",
    "x": 0.5,
    "nota": "controles — '98 milhões'",
-   "kenburns": "in"
+   "kenburns": "in",
+   "y": 0.65
   },
   {
    "de": 42.7,
@@ -275,7 +289,8 @@
    "fonte": "V10",
    "x": 0.5,
    "nota": "cubos — 'em seis semanas chegou aos cem'",
-   "inicio": 3.0
+   "inicio": 3.0,
+   "escala": 1.2
   },
   {
    "de": 44.9,
@@ -283,7 +298,8 @@
    "fonte": "V08",
    "x": 0.5,
    "nota": "formas PlayStation — 'o quarto PlayStation'",
-   "inicio": 2.5
+   "inicio": 2.5,
+   "escala": 1.2
   },
   {
    "de": 47.0,
@@ -297,9 +313,10 @@
    "de": 48.6,
    "ate": 50.6,
    "fonte": "I22",
-   "x": 0.78,
+   "x": 0.85,
    "nota": "PS5 Pro hero — 'o campeão ainda é o PS2'",
-   "kenburns": "out"
+   "kenburns": "out",
+   "escala": 1.6
   },
   {
    "de": 50.6,
@@ -315,7 +332,8 @@
    "fonte": "V06",
    "x": 0.5,
    "nota": "DualSense + God of War — 'e você? já tem um PS5?'",
-   "inicio": 1.7
+   "inicio": 1.7,
+   "y": 0.53
   },
   {
    "de": 55.0,
@@ -323,7 +341,8 @@
    "fonte": "V05",
    "x": 0.5,
    "nota": "DualSense + Astro — 'comenta tenho / ainda não?'",
-   "inicio": 3.7
+   "inicio": 3.7,
+   "y": 0.53
   },
   {
    "de": 57.4,
@@ -337,9 +356,10 @@
    "de": 60.0,
    "ate": 63.5,
    "fonte": "V01",
-   "x": 0.86,
+   "x": 0.95,
    "nota": "console — pedido de like",
-   "inicio": 6.3
+   "inicio": 6.3,
+   "escala": 2.0
   }
  ]
 }
