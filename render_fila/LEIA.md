@@ -40,3 +40,11 @@ Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, a
 
 ## SÓ PC — sem nuvem (decisão do dono, 29/11 — vale acima do "plano B" acima)
 **Não existe mais plano B na nuvem.** Quando o vigia der exit 2 (**ALERTA**), a sessão avisa o dono (PushNotification + linha na conversa, com o texto que o vigia imprime) e **continua esperando** o PC. Repete o aviso a cada 30 min enquanto o alerta continuar. Se o post não der tempo, adie-o no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário ao dono.
+
+## Automático no PC (29/11, sessão games)
+Rode **uma vez** `render_fila\instalar_automatico.bat` (duplo clique, sem administrador). Ele:
+1. tira a suspensão e a hibernação com o PC na tomada (a tela ainda apaga em 15 min);
+2. cria a tarefa agendada "PecaPorPeca - abrir render", que abre o renderizador 1 min depois de entrar no Windows;
+3. cria a tarefa "PecaPorPeca - vigia do render", que a cada 10 min roda `render_fila\vigia_pc.ps1`: se o `iniciar_render.bat`/`worker.py` não estiver rodando, abre de novo (registro em `render_fila\vigia_pc.log`, fora do git).
+Com isso o atalho em `shell:startup` deixa de ser necessário. Para desfazer: `render_fila\desinstalar_automatico.bat`.
+Limites: só funciona com o Windows logado (depois de reiniciar por atualização, é preciso entrar na conta, ou ligar o login automático); não destrava um Blender congelado (o worker continua vivo) — para isso o vigia da nuvem continua dando ALERTA por falta de batimento.

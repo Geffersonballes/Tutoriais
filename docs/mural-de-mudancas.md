@@ -5,6 +5,21 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-29 — Render no PC reabre sozinho (instalar_automatico.bat)
+- **O que é:** três arquivos novos em `render_fila/`:
+  - `instalar_automatico.bat`, para rodar uma vez no PC. Ele tira a suspensão e a hibernação na tomada e cria duas
+    tarefas agendadas do Windows: uma abre o renderizador ao entrar na conta, a outra confere a cada 10 min se ele
+    está aberto e, se não estiver, abre;
+  - `vigia_pc.ps1`, a conferência que a tarefa roda;
+  - `desinstalar_automatico.bat`, que desfaz tudo.
+- **No que ajuda:** em 28–29/11 o PC parou de noite e o pedido do glitch do GTA 6 ficou mais de 1 h sem ser pego.
+  Agora o PC não suspende, e a janela fechada ou o worker caído voltam sozinhos em até 10 min.
+- **O que muda:**
+  - **Dono (PC):** rodar `render_fila\instalar_automatico.bat` uma vez. O atalho em `shell:startup` deixa de ser
+    necessário. Ainda é preciso entrar na conta do Windows depois de reiniciar.
+  - **Sessões da nuvem:** nada muda; o vigia da nuvem continua avisando se faltar batimento, que é o caso de Blender
+    congelado.
+
 ## 2026-11-29 — Vigia do render (G1 feita)
 - **O que é:** proposta G1, aprovada pelo dono. Tem três partes:
   - `ferramentas/vigiar_render.py`, só leitura: diz OK (progresso e previsão), ESPERANDO ou PLANO B, com o texto
