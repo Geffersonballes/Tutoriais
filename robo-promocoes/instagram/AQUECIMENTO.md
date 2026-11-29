@@ -13,13 +13,21 @@ Modelo reaproveitável: para outro cliente, troque o @ e o nome.
   **Sem urgência falsa** ("só hoje", "últimas unidades") se não for verdade.
 - Ninguém da equipe pede dados ou Pix no direct. Repetir esse aviso no destaque "Dúvidas".
 
+## Conformidade (parecer de 29/11/2026)
+- **Nome e bio sem "Shopee"** até o dono confirmar no painel de afiliados se a marca pode aparecer no perfil (há indício de que
+  a Shopee proíbe). Os posts futuros falam em "ofertas" ou "lojas parceiras" e não usam #shopee nem #achadinhosshopee.
+- O projeto agora tem Shopee, Amazon e Mercado Livre, então "ofertas da Shopee" deixou de ser o certo.
+- **Amazon:** sem preço e sem foto copiada da página até a API liberar (regra 31). Citou a Amazon → incluir
+  "Como Associado da Amazon, ganho com compras qualificadas".
+- **Anúncios:** sem marca Amazon ou Shopee, sem prometer percentual de desconto, sem urgência, e só com o OK do dono.
+
 ## Linguagem
 Nunca usar "amigas" (decisão do dono). Usar "gente", "pessoal" ou "você".
 
 ## Antes do dia 1 (uma vez)
 - [ ] Desligar "Perfil gerado por IA" em Editar perfil.
 - [ ] Foto de perfil = logo (já feito).
-- [ ] Nome pesquisável: `Achadinhos da Lay | Shopee` (ver `marca/bios.md`).
+- [ ] Nome pesquisável: `Achadinhos da Lay | Ofertas` (sem o nome da Shopee no perfil: ver Conformidade) (ver `marca/bios.md`).
 - [ ] Bio aprovada pelo dono (rascunho em `marca/bios.md`).
 - [ ] Ligar a autenticação de dois fatores (Central de Contas → Senha e segurança).
 
@@ -40,7 +48,7 @@ Fixar no topo do perfil os posts 1, 2 e 3.
 ## Dia a dia
 | Dia | Feed (1 por dia, no máximo) | Stories | 15 minutos de interação |
 |---|---|---|---|
-| 1 | Post 1 (Quem somos) | 2: bastidores e enquete "o que vocês mais compram na Shopee?" | Seguir 10 perfis do nicho; curtir e comentar de verdade em 5 posts |
+| 1 | Post 1 (Quem somos) | 2: bastidores e enquete "o que vocês mais compram na internet?" | Seguir 10 perfis do nicho; curtir e comentar de verdade em 5 posts |
 | 2 | Post 2 (Como funciona) | 2 | Igual ao dia 1 |
 | 3 | Post 3 (Transparência) | 3 (1 achadinho) | Responder tudo; comentar em 5 reels do nicho |
 | 4 | — (descanso do feed) | 3 | Igual |
