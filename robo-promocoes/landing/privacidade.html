@@ -54,7 +54,7 @@
   <p>Os dados do Pixel vão para a Meta Platforms, que pode tratá-los fora do Brasil, conforme a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">política de privacidade da Meta</a>. Nós não vendemos nem repassamos dados a mais ninguém.</p>
 
   <h2>Por quanto tempo</h2>
-  <p>Os relatórios de anúncios são guardados pela Meta conforme as regras dela. A sua escolha (aceitar ou recusar) fica guardada só no seu aparelho, até você mudar ou limpar os dados do navegador.</p>
+  <p>O cookie _fbp da Meta dura até 90 dias e é renovado a cada visita. Públicos de anúncios formados por visitantes da página guardam a visita por no máximo 180 dias. Nós só vemos relatórios agregados no Gerenciador de Anúncios e não baixamos dados individuais. A Meta guarda os dados conforme a política dela. A sua escolha (aceitar ou recusar) fica guardada só no seu aparelho, até você mudar ou limpar os dados do navegador.</p>
 
   <h2>Como mudar a sua escolha</h2>
   <div class="caixa">
@@ -62,10 +62,10 @@
     <button type="button" id="limpar">Retirar meu consentimento</button>
     <p id="ok" hidden>Pronto: o Pixel não será carregado e os cookies da Meta desta página foram apagados.</p>
   </div>
-  <p>Também dá para limitar anúncios nas configurações de anúncios do Facebook e do Instagram.</p>
+  <p>Também dá para limitar anúncios nas <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">configurações de anúncios</a> do Facebook e do Instagram.</p>
 
   <h2>Seus direitos</h2>
-  <p>Pela LGPD (art. 18) você pode pedir confirmação de tratamento, acesso, correção, anonimização ou eliminação, informação sobre compartilhamento e revogação do consentimento. Fale com a gente pelo contato acima<span id="at-txt" hidden> ou pelo <a id="at-link" href="#" target="_blank" rel="noopener">WhatsApp oficial</a></span>.</p>
+  <p>Pela LGPD (art. 18) você pode pedir confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento. Se você não aceitar o Pixel, nada muda: a página e o grupo funcionam igual. Você também pode reclamar à <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">ANPD</a>. Fale com a gente pelo contato acima<span id="at-txt" hidden> ou pelo <a id="at-link" href="#" target="_blank" rel="noopener">WhatsApp oficial</a></span>.</p>
 
   <h2>No grupo de WhatsApp</h2>
   <p>Ao entrar no grupo, os outros participantes podem ver o seu número, como em qualquer grupo do WhatsApp. Não usamos os números do grupo para nada além do próprio grupo e nunca chamamos ninguém no privado para pedir Pix ou dados.</p>
@@ -85,8 +85,10 @@
   if (M.atendimento) { document.getElementById("at-txt").hidden = false; document.getElementById("at-link").href = M.atendimento; }
   document.getElementById("limpar").addEventListener("click", function(){
     try { localStorage.removeItem("consentimento-pixel"); } catch (e) {}
-    ["_fbp","_fbc"].forEach(function(n){ var h = location.hostname;
-      document.cookie = n + "=; Max-Age=0; path=/"; document.cookie = n + "=; Max-Age=0; path=/; domain=." + h; document.cookie = n + "=; Max-Age=0; path=/; domain=" + h; });
+    var p = location.hostname.split(".");
+    ["_fbp","_fbc"].forEach(function(n){ document.cookie = n + "=; Max-Age=0; path=/";
+      for (var i = 0; i < p.length - 1; i++) { var d = p.slice(i).join(".");
+        document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; document.cookie = n + "=; Max-Age=0; path=/; domain=." + d; } });
     document.getElementById("ok").hidden = false;
   });
 })();

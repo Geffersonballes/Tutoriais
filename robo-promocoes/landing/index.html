@@ -137,7 +137,7 @@
   .consent-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
   .consent button{font:700 14px/1 var(--fonte);padding:11px 18px;border-radius:99px;cursor:pointer;border:1px solid var(--linha);background:transparent;color:var(--texto)}
   .consent #c-sim{background:var(--botao);color:var(--botao-texto);border-color:transparent}
-  .consent #c-nao{background:color-mix(in srgb,var(--texto) 12%,transparent)}
+  .consent #c-nao{background:var(--botao);color:var(--botao-texto);border-color:transparent}
   .consent a{color:var(--destaque);font-size:13px}
   .oculto{display:none!important}
 </style>
@@ -163,13 +163,13 @@
   </div>
   <footer class="aviso">
     <p data-t="aviso"></p>
-    <p>Esta página não pede nenhum dado seu. <a href="privacidade.html">Privacidade</a><span id="mudar-escolha" class="oculto"> · <a href="#" id="btn-mudar">Mudar minha escolha</a></span>
+    <p>Esta página não tem formulário; o Pixel da Meta só é usado se você aceitar. <a href="privacidade.html">Privacidade</a><span id="mudar-escolha" class="oculto"> · <a href="#" id="btn-mudar">Mudar minha escolha</a></span>
       <span id="link-at" class="oculto">· <a href="#" target="_blank" rel="noopener">Atendimento: WhatsApp</a> </span><span id="link-ig" class="oculto">· <a href="#" target="_blank" rel="noopener">Instagram</a></span> · © <span id="ano"></span> <span data-t="marca"></span></p>
   </footer>
 </main>
 
 <div class="consent oculto" id="consent" role="dialog" aria-label="Escolha sobre o Pixel da Meta">
-  <p>Usamos o Pixel da Meta só para medir visitas e cliques dos nossos anúncios. Você escolhe:</p>
+  <p>Com a sua permissão, usamos o Pixel da Meta (Facebook/Instagram) para medir visitas e cliques dos nossos anúncios e mostrar anúncios a quem visitou a página. Os dados vão para a Meta, que pode tratá-los fora do Brasil. Você escolhe:</p>
   <div class="consent-botoes"><button type="button" id="c-sim">Aceitar</button><button type="button" id="c-nao">Recusar</button><a href="privacidade.html">Política de privacidade</a></div>
 </div>
 
@@ -219,16 +219,20 @@
   var CHAVE = "consentimento-pixel";
   function lerEscolha(){ try { return localStorage.getItem(CHAVE); } catch (e) { return null; } }
   function gravarEscolha(v){ try { if (v) localStorage.setItem(CHAVE, v); else localStorage.removeItem(CHAVE); } catch (e) {} }
-  function apagaCookiesMeta(){ ["_fbp","_fbc"].forEach(function(n){ var h = location.hostname;
-    document.cookie = n + "=; Max-Age=0; path=/"; document.cookie = n + "=; Max-Age=0; path=/; domain=." + h; document.cookie = n + "=; Max-Age=0; path=/; domain=" + h; }); }
+  function apagaCookiesMeta(){ var p = location.hostname.split(".");
+    ["_fbp","_fbc"].forEach(function(n){ document.cookie = n + "=; Max-Age=0; path=/";
+      for (var i = 0; i < p.length - 1; i++) { var d = p.slice(i).join(".");
+        document.cookie = n + "=; Max-Age=0; path=/; domain=" + d; document.cookie = n + "=; Max-Age=0; path=/; domain=." + d; } }); }
   function ligaPixel(){
     if (window.fbq) return;
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
     if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
     s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('set', 'autoConfig', false, C.pixelId); // o Pixel não lê sozinho textos e botões da página
     fbq('init', C.pixelId); fbq('track', 'PageView');
   }
-  if (C.pixelId) {
+  // Trava: sem responsável preenchido (política completa), o Pixel não liga
+  if (C.pixelId && (C.responsavel || {}).nome && (C.responsavel || {}).email) {
     var caixa = document.getElementById("consent"), escolha = lerEscolha();
     document.getElementById("mudar-escolha").classList.remove("oculto");
     if (escolha === "sim") ligaPixel(); else if (escolha !== "nao") caixa.classList.remove("oculto");

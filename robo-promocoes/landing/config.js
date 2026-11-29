@@ -39,7 +39,8 @@ window.LANDING = {
   responsavel: { nome: "", documento: "", email: "" }, // documento = CPF ou CNPJ (o advogado define)
 
   // Pixel da Meta: cole só o número do Pixel. Vazio = nenhum rastreio é carregado.
-  // Com número, a página mostra o aviso "Aceitar / Recusar" e só carrega o Pixel depois do "Aceitar".
+  // Com número E com responsavel.nome + responsavel.email preenchidos, a página mostra o aviso "Aceitar / Recusar"
+  // e só carrega o Pixel depois do "Aceitar". Usar 180 dias como prazo máximo dos públicos personalizados na Meta.
   pixelId: "",
 
   textos: {
