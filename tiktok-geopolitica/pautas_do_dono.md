@@ -18,3 +18,19 @@ A rotina de guerra lê este arquivo ANTES do caçador de notícias. Se houver pa
 - Checagem em 2 fontes (ONU/UNODA, AIEA, SIPRI, Arms Control Association). 75–90 s, voz Antonio.
 - Fechamento: "manda nos comentários a próxima pergunta".
 - Título sugerido: "Por que Israel não está no tratado nuclear?"
+
+## 2. Como um drone barato afunda um navio de guerra? — status: pendente (30/11 18:00)
+- Origem: radar viral 29/11 (radar_viral/2026-11-29.md, tema 1 da guerra), aprovado pelo dono ("Pode mandar bala nisso aí"), recebido pela sessão principal.
+- Quando: rotina de guerra de 30/11, às 18:00, sem TikTok.
+- Ângulo peça por peça: o casco, a linha d'água e os pontos fracos; o drone naval (lancha-robô) e o drone aéreo; navegação e guiagem; carga explosiva; por que um enxame satura a defesa do navio; e o custo de cada lado (drone x navio x míssil de defesa). Exemplo real: drones navais ucranianos contra a Frota do Mar Negro.
+- Só a estrutura e o tema dos virais. Não copiar roteiro, imagem ou fala de nenhum vídeo.
+- Checagem: confirmar TODOS os números (custos, quantos navios, datas) em 2 fontes pelo verificador-de-fatos ANTES do roteiro. Na dúvida, usar faixa ou "estimativas".
+- Cuidados: explicativo, sem instrução prática de fabricação nem de ataque, e sem glorificar mortes. 75–90 s, voz Antonio (edge-tts), render só no PC.
+
+## 3. Por que os EUA não conseguem derrotar o Irã? — status: pendente (01/12 18:00)
+- Origem: radar viral 29/11 (radar_viral/2026-11-29.md, tema 3 da guerra), aprovado pelo dono, recebido pela sessão principal.
+- Quando: rotina de guerra de 01/12, às 18:00, sem TikTok.
+- Ângulo peça por peça: geografia (montanhas, tamanho, Estreito de Ormuz), população, defesa em camadas e instalações enterradas, rede de aliados na região, custo político e econômico de uma guerra longa, e o que "derrotar" significaria (bombardear ≠ ocupar). Usar casos históricos (Iraque e Afeganistão) só como comparação.
+- TRATAR OS DOIS LADOS: a visão de Washington e a de Teerã, com fontes dos dois. Tom neutro, sem torcida, sem prever nem incentivar ataque. Se houver crise em curso, só fatos confirmados.
+- Só a estrutura e o tema dos virais. Não copiar roteiro, imagem ou fala de nenhum vídeo.
+- Checagem: confirmar todos os números (efetivos, população, gastos, distâncias) em 2 fontes pelo verificador-de-fatos ANTES do roteiro. 75–90 s, voz Antonio (edge-tts), render só no PC.
