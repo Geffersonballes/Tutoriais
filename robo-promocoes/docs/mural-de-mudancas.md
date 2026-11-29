@@ -3,6 +3,15 @@
 Uma entrada por mudança de processo (mais recente em cima). No começo de cada sessão, o Claude lê este mural e conta ao
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
+## 2026-11-29 — Frase obrigatória de Associado da Amazon
+
+- **O que é:** onde houver aviso de afiliado e a Amazon for citada, entra a frase "Como Associado da Amazon, ganho com
+  compras qualificadas". Aplicada na descrição do grupo (v2), no "Sobre" do Facebook e no rodapé da landing (sessão Landing).
+  A trava `conferir_textos.py` agora barra uma descrição do grupo que cite a Amazon sem a frase.
+- **No que ajuda:** cumpre a regra do programa de Associados, que pode recusar comissões sem ela.
+- **O que muda para cada um:** o dono, ao editar a descrição do grupo, mantém a frase; os redatores e copywriters a incluem
+  em qualquer texto institucional novo que cite a Amazon.
+
 ## 2026-11-29 — Gestor de processos, registro de regras e travas
 
 - **O que é:** novo agente `gestor-de-processos`, que registra as regras do dono, audita as etapas, mede tempo, custo e

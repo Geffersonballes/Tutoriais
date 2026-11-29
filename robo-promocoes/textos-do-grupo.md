@@ -27,7 +27,7 @@ Salve e chame no número oficial: [NÚMERO OFICIAL]
 
 📢 Somente administradores enviam mensagens neste grupo.
 
-🛒 O Achadinhos da Lay não vende produtos: divulgamos ofertas da Shopee com links de afiliado (posso receber comissão, *sem custo extra* para você). Preços, estoque e condições podem mudar a qualquer momento.
+🛒 O Achadinhos da Lay não vende produtos: divulgamos ofertas da Shopee, da Amazon e do Mercado Livre com links de afiliado (posso receber comissão, *sem custo extra* para você). Como Associado da Amazon, ganho com compras qualificadas. Preços, estoque e condições podem mudar a qualquer momento.
 
 🔕 Silencie o grupo se preferir e passe por aqui quando quiser!
 ```

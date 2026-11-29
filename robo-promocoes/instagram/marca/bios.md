@@ -39,7 +39,7 @@ Achadinhos da Shopee que valem a pena 🛍️ Casa, beleza e criançada. Entre n
 
 👉 Entre no nosso grupo de ofertas no WhatsApp pelo link da página. Só admins postam e você pode silenciar quando quiser.
 
-ℹ️ Não vendemos produtos: divulgamos ofertas da Shopee com links de afiliado (podemos receber comissão, sem custo extra para você). Preços e estoque podem mudar.
+ℹ️ Não vendemos produtos: divulgamos ofertas da Shopee, da Amazon e do Mercado Livre com links de afiliado (podemos receber comissão, sem custo extra para você). Como Associado da Amazon, ganho com compras qualificadas. Preços e estoque podem mudar.
 
 ⚠️ Ninguém da equipe chama no privado pedindo dados ou pagamento. Se acontecer, é golpe.
 ```

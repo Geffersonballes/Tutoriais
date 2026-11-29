@@ -27,11 +27,12 @@ Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
 | 18 | O link da planilha ou do CSV da fila não vai para o repositório (ele é público) | 27/11/2026 | segurança | manual §3.4 | não |
 | 19 | Repositório privado antes de vender o produto | 25/11/2026 | produto | manual §3 | pendente |
 | 20 | Branch compartilhado entre 3 sessões: `git pull --no-edit` antes de cada commit | 25/11/2026 | coordenação | prompts das sessões, gestor | não |
+| 22 | Divulgar Amazon exige a frase "Como Associado da Amazon, ganho com compras qualificadas" em todo lugar com aviso de afiliado (descrição do grupo, Sobre do Facebook, landing) | 29/11/2026 | regra da Amazon (aplicada pela sessão Landing) | textos do grupo, bios, rodapé da landing | `conferir_textos.py` (textos do grupo) |
 | 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
 
 ## Fluxo atual (resumo)
 
-Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Evolution, robô) → conectar o chip → formatos aprovados (modo teste) → **fontes de oferta** (fila manual Amazon/ML ✅; Shopee API ⏳) → robô no automático em grupo privado ✅ → marca e Instagram (aquecimento) → landing (domínio ⏳) → conformidade → divulgação (link do grupo na landing e no IG, anúncios) → métricas e melhoria.
+Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Evolution, robô) → conectar o chip → formatos aprovados (modo teste) → **fontes de oferta** (fila manual Amazon/ML ✅; Shopee API ⏳) → robô no automático em grupo privado ✅ → marca e Instagram (aquecimento) → landing no ar ✅ (falta o link do grupo, o consentimento e o Pixel) → conformidade → divulgação (link do grupo na landing e no IG, anúncios) → métricas e melhoria.
 
 ## Auditoria
 
@@ -42,6 +43,7 @@ Pré-requisitos (afiliado, VPS, chip, grupo) → instalação na VPS (Docker, Ev
 | 27/11/2026 | Troca de chip | Dois grupos com o mesmo nome; o teste apareceu como "enviado", mas não chegou | `GRUPOS` corrigido. Trava `conferir_grupos` no código |
 | 27/11/2026 | Comandos na VPS | Comando sem `cd` falhou depois de um login novo | Manual atualizado; todo comando passado ao dono começa com `cd` |
 | 29/11/2026 | STATUS.md | O cabeçalho dizia "atualizado em 26/11", mas as seções eram de 28/11 | Data corrigida (mudança de baixo risco) |
+| 29/11/2026 | Registro e STATUS | A sessão principal registrou o domínio da landing como pendente, mas a landing está no ar desde 25/11 (a informação ficou só na sessão Landing) | STATUS e indicadores corrigidos. Reforça a proposta P6 (cada sessão atualiza a própria seção do STATUS) |
 | 29/11/2026 | Produto | O código do produto está em repositório público (regra 19) | Ainda não é desvio (nada foi vendido). Fica como item obrigatório antes do 1º cliente |
 
 ## Indicadores
@@ -53,7 +55,7 @@ Primeira medição em 29/11/2026, tirada do git e do diário. "Sem dado" = ainda
 | Início do projeto até a 1ª oferta real postada | 5 dias (23/11 → 28/11) | diário |
 | Commits no projeto | 76 (61 só em 25/11) | git log |
 | Tempo parado esperando terceiros: Shopee Open API | 4+ dias (pedido em 25/11, sem resposta até 29/11) | diário |
-| Tempo parado esperando o dono: domínio da landing | 4 dias (rascunho pronto desde 25/11) | sessão Landing |
+| Landing no ar | 25/11 (no mesmo dia em que a frente começou) | sessão Landing |
 | Retrabalho: versões refeitas | criativo em vídeo 3 (e não será postado), frases 3, capa do Facebook 2, descrição do grupo 2 (ainda rascunho), script de conexão 3 ajustes | diário, git |
 | Retrabalho: configuração | 1 grupo duplicado, 1 troca de chip (pessoal → exclusivo) | diário |
 | Erros que chegaram ao dono | 2 (pasta errada; teste enviado ao grupo errado) | diário |
@@ -73,4 +75,5 @@ Primeira medição em 29/11/2026, tirada do git e do diário. "Sem dado" = ainda
 | P2 | Para saber se o robô está funcionando, o dono precisa abrir o terminal; a fila exige reconferir a data todo dia, e não há lembrete | **Automatizar:** relatório diário às 8h no WhatsApp **do dono** (enviado pelo robô): robô ligado, WhatsApp conectado, posts de ontem, itens da fila prontos para hoje e itens com data velha, erros | elimina a checagem manual; menos dias sem post; base para o `promo-gerente-de-operacoes` | médio (cerca de 2 h); precisa do número do dono no `.env` | proposta |
 | P3 | 12 versões refeitas porque as regras de marca foram descobertas depois (cores, "amigas", tom) | **Padronizar:** `robo-promocoes/docs/guia-da-marca.md` único (cores, fontes, tom, palavras proibidas, transparência, formatos aprovados), lido no "passo 0" por redator, copywriter, crítico e pelas sessões IG e Landing; vira modelo para cada cliente novo | menos retrabalho; onboarding de cliente mais rápido | baixo (cerca de 40 min) | proposta |
 | P4 | 4+ dias esperando a Shopee sem acompanhamento | Lembrete para o dono conferir a tela da Open API a cada 2 dias | detectar a liberação mais cedo | baixo | proposta |
+| P6 | O STATUS ficou desatualizado sobre a landing (no ar desde 25/11, registrado como pendente): as sessões só se avisam por mensagem | **Padronizar:** cada sessão atualiza a própria seção do `STATUS.md` no mesmo commit da entrega | o status passa a ser confiável para o dono e para o gestor | baixo | proposta |
 | P5 | 2 versões de voz geradas por padrão e só 1 usada | Pedir 1 versão quando o roteiro já estiver aprovado | cerca de 50% menos créditos de voz | baixo | proposta |

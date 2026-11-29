@@ -37,9 +37,11 @@ Sequência revisada. ✅ feito · ⏳ aguardando terceiros · 👉 próximo · �
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; a voz só depois da aprovação)
 
 ## C. Landing page (sessão Landing)
-- ✅ Rascunho pronto (index.html + config.js, logo, cores, UTM, rodízio de grupos)
-- 👉 **Escolher o domínio** (dono)
-- ⬜ Link de convite do grupo + Pixel da Meta → aprovar a prévia → publicar
+- ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`)
+- ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11)
+- 👉 Link de convite do grupo (dono decide se coloca agora)
+- ⬜ Banner de consentimento + `privacidade.html` antes do Pixel da Meta (veto da conformidade)
+- ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` (o Caddy lê a pasta direto)
 
 ## D. Depois que tudo estiver no ar
 - ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade)

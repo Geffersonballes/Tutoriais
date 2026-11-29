@@ -2,7 +2,8 @@
 """Trava das regras de texto da marca (decididas pelo dono):
 - não usar "amiga(s)" (25/11/2026: público aberto a todos);
 - sem urgência ou escassez falsa (o robô não sabe se o estoque acaba);
-- os textos do grupo precisam avisar que os links são de afiliado.
+- os textos do grupo precisam avisar que os links são de afiliado;
+- se citarem a Amazon, precisam da frase de Associado (regra da Amazon, 29/11/2026).
 Confere robo/frases.py (as frases que o robô sorteia) e textos-do-grupo.md (só os blocos ``` que vão para o WhatsApp).
 """
 import re
@@ -42,6 +43,9 @@ def main() -> int:
     descricoes = [b for b in blocos if "Somente administradores" in b or "Regrinhas" in b]
     if descricoes and not all("afiliado" in b.lower() for b in descricoes):
         erros.append("textos-do-grupo.md: descrição do grupo sem o aviso de link de afiliado")
+    amazon = [b for b in descricoes if "amazon" in b.lower()]
+    if amazon and not all("associado da amazon" in b.lower() for b in amazon):
+        erros.append('textos-do-grupo.md: cita a Amazon sem a frase "Como Associado da Amazon, ganho com compras qualificadas"')
     if erros:
         print("textos: FALHOU")
         for e in erros:
