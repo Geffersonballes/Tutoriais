@@ -21,6 +21,7 @@ Sequência revisada. ✅ feito · ⏳ aguardando terceiros · 👉 próximo · �
 - ✅ Conta no Amazon Associados (tag laynnerballes-20), canais cadastrados
 - ✅ Fila manual (planilha → robô posta): 1ª oferta real postada em 28/11
 - ✅ Robô no automático (28/11), por enquanto só no grupo de teste
+- ✅ Relatório diário às 8h no WhatsApp do dono + atalho `./robo.sh` (28/11)
 - ⬜ Creators API depois das primeiras vendas → busca automática
 
 ## A3. Mercado Livre

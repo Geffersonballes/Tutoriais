@@ -94,6 +94,9 @@ Mensagem pronta para mandar ao cliente pelo WhatsApp: ver §6.
   O ID do grupo não muda, então `GRUPOS` continua igual.
 - Erro `no configuration file provided: not found` = terminal fora da pasta do robô (acontece a cada login novo).
   Sempre começar com `cd /opt/tutoriais/robo-promocoes`. Nos comandos passados ao cliente, incluir o `cd` no começo.
+- **Terminal do navegador da Hostinger:** tem um botão **"Agent"** (assistente de IA da Hostinger). Comandos colados
+  nele **não** rodam no terminal (ele recusou gravar o `.env`). Sempre colar na tela preta. O terminal também reconecta
+  sozinho às vezes, e um comando que espera digitação (`read -p`) pode se perder; preferir comandos que não perguntam nada.
 - Evolution API: imagem `evoapicloud/evolution-api:v2.3.7` (conferida no Docker Hub em 25/11/2026).
 - ⚠️ Produto: o repositório hoje é **público**. Antes de vender, mover o código do robô para um repositório **privado**
   e usar uma deploy key só de leitura na VPS de cada cliente.
@@ -304,6 +307,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 28/11/2026 | Dono quer incluir o **Mercado Livre**. Pesquisa (§3.5): sem API pública de links de afiliado; entra pela fila manual. |
 | 29/11/2026 | Criado o **gestor de processos** (agente + `docs/processos.md` + mural + travas). Primeira auditoria: 6 achados, indicadores e 5 propostas (P1–P3 prioritárias). |
 | 29/11/2026 | Dono aprovou as propostas P1–P6 do gestor: `robo.sh`, relatório diário no WhatsApp do dono (`DONO_NUMERO`), guia da marca, 1 versão de voz e STATUS por sessão. |
+| 28/11/2026 | ✅ **Relatório diário chegou no WhatsApp do dono** (P2): posts de ontem, fila, preço não conferido e lembrete da Shopee. `./robo.sh status` também conferido. Armadilhas: comando colado no "Agent" da Hostinger e terminal reconectando (§5). |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |
