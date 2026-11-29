@@ -309,6 +309,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 29/11/2026 | Dono aprovou as propostas P1–P6 do gestor: `robo.sh`, relatório diário no WhatsApp do dono (`DONO_NUMERO`), guia da marca, 1 versão de voz e STATUS por sessão. |
 | 28/11/2026 | ✅ **Relatório diário chegou no WhatsApp do dono** (P2): posts de ontem, fila, preço não conferido e lembrete da Shopee. `./robo.sh status` também conferido. Armadilhas: comando colado no "Agent" da Hostinger e terminal reconectando (§5). |
 | 29/11/2026 | Dono aprovou as 3 melhorias do vídeo da Amanda Moita: revisão obrigatória (regra 26), responsável e próximo passo no STATUS (regra 27, trava `conferir_status.py`) e organograma (`docs/organograma.md`). |
+| 29/11/2026 | Dono já tem conta de afiliado no **Mercado Livre**. Enviou o link `wa.me/message/…` do chip do robô (link de mensagem do WhatsApp Business; não é convite do grupo), candidato a número oficial de atendimento. |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |

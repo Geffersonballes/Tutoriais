@@ -16,7 +16,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Relatório diário às 8h no WhatsApp do dono + atalho `./robo.sh` (28/11) — revisão: dono aprovou o relatório recebido
 - 👉 Aquecer o chip novo (conversas, status) — resp.: dono
 - ⬜ Descrição final do grupo (o dono vai alterar o rascunho v2), foto e mensagem de abertura — resp.: dono + `promo-redator`, revisão do `promo-critico`
-- ⬜ Definir o número oficial de atendimento — resp.: dono
+- 👉 Definir o número oficial de atendimento (candidato: link wa.me do chip do robô, enviado em 29/11) — resp.: dono confirma
 - ⬜ Com a API: `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
 - ⬜ Aval do `promo-conformidade` antes de divulgar o grupo — resp.: sessão principal
 
@@ -29,9 +29,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Creators API depois das primeiras vendas → busca automática — resp.: Amazon (análise); depois sessão principal
 
 ## A3. Mercado Livre
-**Próximo passo:** dono confirma se já tem conta no Programa de Afiliados e Criadores.
-- 👉 Conta no Programa de Afiliados e Criadores — resp.: dono
-- ⬜ Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel) — resp.: dono
+**Próximo passo:** dono cadastra o 1º produto do Mercado Livre na planilha (link do gerador do painel).
+- ✅ Conta no Programa de Afiliados e Criadores (29/11) — revisão: dono informou
+- 👉 Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel) — resp.: dono
 
 ## B. Instagram e Facebook (sessão Instagram)
 **Próximo passo:** seguir o aquecimento (posts manuais) com a sessão Instagram.
