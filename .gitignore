@@ -44,3 +44,6 @@ serie-games/producao/*/demo_broll*
 serie-games/producao/*/demo_fundo_jogo*
 render_fila/vigia_pc.log
 automacao-ia/producao/*/previa.mp4
+# travas (29/11): registro local do ElevenLabs e chave de liberação única
+ferramentas/.geracoes.json
+ferramentas/.liberar_geracao

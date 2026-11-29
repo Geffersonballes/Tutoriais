@@ -27,7 +27,8 @@ sem incentivo a pirataria ou builds vazadas, sem apostas/loot box como promoçã
 - Linguagem de câmera do formato "Como funciona": o Pixel em primeiro plano reage/explica em cada bloco
   (gesto no verbo principal), cenas FECHADAS (quarto gamer, servidor, estádio, mapa em miniatura) e cortes a
   cada bloco. Mostre o mecanismo em objetos simples e coloridos.
-- `samples=8`, 540×960, PASSO=2, 2 processos (~7 s/quadro).
+- Prévias na nuvem: `samples=8`, 540×960, `preview` ou PASSO=2 (~7 s/quadro). O vídeo final é renderizado SÓ no PC
+  (1080×1920, 30 fps), pela fila `render_fila/` — ver RENDER NO PC.
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
 
@@ -40,16 +41,18 @@ Formato que mais rende no nicho: "Como ___ funciona?" (ex.: "Como o servidor sab
 ## 3–6. Narração, cena, composição, QC
 Igual à série 1, pasta `serie-games/producao/AAAA-MM-DD_slug/`. Cena em
 `tiktok-geopolitica/motor/cena_<slug>.py` usando `lowpoly.py` (cidade, carros, prédios, moedas, setas,
-servidores, consoles genéricos sem marca). `REALISTA=1 PASSO=2`, 2 processos.
+servidores, consoles genéricos sem marca). Prévias na nuvem (`preview`, PCT≤50 ou PASSO=2); render final SÓ no PC
+(`render_fila/`, ver RENDER NO PC). A trava `ferramentas/bloquear_render_nuvem.py` barra o `range` completo na nuvem.
 `grafismos.json` sempre com `"capa"` (título grande nos 1,3 s iniciais) e CTA do config.
 
 ## 7. Publicação
-> ⚠ **Desatualizado (revogado em 25–26/11):** o blogId 8049742 e as redes "tiktok + youtube" deste parágrafo não valem mais. Vale a seção **MARCAS** (só 8356514) e as redes TikTok + YouTube + Facebook + Instagram. Regras vigentes: `docs/processos.md`, Parte 2.
-
-UM post no Metricool (blogId 8049742, America/Cuiaba), providers tiktok + youtube, horário do config
-(15:30 ou 21:30; se já passou, o próximo livre com ≥ 2 h de distância de qualquer post da série 1),
-autoPublish true, `tiktokData.isAigc` true, `youtubeData {type short, category GAMING, madeForKids false,
-isAiGeneratedContent true, title "<título> #shorts"}`. Registre em `serie-games/historico.md`,
+UM post no Metricool na marca **geffersonballes1, blogId `8356514`** (America/Cuiaba), horário do config
+(games C 13:00, games A 15:30, games B 21:30), autoPublish true, providers **YouTube Shorts + Facebook Reel +
+Instagram Reel**, mais **TikTok só às 13:00 e 21:30** até 06/12 (teste V24; games A sai sem TikTok).
+Declaração de IA em todas as redes: `tiktokData.isAigc` true, `youtubeData {type short, category GAMING,
+madeForKids false, isAiGeneratedContent true, title "<título> #shorts"}`, `instagramData.isAiGenerated` true.
+A trava `ferramentas/conferir_post.py` (hook) barra o agendamento fora dessas regras.
+(Revogado em 25–26/11: a marca antiga 8049742 e "só tiktok + youtube". Regras vigentes: `docs/processos.md`, Parte 2.) Registre em `serie-games/historico.md`,
 commit e push. Avise em português: tema, horário, link do Metricool e pendências.
 
 **Hashtags:** siga `tiktok-geopolitica/hashtags.md` (6 de alcance #fyp #foryou #paravoce #viral #tiktokbrasil #shorts + #games #gamer #gamesnotiktok #curiosidades + tema + #aprendanotiktok).
@@ -67,13 +70,13 @@ O compor.py gera voz tratada + trilha original + efeitos (motor/audio.py). Escol
 
 ## VOZ (decisão do dono, 25/11) — substitui qualquer regra antiga de "nunca ElevenLabs" nesta série
 A narração dos vídeos de GAMES é a **voz clonada do dono** no ElevenLabs (plano Creator, pago pelo dono).
-1. `mcp__ElevenLabs__creative_generate_speech` (carregar via ToolSearch): `model_id` "eleven_v4", `voice_id` "Dt3IFiwrxXdZMMFz4Ai0", `generations_count` 1. Nunca repita a chamada para "tentar de novo" (cada uma cobra).
+1. `mcp__ElevenLabs__creative_generate_speech` (carregar via ToolSearch): `model_id` "eleven_v4", `voice_id` "Dt3IFiwrxXdZMMFz4Ai0", `generations_count` 1. Nunca repita a chamada para "tentar de novo" (cada uma cobra). A trava `ferramentas/trava_elevenlabs.py` (hook) barra `generations_count` > 1 e o mesmo texto já gerado em 24 h; repetir só com o ok do dono na conversa (a mensagem da trava diz como liberar uma vez).
 2. Prompt = narracao_tts.txt com etiquetas de emoção em inglês entre colchetes, com moderação: [surprised] no gancho, [curious] nas perguntas, [excited] nas revelações, [dramatically] no ponto alto, [mischievously] em viradas. Números por extenso como no roteiro.
 3. `creative_get_flow_run_status` até all_completed → `curl` do content_url → narracao.mp3 → palavras.py + alinhar.py.
 4. O "Gostou do conteúdo? Deixa o seu like!" já está gravado na voz do dono em produto/vozes/curtir_gefferson.mp3 e o compor.py usa sozinho. Não gere com edge-tts.
 5. Orçamento: ~1.200 créditos por vídeo de games; o plano tem ~124 mil/mês (cabem os 3 vídeos/dia). Se a conta acusar falta de crédito, use Antonio (edge-tts) e avise o dono.
 
-**MARCA E REDES (decisão do dono, 25/11 — vale acima do que estiver escrito antes):** agende na marca nova do Metricool `geffersonballes1`, **blogId `8356514`** (fuso America/Cuiaba). Não use mais a `ballestech` (8049742) — ela tem o mesmo TikTok e YouTube, e agendar nas duas duplicaria o post. Todo vídeo vai também para o **Facebook como Reel** (página Peça por Peça): acrescente `{"network":"facebook"}` em `providers` e `"facebookData": {"type": "REEL", "title": "<título curto>"}`. Guerra = TikTok + Facebook; games = TikTok + YouTube + Facebook.
+**MARCA E REDES (decisão do dono, 25/11 — vale acima do que estiver escrito antes):** agende na marca nova do Metricool `geffersonballes1`, **blogId `8356514`** (fuso America/Cuiaba). Não use mais a `ballestech` (8049742) — ela tem o mesmo TikTok e YouTube, e agendar nas duas duplicaria o post. Todo vídeo vai também para o **Facebook como Reel** (página Peça por Peça): acrescente `{"network":"facebook"}` em `providers` e `"facebookData": {"type": "REEL", "title": "<título curto>"}`. Hoje (29/11): games = YouTube + Facebook + Instagram, mais TikTok só às 13:00 e 21:30 (V24); guerra = YouTube + Facebook + Instagram, sem TikTok. ("Guerra = TikTok + Facebook" revogado em 25/11 e 29/11.)
 
 ## VISUAL NÍVEL 2 (decisão do dono, 25/11)
 O `modo_cartoon()` do cartoon.py já aplica sozinho o "nível 2": luz de contorno por trás, brilho suave + cor mais viva no compositor, contorno escuro de desenho em tudo (casca invertida com emissão pura e sem sombra) e fundo levemente desfocado no alvo da câmera. Custo: ~1,5× o tempo de render (≈30 s por quadro em vez de ≈20 s; um vídeo de 60 s leva ~3 h). Não desligue. `VISUAL=0` volta ao visual antigo só para depuração. Objetos criados DEPOIS de `modo_cartoon()` ficam sem contorno — chame-o no fim da cena, como hoje.
@@ -102,10 +105,10 @@ Na cena, evite uma faixa de cor única de ponta a ponta no topo ou na base (céu
 ## RENDER NO PC DO DONO (decisão do dono, 28/11)
 Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super, 30 FPS reais, 1080x1920): siga `render_fila/LEIA.md` — commite a pasta pronta, crie `render_fila/pendente/<id>.json`, espere `render_fila/pronto/<id>.json` e agende com a `url`. Horários dos `.json` em UTC com "Z".
 
-**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = PLANO B na hora:** apague o pedido, grave `render_fila/pronto/<id>.json` com `status: "plano_b"` (e o motivo), commit + push, renderize na nuvem como antes (PASSO=2) e mande o aviso que o vigia imprime (PushNotification + uma linha na conversa).
-Motivos de plano B: não pego em 20 min (continua em `pendente/`); mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); faltam menos de 4 h para o post; ou `status: erro`. Se o PC terminar depois, ele grava só `pronto/<id>__pc.json` e não mexe no seu. Faça o QC do final.mp4 baixado da url antes de agendar.
+**Vigia (G1, 29/11):** enquanto espera, rode a cada ~5 min `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM, horário de Cuiabá>`. Exit 0 = ESPERANDO / OK (progresso e previsão) / PRONTO. **Exit 2 = ALERTA:** avise o dono na hora (PushNotification, se houver, + uma linha na conversa) com o texto que o vigia imprime — vídeo, motivo e o que conferir no PC — e **continue esperando o PC**. Repita o aviso a cada 30 min enquanto o alerta durar. **Não renderize na nuvem** (a trava `ferramentas/bloquear_render_nuvem.py` barra o `range` completo).
+Motivos de ALERTA: não pego em 20 min; mais de 6 h em `em_andamento/`; **sem batimento há mais de 30 min** (PC suspenso ou Blender travado); pouco tempo para o post; ou `status: erro`. Se o post não der tempo, adie-o para assim que o vídeo ficar pronto (+15 min) e avise o novo horário. Faça o QC do final.mp4 baixado da url antes de agendar.
 
-**Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
+(Revogado em 29/11: o "plano B na nuvem" de 28/11 — apagar o pedido, gravar `status: "plano_b"` e renderizar aqui com PASSO=2 — e o aviso de troca PC → nuvem. Hoje o render final é só no PC.)
 
 ## B-ROLL REAL E TRECHOS DO JOGO (decisão do dono, 29/11) — camada OPCIONAL
 Para reforçar o gancho, o dono mandou misturar à animação do Pixel (1) vídeos/fotos REAIS do Pixabay e do

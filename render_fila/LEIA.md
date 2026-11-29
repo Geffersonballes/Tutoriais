@@ -8,15 +8,19 @@ O PC do dono renderiza **todos os quadros (30 FPS reais) em 1080x1920** com a GP
 3. **Enquanto espera, rode o vigia a cada ~5 min** (só leitura; ele faz o `git fetch`):
    `python3 ferramentas/vigiar_render.py <id> --post <AAAA-MM-DDTHH:MM do post, horário de Cuiabá>`
    - exit 0 → `ESPERANDO`, `OK` (progresso e previsão) ou `PRONTO`. `PRONTO` com `status: ok` → use a `url` (Picsart) no Metricool.
-   - **exit 2 → `PLANO B` na hora** (passo 4).
-4. **Plano B** (o vigia decide; os limites são estes):
+   - **exit 2 → `ALERTA`** (passo 4).
+4. **ALERTA — avisar o dono e continuar esperando o PC** (só PC, sem nuvem, dono 29/11). O vigia dá ALERTA quando:
    - o pedido não foi pego em **20 min** (continua em `pendente/`);
-   - está em `em_andamento/` há mais de **6 h** (limite subiu de 3 h para 6 h por decisão do dono em 29/11: o PC renderiza o dobro de quadros da nuvem);
+   - está em `em_andamento/` há mais de **6 h**;
    - **sem batimento há mais de 30 min** (o worker grava `batimento` a cada ~10 min; parado = PC suspenso ou Blender travado);
-   - faltam menos de **4 h** para o horário do post (tempo do plano B na nuvem);
+   - falta pouco tempo para o horário do post;
    - voltou com `status: erro`.
-   O que fazer: apague o pedido de `pendente/` ou `em_andamento/`, grave `render_fila/pronto/<id>.json` com `{"status": "plano_b", "motivo": "...", "quando": "<UTC Z>"}`, commit + push, renderize na nuvem como antes (PASSO=2) e **mande o aviso** que o vigia imprime (PushNotification + uma linha na conversa).
-   O worker do PC percebe que o pedido sumiu, termina o Blender e não sobe nada. Se ele terminar depois, grava só `pronto/<id>__pc.json` como registro, sem mexer no seu `pronto/<id>.json`.
+   O que fazer: mande o aviso que o vigia imprime (PushNotification, se houver, + uma linha na conversa: vídeo, motivo,
+   o que conferir no PC), repita a cada 30 min enquanto durar e **continue esperando**. Se o post não der tempo, adie-o
+   no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário. **Não renderize na nuvem** (a trava
+   `ferramentas/bloquear_render_nuvem.py` barra o `blender … range` completo de games/guerra).
+   (Revogado em 29/11: o "plano B" de 28/11 — apagar o pedido, gravar `pronto/<id>.json` com `status: "plano_b"` e
+   renderizar na nuvem com PASSO=2. O worker ainda entende esse status, só por compatibilidade.)
 5. QC: baixe a URL e faça a folha de contato como sempre antes de agendar.
 
 ## No PC (uma vez)
@@ -36,10 +40,12 @@ Para abrir no login: Win+R → `shell:startup` → crie um atalho para `C:\Rende
 Para o Claude Code (Remote Control) abrir junto: crie também um atalho para `C:\Render\Tutoriais\render_fila\iniciar_claude.bat` em `shell:startup`.
 
 ## Aviso obrigatório ao dono
-Ao cair no plano B (PC → nuvem) ou ao voltar para o PC depois de um plano B, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, de onde para onde, motivo, horário previsto. O `vigiar_render.py` imprime esse texto pronto quando dá PLANO B. (Regra também no CLAUDE.md.)
+No ALERTA do vigia, avise o dono na hora: PushNotification (se disponível) + uma linha na conversa — vídeo, motivo e o
+que conferir no PC — repetindo a cada 30 min enquanto durar. O `vigiar_render.py` imprime esse texto pronto. (Regra
+também no CLAUDE.md.) (Revogado em 29/11: o aviso de troca PC → nuvem, porque não há mais troca.)
 
-## SÓ PC — sem nuvem (decisão do dono, 29/11 — vale acima do "plano B" acima)
-**Não existe mais plano B na nuvem.** Quando o vigia der exit 2 (**ALERTA**), a sessão avisa o dono (PushNotification + linha na conversa, com o texto que o vigia imprime) e **continua esperando** o PC. Repete o aviso a cada 30 min enquanto o alerta continuar. Se o post não der tempo, adie-o no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário ao dono.
+## SÓ PC — sem nuvem (decisão do dono, 29/11)
+**Não existe plano B na nuvem.** Quando o vigia der exit 2 (**ALERTA**), a sessão avisa o dono (PushNotification + linha na conversa, com o texto que o vigia imprime) e **continua esperando** o PC. Repete o aviso a cada 30 min enquanto o alerta continuar. Se o post não der tempo, adie-o no Metricool para assim que o vídeo ficar pronto (+15 min) e diga o novo horário ao dono.
 
 ## Automático no PC (29/11, sessão games)
 Rode **uma vez** `render_fila\instalar_automatico.bat` (duplo clique, sem administrador). Ele:

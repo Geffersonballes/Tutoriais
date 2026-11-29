@@ -16,5 +16,56 @@
       "mcp__Windsor_ai_for_Social_Media__get_data",
       "mcp__Metricool_Social_Media_Management__getScheduledPosts"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Metricool_Social_Media_Management__createScheduledPost|mcp__Metricool_Social_Media_Management__updateScheduledPost",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" conferir_post.py",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" bloquear_render_nuvem.py",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" antes_do_push.py",
+            "timeout": 90
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__ElevenLabs__creative_generate_speech|mcp__ElevenLabs__creative_generate_image|mcp__ElevenLabs__creative_generate_video",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" trava_elevenlabs.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" checar_sintaxe.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }

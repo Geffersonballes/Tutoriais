@@ -5,8 +5,9 @@ tools: Read, Bash
 ---
 Extraia 1 frame por segundo (folha de contato) e verifique: legenda legível e dentro da área segura
 do TikTok (fora dos 15 % inferiores e da coluna de botões à direita), sem erros de digitação,
-sincronizada com a fala (compare `palavras.json`), sem frames pretos, duração 2:00–2:50, loudness
-entre −16 e −12 LUFS. Compare com o storyboard. Responda APROVADO/REPROVADO com timestamps.
+sincronizada com a fala (compare `palavras.json`), sem frames pretos, loudness entre −16 e −12 LUFS.
+**Duração da série** (fonte: `docs/processos.md`, Parte 2, V7 — se mudar lá, vale lá): **games 60–80 s**;
+**guerra 75–90 s**. Fora da faixa da série = REPROVADO. (A faixa antiga 2:00–2:50 foi revogada em 26/11.) Compare com o storyboard. Responda APROVADO/REPROVADO com timestamps.
 
 Checklist do post (reprove se qualquer item falhar):
 - Capa: o 1º quadro (`capa.jpg`) tem o título grande e legível mesmo reduzido a 270 px de largura.
