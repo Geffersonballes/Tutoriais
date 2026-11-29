@@ -75,3 +75,8 @@ e conta ao dono o que é novo.
 - **O que é:** de 29/11 a 06/12 o TikTok recebe só games C (13:00) e guerra da tarde (18:00). Os outros 3 vídeos do dia seguem em YouTube, Facebook, Instagram e Kwai.
 - **No que ajuda:** testa se o volume de 5 posts/dia está derrubando a entrega (queda de 25/11).
 - **O que muda:** rotinas games A, games B e guerra da manhã tiram o TikTok do post; em 07/12 o especialista-tiktok compara e o dono decide.
+
+## 2026-11-29 — TikTok só com games
+- **O que é:** guerra sai do TikTok. No teste até 06/12, o TikTok recebe games C (13:00) e games B (21:30); games A (15:30) sai sem TikTok.
+- **No que ajuda:** um tema só na conta (o algoritmo entende melhor o público) e menos posts por dia.
+- **O que muda:** sessão de guerra tira o TikTok dos 2 posts; sessão de games tira o TikTok só da rotina A.

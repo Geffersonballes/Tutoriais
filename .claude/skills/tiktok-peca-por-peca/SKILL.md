@@ -176,5 +176,5 @@ Todo render completo vai primeiro para a **fila do PC do dono** (GTX 1660 Super,
 
 **Aviso (decisão do dono, 28/11):** toda troca PC → nuvem (plano B) ou nuvem → PC deve ser avisada ao dono na hora: PushNotification (se houver) + uma linha na conversa com vídeo, motivo e horário previsto.
 
-## TESTE TIKTOK 2/DIA (decisão do dono, 29/11 → 06/12)
-Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos por dia**: **guerra da tarde (18:00)** e games C (13:00). Na rotina **guerra da manhã (10:00)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). No vídeo das 18:00 que vai ao TikTok, evite notícia de crise ainda não confirmada (o TikTok restringe no Para Você). Em 07/12 o especialista-tiktok compara e o dono decide.
+## GUERRA FORA DO TIKTOK (decisão do dono, 29/11)
+O TikTok fica **só com games**. Os vídeos de guerra (10:00 e 18:00) saem **sem** `{"network":"tiktok"}` e sem `tiktokData`; continuam no YouTube Shorts, Facebook, Instagram e Kwai.
