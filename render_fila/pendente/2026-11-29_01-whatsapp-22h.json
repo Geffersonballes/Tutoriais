@@ -1,0 +1,12 @@
+{
+ "tipo": "parte1",
+ "pasta": "automacao-ia/producao/01-whatsapp-22h",
+ "cena": "automacao-ia/producao/01-whatsapp-22h/cena.py",
+ "env": {
+  "QUALIDADE": "pc"
+ },
+ "quadros": 1534,
+ "sessao": "negocio-automacao",
+ "criado": "2026-11-29T20:33:18Z",
+ "obs": "devolvido à fila 2x (30/11 05:35Z e 08:01Z): PC parou com 936 e 1116/1534; a cena pula os quadros prontos"
+}
