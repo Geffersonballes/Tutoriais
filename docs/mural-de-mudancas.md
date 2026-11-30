@@ -5,6 +5,21 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Revisão semanal da Parte 2: guerra com 1 vídeo por dia nos docs e propostas G5 a G7
+- **O que é:** revisão do `gestor-de-processos` (games, guerra, Metricool, Kwai, render no PC). A descrição da skill
+  `tiktok-peca-por-peca` e o `tiktok-geopolitica/config.md` ainda diziam "2 a 2,5 min", "2 por dia", post às 10:00
+  e TikTok. Agora a descrição diz 75–90 s, 1 vídeo por dia às 18:00, sem TikTok; as linhas antigas ganharam um aviso
+  ⚠ (nada apagado). Nenhuma regra mudou: só o texto foi alinhado a V24 e V25. Entraram em `docs/processos.md` 9
+  desvios, os indicadores da semana e as propostas G5 (o script escreve o `status.md`), G6 (fila do PC pela hora do
+  post) e G7 (formato novo só vai ao PC depois da prévia aprovada). Duas lições novas no `produto/MANUAL_DA_AUTOMACAO.md`.
+- **No que ajuda:** a sessão de guerra não lê mais "2 por dia" nem "10:00" como regra. O dono vê onde estão a
+  espera, o retrabalho e o custo.
+- **O que muda:**
+  - **Dono:** aprove ou recuse G5, G6 e G7. G6 mexe no worker compartilhado com a Parte 1.
+  - **Sessão de guerra:** nada novo; segue 1 por dia, às 18:00, sem TikTok.
+  - **Sessão de games:** nada novo por enquanto. Rode o vigia com `--post` enquanto espera o PC.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-30 — Worker do PC: uma cópia só e sem "pedido largado" falso
 - **O que é:** o Claude do PC achou 4 cópias do `render_fila/worker.py` rodando ao mesmo tempo. Elas reescreviam o mesmo
   `.git/FETCH_HEAD`, e uma leitura falsa fazia o worker achar que a nuvem tinha assumido o pedido. Ele largava o render

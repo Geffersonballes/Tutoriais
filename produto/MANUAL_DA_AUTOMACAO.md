@@ -46,6 +46,8 @@ ou serviço pago sem aprovação; nada de cortes de vídeos de terceiros; YouTub
 5. Rodar 1 vídeo de teste com QC manual antes de ligar o automático.
 
 ## Aprendizados (mais recente primeiro)
+- **30/11** — (gestor-de-processos) Formato novo testado direto no render final custa caro: o PS5 teve 4 renders completos no PC (109,6 min) e 3 foram descartados (84,8 min), mais um fundo v3 montado e não usado. No RDR2, a prévia barata na nuvem (V27) veio antes e o PC renderizou 1 vez só. Padrão: formato novo → folha de contato ou prévia → ok do dono → 1 pedido no PC (proposta G7).
+- **30/11** — (gestor-de-processos) O `status.md` escrito à mão fica para trás: nos 4 games de 29–30/11, render, QC e aprovação do dono ficaram com `[ ]` mesmo depois de publicados, e nenhum tem a hora de cada etapa. Quem sabe a hora é o script (worker, travas, agendamento): ele é que deve escrever a linha (proposta G5).
 - **25/11** — Voz clonada do dono no ElevenLabs (eleven_v4 + etiquetas como [surprised], [curious], [dramatically]) dá emoção que a voz grátis não tem. Custo ~1.200 créditos por vídeo de 65 s; voz clonada custa ~2x a de biblioteca. Plano Creator cobre 3 vídeos/dia. Para clientes: cada conta pode clonar a voz do dono do perfil.
 - **25/11** — Whisper com `initial_prompt` = roteiro inteiro pode "alucinar" o começo e perder as primeiras frases (vídeo dos NPCs: 32 palavras sem casar). Se `alinhar.py` mostrar muitas "não casadas", rode de novo com um prompt curto (só nomes próprios) e `condition_on_previous_text=False`.
 - **25/11** — Vários agentes ao mesmo tempo dividem a mesma pasta temporária: todo arquivo temporário leva o slug do vídeo no nome (ex.: `npcs_f1.jpg`), senão um agente sobrescreve a prévia do outro.

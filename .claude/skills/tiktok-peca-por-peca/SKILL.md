@@ -1,6 +1,6 @@
 ---
 name: tiktok-peca-por-peca
-description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D low-poly de 2 a 2,5 min sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Hoje (decisões do dono): 75 a 90 s e 2 vídeos de guerra por dia, marca 8356514, TikTok + YouTube Shorts + Facebook + Instagram. Use para produzir e agendar o vídeo do dia (meta de 3 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
+description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffersonballes1) — vídeos 3D de 75 a 90 s sobre guerras, conflitos e política mundial, no formato cascata "Se você… Então você… Esse é o… Mas…". Hoje (decisões do dono, 29/11): 75 a 90 s e 1 vídeo de guerra por dia às 18:00, marca 8356514, YouTube Shorts + Facebook + Instagram + Kwai, sem TikTok (teste até 06/12). Use para produzir e agendar o vídeo do dia (meta de 1 por dia), retomar uma produção parada, ou quando o usuário pedir um novo vídeo da série.
 ---
 
 # Série "Peça por Peça" — rotina de produção
@@ -108,7 +108,7 @@ Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro
    **Horários fixos aprovados pelo dono:**
    | Produção | Post |
    |---|---|
-   | manhã (06:20; render leva ~2h20) | **10:00** do mesmo dia |
+   | manhã (06:20; render leva ~2h20) | **10:00** do mesmo dia (⚠ desligada desde 29/11: 1 vídeo por dia, às 18:00 — ver "UM VÍDEO DE GUERRA POR DIA") |
    | tarde (14:20) | **18:00** do mesmo dia |
    | noite (17:50) | agora é da série 2 (games), post 13:00 do dia seguinte — ver skill games-fase-por-fase |
    Se o horário já passou quando o vídeo ficar pronto, agende para **assim que ficar pronto** (agora + ~15 min); não espere o próximo horário fixo (decisão do dono, 26/11).
