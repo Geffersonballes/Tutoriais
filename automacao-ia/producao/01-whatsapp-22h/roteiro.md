@@ -9,6 +9,14 @@ Série: Automação Peça por Peça · formato: vídeo 3D vertical (~50 s) · re
 - 62 a 67% já desistiram de uma compra — Opinion Box via ABC da Comunicação (62%, pelo WhatsApp);
   CX Trends 2026 via Central do Varejo (67%, online, por experiência ruim).
 
+## Números e fontes
+| Número | Fonte 1 | Fonte 2 |
+|---|---|---|
+| 54 a 56% compram à noite | CX Trends 2026 (Octadesk + Opinion Box) via Central do Varejo e Mundo do Marketing | E-commerce Trends 2026 (Octadesk) via Mercado & Consumo (56%) |
+| 30 a 51% · até 5 minutos | CX Trends 2026 via ABC do ABC (51%) | infográfico Octadesk/Opinion Box 2025 via MLabs/Kiso (30%) |
+| 62 a 67% · 6 em cada 10 | Opinion Box via ABC da Comunicação (62%, WhatsApp) | CX Trends 2026 via Central do Varejo (67%, online) |
+| 22h* · 500 ml* · R$ 18* · 8 s* · 37* | exemplo* | cena ilustrativa (açaí, horário, preço, tempo e contador) |
+
 ## Roteiro (narração)
 0. [0–3 s, tudo na tela] Celular acende numa mesa escura e brilhante: "22:14 · Oi, tem disponível?".
    Texto grande: "CLIENTE MANDOU MENSAGEM ÀS 22h" · "QUEM RESPONDEU?" · em verde "54 a 56% compram à noite" + fonte.

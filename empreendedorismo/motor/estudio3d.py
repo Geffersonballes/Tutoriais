@@ -198,7 +198,8 @@ def qualidade_pc(s, amostras):
     """Perfil para a GTX 1660 Super (QUALIDADE=pc): reflexos e luz rebatida com ray tracing, sombras macias,
     desfoque de movimento, bokeh mais suave e brilho leve (glare). Na nuvem fica desligado (CPU, lento)."""
     e = s.eevee
-    _seta(e, taa_render_samples=max(amostras, 64), use_raytracing=True, ray_tracing_method="SCREEN",
+    n = int(os.environ.get("AMOSTRAS_PC", "64"))  # P7: teste lado a lado 64 x 32 antes de baixar o padrão
+    _seta(e, taa_render_samples=max(amostras, n), use_raytracing=True, ray_tracing_method="SCREEN",
           use_shadows=True, shadow_ray_count=3, shadow_step_count=12, use_shadow_jitter_viewport=True,
           bokeh_max_size=200, bokeh_overblur=8, use_bokeh_jittered=True, use_gtao=True,
           fast_gi_method="GLOBAL_ILLUMINATION", fast_gi_resolution="2", use_volumetric_shadows=True,

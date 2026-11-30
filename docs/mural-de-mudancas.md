@@ -21,6 +21,38 @@ e conta ao dono o que é novo.
   - **Sessão principal (games e guerra):** no passo 1, pegue o TOP do radar, rode `pauta_repetida.py` e siga.
   - **Sessão do YouTube (radar 07:30):** o TOP 5 precisa vir em ordem, com série e nota, porque agora vira pauta direto.
   - **Claude do PC:** nada muda.
+## 2026-11-30 — Propostas P4 a P8 aprovadas pelo dono
+- **O que é:**
+  - **P4:** a trava `ferramentas/conferir_fontes.py` exige a tabela "## Números e fontes" no roteiro.md. Todo número do
+    `subst` do compor.py precisa estar nela, com 2 fontes, "exemplo*" ou "cálculo". Ela roda junto com
+    `conferir_portoes.py` nas etapas voz_final e render_final.
+  - **P5:** o dono reconecta o Facebook e liga o Instagram no Windsor.
+  - **P6:** o worker retoma sozinho o pedido que ficou em andamento no próprio PC.
+  - **P7:** variável `AMOSTRAS_PC` no perfil QUALIDADE=pc. O padrão continua 64 até o teste lado a lado (64 x 32)
+    depois do render atual.
+  - **P8:** `bash ferramentas/previa_rapida.sh <pasta>` faz uma prévia em 360x640, com 4 amostras e passo 3. Não apaga
+    nada: a prévia anterior fica com o sufixo _anterior.
+- **No que ajuda:** número sem fonte não passa; render volta sozinho; prévia no mesmo dia; render final mais curto
+  (depois do teste).
+- **O que muda:**
+  - **Dono:** abrir os 2 links do Windsor.
+  - **Sessão da Parte 1:**
+    - todo roteiro novo traz a tabela de fontes;
+    - a prévia começa pela relâmpago;
+    - nada muda no pedido de render.
+  - **Claude do PC:** nada.
+
+## 2026-11-30 — Revisão semanal (Parte 1): auditoria, indicadores e propostas P7 e P8
+- **O que é:** primeira revisão semanal do gestor de processos.
+  - A auditoria ganhou 5 linhas, entre elas as paradas do render no PC e a prévia incompleta.
+  - Os indicadores da Automação 01 e do corte de cabelo foram atualizados.
+  - P1 a P3 estão marcadas como feitas.
+  - Entraram duas propostas: P7 (render final mais rápido) e P8 (prévia relâmpago).
+- **No que ajuda:** mostra onde o tempo foi gasto nesta semana: cerca de 15 h de render no PC, 6 h delas paradas, e 12 h
+  de espera pela aprovação de uma prévia.
+- **O que muda:**
+  - **Dono:** aprove ou recuse P5 a P8.
+  - **Sessão:** push de processo só depois de `conferir_mural.py` passar.
 
 ## 2026-11-30 — Revisão semanal da Parte 2: guerra com 1 vídeo por dia nos docs e propostas G5 a G7
 - **O que é:** revisão do `gestor-de-processos` (games, guerra, Metricool, Kwai, render no PC). A descrição da skill

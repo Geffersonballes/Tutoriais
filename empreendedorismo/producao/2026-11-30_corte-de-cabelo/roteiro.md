@@ -7,6 +7,15 @@ pessoas identificáveis e sem marcas) + cupom 2D que vai imprimindo os custos. *
 1º quadro já completo: "CORTE DE **R$ 40**" + "SOBRA QUANTO PRO BARBEIRO?" sobre a cadeira de barbeiro vazia (3D, luz de fim de
 tarde). Aos 2 s: faixa verde **R$ 29,40*** "por corte" + linha "mas a hora real vale bem menos". Nada de contador começando do zero.
 
+## Números e fontes
+| Número | Fonte 1 | Fonte 2 |
+|---|---|---|
+| DAS MEI serviços R$ 86,05 | Receita Federal, Portal do Simples Nacional (02/01/2026) | Agência Brasil (02/01/2026) |
+| débito 1 a 2,4% · Pix 0 a 0,9% | tabelas oficiais SumUp, InfinitePay e PagBank (nov/2026) | mesmas fontes da pauta Pix x maquininha (27/11) |
+| tarifa de luz ≈ R$ 1,10 a R$ 1,30/kWh | ANEEL infoTARIFA mar/2026 | Canal Solar (21/09/2026), citando o InfoTarifas da ANEEL |
+| R$ 40* · 1,4%* · R$ 0,56* · R$ 3* · R$ 1.000* · 160* · 176 h* · 8 h × 22 dias* · 40 min* · 1,5 corte/h* · 0,2 kWh* · R$ 0,25* · 25 centavos* | exemplo* | preço, custos e tempos de exemplo (variam na cidade) |
+| R$ 6,25 · R$ 0,54 · R$ 29,40 · 73,5% · R$ 44 · R$ 44,10 · R$ 26,73 · R$ 26,70 | cálculo | contas com as linhas acima (ver "Contas") |
+
 ## Narração (voz de teste edge-tts; final na voz do dono só depois da prévia aprovada)
 1. Corte de quarenta reais na barbearia do bairro. Sobram vinte e nove e quarenta pro barbeiro. Mas a hora dele vale bem menos do que parece. A fonte de cada número está na tela.
 2. Vamos abrir a conta peça por peça. No débito, a maquininha leva de um a dois vírgula quatro por cento: aqui, cinquenta e seis centavos. No Pix, pode ser zero.

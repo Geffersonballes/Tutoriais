@@ -54,3 +54,7 @@ empreendedorismo/producao/*/teste*.png
 empreendedorismo/producao/*/*.log
 empreendedorismo/producao/*/*.wav
 empreendedorismo/producao/*/previa.mp4
+automacao-ia/producao/*/frames_previa_anterior/
+empreendedorismo/producao/*/frames_previa_anterior/
+automacao-ia/producao/*/previa_*.mp4
+empreendedorismo/producao/*/previa_*.mp4
