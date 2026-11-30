@@ -5,6 +5,15 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Parada do PC no render e proposta P6
+- **O que é:** o PC parou 2 h 28 min no render da Automação 01. Religado, o worker não retomou sozinho, e o pedido foi
+  devolvido à mão para `render_fila/pendente/`. O PC retomou dos quadros prontos (952/1534). A proposta P6 entrou no
+  registro: o worker retoma o próprio pedido de `em_andamento/` ao ligar.
+- **No que ajuda:** depois de uma queda, o render volta sem ninguém mexer.
+- **O que muda:**
+  - **Dono:** deixe o PC em "nunca suspender" durante render longo. Aprove ou recuse a P6.
+  - **Sessão:** se o batimento parar, além de avisar o dono, confira se o pedido precisa voltar para `pendente/`.
+
 ## 2026-11-30 — Legenda com frase de busca, menos hashtags e gancho com palavra-chave
 - **O que é:** rodada semanal do `melhoria-continua` (Parte 2). A legenda passa a abrir com uma frase de busca
   e leva 4–6 hashtags específicas: nicho da série + tema + #pecaporpeca. Saem #fyp #foryou #paravoce #viral
