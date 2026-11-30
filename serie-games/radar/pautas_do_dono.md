@@ -15,3 +15,9 @@ Cuidados: 2 fontes para nomes, ano de início e créditos (senão "segundo os cr
 
 ## Extra (fora das rotinas): teste de FUTEBOL "Como o VAR decide um impedimento?"
 No 1º intervalo livre de render. Publicação: UM post na 8356514 com TikTok + YouTube Shorts (SPORTS) + FB REEL + IG REEL (não usar 8368938). Ver pedido de 25/11: 26 ou 27/11, ≥1h30 de outro post, evitar 08:00 e 20:00, historico "futebol — teste".
+
+## PRÓXIMA — 30/11 — games B (post 21:30, COM TikTok): "Como funcionam as 6 estrelas de procurado no GTA 6?"
+Tema do radar viral de 29/11 (radar_viral/2026-11-29.md, tema 2; aprovado pelo dono: "Pode mandar bala nisso aí"). Ângulo peça por peça: como o jogo decide o nível de procurado (testemunhas, câmeras, crimes, viaturas, helicóptero, bloqueios) e o que muda da 1ª à 6ª estrela. Só a estrutura e o tema do viral — não copiar vídeo de ninguém, nada baixado do YouTube. Fatos com 2 fontes (imprensa de games / Rockstar), senão "segundo jogadores". Tela dividida (teste até 06/12): metade de cima com imagens OFICIAIS da Rockstar (rockstargames.com/VI, Newswire, prints/trailer hospedados pela Rockstar; prioridade a material vertical; crédito "Imagens: Rockstar Games"); metade de baixo, o Pixel. Voz do dono, 1 geração. Render final só no PC; prévia em baixa na nuvem e vídeo ao dono antes de agendar. Avisar a sessão principal ao agendar (título e horário).
+
+## PRÓXIMA — 01/12 — games C (post 13:00, COM TikTok): "Detalhes do GTA 6 que ninguém percebe"
+Tema do radar viral de 29/11 (tema 4; aprovado pelo dono). Ângulo peça por peça: 4–5 detalhes de simulação do mundo (ex.: pegadas/areia, clima, reações de NPC, física, sons), cada um checado em 2 fontes (imprensa de games) ou atribuído ("segundo jogadores"); explicar COMO o jogo faz cada um. Só a estrutura e o tema do viral, sem copiar ninguém nem baixar do YouTube. Mesmas regras de formato, voz, render, aprovação e aviso à sessão principal do item acima.

@@ -1,0 +1,417 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA (teste do dono 29/11–06/12). Material OFICIAL da página Steam de Red Dead Redemption 2 (appid 1174180): prints e trailers enviados pela Rockstar Games. Nada do YouTube. Só imagem (sem áudio original). Cortes sem armas/tiros, sem tela de título/logo/ESRB.",
+ "versao": 4,
+ "_encaixe": "layout dividida: metade de cima 1080x960 = este fundo (caber + corte lateral leve, personagens/objeto inteiros, Ken Burns ≤ 5 %); metade de baixo = cena 3D recortada em cena_y_centro.",
+ "saida": "broll/jogo/fundo_v2_topo.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/d52fe360-fa9b-4e81-9e7b-c721fa37e0e2.mp4",
+ "credito": "Imagens: Rockstar Games (Steam)",
+ "pagina": "https://store.steampowered.com/app/1174180/",
+ "tratamento": {
+  "brilho": 0.02,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "S0": {
+   "arquivo": "broll/jogo/s0.jpg",
+   "nome": "Canoa à noite (print oficial)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.1920x1080.jpg?t=1759502961"
+  },
+  "S2": {
+   "arquivo": "broll/jogo/s2.jpg",
+   "nome": "Neve, dois personagens de corpo inteiro (print oficial)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.1920x1080.jpg?t=1759502961"
+  },
+  "S3": {
+   "arquivo": "broll/jogo/s3.jpg",
+   "nome": "Arthur Morgan (print oficial)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.1920x1080.jpg?t=1759502961"
+  },
+  "S4": {
+   "arquivo": "broll/jogo/s4.jpg",
+   "nome": "Cavaleiros no pôr do sol (print oficial)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/ss_d1a8f5a69155c3186c65d1da90491fcfd43663d9.1920x1080.jpg?t=1759502961"
+  },
+  "L": {
+   "arquivo": "broll/jogo/t_launch.mp4",
+   "nome": "RDR2 Launch Trailer (US) — PC, página Steam (só imagem, sem áudio)",
+   "url": "https://video.akamai.steamstatic.com/store_trailers/1174180/254050/b2cc520c692391e65f2d09067f95001dcf4b434d/1750634049/hls_264_master.m3u8"
+  },
+  "F": {
+   "arquivo": "broll/jogo/t_60fps.mp4",
+   "nome": "RDR2 60 FPS Trailer (US) — página Steam (só imagem, sem áudio)",
+   "url": "https://video.akamai.steamstatic.com/store_trailers/1174180/254038/f9d6239440402cbc2d1a8dac68da112c9c7f45a9/1750634048/hls_264_master.m3u8"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0.0,
+   "ate": 3.5,
+   "fonte": "S4",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.125,
+    0,
+    0.875,
+    1
+   ],
+   "nota": "cavaleiros no pôr do sol — 'um jogo de 2018'",
+   "kenburns": "in"
+  },
+  {
+   "de": 3.5,
+   "ate": 6.5,
+   "fonte": "S2",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.1,
+    0,
+    0.85,
+    1
+   ],
+   "nota": "neve, personagens inteiros — 'Red Dead Redemption 2'",
+   "kenburns": "dir"
+  },
+  {
+   "de": 6.5,
+   "ate": 10.6,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "deserto com cacto — '105 mil ao mesmo tempo… por que agora?'",
+   "inicio": 3.0
+  },
+  {
+   "de": 10.6,
+   "ate": 13.2,
+   "fonte": "L",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "dois personagens na praia — 'não é venda'",
+   "inicio": 13.0
+  },
+  {
+   "de": 13.2,
+   "ate": 16.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "cavalos correndo na água — 'jogo aberto naquele momento'",
+   "inicio": 32.9
+  },
+  {
+   "de": 16.0,
+   "ate": 18.5,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "campo com floresta — 'o pico veio em 29 de novembro'",
+   "inicio": 15.0
+  },
+  {
+   "de": 18.5,
+   "ate": 21.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "ponte de corda com cavaleiro — 'recorde anterior'",
+   "inicio": 23.4
+  },
+  {
+   "de": 21.0,
+   "ate": 23.5,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "floresta com névoa — 'começo de 2025'",
+   "inicio": 16.6
+  },
+  {
+   "de": 23.5,
+   "ate": 25.7,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "planalto verde — '40 a 60 mil'",
+   "inicio": 31.9
+  },
+  {
+   "de": 25.7,
+   "ate": 28.5,
+   "fonte": "S3",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.1,
+    0,
+    0.85,
+    1
+   ],
+   "nota": "Arthur Morgan — 'peça número um: o GTA 6'",
+   "kenburns": "in"
+  },
+  {
+   "de": 28.5,
+   "ate": 31.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "cânion com cacto — 'só no PS5 e no Xbox'",
+   "inicio": 7.6
+  },
+  {
+   "de": 31.0,
+   "ate": 33.5,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "estação com trem — 'sem versão para PC'",
+   "inicio": 39.6
+  },
+  {
+   "de": 33.5,
+   "ate": 35.8,
+   "fonte": "L",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "cavaleiro na floresta — 'sem anúncio'",
+   "inicio": 26.0
+  },
+  {
+   "de": 35.8,
+   "ate": 38.3,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "cidade no pôr do sol — 'jogador de PC foi atrás'",
+   "inicio": 37.6
+  },
+  {
+   "de": 38.3,
+   "ate": 40.8,
+   "fonte": "S0",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.125,
+    0,
+    0.875,
+    1
+   ],
+   "nota": "canoa à noite — 'outro mundo aberto da Rockstar'",
+   "kenburns": "dir"
+  },
+  {
+   "de": 40.8,
+   "ate": 42.4,
+   "fonte": "L",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "ruínas na mata — 'a subida começou'",
+   "inicio": 45.9
+  },
+  {
+   "de": 42.4,
+   "ate": 46.2,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "torre de petróleo no pôr do sol — 'subida… peça número dois: o preço'",
+   "inicio": 44.4
+  },
+  {
+   "de": 46.2,
+   "ate": 49.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "pântano com ave — 'Black Friday da Steam'",
+   "inicio": 20.0
+  },
+  {
+   "de": 49.0,
+   "ate": 52.1,
+   "fonte": "L",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "cavaleiro no capim — '75% até 7 de dezembro'",
+   "inicio": 31.3
+  },
+  {
+   "de": 52.1,
+   "ate": 55.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "árvore, cavalo e fogueira à noite — 'segundo a Take-Two'",
+   "inicio": 49.0
+  },
+  {
+   "de": 55.0,
+   "ate": 57.3,
+   "fonte": "L",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "mar e montanhas — '89 milhões de cópias'",
+   "inicio": 11.9
+  },
+  {
+   "de": 57.3,
+   "ate": 60.0,
+   "fonte": "F",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.18,
+    0.13,
+    0.82,
+    0.87
+   ],
+   "nota": "deserto com cacto — 'já jogou?'",
+   "inicio": 4.5
+  },
+  {
+   "de": 60.0,
+   "ate": 67.2,
+   "fonte": "S4",
+   "encaixe": "caber",
+   "y": 0.555,
+   "corte": [
+    0.125,
+    0,
+    0.875,
+    1
+   ],
+   "nota": "cavaleiros no pôr do sol — CTA e pedido de like",
+   "kenburns": "out"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920 (mesma câmera da cena do PS5: texto 3D do alto até os pés do Pixel)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-11-29_ps5-100-milhoes",
+ "_cortes": "trailers da Steam têm faixas pretas de cinema (2,39:1) embutidas: corte y 0,13–0,87 tira as faixas; x 0,18–0,82 aproxima o centro sem cortar personagem/cavalo"
+}
