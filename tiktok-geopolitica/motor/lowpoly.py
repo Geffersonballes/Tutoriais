@@ -1064,3 +1064,30 @@ def martelo_juiz(nome, escala=1.0, madeira=(0.45, 0.26, 0.14, 1)):
         a = anel(_id("aroCab"), (0, 0, 0), 0.76 * e, 0.07 * e, (0.85, 0.68, 0.25, 1), seg=14); filho(pivo, a)
         a.location = (sx * 0.9 * e, 3.6 * e, 0.9 * e); a.rotation_euler = (0, math.radians(90), 0)
     return base, pivo
+
+# ---------- 30/11 (drone x navio): jet ski com piloto e respingo de proa ----------
+def jet_ski(nome, escala=1.0, cor=(0.95, 0.95, 0.96, 1), faixa=(0.10, 0.55, 0.85, 1), piloto=True):
+    """Jet ski de praia (comparação de tamanho com o drone naval): casco em cunha, faixa colorida, banco,
+    guidão e piloto com colete laranja. Frente = +Y. ~3 m de comprimento com escala 1."""
+    e = escala
+    bm = bmesh.new()
+    pts = [(-0.45, -1.4), (0.45, -1.4), (0.5, 0.5), (0.0, 1.6), (-0.5, 0.5)]
+    base = [bm.verts.new((x * e * 0.8, y * e, -0.15 * e)) for x, y in pts]
+    topo = [bm.verts.new((x * e, y * e, 0.35 * e)) for x, y in pts]
+    bm.faces.new(list(reversed(base))); bm.faces.new(topo)
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts); bm.faces.new([base[i], base[j], topo[j], topo[i]])
+    me = bpy.data.meshes.new(nome); bm.to_mesh(me); bm.free()
+    casco = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(casco); casco.data.materials.append(mat(cor))
+    fx = caixa(_id("faixaJS"), (0, 0, 0), (1.02 * e, 1.6 * e, 0.10 * e), faixa); filho(casco, fx); fx.location = (0, 0.3 * e, 0.22 * e)
+    banco = caixa(_id("bancoJS"), (0, 0, 0), (0.42 * e, 1.1 * e, 0.22 * e), C["escuro"]); filho(casco, banco); banco.location = (0, -0.55 * e, 0.46 * e)
+    col = caixa(_id("colJS"), (0, 0, 0), (0.5 * e, 0.5 * e, 0.35 * e), faixa); filho(casco, col); col.location = (0, 0.35 * e, 0.5 * e)
+    gui = caixa(_id("guiJS"), (0, 0, 0), (0.9 * e, 0.08 * e, 0.08 * e), C["escuro"]); filho(casco, gui); gui.location = (0, 0.25 * e, 0.8 * e)
+    if piloto:
+        pl, _, _ = boneco(_id("pilotoJS"), (0, 0, 0), camisa=(0.98, 0.45, 0.10, 1), capacete=False)
+        filho(casco, pl); pl.location = (0, -0.45 * e, 0.3 * e); pl.scale = (0.42 * e,) * 3
+    return casco
+
+def respingo(fn, t0, t1, r=0.35, cada=0.1, vida=0.7):
+    """Respingo branco atrás de um barco rápido (bolinhas que sobem e somem)."""
+    rastro(fn, t0, t1, (0.97, 0.98, 1.0, 1), r=r, cada=cada, vida=vida)

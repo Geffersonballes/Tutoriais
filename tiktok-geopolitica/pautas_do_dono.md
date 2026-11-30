@@ -19,7 +19,7 @@ A rotina de guerra lê este arquivo ANTES do caçador de notícias. Se houver pa
 - Fechamento: "manda nos comentários a próxima pergunta".
 - Título sugerido: "Por que Israel não está no tratado nuclear?"
 
-## 2. Como um drone barato afunda um navio de guerra? — status: pendente (30/11 18:00)
+## 2. Como um drone barato afunda um navio de guerra? — status: feito (aguardando post) (30/11 18:00)
 - Origem: radar viral 29/11 (radar_viral/2026-11-29.md, tema 1 da guerra), aprovado pelo dono ("Pode mandar bala nisso aí"), recebido pela sessão principal.
 - Quando: rotina de guerra de 30/11, às 18:00, sem TikTok.
 - Ângulo peça por peça: o casco, a linha d'água e os pontos fracos; o drone naval (lancha-robô) e o drone aéreo; navegação e guiagem; carga explosiva; por que um enxame satura a defesa do navio; e o custo de cada lado (drone x navio x míssil de defesa). Exemplo real: drones navais ucranianos contra a Frota do Mar Negro.

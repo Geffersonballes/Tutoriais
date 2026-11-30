@@ -1,0 +1,16 @@
+# Status — 2026-11-30_drone-navio (série 1 "Peça por Peça", guerra)
+- [x] Pauta nº 2 do dono: "Como um drone barato afunda um navio de guerra?" (post 30/11 18:00 Cuiabá = 22:00 UTC, sem TikTok)
+- [x] Checagem (checagem.md) — APROVADA antes do roteiro, 8 afirmações com 2 fontes (2 com ressalva de estimativa); conformidade APROVADA
+- [x] Roteiro cascata + narracao_tts.txt (203 palavras, 7 elos + parabéns + CTA GENERAL/RECRUTA)
+- [x] **Testes YouTube (V32):**
+  - **Categoria (T2): EDUCATION** (30/11 = dia par)
+  - **Voz (T3): edge-tts pt-BR-AntonioNeural `--rate=+3%`**, um áudio por parágrafo, silêncio das pontas cortado e **pausa de 0,5 s** inserida entre blocos (narração 82,2 s)
+  - **Abertura (T3/T4): sem "Peça por peça. Se você…"**; abre ligando à vida de quem assiste: "Sabe o jet ski da praia? Um barco-robô pouco maior que ele, sem ninguém a bordo, já afundou navios de guerra russos." "Se você… então você…" só a partir do 2º elo
+  - **Título (T4):** "Drone x navio de guerra: como um barco-robô afunda um gigante" (nome forte + subtítulo, respondido no vídeo)
+- [x] palavras.json/legendas.json (Whisper + alinhar; 1ª palavra do seg. 3 ajustada à mão)
+- [x] Cena Blender `motor/cena_drone_navio.py` (REALISTA=1), escala real (drone 5,5 m, jet ski 3 m, corveta ~45 m). Modelo novo em lowpoly.py: `jet_ski` (com piloto) e `respingo`. Prévia 25 % na nuvem conferida
+- [x] grafismos.json (capa "DRONE DE PRAIA / X NAVIO / DE GUERRA", 7 rótulos, 15 pílulas, 5 fontes, CTA, trilha "tenso")
+- [x] titulo.txt, legenda_post.txt, kwai_produto.txt
+- [ ] Render no PC do dono (pedido render_fila/pendente/2026-11-30_drone-navio.json)
+- [ ] Compor + QC
+- [ ] Agendamento/Kwai/histórico: fica com a sessão-mãe

@@ -1,0 +1,417 @@
+{
+ "capa": {
+  "linhas": [
+   "DRONE DE PRAIA",
+   "X NAVIO",
+   "DE GUERRA"
+  ],
+  "destaque": [
+   0
+  ],
+  "dur": 1.3
+ },
+ "trilha": {
+  "clima": "tenso"
+ },
+ "subst": {
+  "cinco metros e meio": "5,5 metros",
+  "dois mil e vinte e quatro": "2024",
+  "duzentos e cinquenta mil": "250 mil",
+  "setenta": "70",
+  "dois milhões": "2 milhões"
+ },
+ "rotulos": [
+  {
+   "texto": "O ALVO",
+   "de": [
+    1,
+    "Esse"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O DRONE",
+   "de": [
+    2,
+    "Esse"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O DISFARCE",
+   "de": [
+    3,
+    "Esse"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O ENXAME",
+   "de": [
+    4,
+    "Esse"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O CUSTO",
+   "de": [
+    5,
+    "Esse"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O DESEQUILÍBRIO",
+   "de": [
+    6,
+    "Esse"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O EFEITO",
+   "de": [
+    7,
+    "Esse"
+   ],
+   "ate": [
+    7,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "SEM NINGUÉM A BORDO",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "sem"
+   ],
+   "ate": [
+    0,
+    "Como"
+   ],
+   "y": 0.18,
+   "tam": 40
+  },
+  {
+   "texto": "NAVIOS RUSSOS AFUNDADOS",
+   "ponto": "azul",
+   "de": [
+    0,
+    "afundou"
+   ],
+   "ate": [
+    0,
+    "Como"
+   ],
+   "y": 0.24,
+   "tam": 36
+  },
+  {
+   "texto": "FEITO CONTRA AVIÕES E MÍSSEIS",
+   "ponto": "azul",
+   "de": [
+    1,
+    "enfrentar"
+   ],
+   "ate": [
+    1,
+    "Mas"
+   ],
+   "y": 0.18,
+   "tam": 34
+  },
+  {
+   "texto": "PONTO FRACO: LINHA D'ÁGUA",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "linha"
+   ],
+   "ate": [
+    1,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 36
+  },
+  {
+   "texto": "5,5 METROS",
+   "ponto": "azul",
+   "de": [
+    2,
+    "cinco"
+   ],
+   "ate": [
+    2,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 44
+  },
+  {
+   "texto": "RENTE AO MAR",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "rente"
+   ],
+   "ate": [
+    2,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 40
+  },
+  {
+   "texto": "POUCO VISÍVEL NO RADAR",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "radar"
+   ],
+   "ate": [
+    3,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "VÁRIOS AO MESMO TEMPO",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "vários"
+   ],
+   "ate": [
+    4,
+    "Em"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "FEV/2024: CORVETA IVANOVETS",
+   "ponto": "azul",
+   "de": [
+    4,
+    "fevereiro"
+   ],
+   "ate": [
+    4,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 34
+  },
+  {
+   "texto": "SEGUNDO UCRÂNIA E REINO UNIDO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "segundo"
+   ],
+   "ate": [
+    4,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 32
+  },
+  {
+   "texto": "DRONE: ~US$ 250 MIL",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "Cada"
+   ],
+   "ate": [
+    5,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 40
+  },
+  {
+   "texto": "CORVETA: ~US$ 70 MILHÕES",
+   "ponto": "azul",
+   "de": [
+    5,
+    "corveta"
+   ],
+   "ate": [
+    5,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 36
+  },
+  {
+   "texto": "MÍSSIL: ~US$ 2 MILHÕES",
+   "ponto": "azul",
+   "de": [
+    6,
+    "mísseis"
+   ],
+   "ate": [
+    6,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 38
+  },
+  {
+   "texto": "DRONE: POUCOS MILHARES",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "contra"
+   ],
+   "ate": [
+    6,
+    "Esse"
+   ],
+   "y": 0.24,
+   "tam": 38
+  },
+  {
+   "texto": "FROTA SAI DA CRIMEIA",
+   "ponto": "vermelho",
+   "de": [
+    7,
+    "tirou"
+   ],
+   "ate": [
+    7,
+    "Esse"
+   ],
+   "y": 0.18,
+   "tam": 40
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: Kyiv Post; Min. da Defesa do Reino Unido; The War Zone",
+   "de": [
+    0,
+    "já"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Kyiv Post (IDEF 2023); Wikipedia/Magura V5",
+   "de": [
+    2,
+    "cinco"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Kyiv Post; RBC-Ucrânia; Newsweek (estimativas)",
+   "de": [
+    4,
+    "Em"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: CSIS; Axios",
+   "de": [
+    6,
+    "No"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Inteligência do Reino Unido; Marinha da Ucrânia",
+   "de": [
+    7,
+    "Resultado"
+   ],
+   "ate": [
+    7,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   9,
+   "Se"
+  ],
+  "t1a": "JÁ SABIA? COMENTE",
+  "t1b": "“GENERAL”",
+  "linha2": [
+   9,
+   "Se",
+   1
+  ],
+  "t2a": "NÃO SABIA? COMENTE",
+  "t2b": "“RECRUTA”",
+  "marca_de": [
+   9,
+   "recruta",
+   0,
+   0.4
+  ],
+  "marca": "PEÇA POR PEÇA · siga pra próxima"
+ }
+}
