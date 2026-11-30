@@ -11,7 +11,7 @@
 | 1 página grátis na conta pessoal | Ajuda do Google Agenda: "Criar um agendamento de horários" (support.google.com/calendar/answer/10729749) | Google Workspace: página de agendamento de horários (workspace.google.com/intl/pt-BR/resources/appointment-scheduling) |
 | saudação, ausência e respostas rápidas grátis no WhatsApp Business | Tecnoblog: "Como colocar mensagem automática no WhatsApp Business" | Canaltech: "Como colocar mensagem automática no WhatsApp" |
 | 60 segundos* · 40 minutos* · 10 minutos* · 9h às 19h* | exemplo* | duração do corte, intervalo e horário da cena |
-| 6 passos · 0/3 · 3/3 | cálculo | contagem dos passos do próprio vídeo |
+| 6 passos · 0/3 · 3/3 · 2 toques | cálculo | contagem dos passos e dos toques do próprio vídeo (/agenda + enviar) |
 
 ## Roteiro (narração e tela)
 
