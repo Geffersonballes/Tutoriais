@@ -8,5 +8,7 @@
  "quadros": 1534,
  "sessao": "negocio-automacao",
  "criado": "2026-11-29T20:33:18Z",
- "obs": "devolvido à fila em 30/11 05:35Z: PC parou às 03:07Z com 936/1534; a cena pula os quadros prontos"
+ "obs": "devolvido à fila em 30/11 05:35Z: PC parou às 03:07Z com 936/1534; a cena pula os quadros prontos",
+ "worker": "DESKTOP-60BPRSH",
+ "inicio": "2026-11-30T05:35:36Z"
 }
