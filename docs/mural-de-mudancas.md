@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Exceção ampliada: GTA 6 seis estrelas e GTA 6 outdoor também na nuvem (PC estragou)
+- **O que é:** o dono liberou ("Pode renderizar o vídeo das 6 estrelas do GTA 6, porém com a mesma qualidade… Pode levar o tempo que for necessário. E um vídeo de game sobre um outdoor do GTA 6") mais 2 renders finais na nuvem, com a MESMA qualidade do PC (sem PASSO, 1080, amostras do PC). `excecao_render_nuvem.json` agora aceita uma lista de slugs (drone, seis_estrelas, billboard) e vale até 02/12 12:00 UTC. Os 2 pedidos saíram da fila do PC.
+- **No que ajuda:** os games não ficam parados enquanto o PC está quebrado, sem perder qualidade.
+- **O que muda:** a sessão de games renderiza esses 2 aqui; post adiado para pronto + 15 min se passar do horário. Os demais vídeos seguem "só PC".
+
 ## 2026-11-30 — Exceção pontual: render do drone x navio na nuvem (PC estragou)
 - **O que é:** o dono autorizou ("Apenas para esse próximo vídeo pode renderizar na nuvem, pois o computador estragou") o render FINAL na nuvem só do vídeo de guerra drone x navio (post 30/11 18:00). A trava `bloquear_render_nuvem.py` ganhou a leitura de `ferramentas/excecao_render_nuvem.json` (slug + validade): libera só comandos com esse slug até 01/12 03:00 UTC e depois volta a barrar sozinha. O pedido saiu da fila do PC (em_andamento, status nuvem_excecao).
 - **No que ajuda:** o post de hoje não atrasa e a exceção não vira regra.

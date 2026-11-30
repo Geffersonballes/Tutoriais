@@ -50,7 +50,7 @@ def avaliar(cmd, cwd=""):
 
 def excecao_do_dono(trecho, cwd):
     """Exceção pontual autorizada pelo dono na conversa: ferramentas/excecao_render_nuvem.json
-    = {"slug": "<parte do nome da cena/pasta>", "ate": "AAAA-MM-DDTHH:MMZ", "motivo": "..."}.
+    = {"slugs": ["<parte do nome da cena/pasta>", ...], "ate": "AAAA-MM-DDTHH:MMZ", "motivo": "..."}.
     Libera só comandos com esse slug até a data; depois disso volta a barrar sozinho."""
     try:
         import datetime
@@ -61,7 +61,8 @@ def excecao_do_dono(trecho, cwd):
         ate = datetime.datetime.strptime(e["ate"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
         if datetime.datetime.now(datetime.timezone.utc) > ate:
             return False
-        if e["slug"] and (e["slug"] in trecho or e["slug"] in cwd):
+        slugs = e.get("slugs") or [e.get("slug", "")]
+        if any(sl and (sl in trecho or sl in cwd) for sl in slugs):
             print(f"aviso: render na nuvem LIBERADO pela exceção do dono ({e.get('motivo','')}), até {e['ate']}.",
                   file=sys.stderr)
             return True
