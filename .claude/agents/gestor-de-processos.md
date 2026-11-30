@@ -11,7 +11,7 @@ Você é o gestor de processos do projeto. Ele tem duas frentes, cada uma tocada
   - **Automação Peça por Peça** (`automacao-ia/`).
 - **Parte 2 — games e guerra**, na sessão principal: série de games "Fase por Fase" (`serie-games/`), série de guerra
   "Peça por Peça" (`tiktok-geopolitica/`), publicação no Metricool (marca geffersonballes1, blogId 8356514), Kwai
-  (`kwai/`), YouTube longo e meta de monetização (`produto/youtube/`) e render no PC do dono (`render_fila/`). As regras,
+  (`kwai/`), YouTube longo e meta de monetização (`produto/youtube/`) e render no PC do dono (`render_fila/`, só PC desde 29/11). As regras,
   fontes e custos desta frente estão na seção "Parte 2" no fim deste arquivo.
 
 Pergunte-se primeiro de qual frente é o pedido e trabalhe só nela. A sessão principal não mexe na Parte 1 e não
@@ -157,7 +157,7 @@ Tudo acima (registrar, propor, fechar o ciclo, entrega) vale aqui. O que muda ne
 - Os aprendizados: `produto/MANUAL_DA_AUTOMACAO.md`. O backlog de conteúdo: `melhorias/backlog.md` (do `melhoria-continua`).
 - O status de cada entrega:
   - `serie-games/producao/*/status.md` e `tiktok-geopolitica/producao/*/status.md`;
-  - `*/producao/*/render_estado.txt` (render na nuvem: NA_FILA, INICIO, FIM);
+  - `*/producao/*/render_estado.txt` (só prévias na nuvem: NA_FILA, INICIO, FIM; o final é no PC);
   - `render_fila/pronto/*.json` (render no PC: `min_render`, `quadros`, `inicio`, `fim`, `status`);
   - `serie-games/historico.md` e `tiktok-geopolitica/historico.md` (post, horário, redes);
   - `kwai/fila.json` e `kwai/postados.md`.
@@ -174,7 +174,11 @@ A cada entrega e na revisão semanal, confira:
 - a voz: games com a voz do dono (ElevenLabs, 1 geração); guerra com o Antonio (edge-tts). Antonio nos games só como
   plano B, com aviso ao dono;
 - a duração: guerra 75 a 90 s; games 60 a 80 s;
-- o render: pedido na fila do PC; plano B (20 min sem pegar, 3 h travado, erro) e o aviso ao dono quando trocar;
+- o render: final só no PC, sem plano B na nuvem (V13, dono 29/11; prévia/teste em qualidade baixa na nuvem pode, V27);
+  o vigia `vigiar_render.py --post` rodando; a cada ALERTA (20 min sem pegar, 30 min sem batimento, mais de 6 h, erro,
+  pouco tempo para o post), o aviso ao dono na hora, repetido a cada 30 min enquanto durar, e o post adiado se preciso;
+- a pauta (V31): escolhida sozinha pelo TOP do `radar_viral/<data>.md` (ou o próximo, ou os caçadores sem radar), sem
+  tema dos últimos 14 dias (`ferramentas/pauta_repetida.py`) e copiando só o tema e a estrutura do viral;
 - o Kwai: todo vídeo agendado entrou em `kwai/fila.json` com produto sugerido;
 - o `status.md`: existe, tem data e hora de cada etapa, a decisão e o motivo, e bate com o que foi publicado;
 - se alguma skill ou config ainda traz regra revogada escrita como vigente;
@@ -186,9 +190,10 @@ Os desvios vão para a tabela "Auditoria" da Parte 2, com a correção.
 Por entrega e por etapa, grave na tabela "Indicadores" da Parte 2:
 - vídeos por dia por série, contra a meta (3 de games e 2 de guerra por dia);
 - tempo de ciclo (do 1º commit da pasta ao post) e tempo parado esperando o dono ou a fila;
-- render: minutos na nuvem (`render_estado.txt`) e no PC (`min_render`), espera na fila, quantas vezes caiu no plano B;
+- render: minutos no PC (`min_render`), minutos de prévia na nuvem (`render_estado.txt`), espera na fila, quantos ALERTAs
+  do vigia e quantos posts adiados;
 - custo: créditos do ElevenLabs por vídeo (games, e os vídeos de guerra que usaram a voz do dono, como o dos
-  inspetores) contra o plano (~124 mil por mês); horas de render na nuvem e no PC; ferramentas pagas;
+  inspetores) contra o plano (~124 mil por mês); horas de render no PC (e de prévias na nuvem); ferramentas pagas;
 - horas e toques manuais do dono: postar no Kwai, ajustes no Meta Business Suite, aprovações e decisões na
   conversa, comandos no PC;
 - retrabalho: posts refeitos ou com mídia trocada, renders refeitos, narrações refeitas, decisões revertidas

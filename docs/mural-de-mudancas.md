@@ -5,6 +5,23 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — V31: games e guerra escolhem a pauta sozinhos pelo radar viral
+- **O que é:** regra nova do dono ("Você já pode fazer essa automação sozinho aí, tá? Para vídeos, pegar o que é viral
+  e fazer"). As rotinas de games (A, B e C) e de guerra escolhem a pauta sem pedir licença: o TOP do
+  `radar_viral/<data>.md` nos nossos temas; já feito ou na fila → o próximo; sem radar → caçadores de sempre. Pedido do
+  dono segue na frente. Os portões não mudam (fatos em 2 fontes com veto, conformidade, V28, V24/V25, render final só
+  no PC, 1 geração de voz, nada pago sem ok). Copiar só tema e estrutura. Trava leve nova:
+  `python3 ferramentas/pauta_repetida.py "<tema>"` avisa tema dos últimos 14 dias ou na fila (só aviso). Aplicada nas
+  skills games-fase-por-fase, tiktok-peca-por-peca e radar-viral, nos agentes editor-de-pauta e noticias-games e em
+  `melhorias/decisoes_do_dono.md`. Junto: o agente `gestor-de-processos` deixou de auditar o "plano B na nuvem"
+  (revogado em 29/11); agora audita só PC, o vigia e os alertas a cada 30 min.
+- **No que ajuda:** a rotina não para esperando o dono escolher o tema, e não repete assunto.
+- **O que muda:**
+  - **Dono:** não precisa mais aprovar o tema. Formato novo (V28) continua indo para você.
+  - **Sessão principal (games e guerra):** no passo 1, pegue o TOP do radar, rode `pauta_repetida.py` e siga.
+  - **Sessão do YouTube (radar 07:30):** o TOP 5 precisa vir em ordem, com série e nota, porque agora vira pauta direto.
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-30 — Revisão semanal da Parte 2: guerra com 1 vídeo por dia nos docs e propostas G5 a G7
 - **O que é:** revisão do `gestor-de-processos` (games, guerra, Metricool, Kwai, render no PC). A descrição da skill
   `tiktok-peca-por-peca` e o `tiktok-geopolitica/config.md` ainda diziam "2 a 2,5 min", "2 por dia", post às 10:00

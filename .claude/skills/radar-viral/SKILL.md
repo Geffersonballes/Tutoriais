@@ -21,6 +21,7 @@ Pedido do dono (29/11): "precisamos bombar e viralizar também". Regra de sempre
 6. Padrões de formato que se repetem em 3 ou mais virais (título, duração, gancho) vão para `radar_viral/padroes.md`, com data.
 7. Faça commit e push. Mande à sessão principal (session_01DxZEAGsFhNPqFvLAMQCk6V) 1 linha com os 2 melhores temas.
 8. As sessões de games e de guerra leem o TOP 5 do dia antes de escolher a pauta. Pedido direto do dono e notícia urgente continuam na frente.
+9. **V31 (dono, 30/11): as rotinas escolhem SOZINHAS** o TOP do dia nos nossos temas (já feito ou na fila → o próximo; sem radar → caçadores), sem pedir licença ao dono. Por isso o TOP 5 precisa vir em ordem, com a série certa e a nota. Tema repetido nos últimos 14 dias: `python3 ferramentas/pauta_repetida.py "<tema>"`.
 
 ## B. Desmontar um viral (o dono mandou o arquivo)
 1. `python3 ferramentas/desmontar_viral.py <arquivo> <nome-do-estilo>` → `referencias/estilos/<nome>/` (ficha.md, folha.jpg, transcricao.txt). Mede duração, gancho falado de 0 a 3 s, palavras por segundo, cortes por minuto, paleta e LUFS.

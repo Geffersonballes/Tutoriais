@@ -9,6 +9,12 @@ Picsart, Metricool), com estas diferenças. Configuração em `serie-games/confi
 
 ## 1. Pauta — `cacador-de-tendencias`
 Antes da pauta, leia o TOP 5 de `radar_viral/<data de hoje>.md` (se existir) e prefira um tema dele quando couber no radar da série. (radar viral, 29/11; pedido direto do dono e notícia urgente continuam na frente.)
+
+**PAUTA SOZINHA (V31, dono 30/11: "Para vídeos, pegar o que é viral e fazer").** As rotinas A, B e C escolhem a pauta sem pedir licença ao dono:
+1. o TOP do `radar_viral/<data de hoje>.md` que cabe nos nossos temas (games); na A, o TOP de notícia de games;
+2. se ele já foi feito ou está na fila, o próximo do TOP 5;
+3. sem radar do dia: o fluxo de sempre (`noticias-games` na A, `cacador-de-tendencias` na B e na C).
+Antes de fechar o tema, rode `python3 ferramentas/pauta_repetida.py "<tema>"` (aviso de tema dos últimos 14 dias ou na fila) e confira `serie-games/historico.md` e `serie-games/producao/`. Pedido direto do dono continua na frente. Copie só o tema e a estrutura do viral, nunca o vídeo, a arte ou o personagem de ninguém. Os portões não mudam: fatos em 2 fontes (veto do `verificador-de-fatos`), conformidade, formato novo ao dono (V28), TikTok só 13:00 e 21:30 (V24), render final só no PC, voz do dono com 1 geração e nada pago sem o ok.
 Rode o agente (ele dispara `tendencias-games`, `tendencias-plataformas` e `analista-de-desempenho`).
 Escolha a pauta de maior nota que ainda não está em `serie-games/historico.md`. Prefira ângulos de
 mecanismo: custo, tecnologia, economia, bastidores, recordes ("Por que GTA 6 custou tanto?",

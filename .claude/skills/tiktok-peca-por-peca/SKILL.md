@@ -21,6 +21,12 @@ Blender 4.2 (EEVEE em CPU), Mesa EGL, faster-whisper, edge-tts, Pillow, ffmpeg.
 ## 1. Pauta (agentes `cacador-de-noticias` → `editor-de-pauta`)
 **Antes de tudo, leia `tiktok-geopolitica/pautas_do_dono.md`: pauta `pendente` ali tem prioridade sobre o radar** (sem substituir post já agendado).
 Antes da pauta, leia o TOP 5 de `radar_viral/<data de hoje>.md` (se existir) e prefira um tema dele quando couber no radar da série. (radar viral, 29/11; pedido do dono e notícia urgente continuam na frente.)
+
+**PAUTA SOZINHA (V31, dono 30/11: "Para vídeos, pegar o que é viral e fazer").** A rotina de guerra escolhe a pauta sem pedir licença ao dono, depois das pautas `pendente` do dono:
+1. o TOP de guerra do `radar_viral/<data de hoje>.md`;
+2. se ele já foi feito ou está na fila (`pautas_do_dono.md`, `historico.md`, `producao/`), o próximo do TOP 5;
+3. sem radar do dia: o fluxo de sempre (`cacador-de-noticias` → `editor-de-pauta`).
+Antes de fechar o tema, rode `python3 ferramentas/pauta_repetida.py "<tema>"` (aviso de tema dos últimos 14 dias ou na fila). Copie só o tema e a estrutura do viral, nunca o vídeo, a arte ou o personagem de ninguém. Os portões não mudam: fatos em 2 fontes (veto do `verificador-de-fatos`), conformidade e tom neutro, formato novo ao dono (V28), 1 vídeo por dia às 18:00 sem TikTok (V24, V25), render final só no PC, voz Antonio e nada pago sem o ok.
 - Rode o `cacador-de-noticias` (ele dispara os 3 subagentes de notícias em paralelo) e grave
   `tiktok-geopolitica/noticias/AAAA-MM-DD_radar.md`. Se o radar de hoje já existir, reaproveite.
 - Leia `tiktok-geopolitica/historico.md` e **não repita** tema dos últimos 14 dias.
