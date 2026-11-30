@@ -1,0 +1,393 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA (teste do dono 29/11–06/12). Só material OFICIAL da Rockstar Games: prints do pacote oficial de screenshots (GTAVI_Screenshots.zip, linkado em https://www.rockstargames.com/VI/media) e artes da página https://www.rockstargames.com/VI. Nada do YouTube. Evitados: prints com arma em close/mira, tiros, sangue e o print de policiais com mulheres de biquíni.",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_estrelas_v2.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/13303aa4-e20d-4471-bc17-8e4d8cdc4fd9.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "VIAT": {
+   "arquivo": "broll/jogo/viaturas_ponte.jpg",
+   "nome": "Print oficial Vice_City_17 (viaturas na ponte, à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_17.jpg)"
+  },
+  "MOTO": {
+   "arquivo": "broll/jogo/moto_fuga.jpg",
+   "nome": "Print oficial Jason_Duval_11 (moto, viatura atrás; sem arma)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_11.jpg)"
+  },
+  "CIDM": {
+   "arquivo": "broll/jogo/cidade_mobile.jpg",
+   "nome": "Arte mobile (Vice City à noite, vertical)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/mobile.0mi46.hy2kwfa.jpg?imwidth=3840"
+  },
+  "TEL": {
+   "arquivo": "broll/jogo/telefone.jpg",
+   "nome": "Print oficial Raul_Bautista_01 (ao telefone, monitores)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Raul_Bautista_01.jpg)"
+  },
+  "ARV": {
+   "arquivo": "broll/jogo/arvore_sozinha.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol, ninguém olhando)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "BAND": {
+   "arquivo": "broll/jogo/bandanas_mobile.jpg",
+   "nome": "Arte mobile 'An extended look' (dois personagens de corpo inteiro, bandanas)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/an-extended-look-mobile.0f0-3vo3w9u26.jpg?imwidth=3840"
+  },
+  "ROST": {
+   "arquivo": "broll/jogo/rosto_mao.jpg",
+   "nome": "Print oficial Vice_City_16 (mão no rosto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_16.jpg)"
+  },
+  "ROUP": {
+   "arquivo": "broll/jogo/roupas.jpg",
+   "nome": "Arte Ultimate Edition 'Vice City Style' (roupas)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_VICE_CITY_STYLE_01.0.u1gt~99yzks.jpg?imwidth=3840"
+  },
+  "PINT": {
+   "arquivo": "broll/jogo/carro_pintado.jpg",
+   "nome": "Print oficial Vice_City_24 (carro com pintura personalizada)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "LUC": {
+   "arquivo": "broll/jogo/lucia_carro.jpg",
+   "nome": "Print oficial Lucia_Caminos_10 (no carro, à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_10.jpg)"
+  },
+  "CONV": {
+   "arquivo": "broll/jogo/conversivel.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (conversível)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "MOTEL": {
+   "arquivo": "broll/jogo/motel_noite.jpg",
+   "nome": "Print oficial Port_Gellhorn_01 (motel à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_01.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/cidade_noite.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite, vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "HELI": {
+   "arquivo": "broll/jogo/helicoptero_pantano.jpg",
+   "nome": "Print oficial Grassrivers_04 (helicóptero e viatura no pântano)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_04.jpg)"
+  },
+  "HELI2": {
+   "arquivo": "broll/jogo/helicoptero_morro.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_02 (helicóptero)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_02.jpg)"
+  },
+  "TORRE": {
+   "arquivo": "broll/jogo/torre_helicoptero.jpg",
+   "nome": "Print oficial Vice_City_11 (torre e helicóptero ao pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "MAPA": {
+   "arquivo": "broll/jogo/mapa_leonida.jpg",
+   "nome": "Pôster oficial do mapa de Leonida (página Media)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/Leonida_Map_Poster.08ir77j-.26ny.jpg?imwidth=3840"
+  },
+  "MAPM": {
+   "arquivo": "broll/jogo/mapa_mobile.jpg",
+   "nome": "Cartão mobile do mapa (página VI)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/mapPromoCardMobile.10u5jrd23dmdq.jpg?imwidth=3840"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/rua_dia.jpg",
+   "nome": "Print oficial Vice_City_09 (rua de dia)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "CASAL": {
+   "arquivo": "broll/jogo/casal_mobile.jpg",
+   "nome": "Arte mobile da página Music (dois personagens)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/musicMobile.16pdg34v6lit..jpg?imwidth=3840"
+  },
+  "PRESA": {
+   "arquivo": "broll/jogo/presa.jpg",
+   "nome": "Print oficial Lucia_Caminos_05 (presídio, uniforme laranja)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_05.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/torres_baia.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "RODA": {
+   "arquivo": "broll/jogo/cidade_roda.jpg",
+   "nome": "Print oficial Vice_City_08 (cidade à noite, roda-gigante)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.2,
+   "fonte": "VIAT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: viaturas"
+  },
+  {
+   "de": 4.2,
+   "ate": 7.8,
+   "fonte": "MOTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "6 estrelas"
+  },
+  {
+   "de": 7.8,
+   "ate": 10.8,
+   "fonte": "CIDM",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "alguém tem que ver",
+   "corte": [
+    0,
+    0.3,
+    1,
+    0.9
+   ]
+  },
+  {
+   "de": 10.8,
+   "ate": 14.2,
+   "fonte": "TEL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "testemunha liga"
+  },
+  {
+   "de": 14.2,
+   "ate": 17.74,
+   "fonte": "ARV",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "sem ninguém olhando"
+  },
+  {
+   "de": 17.74,
+   "ate": 21.0,
+   "fonte": "BAND",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o que a polícia sabe"
+  },
+  {
+   "de": 21.0,
+   "ate": 24.0,
+   "fonte": "ROST",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "rosto"
+  },
+  {
+   "de": 24.0,
+   "ate": 26.3,
+   "fonte": "ROUP",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "roupa"
+  },
+  {
+   "de": 26.3,
+   "ate": 29.4,
+   "fonte": "PINT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "pinte o carro"
+  },
+  {
+   "de": 29.4,
+   "ate": 32.4,
+   "fonte": "RODA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "cor da estrela"
+  },
+  {
+   "de": 32.4,
+   "ate": 34.9,
+   "fonte": "LUC",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "vazada"
+  },
+  {
+   "de": 34.9,
+   "ate": 37.0,
+   "fonte": "CONV",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "branca"
+  },
+  {
+   "de": 37.0,
+   "ate": 39.5,
+   "fonte": "MOTEL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "piscando"
+  },
+  {
+   "de": 39.5,
+   "ate": 41.85,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "vermelha: vasculhando"
+  },
+  {
+   "de": 41.85,
+   "ate": 46.5,
+   "fonte": "VIAT",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "poucos policiais / viaturas"
+  },
+  {
+   "de": 46.5,
+   "ate": 49.6,
+   "fonte": "HELI",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "helicópteros"
+  },
+  {
+   "de": 49.6,
+   "ate": 52.3,
+   "fonte": "HELI2",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "segundo jogadores"
+  },
+  {
+   "de": 52.3,
+   "ate": 56.8,
+   "fonte": "TORRE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "sexta estrela"
+  },
+  {
+   "de": 56.8,
+   "ate": 60.6,
+   "fonte": "MAPA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mapa inteiro"
+  },
+  {
+   "de": 60.6,
+   "ate": 64.0,
+   "fonte": "MAPM",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "fora do radar",
+   "corte": [
+    0,
+    0.2,
+    1,
+    0.8
+   ]
+  },
+  {
+   "de": 64.0,
+   "ate": 67.6,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "volte à área"
+  },
+  {
+   "de": 67.6,
+   "ate": 70.5,
+   "fonte": "CASAL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "monta o retrato"
+  },
+  {
+   "de": 70.5,
+   "ate": 73.9,
+   "fonte": "MOTO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA fugi"
+  },
+  {
+   "de": 73.9,
+   "ate": 75.4,
+   "fonte": "PRESA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA preso"
+  },
+  {
+   "de": 75.4,
+   "ate": 80.5,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920 (mesma câmera da cena do Billboard/RDR2)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-11-30_gta6-billboard"
+}
