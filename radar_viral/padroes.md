@@ -1,0 +1,1 @@
+- 30/11: 'Eu testei TODOS os X' (cheats de GTA 6) virou 3,7 mi em 1 dia: formato de teste e lista completa.
