@@ -8,5 +8,7 @@
  "quadros": 1534,
  "sessao": "negocio-automacao",
  "criado": "2026-11-29T20:33:18Z",
- "obs": "devolvido à fila 3x (30/11): paradas por 4 workers disputando o FETCH_HEAD; corrigido no worker (28bed8b)"
+ "obs": "devolvido à fila 3x (30/11): paradas por 4 workers disputando o FETCH_HEAD; corrigido no worker (28bed8b)",
+ "worker": "DESKTOP-60BPRSH",
+ "inicio": "2026-11-30T10:47:05Z"
 }
