@@ -6,7 +6,8 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
   - o blogId não é a marca da Parte 2 (8356514);
   - falta a declaração de IA de uma rede usada (tiktokData.isAigc, youtubeData.isAiGeneratedContent,
     instagramData.isAiGenerated);
-  - há TikTok num post de guerra (texto/hashtags #geopolitica #guerra ou YouTube NEWS_POLITICS);
+  - há TikTok num post de guerra (YouTube NEWS_POLITICS, texto/hashtags #geopolitica #guerra ou palavras de
+    guerra; e, se nada disso disser a série, YouTube EDUCATION, que só a guerra usa no teste T2 da V32);
   - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá).
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
 Erro inesperado na própria trava: avisa e deixa passar (nunca trava por bug).
@@ -87,6 +88,9 @@ def classificar(info, regras):
         return "guerra", "palavras no texto: " + ", ".join(palavras["guerra"])
     if palavras["games"] and not palavras["guerra"]:
         return "games", "palavras no texto: " + ", ".join(palavras["games"])
+    for serie in ("guerra", "games"):  # V32/T2: EDUCATION só decide quando o texto não diz nada
+        if cat and cat in det[serie].get("categorias_youtube_reserva", []):
+            return serie, f"categoria do YouTube {cat} (reserva: só a {serie} usa)"
     return None, "sem categoria do YouTube, hashtag ou palavra que diga a série"
 
 

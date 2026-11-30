@@ -5,6 +5,23 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — V32: testes do YouTube na guerra (categoria, voz, gancho e título)
+- **O que é:** o dono aprovou os testes T2, T3 e T4 do relatório `melhorias/relatorios/2026-11-30_youtube_guerra.md`
+  ("Pode passar. Eu aprovo sim a troca de categoria."). T2 (01 a 08/12): categoria do YouTube da guerra pela data
+  do post, dia ímpar NEWS_POLITICS e dia par EDUCATION (V2 suspensa só nesses dias). T3 (01 a 10/12): Antonio a +0 a
+  +5 % (padrão +3 %), pausas entre as cenas, sem a abertura fixa "Peça por peça. Se você…"; nunca a voz do dono.
+  T4 (01 a 07/12): 1ª frase ligada à vida de quem assiste e título com nome forte e buscado, sempre verdadeiro.
+  Aplicado na skill tiktok-peca-por-peca, em `tiktok-geopolitica/config.md` e nos agentes roteirista e narrador.
+  A trava `conferir_post.py` agora reconhece a guerra com EDUCATION pelo texto e pelas hashtags (e, sem eles, pela
+  própria EDUCATION, que os games não usam) e continua barrando TikTok na guerra.
+- **No que ajuda:** descobre por que a guerra fica em 1 a 21 views no YouTube, sem gastar nada.
+- **O que muda:**
+  - **Dono:** nada a fazer até 10/12. Os prints do Studio pedidos no relatório ajudam a leitura.
+  - **Sessão principal (guerra):** confira a data do post para a categoria; edge-tts com `--rate=+3%`; roteiro sem a
+    abertura fixa; título com nome buscado; anote categoria, rate e 1ª frase no `status.md`.
+  - **Especialista de alcance:** em 10/12 compara as views (lembrete no backlog).
+  - **Claude do PC:** nada muda.
+
 ## 2026-11-30 — Prévia relâmpago testada: 33 min
 - **O que é:** o teste da P8 na Automação 01 fez 512 quadros em 360x640 em 33 min. A prévia boa levava de 1 h 50 a 3 h.
 - **No que ajuda:** o dono vê a prévia no mesmo dia.

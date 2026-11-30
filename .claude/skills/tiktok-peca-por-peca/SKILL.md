@@ -36,6 +36,7 @@ Antes de fechar o tema, rode `python3 ferramentas/pauta_repetida.py "<tema>"` (a
 
 ## 2. Checagem e roteiro (`verificador-de-fatos` ⛔, `roteirista`, `critico-de-retencao`, `revisor-de-portugues`)
 - Cada número/data com 2 fontes; grave `producao/<pasta>/checagem.md`. Reprovado → volte ao passo 1.
+- **Testes T3 e T4 (V32, ver TESTES DO YOUTUBE NA GUERRA no fim):** de 01 a 10/12 sem a abertura fixa "Peça por peça. Se você…" (o "Se você… então você…" só a partir do 2º elo); de 01 a 07/12 a 1ª frase liga o tema à vida de quem assiste e o título leva um nome forte e buscado, sempre verdadeiro.
 - Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30) (⚠ revogado em 26/11: 6–8 cenas, 190–230 palavras, 75–90 s — ver DURAÇÃO); final
   "Parabéns. Você construiu/montou ___." + CTA binário (GENERAL/RECRUTA, DIPLOMATA/ESTAGIÁRIO…).
 - Tom neutro: atribua posições ("Moscou diz…", "Kiev afirma…"). Nada de torcer por um lado.
@@ -50,6 +51,7 @@ Voz oficial da série: **pt-BR-AntonioNeural** (edge-tts, gratuita e sem limite)
 ```bash
 edge-tts --voice pt-BR-AntonioNeural --rate=+12% --file $P/narracao_tts.txt --write-media $P/narracao.mp3
 ```
+**Teste T3 (V32, 01 a 10/12):** use `--rate=+3%` (faixa +0 % a +5 %) no lugar de +12 %, com pausa de ~0,5 s entre as cenas (ponto final no fim de cada parágrafo e silêncio inserido no áudio). Sempre o Antonio, **nunca a voz do dono**. Veja TESTES DO YOUTUBE NA GUERRA, no fim.
 ```bash
 ffmpeg -v error -y -i $P/narracao.mp3 -ac 1 -ar 16000 /tmp/narr.wav
 python3 tiktok-geopolitica/motor/palavras.py /tmp/narr.wav $P/palavras.json $P/narracao_tts.txt
@@ -125,6 +127,7 @@ Folha de contato 1 fps do `final.mp4`, conferir: legenda sincronizada e sem erro
    - `tiktokData`: (revogado em 29/11 — guerra não vai ao TikTok; se um dia voltar: `isAigc: true`, `privacyOption: PUBLIC_TO_EVERYONE`, `title` = tema).
    - `youtubeData`: `{"title": "<título curto> #shorts" (≤ 100 caracteres), "type": "short", "privacy": "public",
      "category": "NEWS_POLITICS", "madeForKids": false, "isAiGeneratedContent": true}`.
+     **Teste T2 (V32, 01 a 08/12):** a categoria alterna pela data do post: dia ímpar `NEWS_POLITICS`, dia par `EDUCATION`. Nunca `GAMING`. Mantenha #geopolitica #guerra no texto: é por elas que a trava reconhece a guerra.
    - `facebookData`: `{"type": "REEL", "title": "<título curto>"}`.
    - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`.
    - Legenda (`text`, vale como descrição no YouTube): ≤ 150 caracteres + hashtags do tema
@@ -194,3 +197,11 @@ Só **1 vídeo de guerra por dia, às 18:00**, em YouTube Shorts + Facebook + In
 Render **somente** no PC do dono. Se o vigia der **ALERTA** (PC suspenso, Blender travado, não pego, erro): avise o dono na hora (PushNotification + linha na conversa) e **continue esperando** — **não renderize na nuvem**. Repita o aviso a cada 30 min. Se não der tempo para o horário do post, adie o post para assim que o vídeo ficar pronto (+15 min) e avise o novo horário.
 
 **Prévia x final (dono, 29/11):** prévias e testes para aprovação podem ser renderizados na nuvem em qualidade baixa; o final aprovado é sempre no PC.
+
+## TESTES DO YOUTUBE NA GUERRA (V32, dono 30/11 — vale acima do que está escrito antes, só nas datas abaixo)
+Aprovados pelo dono ("Pode passar. Eu aprovo sim a troca de categoria."), do relatório `melhorias/relatorios/2026-11-30_youtube_guerra.md`. Os três rodam juntos; o T2 alterna dia a dia, o T3 e o T4 valem todo dia e comparam com os 8 Shorts de 26 a 29/11.
+- **T2 — categoria (01 a 08/12):** `youtubeData.category` pela data do post: **dia ímpar (01, 03, 05, 07) `NEWS_POLITICS`; dia par (02, 04, 06, 08) `EDUCATION`**. 4 contra 4. O vídeo, o título e a legenda seguem as regras normais. Nunca `GAMING`. A V2 (guerra = NEWS_POLITICS) fica suspensa só nesses dias; de 09/12 em diante volta `NEWS_POLITICS` até o dono decidir.
+- **T3 — voz e ritmo (01 a 10/12):** Antonio (`pt-BR-AntonioNeural`) a **+0 % a +5 %** (padrão `--rate=+3%`) no lugar de +12 %, com pausa de ~0,5 s entre as cenas. **Sem a abertura fixa "Peça por peça. Se você…"**: o "Se você… então você…" só a partir do 2º elo. **NUNCA a voz do dono** (recusada em 26/11). Duração continua 75 a 90 s (V7): com a fala mais lenta, corte palavras (≈ 180–210).
+- **T4 — gancho e título (01 a 07/12):** a 1ª frase liga o tema à vida de quem assiste ("A gasolina subiu? Parte da culpa está em 33 km de mar"). O título do YouTube leva um nome forte que as pessoas buscam (país, arma, acordo, lugar) e um subtítulo, **sempre verdadeiro e respondido no vídeo**. Nada de título exagerado.
+- **Registre no `status.md`** de cada vídeo: categoria usada, `--rate` e a 1ª frase. Em **10/12** o `especialista` de alcance compara as views (lembrete em `melhorias/backlog.md`).
+

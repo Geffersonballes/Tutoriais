@@ -18,7 +18,9 @@
     "guerra": {
       "categorias_youtube": ["NEWS_POLITICS"],
       "hashtags": ["geopolitica", "guerra"],
-      "palavras": ["guerra", "geopolitica", "missil", "misseis", "otan", "nuclear", "invasao", "bombardeio", "exercito", "cessar-fogo"]
+      "palavras": ["guerra", "geopolitica", "missil", "misseis", "otan", "nuclear", "invasao", "bombardeio", "exercito", "cessar-fogo", "ucrania", "russia", "israel", "conflito", "sancoes", "tropas", "bloqueio naval"],
+      "categorias_youtube_reserva": ["EDUCATION"],
+      "_reserva": "V32/T2 (dono, 30/11): a guerra alterna EDUCATION e NEWS_POLITICS de 01 a 08/12. EDUCATION não diz a série sozinha: vale o texto e as hashtags; só se eles não disserem nada, EDUCATION conta como guerra (os games nunca usam EDUCATION)."
     },
     "games": {
       "categorias_youtube": ["GAMING"],
