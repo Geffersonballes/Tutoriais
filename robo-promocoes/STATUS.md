@@ -56,6 +56,15 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Banner "Aceitar / Recusar" + `privacidade.html` prontos, com as 4 correções da conformidade (cookies apagados no domínio-raiz, finalidade completa no banner, Recusar com o mesmo destaque, política completa) + trava (sem responsável, o Pixel não liga) — revisão: `promo-conformidade` APROVADO assim que `responsavel` e `pixelId` forem preenchidos; advogado revisa CPF/CNPJ e enquadramento — resp.: dono envia nome + CPF/CNPJ + e-mail e o número do Pixel; sessão Landing liga
 - ⬜ Atualizar a VPS depois de cada mudança: `cd /opt/tutoriais && git pull` — resp.: dono
 
+## E. Marca 2: beleza coreana (K-beauty) — plano em `clientes/kbeauty/PLANO.md`
+**Próximo passo:** dono envia a lista das lojas confiáveis (nome + link na Shopee + fonte da lista).
+- 👉 Lista branca de lojas oficiais coreanas — resp.: dono
+- ⬜ Nome da marca, @ do Instagram, logo e cores — resp.: dono (o Claude pode propor)
+- ⬜ Subdomínio da landing própria — resp.: dono
+- ⬜ Segundo robô na VPS (`.env` próprio, grupo próprio, lista branca) — resp.: sessão principal
+- ⬜ Landing própria (cópia do template) — resp.: sessão Landing
+- ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
+
 ## D. Depois que tudo estiver no ar
 **Próximo passo:** nada até o grupo ser divulgado.
 - ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade) — resp.: `promo-divulgacao-instagram` + dono (orçamento)
