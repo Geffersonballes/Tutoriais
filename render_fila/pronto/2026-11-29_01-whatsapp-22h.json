@@ -14,5 +14,8 @@
  "inicio_render": "2026-11-30T12:23:11Z",
  "batimento": "2026-11-30T12:23:14Z",
  "quadros_feitos": 1345,
- "quadros_total": 1534
+ "quadros_total": 1534,
+ "fim": "2026-11-30T12:23:25Z",
+ "status": "erro",
+ "erro": "blender falhou (veja render_pc.log)"
 }
