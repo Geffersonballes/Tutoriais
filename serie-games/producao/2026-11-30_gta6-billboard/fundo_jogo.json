@@ -1,0 +1,301 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA (teste do dono 29/11–06/12). Só material OFICIAL da página https://www.rockstargames.com/VI/music (Rockstar Games): capa do álbum, produtos (vinil/CD) e fundos mobile das rádios. Nada do YouTube. Sem áudio de música do álbum. Evitados: close de rosto (dirty-south) e arte com armas (t2).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro; corte só tira o degradê vazio dos fundos mobile 1080x1600); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_v1_topo.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/9f87343d-d59f-4036-ac7b-615482c6b055.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/music",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "CAPA": {
+   "arquivo": "broll/jogo/capa_album.jpg",
+   "nome": "Capa do álbum (página Music)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/GTAVI_MusicPage_AlbumArt.0kw-0nfi_jivq.jpg?imwidth=3840"
+  },
+  "HERO": {
+   "arquivo": "broll/jogo/hero_fundo.jpg",
+   "nome": "Fundo hero mobile (cidade, avenida)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/hero-background-mobile.0_54d0arxb8_g.jpg?imwidth=3840"
+  },
+  "ALB": {
+   "arquivo": "broll/jogo/album_fundo.jpg",
+   "nome": "Fundo da seção do álbum mobile (rua neon)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/album-background-mobile.0asj4qy0g19lt.jpg?imwidth=3840"
+  },
+  "EXT": {
+   "arquivo": "broll/jogo/extended_look.jpg",
+   "nome": "Arte 'An extended look' (dois personagens de corpo inteiro)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/an-extended-look.0ijbsha5fo1te.jpg?imwidth=3840"
+  },
+  "COCO": {
+   "arquivo": "broll/jogo/cocoteo_fundo.jpg",
+   "nome": "Fundo vertical da rádio (coqueiros)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/cocoteo-background-mobile.0n5gnyisjk2ng.jpg?imwidth=3840"
+  },
+  "CD": {
+   "arquivo": "broll/jogo/cd_duplo.jpg",
+   "nome": "CD duplo (produto)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/doubleCD.02mfk4epthl1x.jpg?imwidth=3840"
+  },
+  "VIN": {
+   "arquivo": "broll/jogo/vinil_padrao.png",
+   "nome": "Vinil padrão (produto)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/Standard_Vinyl.0ae1f5-yv15...png?imwidth=3840"
+  },
+  "VINX": {
+   "arquivo": "broll/jogo/vinil_exclusivo.jpg",
+   "nome": "Vinil exclusivo (produto)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/exclusiveVinyl.0tb.kvi4kc2iz.jpg?imwidth=3840"
+  },
+  "CIRC": {
+   "arquivo": "broll/jogo/circoloco_fundo.jpg",
+   "nome": "Fundo vertical da rádio (disco vermelho)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/circoloco-background-mobile.0t2os2x5mrs02.jpg?imwidth=3840"
+  },
+  "AFRO": {
+   "arquivo": "broll/jogo/afrobank_fundo.jpg",
+   "nome": "Fundo vertical da rádio (mapa em degradê)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/afrobank-background-mobile.0~t-27p2ezrko.jpg?imwidth=3840"
+  },
+  "FLASH": {
+   "arquivo": "broll/jogo/flash_fundo.jpg",
+   "nome": "Fundo vertical da rádio (degradê)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/flash-background-mobile.0fh-.vlelmpa-.jpg?imwidth=3840"
+  },
+  "SCORE": {
+   "arquivo": "broll/jogo/score_fundo.jpg",
+   "nome": "Fundo da trilha instrumental mobile (hidroavião no pôr do sol)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/score-background-mobile.0sk._p6xtp253.jpg?imwidth=3840"
+  },
+  "RAD": {
+   "arquivo": "broll/jogo/radio_fundo.jpg",
+   "nome": "Fundo da seção das rádios mobile (rua à noite)",
+   "url": "https://www.rockstargames.com/VI/_next/static/media/radio-background-mobile.12kbqg6ccxrtd.jpg?imwidth=3840"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.0,
+   "fonte": "CAPA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "nº 1 da Billboard"
+  },
+  {
+   "de": 4.0,
+   "ate": 7.9,
+   "fonte": "HERO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "1ª trilha de game no topo"
+  },
+  {
+   "de": 7.9,
+   "ate": 10.3,
+   "fonte": "ALB",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "parada de álbuns dos EUA"
+  },
+  {
+   "de": 10.3,
+   "ate": 14.3,
+   "fonte": "EXT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "antes, 26º. Como?"
+  },
+  {
+   "de": 14.3,
+   "ate": 18.2,
+   "fonte": "COCO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "não conta só disco vendido",
+   "corte": [
+    0,
+    0,
+    1,
+    0.6
+   ]
+  },
+  {
+   "de": 18.2,
+   "ate": 22.2,
+   "fonte": "CD",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "venda, streaming, faixas"
+  },
+  {
+   "de": 22.2,
+   "ate": 26.3,
+   "fonte": "VIN",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "85 mil vendidos"
+  },
+  {
+   "de": 26.3,
+   "ate": 30.6,
+   "fonte": "VINX",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "57 mil em vinil"
+  },
+  {
+   "de": 30.6,
+   "ate": 33.5,
+   "fonte": "CIRC",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "streaming",
+   "corte": [
+    0,
+    0,
+    1,
+    0.6
+   ]
+  },
+  {
+   "de": 33.5,
+   "ate": 36.6,
+   "fonte": "AFRO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "80 milhões de plays",
+   "corte": [
+    0,
+    0,
+    1,
+    0.6
+   ]
+  },
+  {
+   "de": 36.6,
+   "ate": 39.4,
+   "fonte": "FLASH",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mil plays = 1 disco",
+   "corte": [
+    0,
+    0,
+    1,
+    0.6
+   ]
+  },
+  {
+   "de": 39.4,
+   "ate": 43.9,
+   "fonte": "SCORE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "faixas soltas"
+  },
+  {
+   "de": 43.9,
+   "ate": 47.9,
+   "fonte": "CAPA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "total 165 mil"
+  },
+  {
+   "de": 47.9,
+   "ate": 52.2,
+   "fonte": "ALB",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "por que trilha de game?"
+  },
+  {
+   "de": 52.2,
+   "ate": 57.1,
+   "fonte": "RAD",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "tocam nas rádios do jogo"
+  },
+  {
+   "de": 57.1,
+   "ate": 61.2,
+   "fonte": "HERO",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "quem joga escuta"
+  },
+  {
+   "de": 61.2,
+   "ate": 65.1,
+   "fonte": "CAPA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "chegou ao topo"
+  },
+  {
+   "de": 65.1,
+   "ate": 70.8,
+   "fonte": "CD",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA"
+  },
+  {
+   "de": 70.8,
+   "ate": 76.0,
+   "fonte": "CAPA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920 (mesma câmera da cena do RDR2)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-11-30_rdr2-recorde-steam"
+}

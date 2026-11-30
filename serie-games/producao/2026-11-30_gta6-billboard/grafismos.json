@@ -1,0 +1,315 @@
+{
+ "capa": {
+  "linhas": [
+   "UM JOGO VIROU",
+   "Nº 1 DA BILLBOARD?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "COMO ELA CONTA",
+   "de": [
+    1,
+    "Billboard"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 1: VENDA",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: STREAMING",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: FAIXAS",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "POR QUE UM GAME?",
+   "de": [
+    5,
+    "por"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "1ª TRILHA DE GAME NO TOPO",
+   "ponto": "azul",
+   "de": [
+    0,
+    "primeira"
+   ],
+   "ate": [
+    0,
+    "Antes"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "ANTES: 26º LUGAR",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Antes"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "VENDA + STREAM + FAIXAS",
+   "ponto": "azul",
+   "de": [
+    1,
+    "soma"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 36,
+   "y": 0.3
+  },
+  {
+   "texto": "85 MIL VENDIDOS",
+   "ponto": "azul",
+   "de": [
+    2,
+    "oitenta"
+   ],
+   "ate": [
+    2,
+    "Cinquenta"
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "57 MIL EM VINIL",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "Cinquenta"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "+80 MILHÕES DE PLAYS",
+   "ponto": "azul",
+   "de": [
+    3,
+    "oitenta"
+   ],
+   "ate": [
+    3,
+    "setenta"
+   ],
+   "tam": 36,
+   "y": 0.3
+  },
+  {
+   "texto": "= 78 MIL ÁLBUNS",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "setenta"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "FAIXAS: 2 MIL",
+   "ponto": "azul",
+   "de": [
+    4,
+    "somaram"
+   ],
+   "ate": [
+    4,
+    "Total"
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "TOTAL: 165 MIL UNIDADES",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "Total"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 36,
+   "y": 0.3
+  },
+  {
+   "texto": "MÚSICAS INÉDITAS",
+   "ponto": "azul",
+   "de": [
+    5,
+    "inéditas"
+   ],
+   "ate": [
+    5,
+    "álbum"
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "TOCAM NAS RÁDIOS DO JOGO",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "rádios"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: Billboard, GameRant, Inven Global, Wccftech (dados Luminate)",
+   "de": [
+    0,
+    "Billboard"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Inven Global, Wccftech, Rockstar Games",
+   "de": [
+    5,
+    "Mas"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   7,
+   "Comenta"
+  ],
+  "t1a": "JÁ OUVIU? COMENTE",
+  "t1b": "“JÁ OUVI”",
+  "linha2": [
+   7,
+   "Comenta",
+   1
+  ],
+  "t2a": "AINDA NÃO? COMENTE",
+  "t2b": "“NA FILA”",
+  "marca_de": [
+   7,
+   "fila",
+   0,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "divertido"
+ },
+ "subst": {
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "GTA seis": "GTA 6",
+  "Billboard duzentos": "Billboard 200",
+  "vigésimo sexto": "26º",
+  "oitenta e cinco mil": "85 mil",
+  "Cinquenta e sete mil": "57 mil",
+  "oitenta milhões": "80 milhões",
+  "setenta e oito mil": "78 mil",
+  "mil plays": "1.000 plays",
+  "dois mil": "2 mil",
+  "cento e sessenta e cinco mil": "165 mil"
+ }
+}
