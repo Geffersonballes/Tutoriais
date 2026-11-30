@@ -26,6 +26,7 @@ import json, os, sys, time, glob, shutil, subprocess, socket, datetime, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRANCH = "claude/nifty-noether-jtt32a"
+REMOTO = "refs/remotes/origin/" + BRANCH   # atualizado por "git fetch origin BRANCH"
 BLENDER = os.environ.get("BLENDER") or next((p for p in sorted(glob.glob(r"C:\Render\blender-4.2*\blender.exe") + glob.glob(r"C:\Render\blender-4.2*\*\blender.exe")) + [
     r"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe",
     r"C:\Program Files\Blender Foundation\Blender\blender.exe",
@@ -48,8 +49,8 @@ def sh(cmd, **kw):
 
 def git_sync():
     """fetch + merge. Se o merge der conflito, desfaz o merge (o repositório fica como estava)."""
-    f = sh(["git", "fetch", "-q", "origin", BRANCH])
-    if sh(["git", "merge", "-q", "--no-edit", "FETCH_HEAD"]).returncode != 0:
+    f = sh(["git", "fetch", "-q", "origin", f"+{BRANCH}:{REMOTO}"])
+    if sh(["git", "merge", "-q", "--no-edit", REMOTO]).returncode != 0:
         sh(["git", "merge", "--abort"]); return False
     return f.returncode == 0
 
@@ -66,30 +67,39 @@ def caminho(pasta, job_id, sufixo=""):
     return os.path.join(FILA, pasta, job_id + sufixo + ".json")
 
 def no_remoto(rel):
-    """O arquivo existe na branch remota (FETCH_HEAD do último fetch)? rel com '/' (caminho do git)."""
-    return subprocess.run(["git", "cat-file", "-e", "FETCH_HEAD:" + rel], cwd=RAIZ,
+    """O arquivo existe na branch remota (origin/<branch> do último fetch)? rel com '/' (caminho do git).
+    Usa a referência origin/<branch>, não o FETCH_HEAD: o FETCH_HEAD é um arquivo único que outro processo git
+    pode reescrever no meio da leitura (30/11: 4 workers ao mesmo tempo largaram o pedido por leitura falsa)."""
+    return subprocess.run(["git", "cat-file", "-e", REMOTO + ":" + rel], cwd=RAIZ,
                           capture_output=True).returncode == 0
 
 def pronto_remoto(job_id):
-    r = subprocess.run(["git", "show", f"FETCH_HEAD:render_fila/pronto/{job_id}.json"], cwd=RAIZ,
+    r = subprocess.run(["git", "show", f"{REMOTO}:render_fila/pronto/{job_id}.json"], cwd=RAIZ,
                        capture_output=True, text=True, encoding="utf-8", errors="ignore")
     if r.returncode != 0: return None
     try: return json.loads(r.stdout)
     except ValueError: return {}
 
-def assumido(job_id):
-    """Depois de um git_sync: a nuvem assumiu este pedido?"""
+def _assumido_1(job_id):
     if not no_remoto(f"render_fila/em_andamento/{job_id}.json"): return "sumiu de em_andamento"
     p = pronto_remoto(job_id)
     if p is not None and p.get("status") == "plano_b": return "pronto com status plano_b"
     return None
 
+def assumido(job_id):
+    """Depois de um git_sync: a nuvem assumiu este pedido? Só larga se confirmar 2 vezes, com 20 s e novo fetch
+    entre as leituras (uma leitura falsa não derruba mais um render de horas)."""
+    m = _assumido_1(job_id)
+    if not m: return None
+    time.sleep(20); git_sync()
+    return _assumido_1(job_id)
+
 def soltar(job_id):
     """Plano B: descarta o que o worker tinha de local para este pedido e volta a ficar igual à branch."""
-    extra = subprocess.run(["git", "diff", "--name-only", "FETCH_HEAD...HEAD"], cwd=RAIZ,
+    extra = subprocess.run(["git", "diff", "--name-only", REMOTO + "...HEAD"], cwd=RAIZ,
                            capture_output=True, text=True).stdout.split()
     if all(a.startswith("render_fila/") for a in extra):
-        sh(["git", "reset", "-q", "--keep", "FETCH_HEAD"])
+        sh(["git", "reset", "-q", "--keep", REMOTO])
     else:
         print("  aviso: há commits locais fora de render_fila/; não mexi no repositório", flush=True)
     git_sync()
@@ -242,7 +252,18 @@ def entregar(job_id, job):
              ["render_fila", capa] if os.path.exists(os.path.join(RAIZ, capa)) else ["render_fila"])
     print(f"== {job_id}: {job['status']} {job.get('url','')} -> {os.path.relpath(destino, RAIZ)}", flush=True)
 
+def instancia_unica():
+    """Só um worker por PC: segura a porta local 47613. Se outro já segura, espera 10 min e sai
+    (o iniciar_render.bat tenta de novo; se o worker principal cair, este assume)."""
+    global _TRAVA
+    _TRAVA = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    try: _TRAVA.bind(("127.0.0.1", 47613)); return True
+    except OSError: return False
+
 def main():
+    if not instancia_unica():
+        print("Já existe um worker rodando neste PC. Esta janela fica esperando e tenta de novo em 10 min.", flush=True)
+        time.sleep(600); return
     ver = subprocess.run([BLENDER, "-b", "--version"], capture_output=True, text=True, errors="ignore").stdout.splitlines()[:1]
     print(f"Renderizador {NOME} | {ver} | Blender: {BLENDER} | repo: {RAIZ}", flush=True)
     while True:

@@ -5,6 +5,20 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Worker do PC: uma cópia só e sem "pedido largado" falso
+- **O que é:** o Claude do PC achou 4 cópias do `render_fila/worker.py` rodando ao mesmo tempo. Elas reescreviam o mesmo
+  `.git/FETCH_HEAD`, e uma leitura falsa fazia o worker achar que a nuvem tinha assumido o pedido. Ele largava o render
+  (03:07 e 07:17 UTC, no vídeo 01 da Automação).
+  Correção:
+  1. O worker segura a porta local 47613, e só uma cópia roda. As outras esperam 10 min e tentam de novo.
+  2. As conferências usam `refs/remotes/origin/<branch>` em vez do `FETCH_HEAD`.
+  3. O worker só larga um pedido se confirmar 2 vezes, com 20 s e novo fetch entre as leituras.
+- **No que ajuda:** um render de horas não para mais por leitura falsa. Vale para games, guerra e Parte 1.
+- **O que muda:**
+  - **Dono:** pode fechar as janelas extras do Renderizador. Se ficar mais de uma, as extras só esperam.
+  - **Claude do PC:** nada a fazer; o worker se reinicia sozinho com a versão nova.
+  - **Sessões da nuvem:** nada muda nos pedidos.
+
 ## 2026-11-30 — Parada do PC no render e proposta P6
 - **O que é:** o PC parou 2 h 28 min no render da Automação 01. Religado, o worker não retomou sozinho, e o pedido foi
   devolvido à mão para `render_fila/pendente/`. O PC retomou dos quadros prontos (952/1534). A proposta P6 entrou no
