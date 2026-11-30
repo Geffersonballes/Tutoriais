@@ -48,6 +48,28 @@ def avaliar(cmd, cwd=""):
     return None
 
 
+def excecao_do_dono(trecho, cwd):
+    """Exceção pontual autorizada pelo dono na conversa: ferramentas/excecao_render_nuvem.json
+    = {"slug": "<parte do nome da cena/pasta>", "ate": "AAAA-MM-DDTHH:MMZ", "motivo": "..."}.
+    Libera só comandos com esse slug até a data; depois disso volta a barrar sozinho."""
+    try:
+        import datetime
+        cam = os.path.join(os.path.dirname(os.path.abspath(__file__)), "excecao_render_nuvem.json")
+        if not os.path.exists(cam):
+            return False
+        e = json.load(open(cam, encoding="utf-8"))
+        ate = datetime.datetime.strptime(e["ate"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+        if datetime.datetime.now(datetime.timezone.utc) > ate:
+            return False
+        if e["slug"] and (e["slug"] in trecho or e["slug"] in cwd):
+            print(f"aviso: render na nuvem LIBERADO pela exceção do dono ({e.get('motivo','')}), até {e['ate']}.",
+                  file=sys.stderr)
+            return True
+    except Exception as ex:
+        print(f"aviso (exceção de render): arquivo inválido ({ex!r}); sigo barrando.", file=sys.stderr)
+    return False
+
+
 def main():
     if os.name == "nt" or os.environ.get("RENDER_PC") == "1":
         return 0  # PC do dono: render final é lá mesmo
@@ -59,6 +81,8 @@ def main():
         print(f"aviso (bloquear_render_nuvem): não consegui conferir o comando ({e!r}); deixei passar.", file=sys.stderr)
         return 0
     if not trecho:
+        return 0
+    if excecao_do_dono(trecho, str(dados.get("cwd", ""))):
         return 0
     print("BLOQUEADO: render COMPLETO de games/guerra na nuvem (ferramentas/bloquear_render_nuvem.py).\n"
           f"  comando: {trecho[:200]}\n"
