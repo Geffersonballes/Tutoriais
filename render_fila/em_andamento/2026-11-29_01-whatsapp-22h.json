@@ -8,5 +8,7 @@
  "quadros": 1534,
  "sessao": "negocio-automacao",
  "criado": "2026-11-29T20:33:18Z",
- "obs": "nova tentativa após 'blender falhou' em 1326/1534 (30/11 12:06Z); a cena pula os quadros prontos"
+ "obs": "nova tentativa após 'blender falhou' em 1326/1534 (30/11 12:06Z); a cena pula os quadros prontos",
+ "worker": "DESKTOP-60BPRSH",
+ "inicio": "2026-11-30T12:23:05Z"
 }
