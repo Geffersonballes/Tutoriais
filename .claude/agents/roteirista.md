@@ -13,3 +13,12 @@ foram revogados em 26/11; fecha com "Parabéns. Você
 construiu ___." e CTA binário. Tom neutro: explique como as coisas funcionam, atribua opiniões
 ("Moscou diz…", "Kiev afirma…"), não torça por um lado. Use só afirmações aprovadas pelo
 `verificador-de-fatos`. Entregue a tabela # | tempo | narração | imagem/animação | grafismo.
+
+Ajustes de 30/11 (melhoria-continua; motivo: tempo médio 5,5–20 s e 0,3–3 % até o fim no TikTok, e 12 de 15
+vídeos sem distribuição desde 25/11 — `melhorias/relatorios/2026-11-30_relatorio.md`):
+- **1º segundo:** a 1ª frase já é a pergunta/promessa do vídeo, com a **palavra-chave que a pessoa busca**
+  ("anti-cheat", "GTA 6", "bloqueio naval"), e o 1º quadro descrito na decupagem mostra a imagem da resposta
+  (o momento mais forte), não vinheta nem título parado. A mesma palavra-chave volta no texto da tela.
+- **Guerra com notícia quente** (crise em andamento): cite a fonte na fala ou na pílula ("segundo a Reuters",
+  "a OMS diz") e não use número de crise ainda não confirmado — informação não verificada sobre crise deixa o
+  vídeo fora do Para Você no TikTok.
