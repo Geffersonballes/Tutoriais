@@ -3,10 +3,11 @@
  "pasta": "automacao-ia/producao/01-whatsapp-22h",
  "cena": "automacao-ia/producao/01-whatsapp-22h/cena.py",
  "env": {
-  "QUALIDADE": "pc"
+  "AMOSTRAS": "16"
  },
  "quadros": 1534,
  "sessao": "negocio-automacao",
  "criado": "2026-11-29T20:33:18Z",
- "obs": "3ª tentativa depois de reiniciar o PC (Blender caiu 2x no quadro 1346; dono decidiu esperar o PC, 30/11)"
+ "obs": "dono, 30/11 22:45Z: PC sendo formatado; render final na nuvem em qualidade padrão (16 amostras, 1080x1920, 2 processos)",
+ "status": "nuvem_excecao"
 }

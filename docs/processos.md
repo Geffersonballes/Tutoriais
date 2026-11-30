@@ -35,6 +35,7 @@ entra em `docs/mural-de-mudancas.md` (trava: `ferramentas/conferir_mural.py`). L
 | 19 | Render final das séries da Parte 1 vai pela fila do PC (`render_fila/`, pedido `tipo: parte1`), criado só por `ferramentas/pedir_render_pc.py`. | 29/11 | dono (P1) | render_fila/worker.py, render_fila/LEIA.md | **sim**: o pedido só é criado se os portões passarem |
 | 20 | Portões do dono: roteiro aprovado antes de voz de teste e cena; prévia aprovada antes do ElevenLabs; render final só com roteiro, prévia e voz final registrados. | 29/11 | dono (P2) | agente gestor-de-processos, status.md | **sim**: `ferramentas/conferir_portoes.py` |
 | 21 | Toda entrega tem `status.md` no modelo `docs/modelo_status.md`, com data, decisão e motivo em cada etapa. | 29/11 | dono (P3) | docs/modelo_status.md | **sim**: `conferir_portoes.py` bloqueia sem status.md |
+| 22 | Vídeos da Automação Peça por Peça seguem o modelo de edição "Passo a passo de tela" (gancho de 3 frases, 5–6 passos numerados em cartões com selo e contagem, legenda com palavra-chave em itálico, fluxo completo, CTA de comentário), com foco em automatizar serviços. | 30/11 | dono | automacao-ia/MODELO_EDICAO_PASSO_A_PASSO.md | não (checagem visual na prévia) |
 
 ## Fluxo atual (resumo)
 

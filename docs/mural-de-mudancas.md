@@ -5,6 +5,16 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Automação: novo modelo de edição "Passo a passo de tela" (Parte 1, regra 22)
+- **O que é:** o dono mandou um Reel de referência e pediu o mesmo modelo de edição para os vídeos de automação, principalmente de automatizar serviços. A descrição está em `automacao-ia/MODELO_EDICAO_PASSO_A_PASSO.md`: gancho de 3 frases, 5 a 6 passos numerados em cartões e CTA de comentário.
+- **No que ajuda:** formato comprovado, mais rápido de produzir (2D) e fácil de repetir.
+- **O que muda:** os próximos roteiros da Automação já saem nessa estrutura. A marca, o @ e as telas da referência nunca são copiados.
+
+## 2026-11-30 — Exceção: Automação 01 renderizada na nuvem (PC sendo formatado)
+- **O que é:** o dono autorizou o render final do vídeo 01 da Automação na nuvem, em qualidade padrão ("Sim, qualidade padrão"). As configurações são 1080x1920, 16 amostras, sem ray tracing e sem desfoque de movimento, porque a qualidade do PC levaria cerca de 10,5 min por quadro (cerca de 11 dias). O pedido saiu da fila do PC (em_andamento, status nuvem_excecao).
+- **No que ajuda:** o vídeo sai em cerca de 10 a 14 h, sem esperar o PC voltar.
+- **O que muda:** vale só para este vídeo. Os demais vídeos 3D seguem "só PC".
+
 ## 2026-11-30 — Exceção ampliada: GTA 6 seis estrelas e GTA 6 outdoor também na nuvem (PC estragou)
 - **O que é:** o dono liberou ("Pode renderizar o vídeo das 6 estrelas do GTA 6, porém com a mesma qualidade… Pode levar o tempo que for necessário. E um vídeo de game sobre um outdoor do GTA 6") mais 2 renders finais na nuvem, com a MESMA qualidade do PC (sem PASSO, 1080, amostras do PC). `excecao_render_nuvem.json` agora aceita uma lista de slugs (drone, seis_estrelas, billboard) e vale até 02/12 12:00 UTC. Os 2 pedidos saíram da fila do PC.
 - **No que ajuda:** os games não ficam parados enquanto o PC está quebrado, sem perder qualidade.
