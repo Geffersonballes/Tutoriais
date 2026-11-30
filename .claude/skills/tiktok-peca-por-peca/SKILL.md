@@ -133,7 +133,7 @@ Windsor (só leitura, ferramentas `mcp__Windsor_ai_for_Social_Media__get_connect
 quando estiverem ligados no Windsor; senão anote "sem dados"). Views, retenção, comentários, seguidores dos vídeos de
 48 h e 7 dias atrás → `tiktok-geopolitica/aprendizados.md`. Leia esse arquivo antes de escolher a próxima pauta.
 
-**Hashtags:** siga `tiktok-geopolitica/hashtags.md` (6 de alcance #fyp #foryou #paravoce #viral #tiktokbrasil #shorts + nicho + tema + #aprendanotiktok).
+**Hashtags:** siga `tiktok-geopolitica/hashtags.md` (30/11: 1ª linha = frase de busca; 4–6 hashtags: #geopolitica #guerra + 2–3 do tema + #pecaporpeca; sem #fyp #foryou #paravoce #viral #tiktokbrasil #shorts #reels — #shorts só no título do YouTube).
 
 **Melhoria contínua (todo vídeo):** antes de montar a cena, pegue 1 item "aberto" de `melhorias/backlog.md`
 que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não deu para corrigir agora.

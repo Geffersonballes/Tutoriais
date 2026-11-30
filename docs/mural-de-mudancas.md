@@ -5,6 +5,19 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Legenda com frase de busca, menos hashtags e gancho com palavra-chave
+- **O que é:** rodada semanal do `melhoria-continua` (Parte 2). A legenda passa a abrir com uma frase de busca
+  e leva 4–6 hashtags específicas: nicho da série + tema + #pecaporpeca. Saem #fyp #foryou #paravoce #viral
+  #tiktokbrasil #shorts #reels #aprendanotiktok, e o #shorts fica só no título do YouTube. O `roteirista` e o
+  `critico-de-retencao` passam a exigir a palavra-chave do tema na 1ª frase e no 1º quadro, e a fonte dita ou na
+  tela quando houver número de crise na guerra.
+- **No que ajuda:** os vídeos passam a ser achados pela busca, sem cara de repost, e caem menos na regra do TikTok
+  contra informação de crise não verificada. Motivo: 12 de 15 vídeos com 0–9 views no TikTok desde 25/11.
+- **O que muda:**
+  - **Sessões de games e guerra:** seguem o novo `tiktok-geopolitica/hashtags.md`. As hashtags de nicho
+    (#games #gamer / #geopolitica #guerra) continuam, porque a trava `conferir_post.py` usa essas para saber a série.
+  - **Dono:** nada muda; horários, redes e o teste do TikTok 2/dia seguem iguais.
+
 ## 2026-11-29 — Radar viral diário + desmontar viral
 - **O que é:** pedido do dono ("precisamos bombar e viralizar também"). Nova skill `radar-viral`, rodada às 07:30 na
   sessão do YouTube. O `ferramentas/radar_viral.py` lê o YouTube público (vídeos da semana com mais views: games

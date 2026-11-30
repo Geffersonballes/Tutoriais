@@ -56,7 +56,7 @@ A trava `ferramentas/conferir_post.py` (hook) barra o agendamento fora dessas re
 (Revogado em 25–26/11: a marca antiga 8049742 e "só tiktok + youtube". Regras vigentes: `docs/processos.md`, Parte 2.) Registre em `serie-games/historico.md`,
 commit e push. Avise em português: tema, horário, link do Metricool e pendências.
 
-**Hashtags:** siga `tiktok-geopolitica/hashtags.md` (6 de alcance #fyp #foryou #paravoce #viral #tiktokbrasil #shorts + #games #gamer #gamesnotiktok #curiosidades + tema + #aprendanotiktok).
+**Hashtags:** siga `tiktok-geopolitica/hashtags.md` (30/11: 1ª linha = frase de busca; 4–6 hashtags: #games #gamer + 2–3 do tema + #pecaporpeca; sem #fyp #foryou #paravoce #viral #tiktokbrasil #shorts #reels — #shorts só no título do YouTube).
 
 **Melhoria contínua (todo vídeo):** antes de montar a cena, pegue 1 item "aberto" de `melhorias/backlog.md`
 que caiba no vídeo e implemente; no QC, anote no backlog todo defeito que não deu para corrigir agora.

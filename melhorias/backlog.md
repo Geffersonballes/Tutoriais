@@ -1,5 +1,16 @@
 # Backlog de melhorias (o controle de qualidade e o dono adicionam; o melhoria-continua prioriza)
 
+## Prioridade da semana (30/11, impacto ÷ esforço; Parte 2)
+A tabela completa continua abaixo, sem nada apagado. Esta lista só diz a ordem.
+1. **#12 Métricas.** Sem números de YouTube, Facebook e Instagram, e o TikTok só até 29/11. Faltam o Windsor (contas não ligadas) e a ferramenta de análise do Metricool para os agentes → #14 e #15. Impacto alto, esforço baixo.
+2. **#16 Distribuição do TikTok.** 12 de 15 vídeos com 0–9 views desde 25/11. Faltam os prints do TikTok Studio (dono). Hashtags e gancho já ajustados em 30/11. Impacto alto, esforço baixo.
+3. **Áudio dos NPCs.** Duas vozes no mesmo vídeo. Impacto alto, esforço médio.
+4. **Jogo do Ano.** Texto 3D atrás das pílulas, mais a investigação do render do PC que passou de 6 h. Impacto médio, esforço baixo.
+5. **#13 Reposts em lote.** O Instagram completa 7 dias em 02/12. Impacto médio, esforço baixo.
+6. **Bordas e legenda (QC).** Lucia/mocap, Major CS2, caixa sem disco, Malvinas, Moldávia: texto 3D na faixa da legenda, na das pílulas ou na borda. Uma regra única de "zona segura" no `cartoon.py` e no `lowpoly.py` resolve vários itens de uma vez. Impacto médio, esforço baixo.
+7. **#11 e NPCs.** Desempenho do EEVEE: menos objetos animados e zonas escondidas. Impacto médio, esforço médio.
+8. **Visuais baixos.** Restantes: fumaça com volume, ponte com arcos, arena, closes etc. Impacto baixo.
+
 | # | Área | Problema / ideia | Origem | Impacto | Esforço | Status |
 |---|---|---|---|---|---|---|
 | 1 | Visual C | Enquadramentos com muito chão vazio (zonas "linha do tempo" e "ping" do vídeo do servidor) — criar presets de câmera fechada (close no Pixel, plano médio, POV) | QC 23/11 | alto | baixo | feito 24/11: `camera_cartoon()` + `plano(t, centro, 'close'|'medio'|'geral')` em `cartoon.py`, usado em `cena_gta30.py` |
@@ -42,4 +53,7 @@
 | — | Visual B | Vídeo bloqueio naval (28/11): no "O CERCO" as corvetas ficam pequenas e o avião-radar quase não aparece; no impasse as lanchas são pequenas e a fumaça do cargueiro deriva para longe do casco; reflexo do sol no mar estoura em branco em vários planos (baixar o especular do mar ou mudar o ângulo do sol) | QC bloqueio-naval | baixo | baixo | aberto |
 | — | Visual C | Vídeo Jogo do Ano (29/11): textos 3D do topo ("INDICADO", "6 NA DISPUTA", "1 DIA!", "90%") ficam parcialmente atrás das pílulas (y≈30 %) — manter texto 3D com z ≤ 4,1 quando houver pílula; caixinhas de jogo sob as barras ficam na faixa da legenda. Render no PC passou de 6 h em em_andamento sem resposta (1º pedido de games) → plano B na nuvem: investigar no worker por que não terminou (log render_pc.log no PC) | QC jogo-do-ano | médio | baixo | aberto |
 | — | Visual B | Vídeo Malvinas (29/11): o "18 × 3" sai pela borda esquerda quando a câmera se aproxima (~5–6 s); a fumaça da guerra (coluna_fumaca) ainda parece bolas pretas grandes; no impasse/final as setas e o "?" ficam pequenos e o plano final repete o mesmo enquadramento por ~15 s — aproximar a câmera e dar movimento no fim | QC malvinas-petroleo | baixo | baixo | aberto |
+| 14 | Métricas | Windsor (30/11): só `facebook_organic` ligado, com as páginas "Dez Minutinhos" e "Balles Tech". A conta "geffersonballes" está inativa (pede novo login). YouTube, Instagram e a página do Peça por Peça não estão ligados → sem dados nessas redes | melhoria 30/11 | alto | baixo | aberto (proposta ao dono) |
+| 15 | Métricas | O `melhoria-continua` e o `analista-de-desempenho` só têm `getScheduledPosts` do Metricool, sem `getAnalyticsDataByMetrics` → a rodada de 30/11 não conseguiu números novos do TikTok. É configuração de agente (processo) → `gestor-de-processos` | melhoria 30/11 | alto | baixo | aberto (para o gestor-de-processos) |
+| 16 | TikTok | Queda de distribuição desde 25/11 15:30 (12 de 15 vídeos com 0–9 views). Feito em 30/11: hashtags sem genéricas + frase de busca na 1ª linha, gancho com palavra-chave no 1º segundo e fonte na tela na guerra. Falta: prints do TikTok Studio, teste API x app, troca do "deixa o like" no TikTok (decisão do dono) | relatório 29/11 + melhoria 30/11 | alto | baixo | em andamento — medir em 06/12 |
 | — | Visual C | Vídeo RDR2 recorde (30/11, tela dividida): texto 3D "DIA NORMAL 40–60 MIL" ilegível na faixa (tamanho 0,19 a 540 px); manchas escuras desfocadas (sombra de contato/DOF) ao lado do PC no gancho e atrás do gráfico do bloco 4 — texto 3D ≥ 0,24 e conferir objetos fora de foco atrás do alvo | QC prévia rdr2-recorde-steam | baixo | baixo | aberto |
