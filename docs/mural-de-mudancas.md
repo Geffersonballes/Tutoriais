@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Prévia relâmpago testada: 33 min
+- **O que é:** o teste da P8 na Automação 01 fez 512 quadros em 360x640 em 33 min. A prévia boa levava de 1 h 50 a 3 h.
+- **No que ajuda:** o dono vê a prévia no mesmo dia.
+- **O que muda:** a sessão da Parte 1 manda primeiro a prévia relâmpago (`previa_rapida.mp4`).
+
 ## 2026-11-30 — V31: games e guerra escolhem a pauta sozinhos pelo radar viral
 - **O que é:** regra nova do dono ("Você já pode fazer essa automação sozinho aí, tá? Para vídeos, pegar o que é viral
   e fazer"). As rotinas de games (A, B e C) e de guerra escolhem a pauta sem pedir licença: o TOP do
