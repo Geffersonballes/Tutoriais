@@ -24,7 +24,7 @@ vídeos sem distribuição desde 25/11 — `melhorias/relatorios/2026-11-30_rela
   vídeo fora do Para Você no TikTok.
 
 Testes da guerra no YouTube (V32, dono 30/11; skill tiktok-peca-por-peca, TESTES DO YOUTUBE NA GUERRA):
-- **01 a 10/12 (T3):** sem a abertura fixa "Peça por peça. Se você…"; o "Se você… então você…" só a partir do 2º elo.
+- **30/11 a 09/12 (T3):** sem a abertura fixa "Peça por peça. Se você…"; o "Se você… então você…" só a partir do 2º elo.
   A voz fica mais lenta (+0 a +5 %): mire ≈ 180–210 palavras para caber em 75–90 s.
-- **01 a 07/12 (T4):** a 1ª frase liga o tema à vida de quem assiste; o título do YouTube leva um nome forte e buscado,
+- **30/11 a 06/12 (T4):** a 1ª frase liga o tema à vida de quem assiste; o título do YouTube leva um nome forte e buscado,
   sempre verdadeiro e respondido no vídeo.

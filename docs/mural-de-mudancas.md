@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Testes da guerra no YouTube (V32): datas alinhadas com a sessão de guerra
+- **O que é:** a sessão de guerra começou os testes no vídeo de 30/11 às 18:00. As datas da V32 foram ajustadas: T2 de 30/11 a 07/12 (dia par EDUCATION, dia ímpar NEWS_POLITICS, 4 contra 4; NEWS_POLITICS volta em 08/12), T3 de 30/11 a 09/12, T4 de 30/11 a 06/12.
+- **No que ajuda:** a regra escrita bate com o que a rotina faz; a comparação de 10/12 não mistura dias.
+- **O que muda:** nada na produção; só as datas nos documentos (processos, skill, config, roteirista, narrador, backlog).
+
 ## 2026-11-30 — V32: testes do YouTube na guerra (categoria, voz, gancho e título)
 - **O que é:** o dono aprovou os testes T2, T3 e T4 do relatório `melhorias/relatorios/2026-11-30_youtube_guerra.md`
   ("Pode passar. Eu aprovo sim a troca de categoria."). T2 (01 a 08/12): categoria do YouTube da guerra pela data

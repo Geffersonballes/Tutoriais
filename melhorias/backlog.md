@@ -2,7 +2,7 @@
 
 ## Prioridade da semana (30/11, impacto ÷ esforço; Parte 2)
 A tabela completa continua abaixo, sem nada apagado. Esta lista só diz a ordem.
-- **LEMBRETE 10/12 (V32):** o `especialista` de alcance compara as views do YouTube da guerra dos testes T2 (01–08/12, NEWS_POLITICS x EDUCATION, 4 contra 4), T3 (01–10/12, Antonio mais lento, sem abertura fixa) e T4 (01–07/12, gancho do espectador e título com nome buscado): views em 48 h, "Visualizado x deslizado" e origem do tráfego, contra os 8 Shorts de 26 a 29/11. Leva ao dono o que fica e o que volta.
+- **LEMBRETE 10/12 (V32):** o `especialista` de alcance compara as views do YouTube da guerra dos testes T2 (30/11–07/12, NEWS_POLITICS x EDUCATION, 4 contra 4), T3 (30/11–09/12, Antonio mais lento, sem abertura fixa) e T4 (30/11–06/12, gancho do espectador e título com nome buscado): views em 48 h, "Visualizado x deslizado" e origem do tráfego, contra os 8 Shorts de 26 a 29/11. Leva ao dono o que fica e o que volta.
 1. **#12 Métricas.** Sem números de YouTube, Facebook e Instagram, e o TikTok só até 29/11. Faltam o Windsor (contas não ligadas) e a ferramenta de análise do Metricool para os agentes → #14 e #15. Impacto alto, esforço baixo.
 2. **#16 Distribuição do TikTok.** 12 de 15 vídeos com 0–9 views desde 25/11. Faltam os prints do TikTok Studio (dono). Hashtags e gancho já ajustados em 30/11. Impacto alto, esforço baixo.
 3. **Áudio dos NPCs.** Duas vozes no mesmo vídeo. Impacto alto, esforço médio.
