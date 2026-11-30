@@ -6,6 +6,7 @@ se faltar a aprovação do dono, com data, na linha certa:
   producao     → precisa "Roteiro (dono)" aprovado       (antes de voz de teste e cena)
   voz_final    → precisa Roteiro + "Prévia (dono)" aprovados  (antes do ElevenLabs)
   render_final → precisa Roteiro + Prévia aprovados e a linha "Voz final ElevenLabs" com data
+voz_final e render_final também rodam ferramentas/conferir_fontes.py (P4: 2 fontes por número).
 Uso: python3 ferramentas/conferir_portoes.py <pasta> <producao|voz_final|render_final>
 """
 import os, re, sys
@@ -36,6 +37,10 @@ def conferir(pasta, etapa):
             faltas.append(f"'{nome}' ainda não aprovado pelo dono (decisão: '{dec or 'vazia'}')")
         elif not nome.endswith("(dono)") and not dec:
             faltas.append(f"'{nome}' sem decisão")
+    if etapa in ("voz_final", "render_final"):  # P4: todo número da tela com 2 fontes (ou exemplo/cálculo)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from conferir_fontes import conferir as fontes
+        faltas += ["fontes: " + e for e in fontes(pasta)]
     return faltas
 
 def main():

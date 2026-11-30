@@ -123,6 +123,15 @@ def bater(job_id, job, pasta, n):
 
 def pegar():
     git_sync()
+    # P6 (30/11): pedido que ficou em em_andamento/ com o nome DESTE PC é órfão (só roda 1 worker por PC):
+    # retoma de onde parou (a cena pula os quadros prontos), sem precisar devolver à mão para pendente/.
+    for p in sorted(glob.glob(os.path.join(FILA, "em_andamento", "*.json")), key=os.path.getmtime):
+        try: job = json.load(open(p, encoding="utf-8"))
+        except ValueError: continue
+        if job.get("worker") == NOME:
+            job_id = os.path.splitext(os.path.basename(p))[0]
+            job["retomado"] = agora(); print(f"== retomando {job_id} (ficou em andamento neste PC)", flush=True)
+            return job_id, job
     for p in sorted(glob.glob(os.path.join(FILA, "pendente", "*.json")), key=os.path.getmtime):
         job_id = os.path.splitext(os.path.basename(p))[0]
         job = json.load(open(p, encoding="utf-8")); job["worker"] = NOME; job["inicio"] = agora()

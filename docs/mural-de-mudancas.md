@@ -5,6 +5,27 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Propostas P4 a P8 aprovadas pelo dono
+- **O que é:**
+  - **P4:** a trava `ferramentas/conferir_fontes.py` exige a tabela "## Números e fontes" no roteiro.md. Todo número do
+    `subst` do compor.py precisa estar nela, com 2 fontes, "exemplo*" ou "cálculo". Ela roda junto com
+    `conferir_portoes.py` nas etapas voz_final e render_final.
+  - **P5:** o dono reconecta o Facebook e liga o Instagram no Windsor.
+  - **P6:** o worker retoma sozinho o pedido que ficou em andamento no próprio PC.
+  - **P7:** variável `AMOSTRAS_PC` no perfil QUALIDADE=pc. O padrão continua 64 até o teste lado a lado (64 x 32)
+    depois do render atual.
+  - **P8:** `bash ferramentas/previa_rapida.sh <pasta>` faz uma prévia em 360x640, com 4 amostras e passo 3. Não apaga
+    nada: a prévia anterior fica com o sufixo _anterior.
+- **No que ajuda:** número sem fonte não passa; render volta sozinho; prévia no mesmo dia; render final mais curto
+  (depois do teste).
+- **O que muda:**
+  - **Dono:** abrir os 2 links do Windsor.
+  - **Sessão da Parte 1:**
+    - todo roteiro novo traz a tabela de fontes;
+    - a prévia começa pela relâmpago;
+    - nada muda no pedido de render.
+  - **Claude do PC:** nada.
+
 ## 2026-11-30 — Revisão semanal (Parte 1): auditoria, indicadores e propostas P7 e P8
 - **O que é:** primeira revisão semanal do gestor de processos.
   - A auditoria ganhou 5 linhas, entre elas as paradas do render no PC e a prévia incompleta.
