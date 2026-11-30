@@ -14,3 +14,4 @@
 - [ ] Render no PC do dono (pedido render_fila/pendente/2026-11-30_drone-navio.json)
 - [ ] Compor + QC
 - [ ] Agendamento/Kwai/histórico: fica com a sessão-mãe
+- Post: 448399898, 30/11 18:00 Cuiabá, YouTube (EDUCATION) + Facebook + Instagram; render na nuvem por exceção do dono (PC estragou), REALISTA=1 PASSO=2.
