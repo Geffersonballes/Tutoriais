@@ -36,6 +36,7 @@ entra em `docs/mural-de-mudancas.md` (trava: `ferramentas/conferir_mural.py`). L
 | 20 | Portões do dono: roteiro aprovado antes de voz de teste e cena; prévia aprovada antes do ElevenLabs; render final só com roteiro, prévia e voz final registrados. | 29/11 | dono (P2) | agente gestor-de-processos, status.md | **sim**: `ferramentas/conferir_portoes.py` |
 | 21 | Toda entrega tem `status.md` no modelo `docs/modelo_status.md`, com data, decisão e motivo em cada etapa. | 29/11 | dono (P3) | docs/modelo_status.md | **sim**: `conferir_portoes.py` bloqueia sem status.md |
 | 22 | Vídeos da Automação Peça por Peça seguem o modelo de edição "Passo a passo de tela" (gancho de 3 frases, 5–6 passos numerados em cartões com selo e contagem, legenda com palavra-chave em itálico, fluxo completo, CTA de comentário), com foco em automatizar serviços. | 30/11 | dono | automacao-ia/MODELO_EDICAO_PASSO_A_PASSO.md | não (checagem visual na prévia) |
+| 23 | Todo vídeo da Automação tem um entregável real para o "Comenta AUTOMAÇÃO": um PDF curto que ensina a fazer de verdade o que o vídeo mostra (passos com imagens do próprio vídeo e textos prontos) e que termina chamando para o produto principal, a automação com IA no negócio ("me manda NEGÓCIO"). A mensagem do Direct fica no `kit_comenta_automacao.md` da pasta do vídeo. O vídeo só promete o que o PDF entrega. | 30/11 | dono | pasta do vídeo: pdf/, kit_comenta_automacao.md | não (conferir na entrega) |
 
 ## Fluxo atual (resumo)
 

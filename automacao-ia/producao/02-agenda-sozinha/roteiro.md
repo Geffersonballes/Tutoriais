@@ -46,7 +46,8 @@
    - Voz: "Pronto: o cliente chama, recebe o link, escolhe o horário e ele aparece na sua agenda."
 
 8. **CTA, 62–67 s.** Campo de comentário sendo digitado: "AUTOMAÇÃO".
-   - Voz: "Quer os textos prontos de saudação e ausência? Comenta AUTOMAÇÃO que eu te mando."
+   - Voz: "Quer o passo a passo completo em PDF, com os textos prontos? Comenta AUTOMAÇÃO que eu te mando."
+   - Ajuste do dono em 30/11: a entrega do CTA é o PDF `pdf/Kit_Agenda_que_se_Preenche_Sozinha.pdf`, que termina chamando para a automação de verdade.
 
 ## Observações
 - As telas são ilustrações nossas (cartões 2D), sem capturas reais nem logos grandes. Os nomes das ferramentas aparecem só no texto.

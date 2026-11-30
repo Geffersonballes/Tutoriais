@@ -14,7 +14,7 @@ INI, tw = V.ini, V.tw
 FIM = {k: (INI[k + 1] if k + 1 < V.nseg else V.dur + 1) for k in range(V.nseg)}
 P = Passo(V, chaves={0: ["graça", "horário"], 1: ["agendamento", "grátis"], 2: ["duração", "intervalo"],
                      3: ["formulário", "link"], 4: ["saudação", "agenda"], 5: ["ausência", "aberta"],
-                     6: ["rápida", "toques"], 7: ["agenda"], 8: ["automação"]})
+                     6: ["rápida", "toques"], 7: ["agenda"], 8: ["pdf", "automação"]})
 MODO = sys.argv[1] if len(sys.argv) > 1 else "final"
 POPS = []  # instantes de "clique" de interface
 
@@ -212,15 +212,20 @@ def cta(t):
     d.rounded_rectangle([40, 440, CW - 40, 540], radius=50, fill=ESCURO2, outline=LARANJA if n else LINHA, width=3)
     d.text((80, 466), alvo[:n] if n else "Adicione um comentário...", font=fonte(42, "Bold") if n else fonte(34, "Medium"), fill=BRANCO if n else CINZA2)
     if n == len(alvo):
-        d.rounded_rectangle([CW - 260, 580, CW - 40, 650], radius=35, fill=AZUL); texto_centro(d, 594, "Publicar", fonte(34, "Bold"), BRANCO, x=CW - 150)
-    texto_centro(d, 600 if n < len(alvo) else 680, "textos prontos de saudação e ausência", fonte(30, "SemiBold"), CINZA, x=CW // 2 - (110 if n == len(alvo) else 0))
+        d.rounded_rectangle([CW - 260, 560, CW - 40, 620], radius=30, fill=AZUL); texto_centro(d, 569, "Publicar", fonte(32, "Bold"), BRANCO, x=CW - 150)
+    q = ap(t, tw(8, "pdf") - 0.1, 0.3)
+    if q > 0:  # o PDF que a pessoa recebe
+        y = 590 + int(20 * (1 - q))
+        d.rounded_rectangle([40, y, 120, y + 100], radius=10, fill=(235, 70, 60)); texto_centro(d, y + 34, "PDF", fonte(28, "Black"), BRANCO, x=80)
+        d.text((140, y + 8), "Kit da Agenda", font=fonte(34, "Bold"), fill=BRANCO)
+        d.text((140, y + 54), "passo a passo + textos prontos", font=fonte(28, "Medium"), fill=CINZA)
     return c
 
 
 CENAS = [gancho, passo1, passo2, passo3, passo4, passo5, passo6, fluxo, cta]
 SELOS = {1: "Passo 1/6 · criar a página", 2: "Passo 2/6 · seus horários", 3: "Passo 3/6 · formulário e link",
          4: "Passo 4/6 · mensagem de saudação", 5: "Passo 5/6 · mensagem de ausência", 6: "Passo 6/6 · resposta rápida",
-         7: "Tudo junto · o fluxo", 8: "Bônus · textos prontos"}
+         7: "Tudo junto · o fluxo", 8: "Bônus · PDF passo a passo"}
 FONTES = {1: "Fonte: Ajuda do Google Agenda e Google Workspace (agendamento de horários)",
           4: "Fonte: Tecnoblog e Canaltech (mensagens automáticas do WhatsApp Business)"}
 

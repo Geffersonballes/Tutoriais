@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Automação: o "Comenta AUTOMAÇÃO" entrega um PDF que ensina (regra 23)
+- **O que é:** pedido do dono. Cada vídeo da Automação promete um PDF curto com o passo a passo real e os textos prontos. O PDF termina chamando para a automação de verdade no negócio ("me manda NEGÓCIO"). O 1º é o Kit da Agenda, com 8 páginas, da Automação 02.
+- **No que ajuda:** o comentário vem por um motivo concreto, o que dá mais engajamento. E o PDF leva a pessoa para o produto principal.
+- **O que muda:** o CTA do vídeo passou a ser "Quer o passo a passo completo em PDF, com os textos prontos? Comenta AUTOMAÇÃO". O dono envia o PDF no Direct com a mensagem pronta do `kit_comenta_automacao.md`.
+
 ## 2026-11-30 — Automação: vídeos 2D do modelo "Passo a passo" compostos na nuvem
 - **O que é:** o dono liberou ("pode fazer, pode dar sequência") a composição na nuvem dos vídeos 2D do novo modelo, que não usam Blender. A regra "render final só no PC" continua valendo para cenas 3D.
 - **No que ajuda:** o vídeo fica pronto em minutos e não depende do PC.
