@@ -5,6 +5,18 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Revisão semanal (Parte 1): auditoria, indicadores e propostas P7 e P8
+- **O que é:** primeira revisão semanal do gestor de processos.
+  - A auditoria ganhou 5 linhas, entre elas as paradas do render no PC e a prévia incompleta.
+  - Os indicadores da Automação 01 e do corte de cabelo foram atualizados.
+  - P1 a P3 estão marcadas como feitas.
+  - Entraram duas propostas: P7 (render final mais rápido) e P8 (prévia relâmpago).
+- **No que ajuda:** mostra onde o tempo foi gasto nesta semana: cerca de 15 h de render no PC, 6 h delas paradas, e 12 h
+  de espera pela aprovação de uma prévia.
+- **O que muda:**
+  - **Dono:** aprove ou recuse P5 a P8.
+  - **Sessão:** push de processo só depois de `conferir_mural.py` passar.
+
 ## 2026-11-30 — Revisão semanal da Parte 2: guerra com 1 vídeo por dia nos docs e propostas G5 a G7
 - **O que é:** revisão do `gestor-de-processos` (games, guerra, Metricool, Kwai, render no PC). A descrição da skill
   `tiktok-peca-por-peca` e o `tiktok-geopolitica/config.md` ainda diziam "2 a 2,5 min", "2 por dia", post às 10:00

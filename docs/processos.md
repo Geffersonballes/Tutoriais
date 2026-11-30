@@ -51,6 +51,11 @@ Pauta (`pauteiro-empreendedorismo`) → roteiro com 2 fontes por número → **d
 | 29/11 | Pesquisa de imagens | O agente `pesquisador-de-imagens` e o BANCOS_DE_MIDIA usam `PIXABAY_API_KEY`/`UNSPLASH_ACCESS_KEY`, mas o ambiente "Tutoriais" tem `PIXABAY_KEY`/`UNSPLASH_KEY`. A busca falharia em silêncio. | Baixo risco, aplicado: o agente e os docs aceitam os dois nomes. |
 | 29/11 | Pix (render) | Duas correções de compatibilidade com Blender 4.2 e Blender 5 no PC (nome do EEVEE, fcurves). Houve confusão com o Blender da Steam. | O motor já aceita as duas versões. O caminho do Blender 4.2 está no automacao-ia/LEIA.md. Lição em aprendizados. |
 | 29/11 | Sessão | Respondi em inglês uma vez (28/11). | Regra 15 registrada. |
+| 29/11 | Automação 01 | "Vamos dar sequência" foi lido como aprovação da prévia, mas a geração paga foi barrada por falta de "ok" explícito. | Esperado o "pode gerar a voz" do dono; a trava `conferir_portoes.py` (P2) agora exige a aprovação na ficha. |
+| 29/11 | Corte de cabelo | O vigia da prévia (`pgrep` com `\|`) montou uma prévia com 301 de 1126 quadros. | Prévia incompleta descartada, não enviada; vigia refeito; lição em aprendizados. |
+| 29/11 | Corte de cabelo | Texturas copiadas do Pix mostravam R$ 100 na maquininha e na nota. | Pegas no 1º teste de quadro e refeitas (R$ 40,00; notas de 20, 5, 2). |
+| 30/11 | Automação 01 (render no PC) | O render parou 2 vezes (03:07–05:35Z e 07:17–10:47Z), cerca de 6 h perdidas. Causa: 4 workers disputando o `.git/FETCH_HEAD`. | Worker corrigido (instância única, `origin/<branch>`, confirmação dupla); pedido devolvido à fila 3 vezes à mão. |
+| 30/11 | Sessão | Um push de processo saiu com a trava do mural falhando (comandos ligados por `;`). | Entrada no mural feita logo depois; daqui em diante, push só depois de `conferir_mural.py` passar (`&&`). |
 
 ## Indicadores
 
@@ -62,9 +67,10 @@ registrado: o `status.md` passa a guardá-lo (P3).
 | 01 Açaí no iFood | 27/11 15:20 → 18:45 | 3 h 25 | 4 | 0 voltas no conteúdo; miniatura ruim depois de postar | sem registro de créditos | postado pelo dono (confirmado 29/11); métricas: sem dados (Windsor: Facebook desconectado, Instagram não ligado) | aprovar, postar |
 | 02 Bastidores Balles Tech | 27/11 17:54 → 19:00 (reprovado) | 1 h 06 | 4 | 2 correções de dado (fechamento, custo por cliente), depois reprovado | voz grátis; render na nuvem | **descartado (100 % retrabalho)** | passar dados, avaliar |
 | Pix x maquininha | 27/11 19:20 → 28/11 21:06 | 25 h 46 corrido | 11 | 1 volta no gancho; 1 ajuste no ranking; 2 correções de Blender | ElevenLabs 1 geração; render na nuvem | postado pelo dono em 28/11; métricas: sem dados | aprovar roteiro, gancho e prévia; postar; configurar o Reel |
-| Automação 01 WhatsApp 22h | 28/11 21:46 → em andamento | — | 4 | 2 rodadas da demo de qualidade (1ª sem diferença visível); roteiro aprovado de 1ª | voz grátis até agora; prévia na nuvem (~1 h para 765 quadros a 540p) | — | aprovar roteiro; vai colar o comando de render no PC |
+| Automação 01 WhatsApp 22h | 28/11 21:46 → render no PC desde 29/11 20:33Z (em andamento, 81% em 30/11 11:29Z) | ~38 h corrido até agora | ~25 | 2 rodadas da demo; roteiro aprovado de 1ª; 1 volta na prévia (3 correções de cena) | ElevenLabs 874 créditos (1 geração); prévia ~3 h na nuvem; render PC ~9 h efetivas + ~6 h paradas | — (ainda não entregue) | aprovar roteiro e prévia; liberar a voz; acordar o PC 2x; foto da janela; diagnóstico no Claude do PC |
+| Corte de cabelo R$ 40 | 29/11 20:05Z (roteiro aprovado) → prévia enviada 29/11 ~23:55Z | ~4 h até a prévia | ~6 | 2 rodadas nos testes 3D (texturas, espelho, secador, relógio, pente); 1 ajuste 2D | voz grátis; prévia ~1 h 50 na nuvem; fotos grátis (Pixabay/Unsplash) | prévia esperando o dono há ~12 h | aprovar roteiro (e pedir para ver antes) |
 
-Render (medido): nuvem ≈ 1 min por quadro (24 amostras, 1080p, 4 núcleos); PC ≈ 1,3 s por quadro (16 amostras), cerca de 37x mais rápido. O custo do perfil QUALIDADE=pc na GPU ainda não foi medido.
+Render (medido): PC com QUALIDADE=pc ≈ 22 a 40 s por quadro na Automação 01 (64 amostras, ray tracing, motion blur); nuvem ≈ 1 min por quadro (24 amostras, 1080p, 4 núcleos); PC ≈ 1,3 s por quadro (16 amostras), cerca de 37x mais rápido. O custo do perfil QUALIDADE=pc na GPU ainda não foi medido.
 
 ## Propostas
 
@@ -76,6 +82,8 @@ Render (medido): nuvem ≈ 1 min por quadro (24 amostras, 1080p, 4 núcleos); PC
 | P4 | A regra "2 fontes por número" é conferida só de olho. | Trava `ferramentas/conferir_fontes.py`: todo número do `narracao_tts.txt` precisa aparecer no `roteiro.md` com 2 fontes. | Evita postar número sem fonte num perfil monetizado. | médio | proposta |
 | P5 | As métricas dos vídeos estão "sem dados": no Windsor, o Facebook está desconectado e o Instagram não está ligado. | O dono reconecta as duas contas (2 links já enviados). Depois, relatório semanal automático na revisão de segunda. | Decidir pauta e formato com número, não com palpite. | baixo (5 min do dono) | proposta |
 | P6 | Em 30/11 o PC parou 2 h 28 min (03:07–05:35Z) e, religado, o worker não retomou o pedido que estava em `em_andamento/`. Foi preciso devolvê-lo à mão para `pendente/`. | Ao ligar, o `worker.py` procura em `em_andamento/` um pedido com `worker` igual ao nome do próprio PC e o retoma (a cena pula os quadros prontos). Lembrete de energia "nunca suspender" no LEIA da fila. | Sem toque manual depois de queda ou suspensão; menos horas paradas. | baixo (mexe no worker compartilhado; testar com pedido falso) | proposta |
+| P7 | O render final da Automação 01 levou ~9 h efetivas no PC para 51 s de vídeo (22 a 40 s por quadro com QUALIDADE=pc). Com 1 vídeo por dia, o PC fica ocupado a noite toda e qualquer parada empurra a entrega. | Ajustar o perfil `qualidade_pc`: 32 amostras com denoise (em vez de 64); pular no render os quadros que o 2D cobre (como já faz o corte de cabelo nas cenas de foto); medir 1 quadro de cada cena antes de mandar ao PC e mostrar a previsão ao dono. Testar com 1 quadro lado a lado antes de mudar. | Render de ~9 h para ~4 h por vídeo (estimativa a confirmar no teste). | baixo (mexe no perfil de qualidade; o dono aprova o visual no teste) | proposta |
+| P8 | Prévias na nuvem levam 1 h 50 a 3 h (8 a 24 amostras em CPU). O dono espera horas para aprovar. | Prévia em 2 níveis: primeiro uma prévia relâmpago (360x640, 4 amostras, passo 3, ~20 min) para ritmo e textos; a prévia boa só se o dono pedir. | Aprovação no mesmo dia, menos espera do dono. | baixo | proposta |
 
 # Parte 2 — Games e Guerra (sessão principal)
 
