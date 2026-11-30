@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-11-30 — Automação: vídeos 2D do modelo "Passo a passo" compostos na nuvem
+- **O que é:** o dono liberou ("pode fazer, pode dar sequência") a composição na nuvem dos vídeos 2D do novo modelo, que não usam Blender. A regra "render final só no PC" continua valendo para cenas 3D.
+- **No que ajuda:** o vídeo fica pronto em minutos e não depende do PC.
+- **O que muda:** o 1º vídeo nesse modelo é a Automação 02, "A agenda que se preenche sozinha". O roteiro está esperando a aprovação do dono.
+
 ## 2026-11-30 — Automação: novo modelo de edição "Passo a passo de tela" (Parte 1, regra 22)
 - **O que é:** o dono mandou um Reel de referência e pediu o mesmo modelo de edição para os vídeos de automação, principalmente de automatizar serviços. A descrição está em `automacao-ia/MODELO_EDICAO_PASSO_A_PASSO.md`: gancho de 3 frases, 5 a 6 passos numerados em cartões e CTA de comentário.
 - **No que ajuda:** formato comprovado, mais rápido de produzir (2D) e fácil de repetir.

@@ -45,6 +45,6 @@ Referência: um Reel de terceiros (90 s, tutorial de configurar um editor autom�
 - **CTA:** "Comenta AUTOMAÇÃO".
 - **Produção:**
   - Os cartões são 2D, compostos em Python (PIL), como o `compor.py` atual.
-  - Não precisa de Blender para os cartões, por isso o render é **leve e roda em minutos**. **Proposta, aguardando o ok do dono:** compor esses vídeos 2D na nuvem, já que a regra "render final só no PC" nasceu para as cenas 3D do Blender.
+  - Não precisa de Blender para os cartões, por isso o render é **leve e roda em minutos**. **Liberado pelo dono em 30/11 ("pode fazer"):** esses vídeos 2D são compostos na nuvem. A regra "render final só no PC" continua valendo para as cenas 3D do Blender.
   - O 3D entra só em um detalhe, se houver.
 - **Duração:** de 60 a 90 s.
