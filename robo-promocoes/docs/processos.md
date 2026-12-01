@@ -37,6 +37,7 @@ Travas: `python3 robo-promocoes/ferramentas/conferir_tudo.py [--staged]`.
 | 29 | O "preço de" (riscado) é exatamente o da página da loja na conferência, nunca estimado; sem preço riscado, a coluna fica vazia | 29/11/2026 | `promo-conformidade` (CDC) | planilha (aba Como usar), manual | não |
 | 30 | Sem desconto real, a oferta não usa frases de "desconto" ou "promoção" | 29/11/2026 | `promo-conformidade` (CDC art. 37) | `robo/mensagem.py` (`_frases_sem_desconto`) | sim (no código) |
 | 31 | Amazon em **modo seguro** até ter a API: a oferta sai sem preço e sem imagem copiada, só com o link (a prévia é do WhatsApp) e a frase de Associado; o Top 5 não inclui a Amazon | 29/11/2026 | `promo-conformidade` (Requisitos da Amazon 2(b), 2(h), 6) | `AMAZON_MODO=seguro` (padrão), `robo/fila.py`, `robo/mensagem.py` | sim (no código) |
+| 32 | Oferta com desconto acima de 80% fica de fora (o "preço de" quase sempre é inflado; CDC) | 01/12/2026 | dono (sugestão do Claude no 1º teste da Shopee) | `DESCONTO_MAXIMO=80` em `robo/config.py` / `.env` | sim (no código) |
 | 21 | Mudança de processo (CLAUDE.md, PLANO, agentes, skills, ferramentas, este registro) exige uma entrada no mural | 29/11/2026 | dono | CLAUDE.md, gestor | `conferir_mural.py` |
 
 ## Fluxo atual (resumo)

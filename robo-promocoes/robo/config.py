@@ -42,6 +42,7 @@ GRUPOS = _lista("GRUPOS")  # JIDs, ex.: 1203630xxxxxxxx@g.us
 
 # Filtros
 DESCONTO_MINIMO = _num("DESCONTO_MINIMO", 40)       # %
+DESCONTO_MAXIMO = _num("DESCONTO_MAXIMO", 80)       # % (acima disso o "preço de" quase sempre é inflado → fica de fora)
 PRECO_MINIMO = _num("PRECO_MINIMO", 10)             # R$
 PRECO_MAXIMO = _num("PRECO_MAXIMO", 300)            # R$
 NOTA_MINIMA = _num("NOTA_MINIMA", 4.5)

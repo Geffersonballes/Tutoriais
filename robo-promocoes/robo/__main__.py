@@ -29,7 +29,7 @@ def log(*a):
 def passa_no_filtro(o: dict) -> bool:
     return (
         bool(o["nome"]) and bool(o["imagem"]) and bool(o["link_produto"] or o["link"])
-        and o["desconto"] >= config.DESCONTO_MINIMO
+        and config.DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
         and config.PRECO_MINIMO <= o["preco"] <= config.PRECO_MAXIMO
         and (o["nota"] == 0 or o["nota"] >= config.NOTA_MINIMA)
         and o["vendas"] >= config.VENDAS_MINIMAS

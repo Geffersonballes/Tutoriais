@@ -4,6 +4,14 @@ Uma entrada por mudança de processo (mais recente em cima). No começo de cada 
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
+
+## 2026-12-01 — Shopee no automático e desconto máximo de 80%
+
+- **O que é:** a Shopee passa a alimentar o robô sozinha, alternando com a planilha (que tem prioridade). A **regra 32**
+  deixa de fora as ofertas com mais de 80% de desconto.
+- **No que ajuda:** o grupo ganha ofertas o dia todo sem trabalho manual, sem passar adiante preço de referência inflado.
+- **O que muda para cada um:** o dono pode ajustar `DESCONTO_MINIMO`/`DESCONTO_MAXIMO` no `.env`. O relatório das 8h
+  passa a mostrar os posts da Shopee. O curador de ofertas acompanha se o teto de 80% está cortando ofertas boas.
 ## 2026-12-01 — Shopee liberada: indicador de espera fechado
 
 - **O que é:** a Open API da Shopee foi liberada. O indicador "tempo parado esperando a Shopee" fechou em **6 dias**
