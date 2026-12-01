@@ -241,6 +241,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | `promo-critico` | Lê como membro ou cliente cético; nota de 0 a 10, PODE IR ou REFAZER |
 | `promo-gerente-de-produto` | Planos, preço, roteiro e metas do produto (`PRODUTO.md`) |
 | `promo-gerente-de-operacoes` | Checagem diária 🟢🟡🔴 dos robôs de todos os clientes |
+| `promo-minerador-de-palavras` | Palavras-chave que mais vendem (`./robo.sh minerar` + tendências) para o `SHOPEE_PALAVRAS` |
 
 **Coleta de dados que ainda precisa ser programada** (para os analistas):
 1. `subId` por post no link curto (medir cliques e pedidos de cada post).
@@ -334,6 +335,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 01/12/2026 | Dono: os textos não podem dizer "garimpos da Shopee", porque o grupo terá **Amazon, TikTok Shop e Mercado Livre**. Descrição do grupo, bios e guia da marca atualizados para as 4 lojas; o post 1 do Instagram ("Quem somos") ficou com a sessão Instagram. Nova frente A4 (TikTok Shop). |
 | 01/12/2026 | ⚠️ **O convite do grupo foi redefinido** no WhatsApp e o botão da landing quebrou ("o link de convite foi redefinido"). Lição: **nunca redefinir o convite sem trocar o link na landing, na descrição e nas bios**. Criado `./robo.sh convite`, que mostra o link atual pela Evolution. Ideia para o produto: o robô sincronizar o convite com a landing sozinho. |
 | 01/12/2026 | Convite novo do grupo (`chat.whatsapp.com/Ie5bsCpuFpV4iznHP67iVo`): trocado na landing (sessão Landing), na descrição do grupo e no STATUS. O antigo está morto. |
+| 01/12/2026 | Criados o agente `promo-minerador-de-palavras` e o `./robo.sh minerar` (cerca de 120 candidatas por categoria, ranking por vendas das ofertas que passam no filtro; resultado em `dados/palavras_ranking.json`). |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |

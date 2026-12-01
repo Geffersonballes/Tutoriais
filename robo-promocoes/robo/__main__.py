@@ -189,6 +189,23 @@ def cmd_convite(args) -> None:
         print(f"{grupo}  →  {whatsapp.convite(grupo)}")
 
 
+def cmd_minerar(args) -> None:
+    from . import mineracao
+    log("Minerando palavras-chave na Shopee (leva alguns minutos; não posta nada)...")
+    r = mineracao.minerar()
+    ok = [x for x in r if "erro" not in x and x["passam"] > 0]
+    print(f"\n{'#':>3} {'palavra':28s} {'categoria':12s} passam  vendas(top10)  desc.med  nota")
+    for i, x in enumerate(ok[:args.top], 1):
+        print(f"{i:>3} {x['palavra']:28s} {mineracao.categoria_de(x['palavra']):12s} {x['passam']:6d}  "
+              f"{x['vendas_top10']:13,d}  {x['desconto_mediano']:6d}%  {x['nota']:.2f}".replace(",", "."))
+    ruins = [x["palavra"] for x in r if "erro" in x or x.get("passam", 0) == 0]
+    print(f"\nSem resultado no filtro ou com erro ({len(ruins)}): {', '.join(ruins)}")
+    melhores = ",".join(x["palavra"] for x in ok[:args.top])
+    print("\nPara usar as melhores no robô, cole:")
+    print(f"cd /opt/tutoriais/robo-promocoes && sed -i 's/^SHOPEE_PALAVRAS=.*/SHOPEE_PALAVRAS={melhores}/' .env "
+          "&& ./robo.sh atualizar")
+
+
 def cmd_grupos(args) -> None:
     for g in whatsapp.listar_grupos():
         print(f"{g.get('id')}  |  {g.get('subject')}  |  {g.get('size', '?')} pessoas")
@@ -317,6 +334,9 @@ def main() -> None:
     sub.add_parser("diagnostico-shopee", help="testa a API da Shopee por partes").set_defaults(func=cmd_diagnostico)
     sub.add_parser("boasvindas-previa", help="manda a boas-vindas só para o dono").set_defaults(func=cmd_boasvindas_previa)
     sub.add_parser("convite", help="mostra o link de convite atual dos GRUPOS").set_defaults(func=cmd_convite)
+    mi = sub.add_parser("minerar", help="ranqueia palavras-chave pelo que mais vende (não posta)")
+    mi.add_argument("--top", type=int, default=40)
+    mi.set_defaults(func=cmd_minerar)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("painel", help="atualiza agora o dados.json do painel de métricas").set_defaults(func=cmd_painel)

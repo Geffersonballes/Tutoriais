@@ -7,6 +7,20 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+
+## 2026-12-01 — Mineração de palavras-chave (agente + ./robo.sh minerar)
+
+- **O que é:**
+  - novo agente `promo-minerador-de-palavras`;
+  - novo comando `./robo.sh minerar`, que testa cerca de 120 palavras candidatas na Shopee e as ranqueia pelo que
+    **mais vende** entre as ofertas que passam no nosso filtro. Ele não posta nada.
+  - O agente junta esse ranking com as tendências da época e entrega a lista pronta para o `.env`.
+- **No que ajuda:** as palavras do robô passam a ser escolhidas por dados de venda, e não por chute; o grupo recebe mais
+  ofertas que as pessoas compram.
+- **O que muda para cada um:**
+  - **Dono:** rodar `./robo.sh minerar` 1 vez por semana (ou pedir ao agente) e colar o comando sugerido.
+  - **Curador e crítico:** revisam a lista antes de trocar.
+  - **Gestor:** acompanha se os posts e os cliques melhoram depois de cada troca.
 ## 2026-12-01 — Boas-vindas automática no grupo (regra 33)
 
 - **O que é:** quando o número de membros sobe, o robô posta no próprio grupo uma saudação com até 3 ofertas da Shopee de
