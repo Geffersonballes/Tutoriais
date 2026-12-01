@@ -69,10 +69,10 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
 
 ## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
-**Próximo passo:** dono roda `./robo.sh atualizar` e depois `./robo.sh painel` na VPS para o painel mostrar os números reais.
+**Próximo passo:** dono usa o painel por alguns dias e diz o que ajustar (metas no `.env`, seções).
 - 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo; revisão: crítico 7/10 na 1ª rodada e 8,5/10 na 2ª), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
 - ✅ Publicado em `painel.ballestech.com.br/lay/` com a mesma senha do painel das ofertas (01/12) — revisão: dono confirmou que está rodando; crítico 8,5/10 na prévia
-- 👉 Dados reais: o robô gera o `dados.json` a cada 30 min (posts, pedidos e comissão da Shopee, membros, saúde, STATUS) — resp.: dono roda `./robo.sh atualizar` e `./robo.sh painel` na VPS
+- ✅ Dados reais: o robô gera o `dados.json` a cada 30 min (posts, pedidos e comissão da Shopee, membros, saúde, STATUS) (01/12) — revisão: rodou na VPS ("Painel de métricas atualizado"), Shopee aceitou o relatório; dono confirmou
 - ✅ Amazon/ML sem planilha de vendas: o painel mostra só os posts dessas lojas (01/12) — revisão: decisão do dono
 - ✅ Menu de período no painel: últimos 7 e 30 dias e cada mês (histórico guardado no SQLite; a Shopee só devolve ~3 meses) — revisão: travas OK + testado com 2 meses de dados simulados; falta o dono ver na tela
 - ✅ Instagram fora do painel automático: sem API do Metricool (01/12) — revisão: decisão do dono; números do IG lidos pelo Claude na conversa (marca laycmballes)
