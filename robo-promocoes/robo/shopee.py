@@ -79,11 +79,13 @@ _DESCOBERTO: dict = {}
 
 
 def _aceita(consulta: str) -> bool:
-    try:
-        _chamar(consulta)
-        return True
-    except ErroShopee:
-        return False
+    for tentativa in range(2):  # o erro 10000 às vezes é passageiro: tenta de novo antes de recusar
+        try:
+            _chamar(consulta)
+            return True
+        except ErroShopee:
+            time.sleep(1.5)
+    return False
 
 
 def descobrir(forcar: bool = False) -> dict:
@@ -101,8 +103,20 @@ def descobrir(forcar: bool = False) -> dict:
 
 
 def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int | None = None) -> list[dict]:
+    """Busca com plano B: se a Shopee responder 10000, tenta de novo com combinações mais simples."""
     d = descobrir()
-    return _buscar(palavra, pagina, min(limite, d["limite"]), " ".join(d["campos"]), sort=d["ordem"], shop_id=shop_id)
+    campos = " ".join(d["campos"])
+    lim = min(limite, d["limite"])
+    tentativas = [(pagina, lim, d["ordem"]), (pagina, lim, d["ordem"]), (1, lim, d["ordem"]),
+                  (1, 20, None), (1, 10, None)]
+    ultimo = None
+    for pg, li, ordem in tentativas:
+        try:
+            return _buscar(palavra, pg, li, campos, sort=ordem, shop_id=shop_id)
+        except ErroShopee as e:
+            ultimo = e
+            time.sleep(2)
+    raise ultimo
 
 
 def _args(**kw) -> str:
