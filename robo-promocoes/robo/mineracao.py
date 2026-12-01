@@ -31,6 +31,9 @@ CANDIDATAS = {
     "fitness": ["garrafa de água", "tapete de yoga", "elástico de exercício", "halter", "corda de pular"],
     "natal": ["presente de natal", "decoração de natal", "pisca pisca", "amigo secreto", "árvore de natal",
               "enfeite de natal", "kit presente"],
+    "ano novo": ["roupa branca", "vestido branco", "decoração de ano novo", "taça de champanhe", "balão metalizado",
+                 "kit festa", "copo de acrílico", "agenda 2027", "planner 2027", "calendário 2027", "sandália feminina",
+                 "maquiagem com glitter"],
     "carro": ["suporte celular carro", "aspirador automotivo", "organizador de carro", "capa de banco"],
 }
 
@@ -73,7 +76,7 @@ def minerar(extras: list[str] | None = None, pausa: float = 1.0) -> list[dict]:
 
 # Nunca entram na lista automática (regras da marca e da conformidade). Brinquedo de bebê: só pela planilha (INMETRO).
 PROIBIDAS = ("remédio", "remedio", "suplemento", "emagrec", "sexual", "adulto", "vape", "cigarro", "arma",
-             "brinquedo bebê", "brinquedo bebe")
+             "brinquedo bebê", "brinquedo bebe", "fogos", "rojão", "bombinha")
 ARQ_ATIVAS = "palavras_ativas.json"
 
 

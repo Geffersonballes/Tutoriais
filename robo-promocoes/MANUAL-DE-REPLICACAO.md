@@ -337,6 +337,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 01/12/2026 | Convite novo do grupo (`chat.whatsapp.com/Ie5bsCpuFpV4iznHP67iVo`): trocado na landing (sessão Landing), na descrição do grupo e no STATUS. O antigo está morto. |
 | 01/12/2026 | Criados o agente `promo-minerador-de-palavras` e o `./robo.sh minerar` (cerca de 120 candidatas por categoria, ranking por vendas das ofertas que passam no filtro; resultado em `dados/palavras_ranking.json`). |
 | 01/12/2026 | Dono aprovou a **mineração automática diária às 05h** (regra 34): lista do dia em `dados/palavras_ativas.json`, ~30% por categoria, proibidas fora, `.env` como reserva, resumo no relatório das 8h. |
+| 01/12/2026 | Categoria **ano novo** nas candidatas da mineração (roupa branca, decoração, taças, agenda/planner 2027…). Fogos, rojão e bombinha entraram nas proibidas (risco e regra de venda). Sugestão de `PALAVRAS_FIXAS` de Natal + Ano Novo até 31/12; trocar em janeiro por volta às aulas. |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |
