@@ -8,7 +8,7 @@
 | Voz final ElevenLabs | nuvem, com "ok" do dono | texto aprovado → narracao.mp3 | 1 geração, legendas realinhadas | 01/12 | feita | dono: "Pode gerar a voz final" · 1.050 créditos (saldo antes 72.278) · 64,2 s · flow n9sToRI81RJhXQglfVYA · legendas realinhadas · teste em narracao_teste.mp3 |
 | Render final (PC) | worker do PC | pedido em render_fila/ → final.mp4, capa.jpg, url | QC ok | 01/12 | feita (2D na nuvem, liberado pelo dono 30/11) | compor.py ~2 min · 65,5 s · QC ok (folha de quadros, áudio -18 dB) |
 | Entrega | nuvem | final → Picsart + .txt da semana no OneDrive | links no .txt | 01/12 | feita | Picsart (vídeo e capa) + Semana_2026-11-30.txt + PDF no OneDrive |
-| Postagem (dono) | dono | .txt → Reel postado | dono confirmou | | | |
+| Postagem (dono) | dono | .txt → Reel postado | dono confirmou | 01/12 | postado | dono: "Postado" |
 | Métricas | gestor-de-processos | Windsor → indicadores | 48 h e 7 dias depois | | | |
 
 Negócio: `automacao-ia/negocios/agenda-salao/` (regra 24).
