@@ -67,8 +67,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
 
 ## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
-**Próximo passo:** a sessão Painel monta a prévia, copiando a estrutura do painel das ofertas low-ticket.
-- 👉 Prévia do painel com a marca do Achadinhos — resp.: sessão Painel
+**Próximo passo:** dono olha a prévia (dados de exemplo) e aprova ou pede ajustes; depois combinamos as fontes de dados e a senha.
+- 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
 - ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) + publicação com senha — resp.: sessão Painel + dono (subdomínio, `git pull`)
 
 ## D. Depois que tudo estiver no ar
