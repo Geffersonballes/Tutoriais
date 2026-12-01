@@ -20,6 +20,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Olhar o WhatsApp do chip todo dia e responder (o robô não responde) — resp.: dono
 - ✅ Chaves da Shopee na VPS + 1º teste real (01/12) — revisão: dono aprovou as ofertas e mandou ligar; desconto máximo de 80% aplicado (regra 32)
 - 👉 Ligar a Shopee no automático: `./robo.sh atualizar` — resp.: dono
+- 👉 Boas-vindas no grupo (regra 33): prévia `./robo.sh boasvindas` → dono aprova → `BOASVINDAS_ATIVO=sim` no `.env` — resp.: dono (código pronto; revisão: crítico 8/10 + conformidade com condições)
+- ⬜ LGPD: conferir se a Evolution guarda contatos/chats dos membros e desligar se não for necessário — resp.: sessão principal + dono
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 

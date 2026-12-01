@@ -44,6 +44,6 @@ def postados_periodo(inicio: float, fim: float) -> list[dict]:
 def postados_desde(inicio: float, grupo: str) -> list[dict]:
     with _con() as con:
         linhas = con.execute(
-            "SELECT id, nome, preco, link, formato FROM postados "
+            "SELECT id, nome, preco, link, formato, quando FROM postados "
             "WHERE grupo=? AND quando>=? ORDER BY quando", (grupo, int(inicio))).fetchall()
-    return [dict(zip(("id", "nome", "preco", "link", "formato"), l)) for l in linhas]
+    return [dict(zip(("id", "nome", "preco", "link", "formato", "quando"), l)) for l in linhas]

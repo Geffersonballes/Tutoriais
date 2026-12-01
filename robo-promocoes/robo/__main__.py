@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, fila, historico, mensagem, painel, relatorio, shopee, whatsapp
+from . import boasvindas, config, fila, historico, mensagem, painel, relatorio, shopee, whatsapp
 
 
 def log(*a):
@@ -152,6 +152,11 @@ def cmd_diagnostico(args) -> None:
         print(f"{nome:22s} {res}")
 
 
+def cmd_boasvindas_previa(args) -> None:
+    print(boasvindas.previa_para_dono())
+    log("Prévia da boas-vindas enviada ao dono.")
+
+
 def cmd_grupos(args) -> None:
     for g in whatsapp.listar_grupos():
         print(f"{g.get('id')}  |  {g.get('subject')}  |  {g.get('size', '?')} pessoas")
@@ -174,7 +179,7 @@ def postar_top_se_for_hora() -> None:
         hoje = historico.postados_desde(inicio, grupo)
         if any(p["id"].startswith("top:") for p in hoje):
             continue
-        itens = [p for p in hoje if not p["id"].startswith("top:") and p.get("formato") != "amazon"
+        itens = [p for p in hoje if not p["id"].startswith(("top:", "boasvindas:", "relatorio:")) and p.get("formato") != "amazon"
                  and not (config.AMAZON_MODO == "seguro" and any(d in (p["link"] or "") for d in ("amazon", "amzn")))]
         if len(itens) < 3:
             continue
@@ -253,6 +258,11 @@ def cmd_rodar(args) -> None:
             time.sleep(600)
             continue
         try:
+            for g in boasvindas.verificar():
+                log(f"Boas-vindas postada em {g}")
+        except Exception as e:  # noqa: BLE001 - a boas-vindas nunca para o robô
+            log(f"ERRO na boas-vindas: {e}")
+        try:
             postar_top_se_for_hora()
             if not postar_uma():
                 # com Shopee: tenta outra palavra logo; só com a fila: confere a planilha a cada 10 min
@@ -273,6 +283,7 @@ def main() -> None:
     t.add_argument("--quantidade", type=int, default=5)
     t.set_defaults(func=cmd_teste)
     sub.add_parser("diagnostico-shopee", help="testa a API da Shopee por partes").set_defaults(func=cmd_diagnostico)
+    sub.add_parser("boasvindas-previa", help="manda a boas-vindas só para o dono").set_defaults(func=cmd_boasvindas_previa)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("painel", help="atualiza agora o dados.json do painel de métricas").set_defaults(func=cmd_painel)

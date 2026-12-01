@@ -6,6 +6,18 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+
+## 2026-12-01 — Boas-vindas automática no grupo (regra 33)
+
+- **O que é:** quando o número de membros sobe, o robô posta no próprio grupo uma saudação com até 3 ofertas da Shopee de
+  hoje, com a hora de cada preço e o aviso de afiliado. Sai no máximo 1 vez a cada 3 h e 2 vezes por dia. Fica desligada
+  (`BOASVINDAS_ATIVO=nao`) até o dono aprovar a prévia (`./robo.sh boasvindas`, que manda só para o dono).
+- **No que ajuda:** quem chega já vê ofertas, sem mensagem no privado (que traria risco de banimento e de LGPD).
+- **O que muda para cada um:**
+  - **Dono:** aprovar a prévia e ligar a boas-vindas.
+  - **Sessão Painel:** ignorar ids `boasvindas:` (o top 5 e o relatório já ignoram).
+  - **Pendências de LGPD:** conferir se a Evolution guarda contatos/chats (`DATABASE_SAVE_DATA_CONTACTS`/`CHATS`) e
+    declarar o canal no ML para incluir itens do ML.
 ## 2026-12-01 — Ritmo de 5 minutos (decisão do dono, com riscos registrados)
 
 - **O que é:** o intervalo entre os posts caiu para 5 minutos (`INTERVALO_MINUTOS=5`), o que dá cerca de 200 posts/dia das 06h às 23h.

@@ -140,6 +140,24 @@ def montar(o: dict, formato: str = "padrao", frase: str | None = None) -> str:
     return "\n".join(corpo + ["", AVISO])
 
 
+def boas_vindas(itens: list[dict]) -> str:
+    """Mensagem NO GRUPO quando entra gente nova. Nunca no privado. Revisada pelo promo-critico (01/12/2026):
+    hora do preço em cada item, aviso de afiliado no primeiro contato, até 3 itens; sem itens, só as boas-vindas."""
+    numeros = ["1️⃣", "2️⃣", "3️⃣"]
+    linhas = ["👋 *Boas-vindas a quem acabou de chegar!*",
+              "Aqui a Lay acha e separa ofertas pra vocês 🛍️ Os links são de afiliado: a Lay pode ganhar uma comissão, e vocês não pagam nada a mais por isso."]
+    if itens:
+        linhas += ["", "Alguns achadinhos postados hoje 👇"]
+        for n, i in zip(numeros, itens[:3]):
+            hora = datetime.fromtimestamp(i["quando"], ZoneInfo(config.FUSO)).strftime("%Hh%M").replace("h00", "h") \
+                if i.get("quando") else ""
+            quando = f" (preço às {hora})" if hora else ""
+            linhas += [f"{n} {nome_curto(i['nome'], 45)}: {reais(i['preco'])}{quando}", f"👉 {i['link']}"]
+    linhas += ["", "📌 Regrinhas na descrição do grupo. Pode silenciar à vontade 🔕", "",
+               "_Preços e estoque podem mudar a qualquer momento: confira o valor no link antes de comprar._"]
+    return "\n".join(linhas)
+
+
 def top_do_dia(itens: list[dict]) -> str:
     numeros = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
     linhas = ["🏆 *TOP 5 ACHADINHOS DE HOJE* 🏆", "Perdeu algum? Confere aqui 👇 (o preço pode ter mudado desde o post)", ""]

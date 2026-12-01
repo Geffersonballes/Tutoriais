@@ -12,7 +12,7 @@ def montar() -> str:
     agora = datetime.now(tz)
     hoje0 = agora.replace(hour=0, minute=0, second=0, microsecond=0)
     ontem = historico.postados_periodo((hoje0 - timedelta(days=1)).timestamp(), hoje0.timestamp())
-    posts = [p for p in ontem if not p["id"].startswith(("top:", "relatorio:"))]
+    posts = [p for p in ontem if not p["id"].startswith(("top:", "relatorio:", "boasvindas:"))]
     motivos: list = []
     try:
         hoje = fila.ler(motivos=motivos)
