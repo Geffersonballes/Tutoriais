@@ -27,14 +27,23 @@ def log(*a):
     print(datetime.now(ZoneInfo(config.FUSO)).strftime("%d/%m %H:%M:%S"), *a, flush=True)
 
 
+def motivo_filtro(o: dict) -> str:
+    """'' se passa; senão, o primeiro motivo da recusa (para o log)."""
+    if not (o["nome"] and o["imagem"] and (o["link_produto"] or o["link"])):
+        return "sem nome/imagem/link"
+    if not config.DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+        return "desconto fora da faixa"
+    if not config.PRECO_MINIMO <= o["preco"] <= config.PRECO_MAXIMO:
+        return "preço fora da faixa"
+    if o["nota"] and o["nota"] < config.NOTA_MINIMA:
+        return "nota baixa"
+    if o["vendas"] < config.VENDAS_MINIMAS:
+        return "poucas vendas"
+    return ""
+
+
 def passa_no_filtro(o: dict) -> bool:
-    return (
-        bool(o["nome"]) and bool(o["imagem"]) and bool(o["link_produto"] or o["link"])
-        and config.DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
-        and config.PRECO_MINIMO <= o["preco"] <= config.PRECO_MAXIMO
-        and (o["nota"] == 0 or o["nota"] >= config.NOTA_MINIMA)
-        and o["vendas"] >= config.VENDAS_MINIMAS
-    )
+    return motivo_filtro(o) == ""
 
 
 def candidatas(exemplo: bool = False) -> list[dict]:
@@ -44,9 +53,12 @@ def candidatas(exemplo: bool = False) -> list[dict]:
         palavra = random.choice(config.SHOPEE_PALAVRAS)
         log(f"Buscando na Shopee: '{palavra}'")
         ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 3))
+    from collections import Counter
+    motivos = Counter(motivo_filtro(o) or ("já postado" if historico.ja_postado(o["id"]) else "ok") for o in ofertas)
     boas = [o for o in ofertas if passa_no_filtro(o) and not historico.ja_postado(o["id"])]
     boas.sort(key=lambda o: (o["desconto"], o["vendas"]), reverse=True)
-    log(f"{len(ofertas)} ofertas, {len(boas)} passaram no filtro")
+    recusas = ", ".join(f"{m}: {n}" for m, n in motivos.most_common() if m != "ok")
+    log(f"{len(ofertas)} ofertas, {len(boas)} passaram no filtro" + (f" (fora: {recusas})" if recusas else ""))
     return boas
 
 

@@ -88,16 +88,31 @@ def _aceita(consulta: str) -> bool:
     return False
 
 
+# Conjunto já confirmado na API do Brasil (diagnóstico de 01/12/2026). Testado inteiro numa chamada só.
+CAMPOS_CONHECIDOS = ["itemId", "productName", "priceMin", "priceMax", "priceDiscountRate", "imageUrl", "offerLink",
+                     "sales", "shopName", "shopType", "periodStartTime", "periodEndTime"]
+ESSENCIAIS = ("priceDiscountRate", "sales", "priceMin", "imageUrl", "offerLink")
+
+
 def descobrir(forcar: bool = False) -> dict:
-    """Descobre (1x por execução) os campos, a ordenação e o limite que a API aceita."""
+    """Descobre (1x por execução) os campos, a ordenação e o limite que a API aceita.
+    Primeiro tenta o conjunto já conhecido numa chamada só (o erro 10000 passageiro fazia campos bons serem recusados)."""
     if _DESCOBERTO and not forcar:
         return _DESCOBERTO
+    for _ in range(3):
+        if _aceita(f'{{ productOfferV2(keyword: "garrafa", sortType: {ORDENAR_MAIS_VENDIDOS}, limit: 40) '
+                   f'{{ nodes {{ {" ".join(CAMPOS_CONHECIDOS)} }} }} }}'):
+            _DESCOBERTO.update({"campos": list(CAMPOS_CONHECIDOS), "ordem": ORDENAR_MAIS_VENDIDOS, "limite": 40})
+            return _DESCOBERTO
     base = 'productOfferV2(keyword: "garrafa", limit: 1)'
     campos = [c for c in CAMPOS_CANDIDATOS if c == "itemId" or _aceita(f"{{ {base} {{ nodes {{ itemId {c} }} }} }}")]
     ordem = next((o for o in ORDENS_CANDIDATAS if o is None
                   or _aceita(f'{{ productOfferV2(keyword: "garrafa", sortType: {o}, limit: 1) {{ nodes {{ itemId }} }} }}')), None)
     limite = next((n for n in LIMITES_CANDIDATOS
                    if _aceita(f'{{ productOfferV2(keyword: "garrafa", limit: {n}) {{ nodes {{ itemId }} }} }}')), 10)
+    for c in ESSENCIAIS:  # nunca descarta um campo essencial por falha passageira
+        if c not in campos and c in CAMPOS_CONHECIDOS:
+            campos.append(c)
     _DESCOBERTO.update({"campos": campos, "ordem": ordem, "limite": limite})
     return _DESCOBERTO
 
