@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-01 — Render no PC depois da formatação: checklist de PC novo
+- **O que é:** o PC foi formatado e reinstalado. O worker entrou em laço ("a nuvem assumiu") porque o Git novo não tinha nome e e-mail configurados. Corrigido (`PC Render`), a tarefa de login foi criada como administrador e o PC se chama BALLESTECH.
+- **No que ajuda:** a próxima reinstalação segue o checklist novo em `render_fila/LEIA.md` e não trava.
+- **O que muda:** `instalar_automatico.bat` deve ser rodado como administrador; `git config` é obrigatório em PC novo.
+
 ## 2026-12-01 — PDF avisa quando a ferramenta é paga (regra 23)
 - **O que é:** combinado com o dono. Se o passo a passo de um vídeo exigir ferramenta paga (Claude Pro, plataforma paga etc.), o PDF avisa logo na 1ª página e o vídeo não diz "de graça". O Kit da Agenda não muda: ele usa só Google Agenda e WhatsApp Business, que são grátis.
 - **No que ajuda:** ninguém se sente enganado, e a promessa do vídeo continua verdadeira.

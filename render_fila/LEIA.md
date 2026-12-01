@@ -34,6 +34,15 @@ python render_fila\worker.py
 ```
 Deixe o terminal aberto. Blender 4.2 LTS (pela Steam: Propriedades → Betas → escolher "4.2 LTS"; ou pelo blender.org). O worker acha sozinho o caminho padrão e o da Steam; senão defina `BLENDER`.
 
+## PC novo ou formatado (lição de 01/12)
+1. Instale o Python 3.12 (marque "Add to PATH"), o Git e o Blender 4.2 LTS (`C:\Program Files\Blender Foundation\Blender 4.2\`).
+2. `python -m pip install pillow numpy scipy edge-tts` e `winget install Gyan.FFmpeg`.
+3. **Obrigatório:** `git config --global user.name "PC Render"` e `git config --global user.email "render@pc.local"`. Sem isso o worker não consegue registrar "pegou" e entra em laço de "a nuvem assumiu".
+4. `git push` uma vez, para fazer o login do GitHub.
+5. Rode `render_fila\instalar_automatico.bat` **como administrador**: sem isso, a tarefa "abrir render" ao entrar no Windows não é criada.
+6. Confira com `schtasks /query /tn "PecaPorPeca - vigia do render"` e `schtasks /query /tn "PecaPorPeca - abrir render"`.
+O nome do PC desde 01/12 é **BALLESTECH**.
+
 ## Ligar sozinho quando o PC liga (Windows)
 `render_fila\iniciar_render.bat` atualiza o repositório, liga o worker e o religa se ele parar (inclusive quando o worker.py é atualizado no git — ele sai sozinho e volta com a versão nova).
 Para abrir no login: Win+R → `shell:startup` → crie um atalho para `C:\Render\Tutoriais\render_fila\iniciar_render.bat` nessa pasta.
