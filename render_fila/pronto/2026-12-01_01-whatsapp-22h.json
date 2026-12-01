@@ -14,5 +14,8 @@
  "inicio_render": "2026-12-01T20:43:39Z",
  "batimento": "2026-12-01T22:44:55Z",
  "quadros_feitos": 1530,
- "quadros_total": 1534
+ "quadros_total": 1534,
+ "fim": "2026-12-01T22:49:37Z",
+ "status": "erro",
+ "erro": "compor falhou"
 }
