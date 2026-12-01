@@ -32,7 +32,7 @@ window.LANDING = {
 
   grupos: [
     // { nome: "Grupo 1", link: "https://chat.whatsapp.com/XXXXXXXX", cheio: false },
-    { nome: "Grupo 1", link: "https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs", cheio: false },
+    { nome: "Grupo 1", link: "https://chat.whatsapp.com/Ie5bsCpuFpV4iznHP67iVo", cheio: false },
   ],
 
   // Responsável pelos dados (aparece em privacidade.html). Preencher ANTES de ligar o Pixel.

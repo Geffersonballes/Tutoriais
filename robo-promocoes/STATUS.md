@@ -54,7 +54,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
 
 ## C. Landing page (sessão Landing)
-**Próximo passo:** dono roda `git pull` na VPS (TikTok Shop) e envia responsável (nome, CPF/CNPJ, e-mail) + número do Pixel; aí a sessão Landing liga o Pixel.
+**Próximo passo:** dono roda `git pull` na VPS (convite novo do grupo) e testa o botão no celular; depois envia responsável + número do Pixel.
+- 👉 Convite do grupo trocado (o antigo foi redefinido no WhatsApp em 01/12): botão aponta para o link novo — revisão: href conferido no teste; falta o dono testar no celular — resp.: dono roda `git pull` e testa
 - ✅ TikTok Shop incluído (4 lojas): subtítulo com "lojas parceiras" e rodapé citando as 4 + "não somos nenhuma dessas lojas" — revisão: dono aprovou a prévia (01/12) + travas OK + cabe na tela
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`), ainda sem divulgação — revisão: dono aprovou o visual 3D, a tela única e a frase (25/11); a conformidade só libera a divulgação com o link do grupo e, depois, o consentimento do Pixel
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
