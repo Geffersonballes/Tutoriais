@@ -15,7 +15,7 @@ Preencher os [COLCHETES] com o dono. Os grupos por nicho só entram quando exist
 Aqui eu compartilho ofertas e cupons da Shopee, da Amazon, do Mercado Livre e do TikTok Shop para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
 
 👥 *Quer chamar alguém?* Envie o link:
-👉 https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs
+👉 https://chat.whatsapp.com/Ie5bsCpuFpV4iznHP67iVo
 
 📸 *Siga a Lay no Instagram:*
 https://www.instagram.com/achadinhosdalay40
