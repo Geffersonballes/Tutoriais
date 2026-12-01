@@ -5,6 +5,14 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+
+## 2026-12-01 — Ritmo de 5 minutos (decisão do dono, com riscos registrados)
+
+- **O que é:** o intervalo entre os posts caiu para 5 minutos (`INTERVALO_MINUTOS=5`), o que dá cerca de 200 posts/dia das 06h às 23h.
+- **No que ajuda:** mais ofertas, e com isso mais chances de clique.
+- **O que muda para cada um:**
+  - **Dono:** observar no relatório e no grupo se aparece aviso do WhatsApp, queda de entrega ou saída de membros.
+  - **Gestor:** medir as saídas do grupo e os cliques por post. Se aparecer sinal de bloqueio, propor voltar a 10–15 min.
 ## 2026-12-01 — Shopee no automático e desconto máximo de 80%
 
 - **O que é:** a Shopee passa a alimentar o robô sozinha, alternando com a planilha (que tem prioridade). A **regra 32**
