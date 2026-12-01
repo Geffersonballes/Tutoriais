@@ -145,6 +145,11 @@ def cmd_fila(args) -> None:
         print(mensagem.montar(o, formato))
 
 
+def cmd_diagnostico(args) -> None:
+    for nome, res in shopee.diagnostico():
+        print(f"{nome:22s} {res}")
+
+
 def cmd_grupos(args) -> None:
     for g in whatsapp.listar_grupos():
         print(f"{g.get('id')}  |  {g.get('subject')}  |  {g.get('size', '?')} pessoas")
@@ -254,6 +259,7 @@ def main() -> None:
     t.add_argument("--exemplo", action="store_true", help="usa produtos de exemplo")
     t.add_argument("--quantidade", type=int, default=5)
     t.set_defaults(func=cmd_teste)
+    sub.add_parser("diagnostico-shopee", help="testa a API da Shopee por partes").set_defaults(func=cmd_diagnostico)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("postar-agora", help="posta 1 oferta de verdade agora").set_defaults(func=cmd_postar_agora)

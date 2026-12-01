@@ -78,26 +78,30 @@ def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50) -> list[dict
         return _buscar(palavra, pagina, limite, CAMPOS_OFERTA)
 
 
-def _buscar(palavra: str, pagina: int, limite: int, campos: str) -> list[dict]:
-    query = f"""
-    query($kw: String, $page: Int, $limit: Int, $sort: Int) {{
-      productOfferV2(keyword: $kw, page: $page, limit: $limit, sortType: $sort) {{
-        nodes {{ {campos} }}
-        pageInfo {{ page limit hasNextPage }}
-      }}
-    }}"""
-    dados = _chamar(query, {"kw": palavra, "page": pagina, "limit": limite,
-                            "sort": ORDENAR_MAIS_VENDIDOS})
+def _args(**kw) -> str:
+    """Argumentos GraphQL escritos direto na consulta (a API de afiliados lida mal com `variables`)."""
+    partes = []
+    for k, v in kw.items():
+        if v is None:
+            continue
+        partes.append(f"{k}: {json.dumps(v, ensure_ascii=False)}")
+    return ", ".join(partes)
+
+
+def _buscar(palavra: str, pagina: int, limite: int, campos: str, sort: int | None = ORDENAR_MAIS_VENDIDOS,
+            shop_id: int | None = None) -> list[dict]:
+    args = _args(keyword=palavra or None, shopId=shop_id, sortType=sort, page=pagina, limit=limite)
+    query = f"{{ productOfferV2({args}) {{ nodes {{ {' '.join(campos.split())} }} pageInfo {{ page limit hasNextPage }} }} }}"
+    dados = _chamar(query)
     return [normalizar(n) for n in dados["productOfferV2"]["nodes"]]
 
 
 def link_curto(url: str, *etiquetas: str) -> str:
     """Gera o link curto. As etiquetas viram subIds (até 5) para medir canal, formato e post."""
-    query = """
-    mutation($url: String!, $subs: [String]) {
-      generateShortLink(input: {originUrl: $url, subIds: $subs}) { shortLink }
-    }"""
-    dados = _chamar(query, {"url": url, "subs": [_limpo(x) for x in (config.SHOPEE_SUB_ID, *etiquetas)][:5]})
+    subs = [_limpo(x) for x in (config.SHOPEE_SUB_ID, *etiquetas) if _limpo(x)][:5]
+    query = (f"mutation {{ generateShortLink(input: {{originUrl: {json.dumps(url)}, "
+             f"subIds: {json.dumps(subs)}}}) {{ shortLink }} }}")
+    dados = _chamar(query)
     return dados["generateShortLink"]["shortLink"]
 
 
@@ -134,3 +138,28 @@ def normalizar(n: dict) -> dict:
         "comissao": _f(n.get("commissionRate")),
         "fim": int(_f(n.get("periodEndTime"))),
     }
+
+
+def diagnostico() -> list[tuple[str, str]]:
+    """Testa a API por partes para achar o que a Shopee rejeita. Retorna (teste, resultado)."""
+    testes = [
+        ("mínimo (sem filtros)", "{ productOfferV2(limit: 3) { nodes { itemId productName } } }"),
+        ("com palavra-chave", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId productName } } }'),
+        ("com ordenação", '{ productOfferV2(keyword: "garrafa", sortType: 2, limit: 3) { nodes { itemId } } }'),
+        ("com página", '{ productOfferV2(keyword: "garrafa", page: 2, limit: 3) { nodes { itemId } } }'),
+        ("limite 50", '{ productOfferV2(keyword: "garrafa", limit: 50) { nodes { itemId } } }'),
+        ("campos do robô", "{ productOfferV2(keyword: \"garrafa\", limit: 3) { nodes { "
+         + " ".join(CAMPOS_OFERTA.split()) + " } } }"),
+        ("campo periodEndTime", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId periodEndTime } } }'),
+        ("campos de loja", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId shopId shopType } } }'),
+        ("link curto", 'mutation { generateShortLink(input: {originUrl: "https://shopee.com.br", subIds: ["teste"]}) '
+         "{ shortLink } }"),
+    ]
+    resultado = []
+    for nome, q in testes:
+        try:
+            d = _chamar(q)
+            resultado.append((nome, "OK " + json.dumps(d, ensure_ascii=False)[:160]))
+        except Exception as e:  # noqa: BLE001
+            resultado.append((nome, "FALHOU " + str(e)[:200]))
+    return resultado
