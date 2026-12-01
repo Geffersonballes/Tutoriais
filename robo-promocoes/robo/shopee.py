@@ -164,6 +164,8 @@ def normalizar(n: dict) -> dict:
         "vendas": _f(n.get("sales")),
         "comissao": _f(n.get("commissionRate")),
         "fim": int(_f(n.get("periodEndTime"))),
+        "loja_nome": n.get("shopName") or "",
+        "loja_tipo": n.get("shopType") or [],  # lista de códigos de tipo de loja (ex.: loja oficial/Mall)
     }
 
 

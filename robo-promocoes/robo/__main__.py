@@ -76,7 +76,8 @@ def cmd_teste(args) -> None:
         o = com_link_afiliado(o, args.exemplo, formato)
         print("\n" + "=" * 50)
         print(f"[formato {formato}] [imagem] {o['imagem']}")
-        print(f"[nota {o['nota']} | vendas {int(o['vendas'])} | comissão {o['comissao']}]")
+        print(f"[loja {o.get('loja_nome', '')} | tipo {o.get('loja_tipo')} | vendas {int(o['vendas'])} | "
+              f"desconto {o['desconto']}%]")
         print("-" * 50)
         print(mensagem.montar(o, formato))
     print("\n(Modo teste: nada foi enviado ao WhatsApp.)")
