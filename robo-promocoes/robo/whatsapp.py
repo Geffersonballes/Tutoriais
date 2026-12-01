@@ -40,6 +40,19 @@ def enviar_texto(grupo: str, texto: str, previa_link: bool = False) -> dict:
     return resp.json()
 
 
+def convite(grupo: str) -> str:
+    """Link de convite ATUAL do grupo (o robô é admin). Use depois de redefinir o convite no WhatsApp."""
+    resp = requests.get(
+        f"{config.EVOLUTION_URL}/group/inviteCode/{config.EVOLUTION_INSTANCIA}",
+        params={"groupJid": grupo},
+        headers=_headers(),
+        timeout=60,
+    )
+    resp.raise_for_status()
+    d = resp.json()
+    return d.get("inviteUrl") or ("https://chat.whatsapp.com/" + d["inviteCode"])
+
+
 def listar_grupos() -> list[dict]:
     resp = requests.get(
         f"{config.EVOLUTION_URL}/group/fetchAllGroups/{config.EVOLUTION_INSTANCIA}",

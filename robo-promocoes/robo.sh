@@ -12,6 +12,7 @@
 #   relatorio      manda agora o relatório diário para o WhatsApp do dono
 #   grupos         lista os grupos do número do robô
 #   diagnostico    testa a API da Shopee por partes (mostra o que ela rejeita)
+#   convite        mostra o link de convite ATUAL do grupo (use se o convite for redefinido)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono
 #   conectar       mostra o QR Code para conectar o chip
 #   trocar-numero  desconecta o número atual e mostra o QR para o novo
@@ -33,11 +34,12 @@ case "${1:-ajuda}" in
   relatorio)     "${R[@]}" relatorio ;;
   grupos)        "${R[@]}" grupos ;;
   diagnostico)   "${R[@]}" diagnostico-shopee ;;
+  convite)       "${R[@]}" convite ;;
   boasvindas)    "${R[@]}" boasvindas-previa ;;
   conectar)      bash conectar-whatsapp.sh ;;
   trocar-numero) bash conectar-whatsapp.sh --trocar ;;
   chaves-shopee) read -p "AppID: " A && read -s -p "Senha: " S && echo && \
                  sed -i "s|^SHOPEE_APP_ID=.*|SHOPEE_APP_ID=$A|; s|^SHOPEE_SECRET=.*|SHOPEE_SECRET=$S|" .env && unset A S && \
                  echo "Chaves gravadas. Agora rode: ./robo.sh teste" ;;
-  *)             sed -n '2,19p' "$0" ;;
+  *)             sed -n '2,20p' "$0" ;;
 esac

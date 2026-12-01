@@ -184,6 +184,11 @@ def cmd_boasvindas_previa(args) -> None:
     log("Prévia da boas-vindas enviada ao dono.")
 
 
+def cmd_convite(args) -> None:
+    for grupo in config.GRUPOS:
+        print(f"{grupo}  →  {whatsapp.convite(grupo)}")
+
+
 def cmd_grupos(args) -> None:
     for g in whatsapp.listar_grupos():
         print(f"{g.get('id')}  |  {g.get('subject')}  |  {g.get('size', '?')} pessoas")
@@ -311,6 +316,7 @@ def main() -> None:
     t.set_defaults(func=cmd_teste)
     sub.add_parser("diagnostico-shopee", help="testa a API da Shopee por partes").set_defaults(func=cmd_diagnostico)
     sub.add_parser("boasvindas-previa", help="manda a boas-vindas só para o dono").set_defaults(func=cmd_boasvindas_previa)
+    sub.add_parser("convite", help="mostra o link de convite atual dos GRUPOS").set_defaults(func=cmd_convite)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("painel", help="atualiza agora o dados.json do painel de métricas").set_defaults(func=cmd_painel)
