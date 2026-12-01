@@ -1,4 +1,4 @@
-# Bios das redes do "Achadinhos da Lay" (v1, 25/11/2026, rascunho para aprovação do dono)
+# Bios das redes do "Achadinhos da Lay" (v2, 01/12/2026: sem o nome "Shopee" no perfil, 3 lojas)
 
 Link de todas as bios = **landing page** (sessão Landing), nunca o convite direto do grupo, sempre com UTM:
 - Instagram: `<landing>?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`
@@ -13,9 +13,9 @@ Aviso de afiliado: não cabe nos 150 caracteres da bio do Instagram → fica no 
 
 **Bio (máx. 150 caracteres):**
 ```
-🛍️ Achadinhos da Shopee que valem a pena
+🛍️ Achadinhos que valem a pena, todo dia
 🏠 Casa · 💄 Beleza · 🧸 Criançada
-💛 Ofertas todo dia no grupo do WhatsApp
+💛 Grupo de ofertas no WhatsApp
 👇 Entre pelo link
 ```
 Variação B (mais direta):
@@ -31,11 +31,11 @@ Destaques sugeridos: `Como entrar` · `Top do dia` · `Casa` · `Beleza` · `Kid
 **Categoria:** Site de compras e varejo (ou "Criador de conteúdo")
 **Introdução (máx. 101 caracteres):**
 ```
-Achadinhos da Shopee que valem a pena 🛍️ Casa, beleza e criançada. Entre no grupo de ofertas 👇
+Achadinhos que valem a pena 🛍️ Casa, beleza e criançada. Entre no grupo de ofertas no WhatsApp 👇
 ```
 **Sobre / descrição longa:**
 ```
-💛 Achadinhos da Lay: ofertas da Shopee garimpadas todo dia para casa, beleza, criançada e utilidades.
+💛 Achadinhos da Lay: ofertas da Shopee, da Amazon e do Mercado Livre garimpadas todo dia para casa, beleza, criançada e utilidades.
 
 👉 Entre no nosso grupo de ofertas no WhatsApp pelo link da página. Só admins postam e você pode silenciar quando quiser.
 
