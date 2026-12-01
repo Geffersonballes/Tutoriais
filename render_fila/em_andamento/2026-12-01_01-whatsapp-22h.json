@@ -9,5 +9,10 @@
  "sessao": "negocio-automacao",
  "criado": "2026-12-01T20:21:04Z",
  "worker": "BALLESTECH",
- "inicio": "2026-12-01T20:22:05Z"
+ "inicio": "2026-12-01T20:22:05Z",
+ "retomado": "2026-12-01T20:42:06Z",
+ "inicio_render": "2026-12-01T20:42:06Z",
+ "batimento": "2026-12-01T20:42:28Z",
+ "quadros_feitos": 1361,
+ "quadros_total": 1534
 }
