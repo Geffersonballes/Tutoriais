@@ -48,7 +48,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ @achadinhosdalay40 profissional + Página do Facebook vinculada — revisão: dono confirmou (25/11) e conferido no Metricool
 - ✅ Metricool conectado (marca "laycmballes") — revisão: conferido pelo conector (`getBrandSettings`, 25/11)
 - 👉 Capa do Facebook v2 e bios: rascunho pronto, falta a aprovação — resp.: dono
-- ✅ Post 1 "Quem somos" (Dia 1 do aquecimento) — revisão: aprovado pelo dono (25/11) + travas OK; publicado à mão. v2 sem "só Shopee" pronta em 01/12 (dono decide se edita o post)
+- ✅ Post 1 "Quem somos" (Dia 1 do aquecimento) — revisão: aprovado pelo dono (25/11) + travas OK; publicado à mão. legenda v2 sem "só Shopee": dono vai editar no post (opção A, 01/12)
 - 👉 Aquecimento de 1 a 2 semanas (posts manuais) — resp.: dono + sessão Instagram
 - 👉 Link da landing na bio, com UTM (o grupo já está aberto) — resp.: dono + sessão Instagram
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
