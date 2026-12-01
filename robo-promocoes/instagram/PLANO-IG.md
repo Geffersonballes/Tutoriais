@@ -43,7 +43,7 @@ cada aprendizado no manual (§3.3 e no diário).
    reels de produto e stories. A API não permite figurinha de link no story, então o link (da landing) fica na bio.
 5. Integração com o robô: gerar as artes a partir da tabela `postados` e agendar pelo Metricool, sem urgência falsa e
    com transparência de afiliado.
-6. Anúncios para encher o grupo (com o agente `promo-divulgacao-instagram` e o veto do `promo-conformidade`).
+6. ~~Anúncios~~ → passou para a sessão **Criativos e tráfego pago** (`../trafego/PLANO-TRAFEGO.md`, 01/12). Ela pode usar `criativos/ROTEIROS.md`. Item original: Anúncios para encher o grupo (com o agente `promo-divulgacao-instagram` e o veto do `promo-conformidade`).
 
 ## Agentes úteis
 `promo-divulgacao-instagram`, `promo-copywriter`, `promo-critico`, `promo-conformidade`, `promo-cacador-de-tendencias`,
@@ -74,3 +74,4 @@ A bio do IG não tem espaço para avisar que os links são de afiliado. Por isso
 | 29/11/2026 | A landing está no ar (https://achadinhosdalay.ballestech.com.br), mas o botão do grupo ainda está **sem link de convite** (`config.js`). Por isso o link na bio só entra quando o dono colocar o convite. Link da bio: `https://achadinhosdalay.ballestech.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`. Passo 0 agora: ler `docs/guia-da-marca.md`. |
 | 29/11/2026 | Conformidade aprovou com condições: nome e bio sem "Shopee" (indício de proibição), anúncios sem marca, percentual ou urgência, e Amazon sem preço e sem foto (regra 31). O post 1 já aprovado cita a Shopee na legenda e em #shopee: **perguntar ao dono** se quer editar a legenda caso já tenha publicado. Detalhes em `AQUECIMENTO.md`. |
 | 29/11/2026 | Grupo aberto ao público; o botão da landing já leva ao convite (conferido no site). Dono orientado a pôr na bio o link `https://achadinhosdalay.ballestech.com.br/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil`. **Armadilha:** a mensagem entre sessões chegou com `&amp;`. Na bio vai `&`. |
+| 01/12/2026 | Divisão de frentes: anúncios pagos e criativos de anúncio ficam com a sessão de tráfego (tag robo-promocoes:trafego). Orgânico, bio e aquecimento continuam aqui. |
