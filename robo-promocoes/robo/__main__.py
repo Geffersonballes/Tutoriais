@@ -50,9 +50,16 @@ def candidatas(exemplo: bool = False) -> list[dict]:
     if exemplo:
         ofertas = exemplos()
     else:
-        palavra = random.choice(config.SHOPEE_PALAVRAS)
-        log(f"Buscando na Shopee: '{palavra}'")
-        ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 3))
+        ofertas, palavras = None, random.sample(config.SHOPEE_PALAVRAS, min(3, len(config.SHOPEE_PALAVRAS)))
+        for palavra in palavras:  # se a Shopee recusar uma palavra (erro 10000), tenta outra na hora
+            log(f"Buscando na Shopee: '{palavra}'")
+            try:
+                ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 3))
+                break
+            except shopee.ErroShopee as e:
+                log(f"Shopee recusou '{palavra}' ({str(e)[:60]}); tentando outra palavra")
+        if ofertas is None:
+            raise shopee.ErroShopee(f"todas as palavras falharam: {palavras}")
     from collections import Counter
     motivos = Counter(motivo_filtro(o) or ("já postado" if historico.ja_postado(o["id"]) else "ok") for o in ofertas)
     boas = [o for o in ofertas if passa_no_filtro(o) and not historico.ja_postado(o["id"])]
@@ -162,6 +169,14 @@ def cmd_fila(args) -> None:
 def cmd_diagnostico(args) -> None:
     for nome, res in shopee.diagnostico():
         print(f"{nome:22s} {res}")
+    print("\nPalavras-chave do .env (página 1):")
+    for palavra in config.SHOPEE_PALAVRAS:
+        try:
+            ofertas = shopee.buscar_ofertas(palavra)
+            ok = sum(1 for o in ofertas if passa_no_filtro(o))
+            print(f"  {palavra:28s} OK  {len(ofertas):2d} ofertas, {ok:2d} passam no filtro")
+        except Exception as e:  # noqa: BLE001
+            print(f"  {palavra:28s} FALHOU {str(e)[:60]}")
 
 
 def cmd_boasvindas_previa(args) -> None:
