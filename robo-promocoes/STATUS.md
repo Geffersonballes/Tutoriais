@@ -72,9 +72,14 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Publicar em `painel.ballestech.com.br/lay/` (mesma senha do painel das ofertas; rota já no repositório ofertas-low-ticket) — resp.: dono (comando na VPS)
 - ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) gerando o `dados.json` — resp.: sessão Painel + dono
 
+## G. Criativos e tráfego pago (sessão Tráfego) — plano em `trafego/PLANO-TRAFEGO.md`
+**Próximo passo:** a sessão Tráfego combina com o dono o orçamento de teste e os 3 ângulos.
+- 👉 Orçamento, objetivo e público do teste — resp.: dono + sessão Tráfego
+- ⬜ 3 criativos (revisados pelo crítico e pela conformidade) — resp.: sessão Tráfego
+- ⬜ Campanha em rascunho → prévia → ligar só com o OK — resp.: dono
+
 ## D. Depois que tudo estiver no ar
 **Próximo passo:** nada até o grupo ser divulgado.
-- ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade) — resp.: `promo-divulgacao-instagram` + dono (orçamento)
 - ⬜ Coleta de métricas (relatório da Shopee, reações, checagem de saúde) — resp.: `promo-desenvolvedor`
 - ⬜ Frase de efeito por produto via IA; posts de conversa (bom dia, datas) — resp.: `promo-desenvolvedor` + `promo-redator`
 - ⬜ Antes de vender: código em repositório **privado** — resp.: dono + sessão principal
