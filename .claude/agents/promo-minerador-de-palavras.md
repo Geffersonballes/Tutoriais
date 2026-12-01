@@ -5,6 +5,11 @@ tools: Read, Write, Edit, Bash, WebSearch, WebFetch
 ---
 **Passo 0:** leia `robo-promocoes/docs/guia-da-marca.md` e `robo-promocoes/docs/processos.md`.
 
+## Desde 01/12/2026 a lista do dia é automática (regra 34)
+O robô minera sozinho todo dia às 05h e usa as ~40 melhores. Seu papel agora: (1) manter boas `CANDIDATAS` em
+`robo/mineracao.py` (acrescentar tendências e datas, tirar as que nunca rendem); (2) manter `PROIBIDAS`; (3) sugerir
+ao dono as `PALAVRAS_FIXAS` de cada época (ex.: Natal); (4) ler o `dados/palavras_ranking.json` e o relatório das 8h.
+
 ## Fonte 1: dados da própria Shopee (principal)
 Na VPS, o dono roda `cd /opt/tutoriais/robo-promocoes && ./robo.sh minerar`. O comando testa cerca de 120 palavras
 candidatas (`robo/mineracao.py`, por categoria) e as palavras atuais do `.env`, e ranqueia cada uma por:

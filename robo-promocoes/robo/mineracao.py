@@ -71,5 +71,78 @@ def minerar(extras: list[str] | None = None, pausa: float = 1.0) -> list[dict]:
     return resultado
 
 
+# Nunca entram na lista automática (regras da marca e da conformidade). Brinquedo de bebê: só pela planilha (INMETRO).
+PROIBIDAS = ("remédio", "remedio", "suplemento", "emagrec", "sexual", "adulto", "vape", "cigarro", "arma",
+             "brinquedo bebê", "brinquedo bebe")
+ARQ_ATIVAS = "palavras_ativas.json"
+
+
+def selecionar(ranking: list[dict], qtd: int | None = None) -> dict:
+    """Escolhe a lista do dia: fixas + campeãs, máximo de ~30% por categoria, sem proibidas nem palavras sem resultado."""
+    qtd = qtd or config.MINERACAO_QTD
+    teto = max(1, int(qtd * 0.3))
+    boas = [r for r in ranking if "erro" not in r and r.get("passam", 0) > 0
+            and not any(p in r["palavra"].lower() for p in PROIBIDAS)]
+    escolhidas = [p for p in config.PALAVRAS_FIXAS if not any(x in p.lower() for x in PROIBIDAS)]
+    por_cat: dict = {}
+    for r in boas:
+        if len(escolhidas) >= qtd:
+            break
+        c = categoria_de(r["palavra"])
+        if r["palavra"] in escolhidas or por_cat.get(c, 0) >= teto:
+            continue
+        escolhidas.append(r["palavra"])
+        por_cat[c] = por_cat.get(c, 0) + 1
+    sairam = [r["palavra"] for r in ranking if r["palavra"] in config.SHOPEE_PALAVRAS and r["palavra"] not in escolhidas]
+    return {"palavras": escolhidas, "top5": [r["palavra"] for r in boas[:5]], "sairam": sairam}
+
+
+def _arq() -> Path:
+    return Path(config.BANCO).parent / ARQ_ATIVAS
+
+
+def ativas() -> list[str]:
+    """Lista em uso: a da mineração de hoje ou de ontem; senão, a do .env (reserva)."""
+    try:
+        d = json.loads(_arq().read_text(encoding="utf-8"))
+        idade = time.time() - d.get("ts", 0)
+        if d.get("palavras") and idade < 2 * 86400:
+            return d["palavras"]
+    except (OSError, ValueError):
+        pass
+    return list(config.SHOPEE_PALAVRAS)
+
+
+def resumo_de_hoje() -> dict | None:
+    try:
+        d = json.loads(_arq().read_text(encoding="utf-8"))
+        return d if d.get("data") == time.strftime("%Y-%m-%d") else None
+    except (OSError, ValueError):
+        return None
+
+
+def rodar_se_for_hora() -> dict | None:
+    """Chamado no loop do robô: roda 1x por dia, a partir de HORA_MINERACAO."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    if not config.MINERACAO_AUTO or not config.SHOPEE_APP_ID:
+        return None
+    agora = datetime.now(ZoneInfo(config.FUSO))
+    if agora.hour < config.HORA_MINERACAO:
+        return None
+    try:
+        feito = json.loads(_arq().read_text(encoding="utf-8")).get("data") == agora.strftime("%Y-%m-%d")
+    except (OSError, ValueError):
+        feito = False
+    if feito:
+        return None
+    escolha = selecionar(minerar())
+    if len(escolha["palavras"]) < 10:  # mineração ruim (API fora?): mantém a lista anterior
+        return None
+    escolha.update({"data": agora.strftime("%Y-%m-%d"), "ts": time.time()})
+    _arq().write_text(json.dumps(escolha, ensure_ascii=False, indent=1), encoding="utf-8")
+    return escolha
+
+
 def categoria_de(palavra: str) -> str:
     return next((c for c, l in CANDIDATAS.items() if palavra in l), "atual")

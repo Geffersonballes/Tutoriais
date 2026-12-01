@@ -48,6 +48,12 @@ PRECO_MAXIMO = _num("PRECO_MAXIMO", 300)            # R$
 NOTA_MINIMA = _num("NOTA_MINIMA", 4.5)
 VENDAS_MINIMAS = _num("VENDAS_MINIMAS", 50)
 
+# Mineração automática de palavras-chave (todo dia às HORA_MINERACAO; a lista do .env vira reserva)
+MINERACAO_AUTO = os.getenv("MINERACAO_AUTO", "sim").strip().lower() in ("sim", "s", "true", "1")
+HORA_MINERACAO = int(_num("HORA_MINERACAO", 5))
+MINERACAO_QTD = int(_num("MINERACAO_QTD", 40))
+PALAVRAS_FIXAS = _lista("PALAVRAS_FIXAS")  # sempre entram na lista do dia (ex.: as de Natal)
+
 # Fila manual (Amazon etc.): link CSV de uma planilha publicada na web. Vazio = desligado.
 FILA_CSV_URL = os.getenv("FILA_CSV_URL", "").strip()
 

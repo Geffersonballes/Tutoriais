@@ -31,6 +31,15 @@ def montar() -> str:
             linhas.append(f"⚠️ {len(velhos)} produto(s) com preço não conferido hoje: atualize *conferido_em* na planilha")
         if erro_fila:
             linhas.append(f"⚠️ Fila: {erro_fila}")
+    try:
+        from . import mineracao
+        m = mineracao.resumo_de_hoje()
+        if m:
+            linhas.append(f"🔑 Palavras de hoje: {len(m['palavras'])}. Campeãs: {', '.join(m['top5'])}")
+            if m.get("sairam"):
+                linhas.append(f"   Saíram: {', '.join(m['sairam'][:8])}")
+    except Exception:  # noqa: BLE001
+        pass
     if not config.SHOPEE_APP_ID and agora.toordinal() % 2 == 0:
         linhas.append("🔔 Lembrete: confira se a Shopee liberou a Open API (affiliate.shopee.com.br/open_api)")
     if ERROS:

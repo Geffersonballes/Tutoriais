@@ -50,7 +50,9 @@ def candidatas(exemplo: bool = False) -> list[dict]:
     if exemplo:
         ofertas = exemplos()
     else:
-        ofertas, palavras = None, random.sample(config.SHOPEE_PALAVRAS, min(3, len(config.SHOPEE_PALAVRAS)))
+        from . import mineracao
+        lista = mineracao.ativas()
+        ofertas, palavras = None, random.sample(lista, min(3, len(lista)))
         for palavra in palavras:  # se a Shopee recusar uma palavra (erro 10000), tenta outra na hora
             log(f"Buscando na Shopee: '{palavra}'")
             try:
@@ -302,6 +304,13 @@ def cmd_rodar(args) -> None:
                 log("Painel de métricas atualizado.")
         except Exception as e:  # noqa: BLE001 - o painel nunca para o robô
             log(f"ERRO no painel: {e}")
+        try:
+            from . import mineracao
+            m = mineracao.rodar_se_for_hora()
+            if m:
+                log(f"Mineração do dia: {len(m['palavras'])} palavras; top 5: {', '.join(m['top5'])}")
+        except Exception as e:  # noqa: BLE001 - a mineração nunca para o robô
+            log(f"ERRO na mineração: {e}")
         if not dentro_do_horario():
             log("Fora do horário de postagem; aguardando.")
             time.sleep(600)

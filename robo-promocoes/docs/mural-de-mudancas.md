@@ -8,6 +8,16 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+
+## 2026-12-01 — Mineração automática diária (regra 34)
+
+- **O que é:** todo dia às 05h o robô roda a mineração sozinho e passa a usar as ~40 palavras que mais vendem, com
+  equilíbrio entre categorias. O relatório das 8h mostra as campeãs e o que saiu. O `SHOPEE_PALAVRAS` do `.env` vira reserva.
+- **No que ajuda:** o grupo acompanha o que está vendendo, sem ninguém trocar a lista à mão.
+- **O que muda para cada um:**
+  - **Dono:** pode fixar palavras com `PALAVRAS_FIXAS` e desligar com `MINERACAO_AUTO=nao`.
+  - **Agente `promo-minerador-de-palavras`:** passa a curar a lista de candidatas (`CANDIDATAS` em `robo/mineracao.py`)
+    e a lista de proibidas, em vez de montar a lista do dia.
 ## 2026-12-01 — Mineração de palavras-chave (agente + ./robo.sh minerar)
 
 - **O que é:**
