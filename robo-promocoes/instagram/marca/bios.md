@@ -35,11 +35,11 @@ Achadinhos que valem a pena 🛍️ Casa, beleza e criançada. Entre no grupo de
 ```
 **Sobre / descrição longa:**
 ```
-💛 Achadinhos da Lay: ofertas da Shopee, da Amazon e do Mercado Livre garimpadas todo dia para casa, beleza, criançada e utilidades.
+💛 Achadinhos da Lay: ofertas da Shopee, da Amazon, do Mercado Livre e do TikTok Shop garimpadas todo dia para casa, beleza, criançada e utilidades.
 
 👉 Entre no nosso grupo de ofertas no WhatsApp pelo link da página. Só admins postam e você pode silenciar quando quiser.
 
-ℹ️ Não vendemos produtos: divulgamos ofertas da Shopee, da Amazon e do Mercado Livre com links de afiliado (podemos receber comissão, sem custo extra para você). Como Associado da Amazon, ganho com compras qualificadas. Preços e estoque podem mudar.
+ℹ️ Não vendemos produtos: divulgamos ofertas da Shopee, da Amazon, do Mercado Livre e do TikTok Shop com links de afiliado (podemos receber comissão, sem custo extra para você). Como Associado da Amazon, ganho com compras qualificadas. Preços e estoque podem mudar.
 
 ⚠️ Ninguém da equipe chama no privado pedindo dados ou pagamento. Se acontecer, é golpe.
 ```

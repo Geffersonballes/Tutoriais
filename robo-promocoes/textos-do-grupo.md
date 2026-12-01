@@ -12,7 +12,7 @@ Preencher os [COLCHETES] com o dono. Os grupos por nicho só entram quando exist
 ```
 ✅ *BOAS-VINDAS AO ACHADINHOS DA LAY!* 💛
 
-Aqui eu compartilho ofertas e cupons da Shopee, da Amazon e do Mercado Livre para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
+Aqui eu compartilho ofertas e cupons da Shopee, da Amazon, do Mercado Livre e do TikTok Shop para casa, beleza, criançada e utilidades. Só entra o que vale a pena! 🛍️✨
 
 👥 *Quer chamar alguém?* Envie o link:
 👉 https://chat.whatsapp.com/DelYEeUwDu566ngQewIxgs
@@ -28,7 +28,7 @@ https://wa.me/message/7QRFK4X5MWB5H1
 
 📢 Somente administradores enviam mensagens neste grupo.
 
-🛒 O Achadinhos da Lay não vende produtos: divulgamos ofertas da Shopee, da Amazon e do Mercado Livre com links de afiliado (posso receber comissão, *sem custo extra* para você). Como Associado da Amazon, ganho com compras qualificadas. Preços, estoque e condições podem mudar a qualquer momento.
+🛒 O Achadinhos da Lay não vende produtos: divulgamos ofertas da Shopee, da Amazon, do Mercado Livre e do TikTok Shop com links de afiliado (posso receber comissão, *sem custo extra* para você). Como Associado da Amazon, ganho com compras qualificadas. Preços, estoque e condições podem mudar a qualquer momento.
 
 🔕 Silencie o grupo se preferir e passe por aqui quando quiser!
 ```
@@ -39,12 +39,12 @@ https://wa.me/message/7QRFK4X5MWB5H1
 
 ```
 🛍️ *Achadinhos da Lay*
-Ofertas da Shopee para casa, beleza, infantil e utilidades 💛
+Ofertas da Shopee, Amazon, Mercado Livre e TikTok Shop para casa, beleza, infantil e utilidades 💛
 
 📌 *Regrinhas*
 • Só admins postam
 • Não chame outros membros no privado
-• Os links são de afiliado: a Lay pode receber comissão, *sem custo extra* para você
+• Os links são de afiliado: a Lay pode receber comissão, *sem custo extra* para você. Como Associado da Amazon, ganho com compras qualificadas
 • Preços e estoque podem mudar; confira no app antes de comprar
 
 🔕 Silencie o grupo se preferir e dê uma olhadinha quando quiser!
@@ -57,7 +57,7 @@ Ofertas da Shopee para casa, beleza, infantil e utilidades 💛
 ```
 💛 *Boas-vindas ao Achadinhos da Lay!*
 
-Aqui você encontra ofertas da Shopee, da Amazon e do Mercado Livre para casa, beleza, criançada e utilidades do dia a dia 🏠✨
+Aqui você encontra ofertas da Shopee, da Amazon, do Mercado Livre e do TikTok Shop para casa, beleza, criançada e utilidades do dia a dia 🏠✨
 
 ℹ️ Os links são de afiliado (a Lay pode receber comissão, sem custo extra para você). Como Associado da Amazon, ganho com compras qualificadas.
 
@@ -87,7 +87,7 @@ _Pode compartilhar o link com quem quiser_ ✨
 ```
 ✨ *Oi, gente! Que bom ter você aqui!* 💛
 
-Este é o *Achadinhos da Lay*, um cantinho para compartilhar ofertas da Shopee, da Amazon e do Mercado Livre que valem a pena: coisinhas para a casa, beleza, a criançada e utilidades do dia a dia 🏠💄🧸
+Este é o *Achadinhos da Lay*, um cantinho para compartilhar ofertas da Shopee, da Amazon, do Mercado Livre e do TikTok Shop que valem a pena: coisinhas para a casa, beleza, a criançada e utilidades do dia a dia 🏠💄🧸
 
 📌 *Como funciona*
 • Só as admins postam, então o grupo fica organizado

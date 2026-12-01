@@ -27,6 +27,8 @@ novo, copie este arquivo e troque os valores. Regras com trava são conferidas p
 - Preço sempre com "Promoção sujeita a alteração de preço e estoque".
 
 ## Lojas
+- Lojas do grupo: **Shopee, Amazon, Mercado Livre e TikTok Shop** (TikTok Shop decidido em 01/12/2026). Em textos de
+  apresentação, nunca dizer "só Shopee" ou "garimpadas da Shopee": citar as lojas ou dizer "lojas parceiras".
 - **Amazon:** modo seguro (sem preço e sem imagem, só link e a frase de Associado) até liberar a API (regra 31).
 - **Sem desconto real:** nada de frase de "desconto" ou "promoção" (regra 30). O "preço de" é sempre o da página (regra 29).
 

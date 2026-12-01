@@ -38,6 +38,11 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Conta no Programa de Afiliados e Criadores (29/11) — revisão: dono informou
 - 👉 Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel) — resp.: dono
 
+## A4. TikTok Shop
+**Próximo passo:** dono confirma se já tem conta de afiliado do TikTok Shop.
+- 👉 Conta de afiliado do TikTok Shop e regras de divulgação — resp.: dono (o Claude pesquisa as regras)
+- ⬜ Produtos na fila manual (`loja = tiktokshop`) — resp.: dono
+
 ## B. Instagram e Facebook (sessão Instagram)
 **Próximo passo:** seguir o aquecimento (posts manuais) com a sessão Instagram.
 - ✅ @achadinhosdalay40 profissional + Página do Facebook vinculada — revisão: dono confirmou (25/11) e conferido no Metricool
