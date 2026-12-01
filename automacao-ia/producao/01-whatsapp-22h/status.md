@@ -15,3 +15,5 @@
 | Postagem (dono) | dono | Reel | dono confirmou | | | |
 
 Negócio: `automacao-ia/negocios/atendimento-ia-whatsapp/` (regra 24).
+
+01/12 20:21Z: o dono escolheu renderizar no PC (formatado e reinstalado) na qualidade do PC. A nuvem parou em 1363/1534 (qualidade padrão; quadros guardados em frames/ como plano B). Pedido: render_fila/pendente/2026-12-01_01-whatsapp-22h.json.
