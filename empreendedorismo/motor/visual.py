@@ -6,8 +6,11 @@ import math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H = 1080, 1920
-INTER = "/usr/share/fonts/opentype/inter/"
-MONO = "/usr/share/fonts/truetype/jetbrains-mono/"
+import os as _os
+_FONTES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "fontes")
+# fontes no próprio repositório (funcionam também no Windows do PC); cai no sistema (Linux) se faltar
+INTER = _os.path.join(_FONTES, "inter", "") if _os.path.isdir(_os.path.join(_FONTES, "inter")) else "/usr/share/fonts/opentype/inter/"
+MONO = _os.path.join(_FONTES, "jetbrains-mono", "") if _os.path.isdir(_os.path.join(_FONTES, "jetbrains-mono")) else "/usr/share/fonts/truetype/jetbrains-mono/"
 
 # paleta: grafite sóbrio + verde-dinheiro + vermelho de desconto + âmbar de destaque
 BG = (11, 15, 20); BG2 = (20, 27, 36); GRADE = (28, 36, 47)
