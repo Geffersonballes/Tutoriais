@@ -67,6 +67,10 @@ def minerar(extras: list[str] | None = None, pausa: float = 1.0) -> list[dict]:
     for p in palavras:
         resultado.append(avaliar(p))
         time.sleep(pausa)
+    for i, r in enumerate(resultado):  # 2ª chance para quem falhou (o erro 10000 costuma ser passageiro)
+        if "erro" in r or r.get("passam", 0) == 0:
+            time.sleep(pausa * 2)
+            resultado[i] = avaliar(r["palavra"])
     resultado.sort(key=lambda r: r.get("nota", -1), reverse=True)
     destino = Path(config.BANCO).parent / "palavras_ranking.json"
     destino.write_text(json.dumps({"gerado_em": time.strftime("%Y-%m-%d %H:%M"), "ranking": resultado},

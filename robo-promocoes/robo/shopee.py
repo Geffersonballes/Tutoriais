@@ -122,8 +122,9 @@ def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int
     d = descobrir()
     campos = " ".join(d["campos"])
     lim = min(limite, d["limite"])
+    # Sem ordenação a API devolveu ofertas sem desconto/vendas ("20 ofertas, 0 passam"): o plano B mantém a ordenação.
     tentativas = [(pagina, lim, d["ordem"]), (pagina, lim, d["ordem"]), (1, lim, d["ordem"]),
-                  (1, 20, None), (1, 10, None)]
+                  (1, 20, d["ordem"]), (1, 10, d["ordem"])]
     ultimo = None
     for pg, li, ordem in tentativas:
         try:

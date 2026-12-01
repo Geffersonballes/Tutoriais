@@ -202,7 +202,10 @@ def cmd_minerar(args) -> None:
               f"{x['vendas_top10']:13,d}  {x['desconto_mediano']:6d}%  {x['nota']:.2f}".replace(",", "."))
     ruins = [x["palavra"] for x in r if "erro" in x or x.get("passam", 0) == 0]
     print(f"\nSem resultado no filtro ou com erro ({len(ruins)}): {', '.join(ruins)}")
-    melhores = ",".join(x["palavra"] for x in ok[:args.top])
+    sel = mineracao.selecionar(r, args.top)  # mesmas regras da mineração automática (proibidas fora, ~30% por categoria)
+    melhores = ",".join(sel["palavras"])
+    print("\nA mineração automática das 05h já faz esta escolha sozinha. O comando abaixo só serve para trocar a lista")
+    print("reserva do .env (usada se a mineração do dia falhar).")
     print("\nPara usar as melhores no robô, cole:")
     print(f"cd /opt/tutoriais/robo-promocoes && sed -i 's/^SHOPEE_PALAVRAS=.*/SHOPEE_PALAVRAS={melhores}/' .env "
           "&& ./robo.sh atualizar")
