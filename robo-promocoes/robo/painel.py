@@ -77,7 +77,7 @@ def _posts(inicio: float, fim: float) -> list[dict]:
             (int(inicio), int(fim))).fetchall()
     vistos, out = set(), []
     for pid, grupo, quando, nome, link, fmt in linhas:
-        if pid.startswith(("relatorio:",)) or grupo == "dono":
+        if pid.startswith(("relatorio:", "boasvindas:")) or grupo == "dono":
             continue
         chave = (pid, _dia(quando))  # o mesmo post em vários grupos conta 1 vez
         if chave in vistos:
@@ -252,7 +252,7 @@ def gerar() -> dict:
             "shopee": "pedidos e comissão: relatório de conversões da Shopee (Open API)" if tem_shopee
                       else f"Shopee: {motivo_shopee}",
             "cliques": "cliques: a Open API da Shopee não informa cliques; ver no painel de afiliado",
-            "instagram": "Instagram e landing: ainda não ligados",
+            "instagram": "Instagram: fora do painel (sem API do Metricool, decisão do dono em 01/12); números pedidos ao Claude na conversa",
             "manual": "Amazon e Mercado Livre: digitados pelo dono (em breve)",
         },
         "metas": METAS,
