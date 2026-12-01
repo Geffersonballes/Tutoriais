@@ -1,1 +1,4 @@
 site/
+# painel do robô de promoções: a página vai para o Git; os dados reais (dados.json) ficam só na VPS (repositório público)
+!robo-promocoes/painel/site/
+robo-promocoes/painel/site/dados.json

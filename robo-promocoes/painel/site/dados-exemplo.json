@@ -1,0 +1,811 @@
+{
+ "exemplo": true,
+ "atualizado_em": "2026-12-01T11:00:00-04:00",
+ "fontes": {
+  "robo": "tabela postados do SQLite na VPS",
+  "shopee": "conversionReport da Open API da Shopee, por subId",
+  "instagram": "Metricool / Windsor (instagram)",
+  "manual": "Amazon e Mercado Livre digitados pelo dono"
+ },
+ "metas": {
+  "posts_dia": 12,
+  "cliques_post": 6,
+  "conversao": 3.0,
+  "membros_semana": 40,
+  "comissao_mes": 400
+ },
+ "diario": [
+  {
+   "data": "2026-11-01",
+   "posts": 4,
+   "cliques": 34,
+   "pedidos": 0,
+   "comissao": 0.0,
+   "membros": 38,
+   "alcance_ig": 357,
+   "visitas_landing": 17,
+   "cliques_botao": 11,
+   "seguidores_ig": 216
+  },
+  {
+   "data": "2026-11-02",
+   "posts": 2,
+   "cliques": 18,
+   "pedidos": 0,
+   "comissao": 0.0,
+   "membros": 38,
+   "alcance_ig": 272,
+   "visitas_landing": 23,
+   "cliques_botao": 8,
+   "seguidores_ig": 225
+  },
+  {
+   "data": "2026-11-03",
+   "posts": 5,
+   "cliques": 23,
+   "pedidos": 0,
+   "comissao": 0.0,
+   "membros": 39,
+   "alcance_ig": 439,
+   "visitas_landing": 19,
+   "cliques_botao": 14,
+   "seguidores_ig": 228
+  },
+  {
+   "data": "2026-11-04",
+   "posts": 2,
+   "cliques": 21,
+   "pedidos": 0,
+   "comissao": 0.0,
+   "membros": 45,
+   "alcance_ig": 432,
+   "visitas_landing": 25,
+   "cliques_botao": 17,
+   "seguidores_ig": 234
+  },
+  {
+   "data": "2026-11-05",
+   "posts": 9,
+   "cliques": 66,
+   "pedidos": 2,
+   "comissao": 6.06,
+   "membros": 50,
+   "alcance_ig": 508,
+   "visitas_landing": 29,
+   "cliques_botao": 16,
+   "seguidores_ig": 242
+  },
+  {
+   "data": "2026-11-06",
+   "posts": 9,
+   "cliques": 66,
+   "pedidos": 1,
+   "comissao": 5.05,
+   "membros": 50,
+   "alcance_ig": 522,
+   "visitas_landing": 39,
+   "cliques_botao": 17,
+   "seguidores_ig": 244
+  },
+  {
+   "data": "2026-11-07",
+   "posts": 15,
+   "cliques": 111,
+   "pedidos": 3,
+   "comissao": 10.03,
+   "membros": 53,
+   "alcance_ig": 476,
+   "visitas_landing": 35,
+   "cliques_botao": 14,
+   "seguidores_ig": 245
+  },
+  {
+   "data": "2026-11-08",
+   "posts": 12,
+   "cliques": 87,
+   "pedidos": 3,
+   "comissao": 12.79,
+   "membros": 59,
+   "alcance_ig": 620,
+   "visitas_landing": 32,
+   "cliques_botao": 16,
+   "seguidores_ig": 253
+  },
+  {
+   "data": "2026-11-09",
+   "posts": 14,
+   "cliques": 77,
+   "pedidos": 1,
+   "comissao": 4.14,
+   "membros": 63,
+   "alcance_ig": 671,
+   "visitas_landing": 35,
+   "cliques_botao": 24,
+   "seguidores_ig": 258
+  },
+  {
+   "data": "2026-11-10",
+   "posts": 13,
+   "cliques": 84,
+   "pedidos": 2,
+   "comissao": 9.74,
+   "membros": 67,
+   "alcance_ig": 651,
+   "visitas_landing": 37,
+   "cliques_botao": 18,
+   "seguidores_ig": 267
+  },
+  {
+   "data": "2026-11-11",
+   "posts": 12,
+   "cliques": 88,
+   "pedidos": 3,
+   "comissao": 16.69,
+   "membros": 68,
+   "alcance_ig": 649,
+   "visitas_landing": 52,
+   "cliques_botao": 23,
+   "seguidores_ig": 271
+  },
+  {
+   "data": "2026-11-12",
+   "posts": 14,
+   "cliques": 131,
+   "pedidos": 3,
+   "comissao": 11.51,
+   "membros": 72,
+   "alcance_ig": 761,
+   "visitas_landing": 43,
+   "cliques_botao": 27,
+   "seguidores_ig": 275
+  },
+  {
+   "data": "2026-11-13",
+   "posts": 8,
+   "cliques": 55,
+   "pedidos": 1,
+   "comissao": 3.34,
+   "membros": 79,
+   "alcance_ig": 740,
+   "visitas_landing": 57,
+   "cliques_botao": 22,
+   "seguidores_ig": 283
+  },
+  {
+   "data": "2026-11-14",
+   "posts": 10,
+   "cliques": 78,
+   "pedidos": 2,
+   "comissao": 11.94,
+   "membros": 82,
+   "alcance_ig": 815,
+   "visitas_landing": 53,
+   "cliques_botao": 28,
+   "seguidores_ig": 292
+  },
+  {
+   "data": "2026-11-15",
+   "posts": 13,
+   "cliques": 113,
+   "pedidos": 2,
+   "comissao": 5.79,
+   "membros": 85,
+   "alcance_ig": 755,
+   "visitas_landing": 51,
+   "cliques_botao": 27,
+   "seguidores_ig": 301
+  },
+  {
+   "data": "2026-11-16",
+   "posts": 11,
+   "cliques": 62,
+   "pedidos": 2,
+   "comissao": 6.82,
+   "membros": 88,
+   "alcance_ig": 746,
+   "visitas_landing": 54,
+   "cliques_botao": 31,
+   "seguidores_ig": 309
+  },
+  {
+   "data": "2026-11-17",
+   "posts": 13,
+   "cliques": 110,
+   "pedidos": 2,
+   "comissao": 10.75,
+   "membros": 91,
+   "alcance_ig": 911,
+   "visitas_landing": 53,
+   "cliques_botao": 33,
+   "seguidores_ig": 316
+  },
+  {
+   "data": "2026-11-18",
+   "posts": 14,
+   "cliques": 104,
+   "pedidos": 2,
+   "comissao": 10.24,
+   "membros": 96,
+   "alcance_ig": 830,
+   "visitas_landing": 60,
+   "cliques_botao": 29,
+   "seguidores_ig": 319
+  },
+  {
+   "data": "2026-11-19",
+   "posts": 11,
+   "cliques": 89,
+   "pedidos": 1,
+   "comissao": 2.44,
+   "membros": 103,
+   "alcance_ig": 850,
+   "visitas_landing": 61,
+   "cliques_botao": 37,
+   "seguidores_ig": 323
+  },
+  {
+   "data": "2026-11-20",
+   "posts": 9,
+   "cliques": 101,
+   "pedidos": 3,
+   "comissao": 18.67,
+   "membros": 106,
+   "alcance_ig": 1042,
+   "visitas_landing": 71,
+   "cliques_botao": 32,
+   "seguidores_ig": 326
+  },
+  {
+   "data": "2026-11-21",
+   "posts": 12,
+   "cliques": 129,
+   "pedidos": 4,
+   "comissao": 11.06,
+   "membros": 112,
+   "alcance_ig": 1044,
+   "visitas_landing": 76,
+   "cliques_botao": 39,
+   "seguidores_ig": 335
+  },
+  {
+   "data": "2026-11-22",
+   "posts": 15,
+   "cliques": 108,
+   "pedidos": 2,
+   "comissao": 7.55,
+   "membros": 120,
+   "alcance_ig": 1022,
+   "visitas_landing": 79,
+   "cliques_botao": 35,
+   "seguidores_ig": 342
+  },
+  {
+   "data": "2026-11-23",
+   "posts": 8,
+   "cliques": 66,
+   "pedidos": 2,
+   "comissao": 5.75,
+   "membros": 125,
+   "alcance_ig": 1129,
+   "visitas_landing": 66,
+   "cliques_botao": 42,
+   "seguidores_ig": 343
+  },
+  {
+   "data": "2026-11-24",
+   "posts": 12,
+   "cliques": 134,
+   "pedidos": 5,
+   "comissao": 30.45,
+   "membros": 133,
+   "alcance_ig": 1157,
+   "visitas_landing": 80,
+   "cliques_botao": 37,
+   "seguidores_ig": 345
+  },
+  {
+   "data": "2026-11-25",
+   "posts": 13,
+   "cliques": 130,
+   "pedidos": 4,
+   "comissao": 18.05,
+   "membros": 143,
+   "alcance_ig": 1222,
+   "visitas_landing": 78,
+   "cliques_botao": 40,
+   "seguidores_ig": 348
+  },
+  {
+   "data": "2026-11-26",
+   "posts": 11,
+   "cliques": 119,
+   "pedidos": 4,
+   "comissao": 12.48,
+   "membros": 148,
+   "alcance_ig": 1221,
+   "visitas_landing": 85,
+   "cliques_botao": 38,
+   "seguidores_ig": 349
+  },
+  {
+   "data": "2026-11-27",
+   "posts": 8,
+   "cliques": 94,
+   "pedidos": 2,
+   "comissao": 10.77,
+   "membros": 153,
+   "alcance_ig": 1218,
+   "visitas_landing": 90,
+   "cliques_botao": 44,
+   "seguidores_ig": 354
+  },
+  {
+   "data": "2026-11-28",
+   "posts": 13,
+   "cliques": 89,
+   "pedidos": 1,
+   "comissao": 3.1,
+   "membros": 160,
+   "alcance_ig": 1217,
+   "visitas_landing": 93,
+   "cliques_botao": 41,
+   "seguidores_ig": 355
+  },
+  {
+   "data": "2026-11-29",
+   "posts": 15,
+   "cliques": 161,
+   "pedidos": 4,
+   "comissao": 10.36,
+   "membros": 169,
+   "alcance_ig": 1369,
+   "visitas_landing": 84,
+   "cliques_botao": 48,
+   "seguidores_ig": 360
+  },
+  {
+   "data": "2026-11-30",
+   "posts": 11,
+   "cliques": 105,
+   "pedidos": 2,
+   "comissao": 10.25,
+   "membros": 179,
+   "alcance_ig": 1257,
+   "visitas_landing": 95,
+   "cliques_botao": 50,
+   "seguidores_ig": 368
+  }
+ ],
+ "por_loja": [
+  {
+   "loja": "Shopee",
+   "fonte": "automático",
+   "posts": 236,
+   "cliques": 2198,
+   "pedidos": 71,
+   "comissao": 287.6
+  },
+  {
+   "loja": "Amazon",
+   "fonte": "você digita",
+   "posts": 48,
+   "cliques": 310,
+   "pedidos": 8,
+   "comissao": 22.4
+  },
+  {
+   "loja": "Mercado Livre",
+   "fonte": "você digita",
+   "posts": 26,
+   "cliques": 160,
+   "pedidos": 5,
+   "comissao": 16.7
+  }
+ ],
+ "por_formato": [
+  {
+   "formato": "Padrão",
+   "posts": 142,
+   "cliques": 980,
+   "pedidos": 31,
+   "comissao": 121.4
+  },
+  {
+   "formato": "Economize",
+   "posts": 58,
+   "cliques": 512,
+   "pedidos": 19,
+   "comissao": 77.1
+  },
+  {
+   "formato": "Achadinho até R$",
+   "posts": 44,
+   "cliques": 447,
+   "pedidos": 14,
+   "comissao": 38.9
+  },
+  {
+   "formato": "Pergunta",
+   "posts": 31,
+   "cliques": 160,
+   "pedidos": 5,
+   "comissao": 18.3
+  },
+  {
+   "formato": "Relâmpago",
+   "posts": 9,
+   "cliques": 140,
+   "pedidos": 6,
+   "comissao": 29.8
+  },
+  {
+   "formato": "Top 5 do dia",
+   "posts": 26,
+   "cliques": 388,
+   "pedidos": 9,
+   "comissao": 41.2
+  }
+ ],
+ "top_produtos": [
+  {
+   "nome": "Mini liquidificador portátil USB",
+   "loja": "Shopee",
+   "formato": "Relâmpago",
+   "cliques": 96,
+   "pedidos": 5,
+   "comissao": 24.1
+  },
+  {
+   "nome": "Organizador de gaveta 6 peças",
+   "loja": "Shopee",
+   "formato": "Padrão",
+   "cliques": 88,
+   "pedidos": 4,
+   "comissao": 9.8
+  },
+  {
+   "nome": "Fone Bluetooth com estojo",
+   "loja": "Shopee",
+   "formato": "Economize",
+   "cliques": 81,
+   "pedidos": 3,
+   "comissao": 15.3
+  },
+  {
+   "nome": "Kit 10 potes herméticos",
+   "loja": "Mercado Livre",
+   "formato": "Padrão",
+   "cliques": 64,
+   "pedidos": 2,
+   "comissao": 7.9
+  },
+  {
+   "nome": "Garrafa térmica 1 L",
+   "loja": "Shopee",
+   "formato": "Achadinho até R$",
+   "cliques": 59,
+   "pedidos": 3,
+   "comissao": 6.2
+  },
+  {
+   "nome": "Livro de colorir antiestresse",
+   "loja": "Amazon",
+   "formato": "Padrão",
+   "cliques": 41,
+   "pedidos": 1,
+   "comissao": 3.1
+  }
+ ],
+ "saude": {
+  "robo_ligado": true,
+  "whatsapp_conectado": true,
+  "ultimo_post": "2026-12-01T10:42:00-04:00",
+  "fila_hoje": 4,
+  "fila_data_velha": 2,
+  "erros_24h": 0,
+  "disco_pct": 41
+ },
+ "status": [
+  {
+   "id": "A",
+   "titulo": "Robô e WhatsApp",
+   "proximo": "dono roda ./robo.sh atualizar para ligar a Shopee no automático e acompanha pelo relatório das 8h.",
+   "itens": [
+    {
+     "sit": "feito",
+     "texto": "Afiliado Shopee + informações de pagamento + pedido da Open API enviado",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Open API da Shopee liberada (01/12, depois de 6 dias)",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "VPS Hostinger KVM 2 + Docker + Evolution API + robô instalado",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Formatos de mensagem aprovados (6 formatos + cupom), frases sem \"amigas\"",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Grupo \"Achadinhos da Lay\" criado",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Chip exclusivo do robô no grupo novo (27/11)",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Relatório diário às 8h no WhatsApp do dono + atalho ./robo.sh (28/11)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Aquecer o chip novo (conversas, status)",
+     "resp": "dono"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Descrição final do grupo (o dono vai alterar o rascunho v2), foto e mensagem de abertura",
+     "resp": "dono + promo-redator, revisão do promo-critico"
+    },
+    {
+     "sit": "feito",
+     "texto": "Número oficial de atendimento = chip do robô já na descrição v2 do grupo e no botão do Facebook (29/11)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Olhar o WhatsApp do chip todo dia e responder (o robô não responde)",
+     "resp": "dono"
+    },
+    {
+     "sit": "feito",
+     "texto": "Chaves da Shopee na VPS + 1º teste real (01/12)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Ligar a Shopee no automático: ./robo.sh atualizar",
+     "resp": "dono"
+    },
+    {
+     "sit": "feito",
+     "texto": "Parecer do promo-conformidade (29/11): APROVADO COM CONDIÇÕES",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre",
+     "resp": "dono"
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "titulo": "Amazon",
+   "proximo": "dono cadastra produtos na planilha com a data de hoje; o robô posta sozinho.",
+   "itens": [
+    {
+     "sit": "feito",
+     "texto": "Conta no Amazon Associados, canais cadastrados",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Fila manual (planilha → robô posta): 1ª oferta real postada em 28/11",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Robô no automático (28/11), por enquanto só no grupo de teste",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Cadastrar produtos na planilha todo dia (e marcar ativo = não no Box de Shakespeare)",
+     "resp": "dono"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Creators API depois das primeiras vendas → busca automática",
+     "resp": "Amazon (análise); depois sessão principal"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "titulo": "Mercado Livre",
+   "proximo": "dono cadastra o 1º produto do Mercado Livre na planilha (link do gerador do painel).",
+   "itens": [
+    {
+     "sit": "feito",
+     "texto": "Conta no Programa de Afiliados e Criadores (29/11)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Produtos na fila manual (loja = mercadolivre, link do gerador do painel)",
+     "resp": "dono"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "titulo": "Instagram e Facebook",
+   "proximo": "seguir o aquecimento (posts manuais) com a sessão Instagram.",
+   "itens": [
+    {
+     "sit": "feito",
+     "texto": "@achadinhosdalay40 profissional + Página do Facebook vinculada",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Metricool conectado (marca \"laycmballes\")",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Capa do Facebook v2 e bios: rascunho pronto, falta a aprovação",
+     "resp": "dono"
+    },
+    {
+     "sit": "feito",
+     "texto": "Post 1 \"Quem somos\" (Dia 1 do aquecimento)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Aquecimento de 1 a 2 semanas (posts manuais)",
+     "resp": "dono + sessão Instagram"
+    },
+    {
+     "sit": "proximo",
+     "texto": "Link da landing na bio, com UTM (o grupo já está aberto)",
+     "resp": "dono + sessão Instagram"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação)",
+     "resp": "sessão Instagram, revisão do promo-critico"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "titulo": "Landing page",
+   "proximo": "privacidade + banner de consentimento para ligar o Pixel (sessão Landing).",
+   "itens": [
+    {
+     "sit": "feito",
+     "texto": "No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta landing/), ainda sem divulgação",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11)",
+     "resp": ""
+    },
+    {
+     "sit": "feito",
+     "texto": "Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e \"Promoção sujeita a alteração de preço e estoque\"",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Rodapé com \"Atendimento: WhatsApp\" (número oficial = chip do robô, link wa.me) e antigolpe \"Só atendemos pelo número oficial\"",
+     "resp": "dono aprova a prévia e roda git pull na VPS"
+    },
+    {
+     "sit": "feito",
+     "texto": "Grupo ABERTO ao público: botão da landing liberado (grupoLiberado: true, 29/11)",
+     "resp": ""
+    },
+    {
+     "sit": "proximo",
+     "texto": "Rodapé e textos com as 3 lojas (Shopee, Amazon, Mercado Livre) e sem promessa de \"desconto\" (regra 30)",
+     "resp": "dono aprova a prévia"
+    },
+    {
+     "sit": "proximo",
+     "texto": "Banner \"Aceitar / Recusar\" + privacidade.html prontos, com as 4 correções da conformidade (cookies apagados no domínio-raiz, finalidade completa no banner, Recusar com o mesmo destaque, política completa) + trava (sem responsável, o Pixel não liga)",
+     "resp": "dono envia nome + CPF/CNPJ + e-mail e o número do Pixel; sessão Landing liga"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Atualizar a VPS depois de cada mudança: cd /opt/tutoriais && git pull",
+     "resp": "dono"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "titulo": "Marca 2: beleza coreana (K-beauty)",
+   "proximo": "dono envia a lista das lojas confiáveis (nome + link na Shopee + fonte da lista).",
+   "itens": [
+    {
+     "sit": "proximo",
+     "texto": "Lista branca de lojas oficiais coreanas",
+     "resp": "dono"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Nome da marca, @ do Instagram, logo e cores",
+     "resp": "dono (o Claude pode propor)"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Subdomínio da landing própria",
+     "resp": "dono"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Segundo robô na VPS (.env próprio, grupo próprio, lista branca)",
+     "resp": "sessão principal"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Landing própria (cópia do template)",
+     "resp": "sessão Landing"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Criativos e anúncios próprios (com crítico + conformidade)",
+     "resp": "sessão Instagram + dono (orçamento)"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "titulo": "Painel de métricas",
+   "proximo": "dono olha a prévia (dados de exemplo) e aprova ou pede ajustes; depois combinamos as fontes de dados e a senha.",
+   "itens": [
+    {
+     "sit": "proximo",
+     "texto": "Prévia do painel com a marca do Achadinhos pronta em painel/site/ (dados de exemplo; crítico 7/10 na 1ª rodada, 6 ajustes feitos), aguardando o OK",
+     "resp": "dono (aprovar) + sessão Painel (ajustes)"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Coleta de dados na VPS (posts, Shopee conversionReport, saúde) + publicação com senha",
+     "resp": "sessão Painel + dono (subdomínio, git pull)"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "titulo": "Depois que tudo estiver no ar",
+   "proximo": "nada até o grupo ser divulgado.",
+   "itens": [
+    {
+     "sit": "a_fazer",
+     "texto": "Anúncios no Instagram para encher o grupo (com o crítico e a conformidade)",
+     "resp": "promo-divulgacao-instagram + dono (orçamento)"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Coleta de métricas (relatório da Shopee, reações, checagem de saúde)",
+     "resp": "promo-desenvolvedor"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Frase de efeito por produto via IA; posts de conversa (bom dia, datas)",
+     "resp": "promo-desenvolvedor + promo-redator"
+    },
+    {
+     "sit": "a_fazer",
+     "texto": "Antes de vender: código em repositório privado",
+     "resp": "dono + sessão principal"
+    }
+   ]
+  }
+ ]
+}
