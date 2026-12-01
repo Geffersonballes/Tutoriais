@@ -10,3 +10,5 @@
 | Entrega | nuvem | final → Picsart + .txt da semana no OneDrive | links no .txt | 01/12 | feita | Picsart (vídeo e capa) + Semana_2026-11-30.txt + PDF no OneDrive |
 | Postagem (dono) | dono | .txt → Reel postado | dono confirmou | | | |
 | Métricas | gestor-de-processos | Windsor → indicadores | 48 h e 7 dias depois | | | |
+
+Negócio: `automacao-ia/negocios/agenda-salao/` (regra 24).

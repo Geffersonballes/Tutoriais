@@ -13,3 +13,5 @@
 | Render final (PC) | worker do PC | pedido em render_fila/ | QC ok | | | python3 ferramentas/pedir_render_pc.py automacao-ia/producao/01-whatsapp-22h |
 | Entrega | nuvem | Picsart + .txt | links no .txt | | | |
 | Postagem (dono) | dono | Reel | dono confirmou | | | |
+
+Negócio: `automacao-ia/negocios/atendimento-ia-whatsapp/` (regra 24).

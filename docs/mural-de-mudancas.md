@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-01 — Automação: cada vídeo vira um negócio (regra 24)
+- **O que é:** pedido do dono. Cada vídeo que chama para um serviço ganha uma pasta em `automacao-ia/negocios/<serviço>/`, com `oferta.md` (pacotes e preços sugeridos), `pautas.md` (mais vídeos para o mesmo cliente) e `clientes/`. Já estão abertas `agenda-salao/` (vídeo 02) e `atendimento-ia-whatsapp/` (vídeo 01).
+- **No que ajuda:** quando chegar um cliente, a oferta já está pronta. E cada serviço vira uma série de conteúdos que atrai mais clientes.
+- **O que muda:** o vídeo novo só fica pronto com a pasta do negócio criada ou atualizada. O dono avisa "veio um cliente pelo vídeo X" e o Claude monta a proposta a partir da pasta.
+
 ## 2026-12-01 — Palavra NEGÓCIO confirmada (regra 23)
 - **O que é:** o dono confirmou NEGÓCIO no Direct do @geffersonballes como a palavra de quem quer a automação de verdade.
 - **No que ajuda:** separa quem quer o brinde (AUTOMAÇÃO) de quem quer contratar (NEGÓCIO).
