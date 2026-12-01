@@ -8,6 +8,7 @@
 #   postar         posta 1 oferta de verdade agora
 #   teste          busca na Shopee e só mostra (não envia)
 #   enviar-teste   manda 1 mensagem de TESTE ao grupo
+#   painel         atualiza agora os números do painel (painel.ballestech.com.br/lay/)
 #   relatorio      manda agora o relatório diário para o WhatsApp do dono
 #   grupos         lista os grupos do número do robô
 #   diagnostico    testa a API da Shopee por partes (mostra o que ela rejeita)
@@ -27,6 +28,7 @@ case "${1:-ajuda}" in
   postar)        "${R[@]}" postar-agora ;;
   teste)         "${R[@]}" teste --quantidade 3 ;;
   enviar-teste)  "${R[@]}" enviar-teste ;;
+  painel)        "${R[@]}" painel ;;
   relatorio)     "${R[@]}" relatorio ;;
   grupos)        "${R[@]}" grupos ;;
   diagnostico)   "${R[@]}" diagnostico-shopee ;;
@@ -35,5 +37,5 @@ case "${1:-ajuda}" in
   chaves-shopee) read -p "AppID: " A && read -s -p "Senha: " S && echo && \
                  sed -i "s|^SHOPEE_APP_ID=.*|SHOPEE_APP_ID=$A|; s|^SHOPEE_SECRET=.*|SHOPEE_SECRET=$S|" .env && unset A S && \
                  echo "Chaves gravadas. Agora rode: ./robo.sh teste" ;;
-  *)             sed -n '2,18p' "$0" ;;
+  *)             sed -n '2,19p' "$0" ;;
 esac

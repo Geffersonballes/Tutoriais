@@ -8,6 +8,7 @@ Uso:
   python -m robo fila            # mostra o que a fila manual (planilha) postaria hoje, sem enviar
   python -m robo postar-agora    # posta 1 oferta DE VERDADE agora (fila primeiro) nos GRUPOS
   python -m robo grupos           # lista os grupos do número do robô (para pegar os IDs)
+  python -m robo painel           # atualiza agora os números do painel (painel.ballestech.com.br/lay/)
   python -m robo rodar            # modo de produção: posta nos GRUPOS em loop
 """
 import argparse
@@ -19,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import config, fila, historico, mensagem, relatorio, shopee, whatsapp
+from . import config, fila, historico, mensagem, painel, relatorio, shopee, whatsapp
 
 
 def log(*a):
@@ -224,6 +225,12 @@ def cmd_relatorio(args) -> None:
     log("Relatório enviado ao dono.")
 
 
+def cmd_painel(args) -> None:
+    d = painel.gerar()
+    log(f"Painel atualizado: {painel.SAIDA} ({sum(x['posts'] for x in d['diario'])} posts em 30 dias; "
+        f"Shopee: {d['fontes']['shopee']})")
+
+
 def cmd_rodar(args) -> None:
     if not config.GRUPOS:
         sys.exit("Defina GRUPOS no .env (use 'python -m robo grupos' para ver os IDs).")
@@ -236,6 +243,11 @@ def cmd_rodar(args) -> None:
                 log("Relatório diário enviado ao dono.")
         except Exception as e:  # noqa: BLE001
             log(f"ERRO no relatório: {e}")
+        try:
+            if painel.gerar_se_for_hora():
+                log("Painel de métricas atualizado.")
+        except Exception as e:  # noqa: BLE001 - o painel nunca para o robô
+            log(f"ERRO no painel: {e}")
         if not dentro_do_horario():
             log("Fora do horário de postagem; aguardando.")
             time.sleep(600)
@@ -263,6 +275,7 @@ def main() -> None:
     sub.add_parser("diagnostico-shopee", help="testa a API da Shopee por partes").set_defaults(func=cmd_diagnostico)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
+    sub.add_parser("painel", help="atualiza agora o dados.json do painel de métricas").set_defaults(func=cmd_painel)
     sub.add_parser("postar-agora", help="posta 1 oferta de verdade agora").set_defaults(func=cmd_postar_agora)
     sub.add_parser("formatos", help="mostra todos os formatos").set_defaults(func=cmd_formatos)
     e = sub.add_parser("enviar-teste", help="envia mensagem(ns) de teste aos GRUPOS")

@@ -67,10 +67,11 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
 
 ## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
-**Próximo passo:** dono roda na VPS o comando que acrescenta o painel ao servidor (1 linha); depois combinamos as fontes de dados reais.
+**Próximo passo:** dono roda `./robo.sh atualizar` e depois `./robo.sh painel` na VPS para o painel mostrar os números reais.
 - 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo; revisão: crítico 7/10 na 1ª rodada e 8,5/10 na 2ª), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
-- 👉 Publicar em `painel.ballestech.com.br/lay/` (mesma senha do painel das ofertas; rota já no repositório ofertas-low-ticket) — resp.: dono (comando na VPS)
-- ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) gerando o `dados.json` — resp.: sessão Painel + dono
+- ✅ Publicado em `painel.ballestech.com.br/lay/` com a mesma senha do painel das ofertas (01/12) — revisão: dono confirmou que está rodando; crítico 8,5/10 na prévia
+- 👉 Dados reais: o robô gera o `dados.json` a cada 30 min (posts, pedidos e comissão da Shopee, membros, saúde, STATUS) — resp.: dono roda `./robo.sh atualizar` e `./robo.sh painel` na VPS
+- ⬜ Instagram/landing (Metricool) e Amazon/ML digitados no painel — resp.: sessão Painel + dono
 
 ## G. Criativos e tráfego pago (sessão Tráfego) — plano em `trafego/PLANO-TRAFEGO.md`
 **Próximo passo:** a sessão Tráfego combina com o dono o orçamento de teste e os 3 ângulos.

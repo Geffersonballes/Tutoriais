@@ -43,6 +43,9 @@ services:
       BANCO: /app/dados/historico.db
     volumes:
       - ./dados:/app/dados
+      # painel de métricas: o robô escreve painel/site/dados.json (fica só na VPS) e lê o STATUS.md da pasta do projeto
+      - ./painel/site:/app/painel_site
+      - ./:/app/projeto:ro   # pasta inteira (arquivo solto não acompanha o git pull)
 
 volumes:
   pgdata:
