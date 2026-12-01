@@ -66,6 +66,11 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Landing própria (cópia do template) — resp.: sessão Landing
 - ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
 
+## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
+**Próximo passo:** a sessão Painel monta a prévia, copiando a estrutura do painel das ofertas low-ticket.
+- 👉 Prévia do painel com a marca do Achadinhos — resp.: sessão Painel
+- ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) + publicação com senha — resp.: sessão Painel + dono (subdomínio, `git pull`)
+
 ## D. Depois que tudo estiver no ar
 **Próximo passo:** nada até o grupo ser divulgado.
 - ⬜ Anúncios no Instagram para encher o grupo (com o crítico e a conformidade) — resp.: `promo-divulgacao-instagram` + dono (orçamento)
