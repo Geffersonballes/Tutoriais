@@ -325,6 +325,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 01/12/2026 | ✅ **1º `teste` real da Shopee OK** ('maquiagem': 50 ofertas, 36 passaram no filtro, links `s.shopee.com.br`, formatos certos). Observações: `shopType` veio vazio `[]` em todas (inclusive em "Choice Oficial"), então o filtro de loja oficial da marca 2 precisa de outro caminho; descontos de 82–91% ("de" provavelmente inflado); a descoberta de campos levou cerca de 80 s (só na partida). |
 | 01/12/2026 | Dono aprovou: **desconto máximo de 80%** (regra 32) e a Shopee no automático. |
 | 01/12/2026 | Dono definiu o horário de postagem do cliente #1: **06h às 23h** (`HORA_INICIO=6` no `.env` da VPS; o padrão do código continua 8h). O relatório continua às 8h. |
+| 01/12/2026 | Dono mudou a faixa de desconto do cliente #1 para **20% a 80%** (`DESCONTO_MINIMO=20` no `.env` da VPS; o teto de 80% segue a regra 32). O formato "ECONOMIZE R$" continua exigindo 30% ou mais e R$ 20 de economia. |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |
