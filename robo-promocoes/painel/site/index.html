@@ -44,7 +44,10 @@ header img{width:clamp(44px,10vw,56px);height:auto;border-radius:50%;box-shadow:
 .t2{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .sub{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:6px}
 .sub::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.per{display:flex;gap:4px;padding:3px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.03)}
+.per{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.per select{font:700 14px "Poppins",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);background:#17140c;border:1px solid var(--gold);border-radius:12px;padding:8px 34px 8px 12px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer;max-width:100%;color-scheme:dark}
+.per select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.per select option{background:#17140c;color:var(--ink)}
 .per button{border:0;background:none;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
 .per button[aria-pressed="true"]{background:var(--gold);color:var(--btn-ink)}
 .per button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -165,8 +168,7 @@ footer code{color:var(--ink)}
     <header>
       <img src="logo.webp" alt="Logo Achadinhos da Lay" width="56" height="56">
       <div class="tt"><span class="t1">Achadinhos <b>da Lay</b></span><span class="t2">Painel de métricas</span></div>
-      <div class="per" role="group" aria-label="Período">
-        <button type="button" data-p="7" aria-pressed="true">7 dias</button><button type="button" data-p="30" aria-pressed="false">30 dias</button>
+      <div class="per"><label for="periodo">Período</label><select id="periodo"><option value="d7">Últimos 7 dias</option><option value="d30">Últimos 30 dias</option></select>
       </div>
       <div class="sub" id="atualizado">carregando…</div>
     </header>
@@ -188,11 +190,11 @@ footer code{color:var(--ink)}
     <div class="card" id="s-saude"><h2>Saúde do robô</h2><div class="sd" id="saude"></div></div>
   </div>
 
-  <div class="card sec" id="s-lojas"><h2>Por loja <small>últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-lojas"></table></div>
-    <p class="nota">Amazon e Mercado Livre não têm relatório automático: você digita os pedidos e a comissão (o lugar exato a gente combina no próximo passo).</p></div>
+  <div class="card sec" id="s-lojas"><h2>Por loja <small class="rot">últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-lojas"></table></div>
+    <p class="nota">Amazon e Mercado Livre não têm relatório automático de vendas: aqui aparecem os posts. Pedidos e comissão dessas lojas ficam no painel de cada uma.</p></div>
 
-  <div class="card sec" id="s-formatos"><h2>Por formato de oferta <small>últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-formatos"></table></div></div>
-  <div class="card sec" id="s-produtos"><h2>Produtos que mais venderam <small>últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-produtos"></table></div></div>
+  <div class="card sec" id="s-formatos"><h2>Por formato de oferta <small class="rot">últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-formatos"></table></div></div>
+  <div class="card sec" id="s-produtos"><h2>Produtos que mais venderam <small class="rot">últimos 30 dias</small></h2><div class="scroll"><table class="tb" id="t-produtos"></table></div></div>
 
   <details class="card sec" id="s-status"><summary><h2>Status do projeto</h2><span class="pill warn" id="st-res"></span></summary><div id="status"></div></details>
 
@@ -207,7 +209,10 @@ const R=v=>nulo(v)?'—':'R$ '+N(v,2);
 const P=v=>nulo(v)?'—':N(v,1)+'%';
 const SD='<span>sem dado ainda</span>';
 const dia=s=>{const [a,m,d]=s.split('-');return d+'/'+m};
-let D=null, per=7, medida='cliques';
+let D=null, per='d7', medida='cliques';
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const mesAnt=ym=>{let [a,m]=ym.split('-').map(Number);m--;if(!m){m=12;a--}return a+'-'+String(m).padStart(2,'0')};
+const nomeMes=ym=>{const [a,m]=ym.split('-');return MESES[+m-1]+' de '+a};
 
 function soma(lista,k){const v=lista.map(x=>x[k]).filter(x=>!nulo(x));return v.length?v.reduce((t,x)=>t+(+x),0):null}
 function ultimo(lista,k){for(let i=lista.length-1;i>=0;i--)if(!nulo(lista[i][k]))return lista[i][k];return null}
@@ -215,6 +220,12 @@ function primeiro(lista,k){for(const x of lista)if(!nulo(x[k]))return x[k];retur
 const div=(a,b,m=1)=>nulo(a)||nulo(b)||!b?null:a/b*m;
 const tem=k=>(D.diario||[]).some(x=>!nulo(x[k]));
 function janela(n,offset=0){const d=D.diario;return d.slice(Math.max(0,d.length-n-offset),d.length-offset)}
+// período escolhido no menu: a = dias do período, b = período anterior de mesmo tamanho (ou mês anterior)
+function PER(){
+  if(per[0]==='d'){const n=+per.slice(1);return {a:janela(n),b:janela(n,n),rot:'últimos '+n+' dias',cmp:'contra os '+n+' dias antes',de:D.diario.slice(-n)[0]?.data||'',ate:'9999'}}
+  const ym=per.slice(1),pm=mesAnt(ym);
+  return {a:D.diario.filter(x=>x.data.startsWith(ym)),b:D.diario.filter(x=>x.data.startsWith(pm)),rot:'em '+nomeMes(ym),cmp:'contra '+nomeMes(pm),de:ym+'-01',ate:ym+'-32',mes:ym}}
+const noPer=(data,P)=>data>=P.de&&data<P.ate;
 
 function spark(vals){
   if(vals.filter(v=>!nulo(v)).length<2)return '';vals=vals.map(v=>nulo(v)?0:v);
@@ -223,31 +234,31 @@ function spark(vals){
   const l=pt.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
   return '<div class="sp" aria-hidden="true"><svg viewBox="0 0 100 28" preserveAspectRatio="none"><path d="'+l+'L100 28L0 28Z" fill="currentColor" opacity=".12"/><path d="'+l+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div>'}
 
-function tend(a,b){if(nulo(a))return SD;if(!b)return '<span>sem comparação</span>';const p=(a-b)/b*100;return '<span class="'+(p>=0?'up':'dn')+'">'+(p>=0?'▲ ':'▼ ')+N(Math.abs(p),0)+'%</span> contra os '+per+' dias antes'}
+function tend(a,b){if(nulo(a))return SD;if(!b)return '<span>sem comparação</span>';const p=(a-b)/b*100;return '<span class="'+(p>=0?'up':'dn')+'">'+(p>=0?'▲ ':'▼ ')+N(Math.abs(p),0)+'%</span> '+PER().cmp}
 function meta(atual,alvo,txt){
   if(!alvo||nulo(atual))return '';const r=atual/alvo,c=r>=1?'ok':r>=.7?'warn':'bad';
   return '<div class="mb"><div class="tk"><i class="'+c+'" style="width:'+Math.min(100,r*100).toFixed(0)+'%"></i></div>'+txt+' · '+(c==='ok'?'meta batida':c==='warn'?'perto da meta':'abaixo da meta')+'</div>'}
 
 function resumo(){
-  const a=janela(per),b=janela(per,per),M=D.metas||{};
+  const P_=PER(),a=P_.a,b=P_.b,M=D.metas||{},nd=Math.max(1,a.length);
   const cl=soma(a,'cliques'),pe=soma(a,'pedidos'),co=soma(a,'comissao'),po=soma(a,'posts');
   const mem=ultimo(a,'membros'),mem0=primeiro(a,'membros'),novos=nulo(mem)||nulo(mem0)?null:mem-mem0;
   const conv=div(pe,cl,100), convB=div(soma(b,'pedidos'),soma(b,'cliques'),100);
-  const semanas=per/7;
-  const pts=(a,b)=>{if(nulo(a))return SD;if(nulo(b))return '<span>sem comparação</span>';const d=a-b;return '<span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'+':'−')+N(Math.abs(d),1)+' ponto'+(Math.abs(d)>=1.95?'s':'')+'</span> contra os '+per+' dias antes'};
+  const semanas=nd/7;
+  const pts=(a,b)=>{if(nulo(a))return SD;if(nulo(b))return '<span>sem comparação</span>';const d=a-b;return '<span class="'+(d>=0?'up':'dn')+'">'+(d>=0?'+':'−')+N(Math.abs(d),1)+' ponto'+(Math.abs(d)>=1.95?'s':'')+'</span> '+PER().cmp};
   const k=[
-    ['Posts no grupo',N(po),tend(po,soma(b,'posts')),a.map(x=>x.posts),meta(po/per,M.posts_dia,'média '+N(po/per,1)+'/dia · meta '+M.posts_dia)],
+    ['Posts no grupo',N(po),tend(po,soma(b,'posts')),a.map(x=>x.posts),meta(po/nd,M.posts_dia,'média '+N(po/nd,1)+'/dia · meta '+M.posts_dia)],
     ['Cliques nos links',N(cl),tend(cl,soma(b,'cliques')),a.map(x=>x.cliques),(nulo(cl)?'<div class="mb">a Shopee não informa cliques pela API; confira no painel de afiliado</div>':meta(div(cl,po),M.cliques_post,N(div(cl,po),1)+' por post · meta '+M.cliques_post))],
     ['Pedidos',N(pe),tend(pe,soma(b,'pedidos')),a.map(x=>x.pedidos),''],
     ['Conversão',P(conv),pts(conv,convB),a.map(x=>div(x.pedidos,x.cliques,100)),meta(conv,M.conversao,'pedidos ÷ cliques · meta '+P(M.conversao))],
-    ['Comissão',R(co),tend(co,soma(b,'comissao')),a.map(x=>x.comissao),meta(div(co,per,30),M.comissao_mes,'ritmo '+R(div(co,per,30))+'/mês · meta '+R(M.comissao_mes))],
+    ['Comissão',R(co),tend(co,soma(b,'comissao')),a.map(x=>x.comissao),meta(div(co,nd,30),M.comissao_mes,'ritmo '+R(div(co,nd,30))+'/mês · meta '+R(M.comissao_mes))],
     ['Membros do grupo',N(mem),nulo(novos)?SD:'<span class="'+(novos>=0?'up':'dn')+'">'+(novos>=0?'+':'')+N(novos)+'</span> no período',a.map(x=>x.membros),meta(div(novos,semanas),M.membros_semana,N(div(novos,semanas),0)+' novos/semana · meta '+M.membros_semana)],
   ];
   $('s-resumo').innerHTML=k.map(x=>'<div class="card kpi"><div class="l">'+x[0]+'</div><div class="v">'+x[1]+'</div><div class="tr">'+x[2]+'</div>'+spark(x[3])+x[4]+'</div>').join('');
 }
 
 function funil(){
-  const a=janela(per);
+  const a=PER().a;
   const et=[
     ['Alcance no Instagram',(nulo(ultimo(a,'seguidores_ig'))?'':N(ultimo(a,'seguidores_ig'))+' seguidores · ')+'pessoas que viram os posts',soma(a,'alcance_ig')],
     ['Visitas na landing','página do grupo',soma(a,'visitas_landing')],
@@ -257,7 +268,7 @@ function funil(){
     ['Pedidos','todas as lojas',soma(a,'pedidos')],
   ];
   const mx=Math.max(...et.map(e=>e[2]||0),1);
-  $('f-per').textContent='últimos '+per+' dias';
+  $('f-per').textContent=PER().rot;
   $('funil').innerHTML=et.map((e,i)=>{
     let tx='';
     if(nulo(e[2]))tx='sem dado ainda';
@@ -274,7 +285,7 @@ function tarefas(){
   $('tarefas').innerHTML=T.slice(0,5).map(li).join('')+(T.length>5?'<li style="display:block;background:none;border:0;padding:0"><details><summary class="ver">ver mais '+(T.length-5)+' tarefas</summary><ul class="tarefas" style="margin-top:8px">'+T.slice(5).map(li).join('')+'</ul></details></li>':'')||'<li><span>✓</span><span>Nada com você agora.</span></li>';
 }
 function alertas(){
-  const L=[],M=D.metas||{},s=D.saude||{},a=janela(per),MIN=20;
+  const L=[],M=D.metas||{},s=D.saude||{},a=PER().a,MIN=20;
   if(s.robo_ligado===false)L.push(['bad','!','O robô está desligado.','No servidor: ./robo.sh status']);
   if(s.whatsapp_conectado===false)L.push(['bad','!','O WhatsApp do robô está desconectado.','No servidor: ./robo.sh conectar']);
   if(s.erros_24h)L.push(['bad','!',N(s.erros_24h)+' erros nas últimas 24 h.','No servidor: ./robo.sh logs']);
@@ -297,7 +308,7 @@ const MED={cliques:['Cliques',v=>N(v)],pedidos:['Pedidos',v=>N(v)],comissao:['Co
 function grafico(){
   const ok=Object.keys(MED).filter(tem);if(!ok.includes(medida))medida=ok[0]||'posts';
   $('chtabs').innerHTML=Object.entries(MED).filter(([k])=>ok.includes(k)).map(([k,v])=>'<button type="button" data-m="'+k+'" aria-pressed="'+(k===medida)+'">'+v[0]+'</button>').join('');
-  const box=$('grafico'),W=Math.max(260,box.clientWidth||600),Hh=220,pl=40,pb=22,pt=8,fm=MED[medida][1],nd=W<520?14:30,d=D.diario.slice(-nd);$('ch-per').textContent='últimos '+nd+' dias';
+  const box=$('grafico'),W=Math.max(260,box.clientWidth||600),Hh=220,pl=40,pb=22,pt=8,fm=MED[medida][1],Pm=PER(),d=Pm.mes?Pm.a:D.diario.slice(-(W<520?14:30)),nd=d.length;$('ch-per').textContent=Pm.mes?Pm.rot:'últimos '+nd+' dias';if(!nd){$('grafico').innerHTML='<p class="nota">Sem dias neste período.</p>';return}
   const mx=Math.max(...d.map(x=>+x[medida]||0),1),bw=(W-pl)/d.length;
   const nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx)));const s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x*4>=mx);return s})();
   const top=nice*4,y=v=>pt+(Hh-pt-pb)*(1-v/top);
@@ -307,7 +318,7 @@ function grafico(){
     const w=bw-2;
     s+='<path class="b" data-i="'+i+'" d="M'+bx+' '+y(0)+'V'+(y(v)+r)+'Q'+bx+' '+y(v)+' '+(bx+r)+' '+y(v)+'H'+(bx+w-r)+'Q'+(bx+w)+' '+y(v)+' '+(bx+w)+' '+(y(v)+r)+'V'+y(0)+'Z"/>';
     s+='<rect data-i="'+i+'" x="'+(pl+i*bw)+'" y="'+pt+'" width="'+bw+'" height="'+(Hh-pt-pb)+'" fill="transparent"/>';
-    const st=nd>14?5:3;if((i%st===0&&i<=d.length-1-st/2)||i===d.length-1)s+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(Hh-6)+'" text-anchor="middle">'+dia(x.data)+'</text>'});
+    const st=W<520?(nd>14?7:3):5;if((i%st===0&&i<=d.length-1-st/2)||i===d.length-1)s+='<text x="'+(pl+i*bw+bw/2)+'" y="'+(Hh-6)+'" text-anchor="middle">'+dia(x.data)+'</text>'});
   s+='</svg><div class="tip" id="tip"></div>';
   $('grafico').innerHTML=s;
   const svg=$('grafico').querySelector('svg'),tip=$('tip');
@@ -319,17 +330,31 @@ function grafico(){
   svg.addEventListener('pointermove',mostra);svg.addEventListener('pointerleave',()=>mostra({target:{dataset:{}}}));
 }
 
+function agrega(){
+  // monta lojas, formatos e produtos do período a partir do detalhe diário (dados reais) ou usa o exemplo pronto
+  if(!D.detalhe)return {L:D.por_loja||[],F:D.por_formato||[],T:D.top_produtos||[]};
+  const P_=PER(),lj={},fm={},pr={};
+  ['Shopee','Amazon','Mercado Livre'].forEach(n=>lj[n]={loja:n,fonte:(D.lojas||{})[n]||'',posts:0,cliques:null,pedidos:null,comissao:null});
+  const add=(o,k,v)=>{if(!nulo(v))o[k]=(o[k]||0)+v};
+  D.detalhe.filter(r=>noPer(r[0],P_)).forEach(([dt,l,f,po,pe,co])=>{
+    const L_=lj[l]||(lj[l]={loja:l,fonte:'',posts:0,cliques:null,pedidos:null,comissao:null});L_.posts+=po;add(L_,'pedidos',pe);add(L_,'comissao',co);
+    const F_=fm[f]||(fm[f]={formato:f,posts:0,cliques:null,pedidos:null,comissao:null});F_.posts+=po;add(F_,'pedidos',pe);add(F_,'comissao',co)});
+  if((D.lojas||{}).Shopee==='automático'){lj.Shopee.pedidos??=0;lj.Shopee.comissao??=0}
+  (D.vendas||[]).filter(r=>noPer(r[0],P_)).forEach(([dt,n,l,f,q,c])=>{const k=n+'|'+l;const o=pr[k]||(pr[k]={nome:n,loja:l,formato:f,cliques:null,pedidos:0,comissao:0});o.pedidos+=q;o.comissao+=c});
+  return {L:Object.values(lj),F:Object.values(fm).sort((a,b)=>b.posts-a.posts),T:Object.values(pr).sort((a,b)=>b.comissao-a.comissao||b.pedidos-a.pedidos).slice(0,10)};
+}
 function tabelas(){
-  const L=D.por_loja||[],mx=Math.max(...L.map(l=>l.comissao||0),1);
+  const G=agrega(),rot=PER().rot;document.querySelectorAll('.rot').forEach(e=>e.textContent=rot);
+  const L=G.L,mx=Math.max(...L.map(l=>l.comissao||0),1);
   $('t-lojas').innerHTML='<thead><tr><th>Loja</th><th>Posts</th><th class="hide nc">Cliques</th><th>Pedidos</th><th>Comissão</th></tr></thead><tbody>'+
     L.map(l=>'<tr><td><b>'+H(l.loja)+'</b><span class="s">'+H(l.fonte)+'</span></td><td>'+N(l.posts)+'</td><td class="hide nc">'+N(l.cliques)+'</td><td>'+N(l.pedidos)+'</td><td>'+R(l.comissao)+''+(nulo(l.comissao)?'':'<span class="hb" style="width:'+(l.comissao/mx*100).toFixed(0)+'%"></span>')+'</td></tr>').join('')+
     '</tbody><tfoot><tr><td>Total</td><td>'+N(soma(L,'posts'))+'</td><td class="hide nc">'+N(soma(L,'cliques'))+'</td><td>'+N(soma(L,'pedidos'))+'</td><td>'+R(soma(L,'comissao'))+'</td></tr></tfoot>';
-  const F=(D.por_formato||[]).map(f=>({...f,cpp:div(f.cliques,f.posts)})).sort((a,b)=>(b.cpp??-1)-(a.cpp??-1)||b.posts-a.posts),Mc=(D.metas||{}).cliques_post;
+  const F=G.F.map(f=>({...f,cpp:div(f.cliques,f.posts)})).sort((a,b)=>(b.cpp??-1)-(a.cpp??-1)||b.posts-a.posts),Mc=(D.metas||{}).cliques_post;
   $('t-formatos').innerHTML='<thead><tr><th>Formato</th><th>Posts</th><th class="hide nc">Cliques</th><th class="nc">Por post</th><th class="hide">Pedidos</th><th class="hide nc">Conversão</th><th>Comissão</th></tr></thead><tbody>'+
     F.map(f=>{const c=!Mc||nulo(f.cpp)?'':f.cpp>=Mc?'ok':f.cpp>=Mc*.8?'warn':'bad';return '<tr><td><b>'+H(f.formato)+'</b></td><td>'+N(f.posts)+'</td><td class="hide nc">'+N(f.cliques)+'</td><td class="nc"><span class="pill '+c+'">'+N(f.cpp,1)+'</span></td><td class="hide">'+N(f.pedidos)+'</td><td class="hide nc">'+P(div(f.pedidos,f.cliques,100))+'</td><td>'+R(f.comissao)+'</td></tr>'}).join('')+'</tbody>';
-  const T=D.top_produtos||[];
+  const T=G.T;
   $('t-produtos').innerHTML='<thead><tr><th>Produto</th><th class="hide">Formato</th><th class="hide nc">Cliques</th><th>Pedidos</th><th>Comissão</th></tr></thead><tbody>'+
-    (T.length?'':'<tr><td colspan="5" style="text-align:left;color:var(--muted)">Nenhuma venda registrada nos últimos 30 dias.</td></tr>')+T.map(p=>'<tr><td><b>'+H(p.nome)+'</b><span class="s">'+H(p.loja)+'</span></td><td class="hide">'+H(p.formato)+'</td><td class="hide nc">'+N(p.cliques)+'</td><td>'+N(p.pedidos)+'</td><td>'+R(p.comissao)+'</td></tr>').join('')+'</tbody>';
+    (T.length?'':'<tr><td colspan="5" style="text-align:left;color:var(--muted)">Nenhuma venda registrada '+H(rot)+'.</td></tr>')+T.map(p=>'<tr><td><b>'+H(p.nome)+'</b><span class="s">'+H(p.loja)+'</span></td><td class="hide">'+H(p.formato)+'</td><td class="hide nc">'+N(p.cliques)+'</td><td>'+N(p.pedidos)+'</td><td>'+R(p.comissao)+'</td></tr>').join('')+'</tbody>';
 }
 
 function semCliques(){const t=tem('cliques');['t-lojas','t-formatos','t-produtos'].forEach(i=>$(i).classList.toggle('semcl',!t))}
@@ -360,11 +385,15 @@ function status(){
   $('st-res').textContent=ok+' de '+tot+' feitos';
 }
 
-function tudo(){tarefas();resumo();funil();alertas();grafico();tabelas();semCliques();saude();status()}
+function tudo(){menu();tarefas();resumo();funil();alertas();grafico();tabelas();semCliques();saude();status()}
 let lw=0;new ResizeObserver(()=>{const w=$('grafico').clientWidth;if(D&&Math.abs(w-lw)>20){lw=w;grafico()}}).observe($('grafico'));
 
-document.querySelector('.per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;per=+b.dataset.p;
-  document.querySelectorAll('.per button').forEach(x=>x.setAttribute('aria-pressed',x===b));resumo();funil();alertas()});
+function menu(){
+  const ms=[...new Set(D.diario.map(x=>x.data.slice(0,7)))].sort().reverse();
+  $('periodo').innerHTML='<option value="d7">Últimos 7 dias</option><option value="d30">Últimos 30 dias</option>'+
+    (ms.length?'<optgroup label="Por mês">'+ms.map(m=>'<option value="m'+m+'">'+H(nomeMes(m)[0].toUpperCase()+nomeMes(m).slice(1))+'</option>').join('')+'</optgroup>':'');
+  $('periodo').value=per}
+$('periodo').addEventListener('change',e=>{per=e.target.value;resumo();funil();alertas();grafico();tabelas();semCliques()});
 $('chtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;medida=b.dataset.m;grafico()});
 
 fetch('dados.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('dados-exemplo.json',{cache:'no-store'}).then(r=>r.json())).then(d=>{D=d;

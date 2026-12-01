@@ -44,6 +44,7 @@ METAS = {
 
 # Do mais completo ao mais simples: se a Shopee recusar um campo, tenta a próxima consulta.
 CONSULTAS_CONVERSAO = [
+    "conversionId purchaseTime utmContent totalCommission orders { orderId orderStatus items { itemId itemName qty itemPrice itemTotalCommission } }",
     "purchaseTime utmContent totalCommission orders { orderId orderStatus items { itemId itemName qty itemPrice itemTotalCommission } }",
     "purchaseTime utmContent totalCommission orders { orderId orderStatus items { itemId itemName qty } }",
     "purchaseTime utmContent totalCommission",
@@ -168,56 +169,89 @@ def _status() -> list:
         return []
 
 
+def _guardar_conversoes(conv: list[dict]) -> None:
+    """Guarda as conversões no SQLite: a Shopee só devolve uns 3 meses, o painel guarda tudo para os meses antigos."""
+    with sqlite3.connect(config.BANCO) as con:
+        con.execute("CREATE TABLE IF NOT EXISTS painel_conversoes (chave TEXT PRIMARY KEY, quando INTEGER, "
+                    "utm TEXT, comissao REAL, pedidos INTEGER, itens TEXT)")
+        for c in conv:
+            quando = int(float(c.get("purchaseTime") or 0))
+            ordens = c.get("orders")
+            validos = [o for o in (ordens or []) if not str(o.get("orderStatus", "")).upper().startswith(CANCELADO)]
+            n = 0 if ordens is not None and not validos else (len(validos) if ordens is not None else 1)
+            com = float(c.get("totalCommission") or 0) if n else 0.0
+            itens = [{"nome": (it.get("itemName") or "")[:70], "qtd": int(it.get("qty") or 1),
+                      "comissao": it.get("itemTotalCommission")} for o in validos for it in (o.get("items") or [])]
+            chave = str(c.get("conversionId") or "") or "|".join(
+                [str(quando), c.get("utmContent", "")] + sorted(str(o.get("orderId")) for o in (ordens or [])))
+            con.execute("INSERT OR REPLACE INTO painel_conversoes VALUES (?,?,?,?,?,?)",
+                        (chave, quando, c.get("utmContent", ""), com, n, json.dumps(itens, ensure_ascii=False)))
+
+
+def _conversoes_guardadas(inicio: float) -> list[tuple]:
+    with sqlite3.connect(config.BANCO) as con:
+        con.execute("CREATE TABLE IF NOT EXISTS painel_conversoes (chave TEXT PRIMARY KEY, quando INTEGER, "
+                    "utm TEXT, comissao REAL, pedidos INTEGER, itens TEXT)")
+        return con.execute("SELECT quando, utm, comissao, pedidos, itens FROM painel_conversoes "
+                           "WHERE quando>=? AND pedidos>0", (int(inicio),)).fetchall()
+
+
+def _primeiro_post() -> float | None:
+    with sqlite3.connect(config.BANCO) as con:
+        v = con.execute("SELECT MIN(quando) FROM postados WHERE id NOT LIKE 'relatorio:%'").fetchone()
+    return v[0] if v and v[0] else None
+
+
 def gerar() -> dict:
     tz = _tz()
     agora = datetime.now(tz)
     hoje0 = agora.replace(hour=0, minute=0, second=0, microsecond=0)
+    # Histórico completo (para o menu de meses), no mínimo 30 dias e no máximo ~2 anos.
+    primeiro = _primeiro_post()
     inicio = hoje0 - timedelta(days=DIAS - 1)
-    dias = [(inicio + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(DIAS)]
+    if primeiro:
+        p0 = datetime.fromtimestamp(primeiro, tz).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        inicio = max(min(inicio, p0), hoje0 - timedelta(days=730))
+    ndias = (hoje0 - inicio).days + 1
+    dias = [(inicio + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(ndias)]
 
     posts = _posts(inicio.timestamp(), agora.timestamp() + 60)
-    conv, motivo_shopee = _conversoes(inicio.timestamp(), agora.timestamp())
-    tem_shopee = conv is not None
+    # A Shopee devolve no máximo uns 3 meses: busca os últimos 89 dias e guarda; o resto vem do SQLite.
+    conv, motivo_shopee = _conversoes(max(inicio.timestamp(), (hoje0 - timedelta(days=89)).timestamp()),
+                                      agora.timestamp())
+    if conv:
+        _guardar_conversoes(conv)
+    guardadas = _conversoes_guardadas(inicio.timestamp())
+    tem_shopee = conv is not None or bool(guardadas)
 
     d = {k: {"data": k, "posts": 0, "cliques": None, "pedidos": 0 if tem_shopee else None,
              "comissao": 0.0 if tem_shopee else None, "membros": None, "seguidores_ig": None,
              "alcance_ig": None, "visitas_landing": None, "cliques_botao": None} for k in dias}
-    por_loja = defaultdict(lambda: {"posts": 0, "pedidos": 0, "comissao": 0.0})
-    por_formato = defaultdict(lambda: {"posts": 0, "pedidos": 0, "comissao": 0.0})
-    produtos = defaultdict(lambda: {"nome": "", "loja": "Shopee", "formato": "", "pedidos": 0, "comissao": 0.0})
+    # detalhe por dia, loja e formato: a página soma o período escolhido no menu
+    det = defaultdict(lambda: [0, 0, 0.0])  # (dia, loja, formato) -> posts, pedidos, comissão
+    vendas = []  # [dia, produto, loja, formato, quantidade, comissão]
 
     for p in posts:
         k = _dia(p["quando"])
-        if k in d and not p["id"].startswith("top:"):
+        if k not in d:
+            continue
+        if not p["id"].startswith("top:"):
             d[k]["posts"] += 1
-            por_loja[_loja(p)]["posts"] += 1
-        por_formato[p["formato"]]["posts"] += 1
+        det[(k, _loja(p), NOMES_FORMATO.get(p["formato"], p["formato"]))][0] += 1
 
-    for c in conv or []:
-        k = _dia(float(c.get("purchaseTime") or 0))
-        fmt, _post = _sub(c.get("utmContent", ""))
-        pedidos = [o for o in (c.get("orders") or []) if not str(o.get("orderStatus", "")).upper().startswith(CANCELADO)]
-        if c.get("orders") is not None and not pedidos:
-            continue  # tudo cancelado
-        n = max(1, len(pedidos)) if c.get("orders") is not None else 1
-        com = float(c.get("totalCommission") or 0)
-        if k in d:
-            d[k]["pedidos"] += n
-            d[k]["comissao"] += com
-        por_loja["Shopee"]["pedidos"] += n
-        por_loja["Shopee"]["comissao"] += com
-        if fmt:
-            por_formato[fmt]["pedidos"] += n
-            por_formato[fmt]["comissao"] += com
-        itens = [it for o in pedidos for it in (o.get("items") or [])]
-        for o in pedidos:
-            for it in o.get("items") or []:
-                pr = produtos[str(it.get("itemId") or it.get("itemName"))]
-                pr["nome"] = (it.get("itemName") or "")[:70]
-                pr["formato"] = NOMES_FORMATO.get(fmt, "")
-                pr["pedidos"] += int(it.get("qty") or 1)
-                pr["comissao"] += float(it["itemTotalCommission"]) if it.get("itemTotalCommission") not in (None, "") \
-                    else com / len(itens)  # sem o campo: divide a comissão da compra
+    for quando, utm, com, n, itens_json in guardadas:
+        k = _dia(quando)
+        if k not in d:
+            continue
+        fmt = NOMES_FORMATO.get(_sub(utm)[0], "Sem formato")
+        d[k]["pedidos"] += n
+        d[k]["comissao"] += com
+        det[(k, "Shopee", fmt)][1] += n
+        det[(k, "Shopee", fmt)][2] += com
+        itens = json.loads(itens_json or "[]")
+        for it in itens:
+            c = float(it["comissao"]) if it.get("comissao") not in (None, "") else com / len(itens)
+            vendas.append([k, it["nome"], "Shopee", fmt, it["qtd"], round(c, 2)])
 
     hoje = agora.strftime("%Y-%m-%d")
     membros = _serie_membros(hoje, _membros_hoje())
@@ -225,16 +259,6 @@ def gerar() -> dict:
         d[k]["membros"] = membros.get(k)
         if d[k]["comissao"] is not None:
             d[k]["comissao"] = round(d[k]["comissao"], 2)
-
-    lojas = []
-    for nome, fonte in (("Shopee", "automático"), ("Amazon", "você digita (em breve)"),
-                        ("Mercado Livre", "você digita (em breve)")):
-        v = por_loja.get(nome, {"posts": 0, "pedidos": 0, "comissao": 0.0})
-        auto = nome == "Shopee" and tem_shopee
-        lojas.append({"loja": nome, "fonte": fonte if auto or nome != "Shopee" else "sem relatório ainda",
-                      "posts": v["posts"], "cliques": None,
-                      "pedidos": v["pedidos"] if auto else None,
-                      "comissao": round(v["comissao"], 2) if auto else None})
 
     ultimo = max((p["quando"] for p in posts), default=None)
     fila_hoje, fila_velha = _fila()
@@ -249,21 +273,20 @@ def gerar() -> dict:
         "atualizado_em": agora.isoformat(timespec="seconds"),
         "fontes": {
             "robo": "posts: tabela postados do robô (SQLite na VPS)",
-            "shopee": "pedidos e comissão: relatório de conversões da Shopee (Open API)" if tem_shopee
-                      else f"Shopee: {motivo_shopee}",
+            "shopee": "pedidos e comissão: relatório de conversões da Shopee (Open API), guardado mês a mês"
+                      if conv is not None else f"Shopee: {motivo_shopee}",
             "cliques": "cliques: a Open API da Shopee não informa cliques; ver no painel de afiliado",
-            "instagram": "Instagram: fora do painel (sem API do Metricool, decisão do dono em 01/12); números pedidos ao Claude na conversa",
-            "manual": "Amazon e Mercado Livre: digitados pelo dono (em breve)",
+            "instagram": "Instagram: fora do painel (sem API do Metricool, decisão do dono em 01/12)",
+            "manual": "Amazon e Mercado Livre: sem relatório automático de vendas (só os posts)",
         },
         "metas": METAS,
+        "lojas": {"Shopee": "automático" if tem_shopee else "sem relatório ainda",
+                  "Amazon": "sem relatório automático", "Mercado Livre": "sem relatório automático"},
         "diario": [d[k] for k in dias],
-        "por_loja": lojas,
-        "por_formato": [{"formato": NOMES_FORMATO.get(f, f), "posts": v["posts"], "cliques": None,
-                         "pedidos": v["pedidos"] if tem_shopee else None,
-                         "comissao": round(v["comissao"], 2) if tem_shopee else None}
-                        for f, v in sorted(por_formato.items(), key=lambda x: -x[1]["posts"])],
-        "top_produtos": sorted(({**v, "cliques": None, "comissao": round(v["comissao"], 2)} for v in produtos.values()),
-                               key=lambda x: (-x["comissao"], -x["pedidos"]))[:10],
+        "detalhe": [[k, lj, fm, v[0], v[1] if lj == "Shopee" and tem_shopee else None,
+                     round(v[2], 2) if lj == "Shopee" and tem_shopee else None]
+                    for (k, lj, fm), v in sorted(det.items())],
+        "vendas": vendas,
         "saude": {"robo_ligado": True, "whatsapp_conectado": _whatsapp_ok(),
                   "ultimo_post": datetime.fromtimestamp(ultimo, tz).isoformat(timespec="seconds") if ultimo else None,
                   "fila_hoje": fila_hoje, "fila_data_velha": fila_velha,
