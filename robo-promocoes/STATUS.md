@@ -6,9 +6,9 @@ Regras (26 e 27): todo item pendente tem `resp.:` (quem faz) e cada frente tem *
 Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organograma.md`.
 
 ## A. Robô e WhatsApp (sessão principal)
-**Próximo passo:** dono aquece o chip e confere a Shopee a cada 2 dias (o relatório lembra).
+**Próximo passo:** dono grava as chaves da Shopee na VPS (`./robo.sh chaves-shopee`) e roda `./robo.sh teste`.
 - ✅ Afiliado Shopee + informações de pagamento + pedido da Open API enviado
-- ⏳ **Aprovação da Open API pela Shopee** (bloqueia as ofertas automáticas da Shopee) — resp.: Shopee; o dono confere a tela
+- ✅ **Open API da Shopee liberada** (01/12, depois de 6 dias) — revisão: dono confirmou no painel
 - ✅ VPS Hostinger KVM 2 + Docker + Evolution API + robô instalado
 - ✅ Formatos de mensagem aprovados (6 formatos + cupom), frases sem "amigas"
 - ✅ Grupo "Achadinhos da Lay" criado
@@ -18,7 +18,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Descrição final do grupo (o dono vai alterar o rascunho v2), foto e mensagem de abertura — resp.: dono + `promo-redator`, revisão do `promo-critico`
 - ✅ Número oficial de atendimento = chip do robô (`wa.me/message/7QRFK4X5MWB5H1`), já na descrição v2 do grupo e no botão do Facebook (29/11) — revisão: dono aprovou
 - 👉 Olhar o WhatsApp do chip todo dia e responder (o robô não responde) — resp.: dono
-- ⬜ Com a API: `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
+- 👉 `./robo.sh chaves-shopee` → `./robo.sh teste` → aprovar as ofertas reais — resp.: dono + sessão principal
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 

@@ -65,7 +65,7 @@ Primeira medição em 29/11/2026, tirada do git e do diário. "Sem dado" = ainda
 |---|---|---|
 | Início do projeto até a 1ª oferta real postada | 5 dias (23/11 → 28/11) | diário |
 | Commits no projeto | 76 (61 só em 25/11) | git log |
-| Tempo parado esperando terceiros: Shopee Open API | 4+ dias (pedido em 25/11, sem resposta até 29/11) | diário |
+| Tempo parado esperando terceiros: Shopee Open API | 6 dias (pedido em 25/11, liberado em 01/12) | diário |
 | Landing no ar | 25/11 (no mesmo dia em que a frente começou) | sessão Landing |
 | Retrabalho: versões refeitas | criativo em vídeo 3 (e não será postado), frases 3, capa do Facebook 2, descrição do grupo 2 (ainda rascunho), script de conexão 3 ajustes | diário, git |
 | Retrabalho: configuração | 1 grupo duplicado, 1 troca de chip (pessoal → exclusivo) | diário |

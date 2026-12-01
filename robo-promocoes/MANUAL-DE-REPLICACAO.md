@@ -15,7 +15,7 @@ Este robô vai virar um **produto vendido** (automação de grupos de achadinhos
 |---|---|---|---|
 | 1 | Conta de **afiliado Shopee** aprovada | cliente | Pelo app Shopee > "Afiliados". Já aprovado se aparece "Sua Performance". |
 | 2 | **Informações de pagamento** completas no painel de afiliado | cliente | Sem isso o botão "Aplicar" da Open API fica cinza (ver §2). |
-| 3 | **Acesso à Open API** (App ID + Senha/Secret) | cliente pede, Shopee aprova | Pode levar dias. Começar por aqui. |
+| 3 | **Acesso à Open API** (App ID + Senha/Secret) | cliente pede, Shopee aprova | Cliente #1: **6 dias**. Começar por aqui. |
 | 4 | **VPS** | cliente contrata (ou nós, no plano gerenciado) | Specs no §3. |
 | 5 | **Chip só para o robô**, com WhatsApp | cliente | Nunca o número pessoal ou da empresa (risco de banimento). |
 | 6 | **Nome do grupo e logo** (foto do grupo e do Instagram) | cliente | Cliente #1: "Achadinhos da Lay". |
@@ -317,6 +317,7 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 | 29/11/2026 | 🚀 **Grupo aberto ao público**: o botão da landing foi liberado (`grupoLiberado: true` em `landing/config.js`). Para valer na VPS: `cd /opt/tutoriais && git pull`. |
 | 29/11/2026 | ✅ `git pull` na VPS: a landing no ar já serve `grupoLiberado: true` com o convite do grupo (o Claude conferiu por fora com `curl` no config.js publicado). |
 | 30/11/2026 | **Marca 2 decidida:** funil próprio de beleza coreana (anúncios → landing → grupo), só com produtos da Shopee de lojas oficiais da lista branca. É o 1º teste de replicação (`clientes/kbeauty/PLANO.md`). Lição: seguidores e tamanho da loja não garantem original; o que vale é o selo Mall + a lista de distribuidores autorizados + ANVISA. |
+| 01/12/2026 | 🎉 **Shopee liberou a Open API** (pedido em 25/11: **6 dias** de espera). Próximo passo: `./robo.sh chaves-shopee` → `./robo.sh teste` (1ª chamada real, para confirmar os campos). |
 | 25/11/2026 | Criados mais 8 agentes (mineração, tendências, métricas, postagens, copy, crítico, gerentes de produto e de operações). |
 | 25/11/2026 | Criados 9 agentes de apoio `promo-*` (ver §7). |
 | 25/11/2026 | Textos do grupo prontos em `textos-do-grupo.md` (descrição, boas-vindas fixada, aviso de grupo cheio, abertura), com aviso de link de afiliado. Modelo reaproveitável para os próximos clientes (trocar o nome). |

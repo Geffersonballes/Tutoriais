@@ -3,6 +3,14 @@
 Uma entrada por mudança de processo (mais recente em cima). No começo de cada sessão, o Claude lê este mural e conta ao
 dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
+
+## 2026-12-01 — Shopee liberada: indicador de espera fechado
+
+- **O que é:** a Open API da Shopee foi liberada. O indicador "tempo parado esperando a Shopee" fechou em **6 dias**
+  (pedido em 25/11). O lembrete do relatório das 8h para de aparecer assim que as chaves estiverem no `.env`.
+- **No que ajuda:** a Shopee vira o motor automático do grupo. O prazo real fica registrado para prometer ao próximo cliente.
+- **O que muda para cada um:** o dono grava as chaves (`./robo.sh chaves-shopee`) e roda o teste. O manual de replicação passa
+  a avisar que a liberação da Shopee leva cerca de 1 semana.
 ## 2026-11-29 — Grupo aberto ao público
 
 - **O que é:** o dono autorizou abrir o grupo. O botão da landing foi liberado (`grupoLiberado: true`). A abertura
