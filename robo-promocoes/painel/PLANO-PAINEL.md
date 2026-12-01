@@ -31,3 +31,6 @@ Frente **aninhada** ao projeto Robô de Promoções (sessão principal). O dono 
   (que já serve a landing na VPS) publica num subdomínio com senha, por exemplo `painel-lay.ballestech.com.br`.
   Decida com o dono.
 - Nada vai ao ar sem prévia aprovada pelo dono. Revisão pelo `promo-critico` antes do ✅ (regra 26).
+
+## Decisão de publicação (01/12/2026)
+O dono escolheu `painel.ballestech.com.br/lay/`, dentro do painel das ofertas low-ticket (mesma senha). Rota no `infra/Caddyfile` do repositório `ofertas-low-ticket` (commit no `main`, autorizado pelo dono) + volume `/opt/tutoriais/robo-promocoes/painel/site:/painel-lay:ro` no projeto `ofertas-web` da VPS.

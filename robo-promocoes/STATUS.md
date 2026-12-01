@@ -67,9 +67,10 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Criativos e anúncios próprios (com crítico + conformidade) — resp.: sessão Instagram + dono (orçamento)
 
 ## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
-**Próximo passo:** dono olha a prévia (dados de exemplo) e aprova ou pede ajustes; depois combinamos as fontes de dados e a senha.
+**Próximo passo:** dono roda na VPS o comando que acrescenta o painel ao servidor (1 linha); depois combinamos as fontes de dados reais.
 - 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo; revisão: crítico 7/10 na 1ª rodada e 8,5/10 na 2ª), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
-- ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) + publicação com senha — resp.: sessão Painel + dono (subdomínio, `git pull`)
+- 👉 Publicar em `painel.ballestech.com.br/lay/` (mesma senha do painel das ofertas; rota já no repositório ofertas-low-ticket) — resp.: dono (comando na VPS)
+- ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) gerando o `dados.json` — resp.: sessão Painel + dono
 
 ## D. Depois que tudo estiver no ar
 **Próximo passo:** nada até o grupo ser divulgado.
