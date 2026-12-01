@@ -69,13 +69,40 @@ def _chamar(query: str, variaveis: dict | None = None) -> dict:
     return dados["data"]
 
 
-def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50) -> list[dict]:
+# Campos que tentamos pedir; só os aceitos pela API do país entram na consulta (descoberta automática).
+CAMPOS_CANDIDATOS = ["itemId", "productName", "price", "priceMin", "priceMax", "priceDiscountRate", "imageUrl",
+                     "productLink", "offerLink", "ratingStar", "sales", "commissionRate", "commission", "shopName",
+                     "shopId", "shopType", "periodStartTime", "periodEndTime", "productCatIds"]
+ORDENS_CANDIDATAS = [ORDENAR_MAIS_VENDIDOS, 1, 3, 4, 5, None]
+LIMITES_CANDIDATOS = [50, 40, 30, 20, 10]
+_DESCOBERTO: dict = {}
+
+
+def _aceita(consulta: str) -> bool:
     try:
-        return _buscar(palavra, pagina, limite, CAMPOS_OFERTA + CAMPOS_OPCIONAIS)
-    except ErroShopee as e:
-        if "periodEndTime" not in str(e):
-            raise
-        return _buscar(palavra, pagina, limite, CAMPOS_OFERTA)
+        _chamar(consulta)
+        return True
+    except ErroShopee:
+        return False
+
+
+def descobrir(forcar: bool = False) -> dict:
+    """Descobre (1x por execução) os campos, a ordenação e o limite que a API aceita."""
+    if _DESCOBERTO and not forcar:
+        return _DESCOBERTO
+    base = 'productOfferV2(keyword: "garrafa", limit: 1)'
+    campos = [c for c in CAMPOS_CANDIDATOS if c == "itemId" or _aceita(f"{{ {base} {{ nodes {{ itemId {c} }} }} }}")]
+    ordem = next((o for o in ORDENS_CANDIDATAS if o is None
+                  or _aceita(f'{{ productOfferV2(keyword: "garrafa", sortType: {o}, limit: 1) {{ nodes {{ itemId }} }} }}')), None)
+    limite = next((n for n in LIMITES_CANDIDATOS
+                   if _aceita(f'{{ productOfferV2(keyword: "garrafa", limit: {n}) {{ nodes {{ itemId }} }} }}')), 10)
+    _DESCOBERTO.update({"campos": campos, "ordem": ordem, "limite": limite})
+    return _DESCOBERTO
+
+
+def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int | None = None) -> list[dict]:
+    d = descobrir()
+    return _buscar(palavra, pagina, min(limite, d["limite"]), " ".join(d["campos"]), sort=d["ordem"], shop_id=shop_id)
 
 
 def _args(**kw) -> str:
@@ -141,25 +168,23 @@ def normalizar(n: dict) -> dict:
 
 
 def diagnostico() -> list[tuple[str, str]]:
-    """Testa a API por partes para achar o que a Shopee rejeita. Retorna (teste, resultado)."""
-    testes = [
-        ("mínimo (sem filtros)", "{ productOfferV2(limit: 3) { nodes { itemId productName } } }"),
-        ("com palavra-chave", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId productName } } }'),
-        ("com ordenação", '{ productOfferV2(keyword: "garrafa", sortType: 2, limit: 3) { nodes { itemId } } }'),
-        ("com página", '{ productOfferV2(keyword: "garrafa", page: 2, limit: 3) { nodes { itemId } } }'),
-        ("limite 50", '{ productOfferV2(keyword: "garrafa", limit: 50) { nodes { itemId } } }'),
-        ("campos do robô", "{ productOfferV2(keyword: \"garrafa\", limit: 3) { nodes { "
-         + " ".join(CAMPOS_OFERTA.split()) + " } } }"),
-        ("campo periodEndTime", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId periodEndTime } } }'),
-        ("campos de loja", '{ productOfferV2(keyword: "garrafa", limit: 3) { nodes { itemId shopId shopType } } }'),
-        ("link curto", 'mutation { generateShortLink(input: {originUrl: "https://shopee.com.br", subIds: ["teste"]}) '
-         "{ shortLink } }"),
-    ]
-    resultado = []
-    for nome, q in testes:
-        try:
-            d = _chamar(q)
-            resultado.append((nome, "OK " + json.dumps(d, ensure_ascii=False)[:160]))
-        except Exception as e:  # noqa: BLE001
-            resultado.append((nome, "FALHOU " + str(e)[:200]))
-    return resultado
+    """Mostra o que a API aceita: cada campo, a ordenação, o limite, o link curto e uma busca completa."""
+    res = []
+    d = descobrir(forcar=True)
+    recusados = [c for c in CAMPOS_CANDIDATOS if c not in d["campos"]]
+    res.append(("campos aceitos", ", ".join(d["campos"])))
+    res.append(("campos recusados", ", ".join(recusados) or "nenhum"))
+    res.append(("ordenação", str(d["ordem"]) + " (2 = mais vendidos; None = sem ordenação)"))
+    res.append(("limite por página", str(d["limite"])))
+    try:
+        ofertas = buscar_ofertas("garrafa térmica")
+        o = ofertas[0] if ofertas else {}
+        res.append(("busca completa", f"OK, {len(ofertas)} ofertas; 1ª: {o.get('nome', '')[:40]} | "
+                    f"R$ {o.get('preco')} | desconto {o.get('desconto')}% | nota {o.get('nota')} | vendas {o.get('vendas')}"))
+    except Exception as e:  # noqa: BLE001
+        res.append(("busca completa", "FALHOU " + str(e)[:200]))
+    try:
+        res.append(("link curto", "OK " + link_curto("https://shopee.com.br", "teste")))
+    except Exception as e:  # noqa: BLE001
+        res.append(("link curto", "FALHOU " + str(e)[:200]))
+    return res
