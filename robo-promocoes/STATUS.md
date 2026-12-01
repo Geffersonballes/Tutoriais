@@ -54,8 +54,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Reels automáticos com produto real (modelo do criativo v3 pronto; voz só com aprovação) — resp.: sessão Instagram, revisão do `promo-critico`
 
 ## C. Landing page (sessão Landing)
-**Próximo passo:** dono aprova a prévia com o TikTok Shop e envia responsável (nome, CPF/CNPJ, e-mail) + número do Pixel; aí a sessão Landing liga o Pixel.
-- 👉 TikTok Shop incluído (4 lojas): subtítulo com "lojas parceiras" e rodapé citando as 4 + "não somos nenhuma dessas lojas" — revisão: travas OK, cabe na tela (360×640, 390×664, 1440×860) — resp.: dono aprova a prévia e roda `git pull` na VPS
+**Próximo passo:** dono roda `git pull` na VPS (TikTok Shop) e envia responsável (nome, CPF/CNPJ, e-mail) + número do Pixel; aí a sessão Landing liga o Pixel.
+- ✅ TikTok Shop incluído (4 lojas): subtítulo com "lojas parceiras" e rodapé citando as 4 + "não somos nenhuma dessas lojas" — revisão: dono aprovou a prévia (01/12) + travas OK + cabe na tela
 - ✅ No ar desde 25/11 em https://achadinhosdalay.ballestech.com.br (Caddy na VPS, pasta `landing/`), ainda sem divulgação — revisão: dono aprovou o visual 3D, a tela única e a frase (25/11); a conformidade só libera a divulgação com o link do grupo e, depois, o consentimento do Pixel
 - ✅ Rodapé com Shopee, Amazon e a frase de Associado da Amazon (28/11) — revisão: travas (`conferir_tudo.py`) OK; frase conferida em fontes de terceiros, falta o dono conferir no contrato oficial
 - ✅ Alinhada ao guia da marca (29/11): fonte Poppins hospedada na própria página (3 arquivos de 8 KB) e "Promoção sujeita a alteração de preço e estoque" — revisão: travas OK + cabe na tela medido em 360×640, 390×664 e 1440×860
