@@ -48,13 +48,13 @@ window.LANDING = {
     descricao: "Grupo gratuito no WhatsApp com ofertas com desconto selecionadas todo dia. Grupo independente, com links de afiliado.",
     selo: "Grupo gratuito no WhatsApp",
     titulo: "Pare de caçar promoção. [Ela chega até você.]", // o trecho entre [ ] fica dourado
-    subtitulo: "Achadinhos escolhidos a dedo todo dia na Shopee, na Amazon e no Mercado Livre, direto no seu WhatsApp.",
+    subtitulo: "Achadinhos escolhidos a dedo todo dia nas lojas parceiras, direto no seu WhatsApp.",
     // 3 frases curtas de impacto (aparecem como selos embaixo do título)
     destaques: ["🔥 Ofertas novas todo dia", "🛍️ Link direto da loja", "🔒 Ninguém chama no privado"],
     botao: "Quero entrar no grupo",
     abaixoDoBotao: "Só admins postam · silencie ou saia quando quiser",
     // linha pequena do rodapé (obrigatória: afiliado + frase da Amazon + independência + preço + golpe). Listar só as lojas que o robô usa.
-    aviso: "Links de afiliado (Shopee, Amazon e Mercado Livre): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente, não somos a Shopee, a Amazon nem o Mercado Livre. Promoção sujeita a alteração de preço e estoque. ⚠️ Só atendemos pelo número oficial abaixo e nunca pedimos Pix.",
+    aviso: "Links de afiliado (Shopee, Amazon, Mercado Livre e TikTok Shop): podemos receber comissão, sem custo extra para você. Como Associado da Amazon, ganho com compras qualificadas. Grupo independente: não somos nenhuma dessas lojas. Promoção sujeita a alteração de preço e estoque. ⚠️ Só atendemos pelo número oficial abaixo e nunca pedimos Pix.",
     todosCheios: "Os grupos estão cheios. Um novo grupo abre em breve!",
   },
 
