@@ -33,7 +33,7 @@ def ler(caminho: Path) -> list:
     for linha in caminho.read_text(encoding="utf-8").splitlines():
         m = re.match(r"^## ([A-Z]\d?)\. (.+)$", linha)
         if m:
-            atual = {"id": m.group(1), "titulo": _limpa(m.group(2).split(" — ")[0]), "proximo": "", "itens": []}
+            atual = {"id": m.group(1), "titulo": re.sub(r"\s*\(sessão [^)]*\)", "", _limpa(m.group(2).split(" — ")[0])), "proximo": "", "itens": []}
             frentes.append(atual)
             continue
         if not atual:

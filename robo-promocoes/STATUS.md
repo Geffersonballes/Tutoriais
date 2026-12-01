@@ -68,7 +68,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 
 ## F. Painel de métricas (sessão Painel) — plano em `painel/PLANO-PAINEL.md`
 **Próximo passo:** dono olha a prévia (dados de exemplo) e aprova ou pede ajustes; depois combinamos as fontes de dados e a senha.
-- 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo; crítico 7/10 na 1ª rodada, 6 ajustes feitos), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
+- 👉 Prévia do painel com a marca do Achadinhos pronta em `painel/site/` (dados de exemplo; revisão: crítico 7/10 na 1ª rodada e 8,5/10 na 2ª), aguardando o OK — resp.: dono (aprovar) + sessão Painel (ajustes)
 - ⬜ Coleta de dados na VPS (posts, Shopee conversionReport, saúde) + publicação com senha — resp.: sessão Painel + dono (subdomínio, `git pull`)
 
 ## D. Depois que tudo estiver no ar
