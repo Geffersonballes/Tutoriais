@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-01 — PDF avisa quando a ferramenta é paga (regra 23)
+- **O que é:** combinado com o dono. Se o passo a passo de um vídeo exigir ferramenta paga (Claude Pro, plataforma paga etc.), o PDF avisa logo na 1ª página e o vídeo não diz "de graça". O Kit da Agenda não muda: ele usa só Google Agenda e WhatsApp Business, que são grátis.
+- **No que ajuda:** ninguém se sente enganado, e a promessa do vídeo continua verdadeira.
+- **O que muda:** é um item a conferir em todo PDF novo.
+
 ## 2026-12-01 — Automação: cada vídeo vira um negócio (regra 24)
 - **O que é:** pedido do dono. Cada vídeo que chama para um serviço ganha uma pasta em `automacao-ia/negocios/<serviço>/`, com `oferta.md` (pacotes e preços sugeridos), `pautas.md` (mais vídeos para o mesmo cliente) e `clientes/`. Já estão abertas `agenda-salao/` (vídeo 02) e `atendimento-ia-whatsapp/` (vídeo 01).
 - **No que ajuda:** quando chegar um cliente, a oferta já está pronta. E cada serviço vira uma série de conteúdos que atrai mais clientes.
