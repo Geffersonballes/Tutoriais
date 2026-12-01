@@ -10,10 +10,22 @@ from pathlib import Path
 SIT = {"✅": "feito", "⏳": "aguardando", "👉": "proximo", "⬜": "a_fazer"}
 
 
+# Nada de identificador de grupo, link de WhatsApp, telefone ou tag de afiliado no painel.
+_SENSIVEL = [
+    (re.compile(r"\s*`?\d{10,}@g\.us`?"), ""),
+    (re.compile(r"\s*\(?`?(https?://)?wa\.me/\S+`?\)?"), ""),
+    (re.compile(r"\(tag [^)]*\)"), ""),
+    (re.compile(r"\btag [\w-]+-\d+\b"), ""),
+    (re.compile(r"\+?\d[\d ().-]{9,}\d"), "[número oculto]"),
+]
+
+
 def _limpa(t: str) -> str:
+    for rx, novo in _SENSIVEL:
+        t = rx.sub(novo, t)
     t = re.sub(r"\*\*|`", "", t)
     t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", t)
-    return t.strip()
+    return re.sub(r"\s{2,}", " ", t).replace(" ,", ",").strip()
 
 
 def ler(caminho: Path) -> list:
