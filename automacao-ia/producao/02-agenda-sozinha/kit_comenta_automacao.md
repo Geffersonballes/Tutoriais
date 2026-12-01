@@ -14,6 +14,8 @@ Leva uns 20 minutos para montar. Se travar em algum passo, me chama aqui.
 
 E se quiser ir além, com IA respondendo, marcando e cobrando pelo seu WhatsApp, me manda NEGÓCIO que eu te mostro o que dá para automatizar no seu caso. 🙂
 
+(Palavra NEGÓCIO confirmada pelo dono em 01/12: é a porta para o produto principal, a automação com IA no negócio.)
+
 **Anexo:** `pdf/Kit_Agenda_que_se_Preenche_Sozinha.pdf`, com 8 páginas: 6 passos com imagens, textos prontos e, na última página, o convite para a automação de verdade. Os textos de saudação, ausência e /agenda estão na página 7 do PDF.
 
 ---

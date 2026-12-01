@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-01 — Palavra NEGÓCIO confirmada (regra 23)
+- **O que é:** o dono confirmou NEGÓCIO no Direct do @geffersonballes como a palavra de quem quer a automação de verdade.
+- **No que ajuda:** separa quem quer o brinde (AUTOMAÇÃO) de quem quer contratar (NEGÓCIO).
+- **O que muda:** todo PDF e toda mensagem de Direct da Automação terminam com "me manda NEGÓCIO".
+
 ## 2026-11-30 — Automação: o "Comenta AUTOMAÇÃO" entrega um PDF que ensina (regra 23)
 - **O que é:** pedido do dono. Cada vídeo da Automação promete um PDF curto com o passo a passo real e os textos prontos. O PDF termina chamando para a automação de verdade no negócio ("me manda NEGÓCIO"). O 1º é o Kit da Agenda, com 8 páginas, da Automação 02.
 - **No que ajuda:** o comentário vem por um motivo concreto, o que dá mais engajamento. E o PDF leva a pessoa para o produto principal.
