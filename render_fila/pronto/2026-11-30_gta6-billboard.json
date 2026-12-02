@@ -10,6 +10,11 @@
  "inicio": "2026-12-01T23:27:38Z",
  "inicio_render": "2026-12-01T23:27:51Z",
  "batimento": "2026-12-01T23:48:10Z",
- "quadros_feitos": 1648,
- "quadros_total": 2263
+ "quadros_feitos": 2263,
+ "quadros_total": 2263,
+ "url": "https://gcdn.picsart.com/picsart-mcp/51ed8be5-eb1a-41cc-94a0-ea9e91ac49d9.mp4",
+ "quadros": 2263,
+ "min_render": 27.8,
+ "fim": "2026-12-02T00:06:00Z",
+ "status": "ok"
 }
