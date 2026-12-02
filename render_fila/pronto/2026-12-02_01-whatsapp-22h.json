@@ -1,0 +1,22 @@
+{
+ "tipo": "parte1",
+ "pasta": "automacao-ia/producao/01-whatsapp-22h",
+ "cena": "automacao-ia/producao/01-whatsapp-22h/cena.py",
+ "env": {
+  "QUALIDADE": "pc"
+ },
+ "quadros": 1534,
+ "sessao": "negocio-automacao",
+ "criado": "2026-12-02T01:01:58Z",
+ "obs": "só montagem: quadros já prontos no PC (1534, qualidade do PC); a 1ª montagem falhou por falta de FFmpeg e fontes (corrigido 01/12)",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-02T01:02:51Z",
+ "inicio_render": "2026-12-02T01:02:55Z",
+ "batimento": "2026-12-02T01:02:56Z",
+ "quadros_feitos": 1534,
+ "quadros_total": 1534,
+ "url": "https://gcdn.picsart.com/picsart-mcp/bb3526e9-8528-4a75-810f-a297fe31d787.mp4",
+ "min_render": 0.2,
+ "fim": "2026-12-02T01:09:21Z",
+ "status": "ok"
+}
