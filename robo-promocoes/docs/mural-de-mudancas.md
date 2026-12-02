@@ -9,6 +9,17 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-02 — Novo agente `promo-roteirista` (roteiros de vídeo magnéticos)
+
+- **O que é:** um agente só para roteiro de Reels, Stories e anúncios em vídeo. Ele segue uma estrutura fixa: gancho nos
+  2 primeiros segundos, pergunta que só se responde no fim, produto funcionando na tela, preço conferido e um único
+  pedido (link na bio). Ele entrega 3 ganchos diferentes para teste e só entrega roteiro com nota 8 ou mais no autoteste.
+- **No que ajuda:** vídeos que prendem mais e levam mais gente ao grupo, sem urgência falsa nem promessa sem prova.
+- **O que muda para cada um:**
+  - **Dono:** pede "roteiro do próximo vídeo" e aprova antes de gerar a voz (a voz gasta crédito).
+  - **Sessões Instagram e Tráfego:** usam o roteirista antes de produzir vídeo; o `promo-copywriter` fica com o texto
+    do anúncio e a legenda.
+  - **Crítico e conformidade:** revisam o roteiro como hoje.
 ## 2026-12-01 — Mineração automática diária (regra 34)
 
 - **O que é:** todo dia às 05h o robô roda a mineração sozinho e passa a usar as ~40 palavras que mais vendem, com

@@ -16,10 +16,11 @@ flowchart TD
     PROD --> CUR["🔎 curador de ofertas"]
     PROD --> RED["✍️ redator"]
     PROD --> COPY["🎯 copywriter"]
+    PROD --> ROT["🎬 roteirista"]
     PROD --> IG["📱 divulgação Instagram<br/>(+ sessão Instagram)"]
     PROD --> LAND["🌐 sessão Landing"]
     PROD --> ONB["🤝 onboarding de cliente"]
-    DEV & VPS & MIN & MPAL & TEND & CUR & RED & COPY & IG & LAND & ONB --> CRIT["🧐 promo-critico<br/>REVISOR: nota 0–10<br/>PODE IR (8 ou mais) ou REFAZER"]
+    DEV & VPS & MIN & MPAL & TEND & CUR & RED & COPY & ROT & IG & LAND & ONB --> CRIT["🧐 promo-critico<br/>REVISOR: nota 0–10<br/>PODE IR (8 ou mais) ou REFAZER"]
     CRIT -->|"textos públicos, anúncios, venda"| CONF["⚖️ promo-conformidade<br/>veto"]
     CRIT -->|"aprovado"| DOC["📚 documentador<br/>manual + diário + STATUS ✅"]
     CONF -->|"aprovado"| DOC
