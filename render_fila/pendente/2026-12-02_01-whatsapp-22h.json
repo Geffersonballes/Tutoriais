@@ -1,0 +1,12 @@
+{
+ "tipo": "parte1",
+ "pasta": "automacao-ia/producao/01-whatsapp-22h",
+ "cena": "automacao-ia/producao/01-whatsapp-22h/cena.py",
+ "env": {
+  "QUALIDADE": "pc"
+ },
+ "quadros": 1534,
+ "sessao": "negocio-automacao",
+ "criado": "2026-12-02T01:01:58Z",
+ "obs": "só montagem: quadros já prontos no PC (1534, qualidade do PC); a 1ª montagem falhou por falta de FFmpeg e fontes (corrigido 01/12)"
+}
