@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-02 — Roteiro magnético: gancho com nota, doutor-de-gancho e aviso do gancho (V33, Parte 2)
+- **O que é:** pedido do dono ("roteiros magnéticos"). O `roteirista` passa a escrever gancho → loop aberto → re-hook a cada 8–12 s → payoff → CTA em pergunta, com 3 versões de gancho. O `critico-de-retencao` dá nota de 0 a 10 em 7 critérios (gancho, open loop, especificidade, ritmo, re-hooks, payoff, CTA) e só deixa seguir com gancho ≥ 8, nenhum < 7 e média ≥ 8 (até 2 rodadas). Agente novo `doutor-de-gancho`, que só reescreve gancho, título, 1ª frase e re-hooks. Aviso `python3 ferramentas/conferir_gancho.py <narração> --serie games|guerra`. Pesquisa e fontes em `melhorias/relatorios/2026-12-02_roteiro_magnetico.md`.
+- **No que ajuda:** os vídeos que foram bem abriam com frase curta e número ("Quase um milhão de contas banidas em um único dia"). Os fracos abriam com frase longa sobre um lugar distante e terminavam com um CTA sem pergunta. Agora isso é conferido antes da voz.
+- **O que muda:** vale só para os próximos vídeos (os 3 games de 02/12 seguem como estão). O CTA da guerra vira pergunta: "Você já sabia? Comenta general. Não sabia? Comenta recruta." As regras do dono continuam por cima: duração, T3/T4, fatos em 2 fontes sem exagero, guerra neutra e viral só como estrutura. As rotinas e os agendamentos não mudaram.
+
 ## 2026-12-01 — Render no PC depois da formatação: checklist de PC novo
 - **O que é:** o PC foi formatado e reinstalado. O worker entrou em laço ("a nuvem assumiu") porque o Git novo não tinha nome e e-mail configurados. Corrigido (`PC Render`), a tarefa de login foi criada como administrador e o PC se chama BALLESTECH.
 - **No que ajuda:** a próxima reinstalação segue o checklist novo em `render_fila/LEIA.md` e não trava.
