@@ -10,6 +10,11 @@ e conta ao dono o que é novo.
 - **No que ajuda:** os vídeos que foram bem abriam com frase curta e número ("Quase um milhão de contas banidas em um único dia"). Os fracos abriam com frase longa sobre um lugar distante e terminavam com um CTA sem pergunta. Agora isso é conferido antes da voz.
 - **O que muda:** vale só para os próximos vídeos (os 3 games de 02/12 seguem como estão). O CTA da guerra vira pergunta: "Você já sabia? Comenta general. Não sabia? Comenta recruta." As regras do dono continuam por cima: duração, T3/T4, fatos em 2 fontes sem exagero, guerra neutra e viral só como estrutura. As rotinas e os agendamentos não mudaram.
 
+## 2026-12-02 — Agente novo: roteirista-magnetico (Parte 1, regra 25)
+- **O que é:** pedido do dono ("roteiros magnéticos"). Agente de copy e roteiro para Negócio e Automação. Ele entrega 3 ganchos com nota, o roteiro com um motivo para ficar a cada 3 a 5 s e loops abertos, a autocrítica com nota e o pacote de copy (título, capa, legenda, mensagem do Direct). O `roteirista` da Parte 2 (guerra e games) não muda.
+- **No que ajuda:** mais retenção e mais comentários, que viram leads do negócio.
+- **O que muda:** os próximos roteiros da Parte 1 passam por ele antes de ir ao dono.
+
 ## 2026-12-01 — Render no PC depois da formatação: checklist de PC novo
 - **O que é:** o PC foi formatado e reinstalado. O worker entrou em laço ("a nuvem assumiu") porque o Git novo não tinha nome e e-mail configurados. Corrigido (`PC Render`), a tarefa de login foi criada como administrador e o PC se chama BALLESTECH.
 - **No que ajuda:** a próxima reinstalação segue o checklist novo em `render_fila/LEIA.md` e não trava.

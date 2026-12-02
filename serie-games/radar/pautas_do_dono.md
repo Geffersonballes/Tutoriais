@@ -28,3 +28,10 @@ Regra nova do dono (30/11): daqui para frente, o TOP do radar viral do dia vira 
 
 ## PRÓXIMA — 01/12 — games A (post 15:30, SEM TikTok): "O GTA 6 te pune por ser violento?"
 Pedido do dono (print de um post de notícia, repassado pela sessão principal em 30/11). Ângulo peça por peça: como funciona o "perfil criminoso" que avalia como você joga com Jason e Lucia, e por que a intensidade da violência pesa no desfecho da história; parte dos jogadores se sente punida por jogar como nos GTAs anteriores; Rob Nelson (Rockstar) disse ao VGC que esperava rejeição e que dá para fazer tudo o que se fazia antes, mas agora há outras opções. Checar em 2 fontes (a entrevista original do VGC + mais uma); nada de números ou frases do print sem conferir. Não repetir 6 estrelas, detalhes nem cheats (pauta_repetida.py: OK). Sem copiar o post nem a arte do print. Pergunta final: "o sistema te incomoda ou você curtiu?". Tela dividida (imagens oficiais da Rockstar com crédito, nada do YouTube), voz do dono com 1 geração, prévia em baixa na nuvem e aprovação do dono, render final SÓ no PC (a exceção da nuvem não cobre este vídeo, a não ser que o dono libere na conversa). Avisar a sessão principal ao agendar.
+
+## EM PRODUÇÃO HOJE — 02/12 (pedido do dono às 07:14; render no PC)
+Os 3 temas abaixo estão sendo produzidos AGORA pela sessão de games para postar hoje. A rotina C (post de 03/12 13:00) e as rotinas A/B de 03/12 NÃO podem usar nenhum deles, nem variações (perfil criminoso/violência no final, cheats/códigos, detalhes escondidos do GTA 6):
+- "O GTA 6 te pune por ser violento?" → post hoje assim que pronto (+15 min), sem TikTok
+- "Detalhes do GTA 6 que ninguém percebe" → post hoje assim que pronto (+15 min), sem TikTok
+- "Como funcionam os cheats do GTA 6?" → post hoje 21:30 COM TikTok (viral mais forte)
+Próximo tema da fila depois deles: escolher pelo radar viral do dia (V31), fora destes.
