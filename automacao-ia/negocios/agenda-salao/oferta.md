@@ -15,7 +15,7 @@
 **Lançamento:** nos 2 ou 3 primeiros clientes, de 30 a 50% de desconto em troca de depoimento em vídeo, que vira conteúdo do `pautas.md`.
 
 ## O que fecha a venda (argumentos)
-- **Falta sem aviso:** pergunte "quantos clientes faltam por semana?". Exemplo*: 3 faltas de R$ 40 por semana são cerca de R$ 480 por mês, mais que a mensalidade.
+- **Falta sem aviso:** pergunte "quantos clientes faltam por semana?". Exemplo* (cidade do dono, corte R$ 50): 3 faltas por semana são R$ 150 por semana, cerca de R$ 600 por mês, mais que a mensalidade.
 - **Fora do horário:** a agenda e a IA marcam horário de noite e no domingo.
 - **O dono continua no controle:** a IA só fala o que ele aprovou.
 
