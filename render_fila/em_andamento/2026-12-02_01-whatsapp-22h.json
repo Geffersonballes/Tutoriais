@@ -8,5 +8,7 @@
  "quadros": 1534,
  "sessao": "negocio-automacao",
  "criado": "2026-12-02T01:01:58Z",
- "obs": "só montagem: quadros já prontos no PC (1534, qualidade do PC); a 1ª montagem falhou por falta de FFmpeg e fontes (corrigido 01/12)"
+ "obs": "só montagem: quadros já prontos no PC (1534, qualidade do PC); a 1ª montagem falhou por falta de FFmpeg e fontes (corrigido 01/12)",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-02T01:02:51Z"
 }
