@@ -17,3 +17,5 @@
 Negócio: `automacao-ia/negocios/atendimento-ia-whatsapp/` (regra 24).
 
 01/12 20:21Z: o dono escolheu renderizar no PC (formatado e reinstalado) na qualidade do PC. A nuvem parou em 1363/1534 (qualidade padrão; quadros guardados em frames/ como plano B). Pedido: render_fila/pendente/2026-12-01_01-whatsapp-22h.json.
+
+02/12 01:10Z: PC (BALLESTECH) montou o final na qualidade do PC (51,1 s, 1534 quadros). QC ok (folha de quadros, áudio -18 dB médio). Entrega no Semana_2026-11-30.txt (vídeo e capa no Picsart). Aguardando postagem do dono.
