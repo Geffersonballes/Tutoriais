@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-11-30_gta6-seis-estrelas",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_seis_estrelas.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-01T23:27:33Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-02T00:06:07Z"
+}
