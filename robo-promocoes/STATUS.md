@@ -23,6 +23,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Produto parecido não repete (regra 35, 04/12): no ar na VPS — revisão: dono conferiu `./robo.sh repetidos` (100 pares em 48 h antes da regra, ex.: fita LED neon 4x no mesmo dia)
 - 👉 Mais nichos (27) + rodízio (regra 36, 04/12): rodar `./robo.sh atualizar` e conferir no `./robo.sh logs` o "(nicho: …)" variando — resp.: dono
 - 👉 Coreanos + lojas favoritas (regra 37, 04/12): `./robo.sh atualizar` e `./robo.sh lojas medicube "glory of seoul" kokeshi koksara lovito` (print do resultado) — resp.: dono
+  - Lojas oficiais conferidas pelo dono na Shopee (04/12): koksara.kbeauty (Oficial; vende Medicube e Arencia), gloryofseoul.br (Lojas Oficiais), KOKESHI OFICIAL (Oficial), lovito.br (Lovito Loja Oficial). Medicube: sem loja própria encontrada; entra pela Koksara.
 - 👉 Boas-vindas no grupo (regra 33): prévia `./robo.sh boasvindas` → dono aprova → `BOASVINDAS_ATIVO=sim` no `.env` — resp.: dono (código pronto; revisão: crítico 8/10 + conformidade com condições)
 - ⬜ LGPD: conferir se a Evolution guarda contatos/chats dos membros e desligar se não for necessário — resp.: sessão principal + dono
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
