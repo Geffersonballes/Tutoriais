@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Cortes: só clipes de 90 s ou mais
+- **O que é:** o dono pediu "os clipes têm que ser mais longos". O `kick_clipes.py` passa a pegar só clipes de 90 s ou mais (o máximo da Kick é 180 s), do último mês, e o longo usa de 4 a 6 clipes quase inteiros.
+- **No que ajuda:** os momentos ficam completos e retêm mais.
+- **O que muda:** nada no ar ainda; o 1º longo de cortes está sendo refeito para o dono aprovar.
+
 ## 2026-12-04 — Worker do PC não trava mais com arquivo local no caminho
 - **O que é:** pedido do dono ("sim, ajusta o worker"). O worker parou em 04/12 porque um `final.mp4` antigo, fora do git, impedia o merge. Agora ele move o arquivo que trava para `C:\Render\backup_conflitos\<data>\` (não apaga) e atualiza de novo.
 - **No que ajuda:** o PC não fica dias sem pegar render por causa de um arquivo solto.
