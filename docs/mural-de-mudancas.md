@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Cortes de lives da Kick (em teste, aguardando o dono)
+- **O que é:** `ferramentas/kick_clipes.py` lista os clipes de GTA 6 de canais da Kick (API pública de clipes), sem repetir os já usados, para os longos de cortes do YouTube. Pedido do dono. O formato escolhido é o compilado com a nossa camada: voz do dono, cartões "peça por peça" e crédito ao streamer.
+- **No que ajuda:** aproveita o hype do GTA 6 para os longos, que são o que soma horas de exibição.
+- **O que muda:** ainda nada no ar. Regras: nada de cena de sexo ou nudez, nada de live +18 e só canais em português. A rotina diária só liga depois de o dono aprovar o primeiro vídeo.
+
 ## 2026-12-04 — Análise de 13 vídeos de referência: 6 melhorias aprovadas (regras 26 a 28)
 - **O que é:** o dono mandou 13 vídeos (edição com o Claude, Blender + IA, negócios de automação) e aprovou todas as 6 melhorias ("bora fazer todos"):
   1. Dono na câmera: roteiro → gravação → edição pelo Claude (regra 26). Guia e 3 roteiros em `automacao-ia/dono-na-camera/`.
