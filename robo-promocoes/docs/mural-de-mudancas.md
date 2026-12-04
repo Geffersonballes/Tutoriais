@@ -9,6 +9,24 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Produto parecido não repete (regra 35)
+
+- **O que é:**
+  - Até agora, o robô só barrava o mesmo anúncio (mesmo ID da Shopee) por 7 dias. O mesmo produto vendido por outra
+    loja tem outro ID e passava.
+  - Agora ele também barra, por 3 dias, produto com o nome 70% igual a um post recente.
+  - Numa mesma busca, ele fica com uma versão só de cada produto.
+  - Produto do mesmo tipo de um dos últimos 6 posts vai para o fim da fila.
+  - Comando novo: `./robo.sh repetidos`, que mostra os pares parecidos das últimas 48 h.
+- **No que ajuda:** o grupo para de ver o mesmo produto várias vezes e recebe mais variedade, o que reduz quem sai do
+  grupo por cansaço.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar` na VPS.
+  - **Ajustes no `.env`:**
+    - `PARECIDO_DIAS`: quantos dias o produto parecido fica de fora;
+    - `PARECIDO_LIMITE`: quanto o nome precisa ser igual (0,7 = 70%);
+    - `VARIEDADE_POSTS`: quantos posts recentes contam para a variedade.
+  - **Curador:** confere `./robo.sh repetidos` na revisão semanal.
 ## 2026-12-04 — Roteirista aprende com o 1º roteiro
 
 - **O que é:** o `promo-roteirista` passou a seguir 5 lições do 1º roteiro (potes de vidro), vindas do crítico e da

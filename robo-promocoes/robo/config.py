@@ -78,6 +78,11 @@ FUSO = os.getenv("FUSO", "America/Cuiaba")
 HORA_TOP = int(_num("HORA_TOP", 20))                 # "Top 5 de hoje" (0 = desligado)
 PAUSA_ENTRE_GRUPOS = _num("PAUSA_ENTRE_GRUPOS", 20)  # segundos
 NAO_REPETIR_DIAS = _num("NAO_REPETIR_DIAS", 7)
+# Mesmo produto de outro vendedor (nome quase igual) também não repete por PARECIDO_DIAS (regra 35).
+PARECIDO_DIAS = _num("PARECIDO_DIAS", 3)
+PARECIDO_LIMITE = float(os.getenv("PARECIDO_LIMITE", "0.7"))  # 70% das palavras do nome em comum
+# Variedade: produto do mesmo tipo de um dos últimos VARIEDADE_POSTS posts vai para o fim da fila.
+VARIEDADE_POSTS = _num("VARIEDADE_POSTS", 6)
 
 # Banco de histórico
 BANCO = os.getenv("BANCO", str(Path(__file__).resolve().parent.parent / "dados" / "historico.db"))

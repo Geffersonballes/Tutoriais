@@ -13,6 +13,7 @@
 #   grupos         lista os grupos do número do robô
 #   diagnostico    testa a API da Shopee por partes (mostra o que ela rejeita)
 #   convite        mostra o link de convite ATUAL do grupo (use se o convite for redefinido)
+#   repetidos      mostra os posts repetidos ou parecidos das últimas 48 h
 #   minerar        ranqueia ~120 palavras-chave pelo que mais vende na Shopee e sugere a lista (não posta)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono
 #   conectar       mostra o QR Code para conectar o chip
@@ -36,6 +37,7 @@ case "${1:-ajuda}" in
   grupos)        "${R[@]}" grupos ;;
   diagnostico)   "${R[@]}" diagnostico-shopee ;;
   convite)       "${R[@]}" convite ;;
+  repetidos)     "${R[@]}" repetidos ;;
   minerar)       "${R[@]}" minerar ;;
   boasvindas)    "${R[@]}" boasvindas-previa ;;
   conectar)      bash conectar-whatsapp.sh ;;

@@ -62,10 +62,33 @@ def candidatas(exemplo: bool = False) -> list[dict]:
                 log(f"Shopee recusou '{palavra}' ({str(e)[:60]}); tentando outra palavra")
         if ofertas is None:
             raise shopee.ErroShopee(f"todas as palavras falharam: {palavras}")
+    return filtrar_repetidos(ofertas)
+
+
+def filtrar_repetidos(ofertas: list[dict]) -> list[dict]:
+    """Tira o que não passa no filtro, o já postado (mesmo id) e o mesmo produto de outro vendedor (regra 35);
+    joga para o fim o produto do mesmo tipo de um dos últimos posts, para o grupo ter variedade."""
     from collections import Counter
-    motivos = Counter(motivo_filtro(o) or ("já postado" if historico.ja_postado(o["id"]) else "ok") for o in ofertas)
-    boas = [o for o in ofertas if passa_no_filtro(o) and not historico.ja_postado(o["id"])]
-    boas.sort(key=lambda o: (o["desconto"], o["vendas"]), reverse=True)
+    ultimos = historico.recentes(config.PARECIDO_DIAS * 24)
+    vistos: list[dict] = []
+
+    def motivo(o):
+        m = motivo_filtro(o)
+        if m:
+            return m
+        if historico.ja_postado(o["id"]):
+            return "já postado"
+        if historico.parecido_postado(o["nome"], ultimos + vistos):
+            return "parecido com post recente"
+        vistos.append({"nome": o["nome"]})  # duas versões do mesmo produto na mesma busca: fica só a 1ª
+        return "ok"
+
+    ofertas = sorted(ofertas, key=lambda o: (o.get("desconto", 0), o.get("vendas", 0)), reverse=True)
+    marcados = [(o, motivo(o)) for o in ofertas]
+    motivos = Counter(m for _, m in marcados)
+    boas = [o for o, m in marcados if m == "ok"]
+    ult = ultimos[:config.VARIEDADE_POSTS]
+    boas.sort(key=lambda o: any(historico.semelhanca(o["nome"], p["nome"]) >= 0.5 for p in ult))  # estável
     recusas = ", ".join(f"{m}: {n}" for m, n in motivos.most_common() if m != "ok")
     log(f"{len(ofertas)} ofertas, {len(boas)} passaram no filtro" + (f" (fora: {recusas})" if recusas else ""))
     return boas
@@ -246,7 +269,8 @@ def postar_top_se_for_hora() -> None:
 
 def postar_uma() -> bool:
     """Posta a próxima oferta (fila manual primeiro, depois Shopee) em todos os GRUPOS."""
-    ofertas = [o for o in fila.ler() if not historico.ja_postado(o["id"])]
+    ofertas = [o for o in fila.ler() if not historico.ja_postado(o["id"])
+               and not historico.parecido_postado(o["nome"])]
     if ofertas:
         log(f"Fila manual: {len(ofertas)} item(ns) para hoje")
     elif config.SHOPEE_APP_ID:
@@ -274,6 +298,22 @@ def cmd_postar_agora(args) -> None:
         sys.exit("Defina GRUPOS no .env.")
     conferir_grupos()
     postar_uma()
+
+
+def cmd_repetidos(args) -> None:
+    """Mostra os posts das últimas 48 h que são o mesmo produto (ou quase), para conferir a regra 35."""
+    posts = list(reversed(historico.recentes(48)))
+    print(f"{len(posts)} posts nas últimas 48 h. Pares parecidos (o mesmo produto ou quase):")
+    achou = 0
+    for i, a in enumerate(posts):
+        for b in posts[i + 1:]:
+            sem = historico.semelhanca(a["nome"], b["nome"])
+            if a["id"] == b["id"] or sem >= 0.5:
+                h = lambda p: datetime.fromtimestamp(p["quando"], ZoneInfo(config.FUSO)).strftime("%d/%m %H:%M")
+                tipo = "MESMO ANÚNCIO" if a["id"] == b["id"] else f"{sem:.0%} parecido"
+                print(f"- {h(a)} {a['nome'][:50]}\n  {h(b)} {b['nome'][:50]}  ({tipo})")
+                achou += 1
+    print("Nenhum." if not achou else f"{achou} par(es). Com a regra 35 ligada, os de 70% ou mais não saem mais.")
 
 
 def cmd_relatorio(args) -> None:
@@ -349,6 +389,7 @@ def main() -> None:
     mi = sub.add_parser("minerar", help="ranqueia palavras-chave pelo que mais vende (não posta)")
     mi.add_argument("--top", type=int, default=40)
     mi.set_defaults(func=cmd_minerar)
+    sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)
     sub.add_parser("painel", help="atualiza agora o dados.json do painel de métricas").set_defaults(func=cmd_painel)
