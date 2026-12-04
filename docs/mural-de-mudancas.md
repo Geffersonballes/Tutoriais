@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Exceção: cortes autorizados de lives da Kick no YouTube principal
+- **O que é:** o dono aprovou 1 longo de cortes por dia às 12:00 (sem +18) no canal principal ("todos autorizam"). É exceção à regra "não cortar vídeos de terceiros", só para streamers que autorizam.
+- **No que ajuda:** mais horas assistidas de vídeo longo, que contam para a monetização.
+- **O que muda:** toda descrição desses longos diz que as imagens são usadas com autorização e traz o link do canal de cada streamer. Corte de quem não autorizou continua proibido.
+
 ## 2026-12-04 — Longo de cortes da Kick todo dia às 12:00 (aprovado)
 - **O que é:** o dono aprovou o formato do cortes-01 e pediu 1 longo de cortes por dia às 12:00. Rotina na skill `cortes-kick`: a sessão do YouTube faz a curadoria e a voz, o PC monta e o post sai no dia seguinte às 12:00.
 - **No que ajuda:** soma horas de exibição em longos todos os dias.
