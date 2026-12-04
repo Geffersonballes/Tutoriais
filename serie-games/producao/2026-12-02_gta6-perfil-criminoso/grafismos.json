@@ -1,0 +1,349 @@
+{
+ "capa": {
+  "linhas": [
+   "O GTA 6 TE PUNE",
+   "POR SER VIOLENTO?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: O PERFIL",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: A RÉGUA",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: O FUNDO",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: O FINAL",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A RECLAMAÇÃO",
+   "de": [
+    5,
+    "reclamação"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A RESPOSTA",
+   "de": [
+    6,
+    "Rockstar"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "PUNE QUEM É VIOLENTO?",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "pune"
+   ],
+   "ate": [
+    0,
+    "Muita"
+   ],
+   "tam": 36,
+   "y": 0.3
+  },
+  {
+   "texto": "MUITA GENTE DIZ QUE SIM",
+   "ponto": "azul",
+   "de": [
+    0,
+    "Muita"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "PERFIL CRIMINOSO",
+   "ponto": "azul",
+   "de": [
+    1,
+    "perfil"
+   ],
+   "ate": [
+    1,
+    "Não"
+   ],
+   "tam": 38,
+   "y": 0.3
+  },
+  {
+   "texto": "NÃO É BOM OU MAU: É ESTILO",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Não"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "LIMPO = PROFISSIONAL",
+   "ponto": "azul",
+   "de": [
+    2,
+    "limpo"
+   ],
+   "ate": [
+    2,
+    "Exagerou"
+   ],
+   "tam": 36,
+   "y": 0.3
+  },
+  {
+   "texto": "CAOS = O PERFIL DESCE",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "Exagerou"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "ÚLTIMO NÍVEL: PERMANENTE",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "último"
+   ],
+   "ate": [
+    3,
+    "Chegou"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SEM VOLTA NA PARTIDA",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "Chegou"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "CAOS DEMAIS = SEM O MELHOR FINAL",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "quem"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "JOGADORES SE SENTEM PUNIDOS",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "Parte"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "ROB NELSON (ROCKSTAR) AO VGC",
+   "ponto": "azul",
+   "de": [
+    6,
+    "Rob"
+   ],
+   "ate": [
+    6,
+    "garantiu"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "TUDO COMO ANTES + OUTRAS OPÇÕES",
+   "ponto": "azul",
+   "de": [
+    6,
+    "garantiu"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: VGC (review), GameRant, TheGamer, Dexerto",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: GameRant, Beebom, VGC (review)",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: VGC (entrevista), TheGamer, GameRant",
+   "de": [
+    5,
+    "E"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   7,
+   "Comenta"
+  ],
+  "t1a": "TE INCOMODA? COMENTE",
+  "t1b": "“INCOMODA”",
+  "linha2": [
+   7,
+   "comenta",
+   1
+  ],
+  "t2a": "CURTIU? COMENTE",
+  "t2b": "“CURTI”",
+  "marca_de": [
+   7,
+   "curti",
+   0,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4"
+ }
+}
