@@ -167,7 +167,8 @@ def rodar_se_for_hora() -> dict | None:
     if agora.hour < config.HORA_MINERACAO:
         return None
     try:
-        feito = json.loads(_arq().read_text(encoding="utf-8")).get("data") == agora.strftime("%Y-%m-%d")
+        d = json.loads(_arq().read_text(encoding="utf-8"))
+        feito = d.get("data") == agora.strftime("%Y-%m-%d") and "nichos" in d  # lista antiga (sem nichos): refaz
     except (OSError, ValueError):
         feito = False
     if feito:
