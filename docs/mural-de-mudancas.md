@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Longo de cortes da Kick todo dia às 12:00 (aprovado)
+- **O que é:** o dono aprovou o formato do cortes-01 e pediu 1 longo de cortes por dia às 12:00. Rotina na skill `cortes-kick`: a sessão do YouTube faz a curadoria e a voz, o PC monta e o post sai no dia seguinte às 12:00.
+- **No que ajuda:** soma horas de exibição em longos todos os dias.
+- **O que muda:** o horário das 12:00 no YouTube fica reservado para os cortes; as outras sessões não postam no YouTube nesse horário.
+
 ## 2026-12-04 — Cortes: só clipes de 90 s ou mais
 - **O que é:** o dono pediu "os clipes têm que ser mais longos". O `kick_clipes.py` passa a pegar só clipes de 90 s ou mais (o máximo da Kick é 180 s), do último mês, e o longo usa de 4 a 6 clipes quase inteiros.
 - **No que ajuda:** os momentos ficam completos e retêm mais.
