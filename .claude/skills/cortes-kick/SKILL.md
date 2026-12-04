@@ -1,0 +1,32 @@
+---
+name: cortes-kick
+description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 90 s ou mais (GTA 6 na frente, qualquer game), barra conteúdo adulto, de aposta e ofensivo, põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 12:00 do dia seguinte. Use quando a rotina disparar ou o dono pedir um longo de cortes.
+---
+
+# Longo de cortes da Kick (1 por dia, post às 12:00 de Cuiabá)
+
+Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descricao.txt). Montagem: `ferramentas/montar_longo.py` no PC (tipo "longo" do `render_fila`).
+
+## Passos
+1. `git fetch origin claude/nifty-noether-jtt32a && git merge --no-edit FETCH_HEAD`.
+2. `python3 ferramentas/kick_clipes.py descobrir` e depois `python3 ferramentas/kick_clipes.py escolher 40`. A descoberta soma canais em português, sem +18 e só de jogo; a escolha pega clipes de 90 s ou mais do último mês, sem repetir os de `usados.json`.
+3. **Delegue a curadoria a 1 subagente general-purpose** (economia de contexto), com o mesmo pedido que gerou o cortes-01:
+   - Baixar, montar folha de contato de 8 quadros, OLHAR e transcrever.
+   - Descartar sexo, nudez, cenas íntimas de GTA, cassino ou aposta (inclusive patrocínio na tela), +18, ofensa grave, ódio, tela parada, menu e conversa sem jogo.
+   - Montar de 4 a 6 peças de 90 a 180 s, cortando só de 2 a 5 s mortos, com 8,5 a 11 min no total.
+   - Cada peça leva titulo (≤ 28 caracteres), explica (≤ 140 caracteres, sem inventar), credito, "formato": "169", inicio, fim e abertura_em.
+   - Abertura (~15 s, [excited], citando 3 momentos) e fecho (~11 s, [warmly]) na voz do dono: eleven_v4, voice Dt3IFiwrxXdZMMFz4Ai0, generations_count 1, nunca repetir. O fecho pode reaproveitar o `outro.mp3` do cortes-01, copiando o arquivo.
+   - Gerar longo.json, descricao.txt com os links kick.com e LEIA.md em `produto/youtube/longos/cortes-NN/`.
+   - Fazer prévia com `PREVIA=1` e guardar a folha_previa.jpg; não deixar mp4 na pasta.
+   - Atualizar usados.json e fazer commit e push.
+   - Se não houver material bom para 8,5 min, avisar em vez de forçar.
+4. Pedido ao PC: `render_fila/pendente/<data>_longo-cortes-NN.json` = `{"tipo": "longo", "pasta": "produto/youtube/longos/cortes-NN", "sessao": "youtube", "criado": "<UTC>Z"}`, commit e push.
+5. Vigie com `python3 ferramentas/vigiar_render.py <id> --post <amanhã>T12:00`. Em ALERTA, avise o dono (PushNotification + 1 linha), repita a cada 30 min e continue esperando. Não renderizar na nuvem.
+6. Quando ficar PRONTO, baixe a url, faça a folha e confira. Agende no Metricool, marca 8356514, só YouTube:
+   - **Horário:** amanhã às 12:00 de Cuiabá.
+   - **youtubeData:** type "video", category GAMING, madeForKids false, isAiGeneratedContent true, privacy public.
+   - **Título:** "Melhores momentos das lives: <3 destaques> | Cortes peça por peça #NN".
+   - **Texto:** descricao.txt + os capítulos do pronto/<id>.json + a linha "▶ Mais peças: <link do longo de games mais recente>".
+   - **Capa e comentário:** videoCoverMilliseconds 17500 e firstCommentText pedindo inscrição.
+   - **Antes:** confira se não há outro post do YouTube às 12:00 (getScheduledPosts).
+7. Faça a linha em `produto/youtube/historico.md` (seção Cortes), commit e push, e mande ao dono 3 linhas (link/horário e destaques).
