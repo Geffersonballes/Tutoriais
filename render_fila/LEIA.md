@@ -64,6 +64,9 @@ Rode **uma vez** `render_fila\instalar_automatico.bat` (duplo clique, sem admini
 Com isso o atalho em `shell:startup` deixa de ser necessário. Para desfazer: `render_fila\desinstalar_automatico.bat`.
 Limites: só funciona com o Windows logado (depois de reiniciar por atualização, é preciso entrar na conta, ou ligar o login automático); não destrava um Blender congelado (o worker continua vivo) — para isso o vigia da nuvem continua dando ALERTA por falta de batimento.
 
+## Arquivo local travando a atualização: o worker resolve sozinho (04/12)
+Se o `git merge` for barrado por arquivo do PC ("untracked working tree files would be overwritten" ou "local changes… would be overwritten"), o worker MOVE esse arquivo para `C:\Render\backup_conflitos\<data>\` (nunca apaga; se for arquivo do git só alterado no PC, guarda a cópia e volta a versão do git) e tenta de novo. Conflito de verdade continua desfazendo o merge.
+
 ## Blender congelado: o worker reinicia sozinho (29/11)
 Se não sair quadro novo em 20 min (`TRAVADO_S`), o worker mata o Blender e recomeça do próximo quadro, até 3 tentativas. Só depois disso o pedido volta com erro (e o vigia dá ALERTA). PC suspenso continua sendo ALERTA (o worker não roda com o PC dormindo).
 

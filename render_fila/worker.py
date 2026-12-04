@@ -47,12 +47,46 @@ def sh(cmd, **kw):
     print("  $", " ".join(cmd) if isinstance(cmd, list) else cmd, flush=True)
     return subprocess.run(cmd, cwd=RAIZ, **kw)
 
+BACKUP = os.path.join(os.path.dirname(RAIZ), "backup_conflitos")   # C:\Render\backup_conflitos (fora do git)
+
+def _arquivos_bloqueando(saida):
+    """Lista os arquivos que o git diz que seriam sobrescritos pelo merge (untracked ou alterados no PC)."""
+    lista, dentro = [], False
+    for linha in saida.splitlines():
+        if "would be overwritten by merge" in linha: dentro = True; continue
+        if dentro:
+            if linha.startswith(("\t", " ")) and linha.strip(): lista.append(linha.strip())
+            else: dentro = False
+    return lista
+
+def _tirar_do_caminho(arquivos):
+    """Move (nunca apaga) os arquivos locais que travam o merge para BACKUP/<data>/<caminho>.
+    Se o arquivo é rastreado e só foi alterado no PC, guarda a cópia e volta a versão do git."""
+    pasta = os.path.join(BACKUP, datetime.datetime.now().strftime("%Y-%m-%d_%H%M%S"))
+    for rel in arquivos:
+        orig = os.path.join(RAIZ, rel)
+        if not os.path.exists(orig): continue
+        dest = os.path.join(pasta, rel); os.makedirs(os.path.dirname(dest), exist_ok=True)
+        rastreado = sh(["git", "ls-files", "--error-unmatch", "--", rel], capture_output=True).returncode == 0
+        if rastreado:
+            shutil.copy2(orig, dest); sh(["git", "checkout", "--", rel])
+        else:
+            shutil.move(orig, dest)
+        print(f"  conflito resolvido: {rel} -> {dest}", flush=True)
+
 def git_sync():
-    """fetch + merge. Se o merge der conflito, desfaz o merge (o repositório fica como estava)."""
+    """fetch + merge. Se o merge for barrado por arquivo local (untracked ou alterado no PC), move esse arquivo
+    para C:/Render/backup_conflitos e tenta de novo (desde 04/12). Se der conflito de verdade, desfaz o merge."""
     f = sh(["git", "fetch", "-q", "origin", f"+{BRANCH}:{REMOTO}"])
-    if sh(["git", "merge", "-q", "--no-edit", REMOTO]).returncode != 0:
-        sh(["git", "merge", "--abort"]); return False
-    return f.returncode == 0
+    for tentativa in range(2):
+        m = sh(["git", "merge", "-q", "--no-edit", REMOTO], capture_output=True, text=True)
+        if m.returncode == 0: return f.returncode == 0
+        saida = (m.stdout or "") + (m.stderr or ""); print(saida, flush=True)
+        bloq = _arquivos_bloqueando(saida)
+        if os.path.exists(os.path.join(RAIZ, ".git", "MERGE_HEAD")): sh(["git", "merge", "--abort"])
+        if not bloq or tentativa: return False
+        _tirar_do_caminho(bloq)
+    return False
 
 def git_push(msg, arquivos):
     sh(["git", "add", "-A", "--"] + arquivos); sh(["git", "commit", "-q", "-m", msg, "--"] + arquivos)
