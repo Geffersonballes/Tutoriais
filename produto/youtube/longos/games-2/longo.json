@@ -1,0 +1,16 @@
+{
+ "titulo_card": "OS GAMES POR DENTRO\nPARTE 2",
+ "subtitulo_card": "explicados peça por peça",
+ "lado": ["COMO FUNCIONAM", "OS GAMES", "POR DENTRO 2"],
+ "pecas": [
+  {"id": "gta6-212gb", "url": "https://static.metricool.com/planner/202611/8356514-file-1966644880705274266.mp4", "fim": 68.9, "titulo": "Por que o GTA 6 pesa 212 GB", "abertura_em": 30},
+  {"id": "caixa-sem-disco", "url": "https://static.metricool.com/planner/202611/8356514-file-10821348783721038484.mp4", "fim": 64.9, "titulo": "A caixa do GTA 6 sem disco", "abertura_em": 30},
+  {"id": "consoles", "url": "https://static.metricool.com/planner/202611/8356514-file-3474444013868563937.mp4", "fim": 71.9, "titulo": "GTA 6 está matando consoles?", "abertura_em": 30},
+  {"id": "lucia", "url": "https://static.metricool.com/planner/202611/8356514-file-18434990132592335008.mp4", "fim": 69.9, "titulo": "Ninguém salva a Lucia", "abertura_em": 30},
+  {"id": "glitch-dinheiro", "url": "https://static.metricool.com/planner/202611/8356514-file-6021600669942687333.mp4", "fim": 71.9, "titulo": "O glitch do dinheiro no GTA 6", "abertura_em": 30},
+  {"id": "rdr2-recorde", "url": "https://static.metricool.com/planner/202611/8356514-file-14476654671903253055.mp4", "fim": 61.9, "titulo": "Red Dead 2 bateu recorde", "abertura_em": 30},
+  {"id": "jogo-morre", "url": "https://static.metricool.com/planner/202611/8356514-file-13911896557463078480.mp4", "fim": 71.9, "titulo": "O jogo que você comprou morre", "abertura_em": 30}
+ ],
+ "abertura_ids": ["gta6-212gb", "caixa-sem-disco", "glitch-dinheiro", "consoles", "rdr2-recorde"],
+ "intro": "intro.mp3", "outro": "outro.mp3", "crf": 24
+}

@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Cortes: canais escolhidos sozinhos + montador aceita clipe 16:9
+- **O que é:** o dono autorizou: os canais da Kick são escolhidos sozinhos (`kick_clipes.py descobrir`), só em português, sem +18 e de qualquer game, com o GTA 6 na frente. O `montar_longo.py` passa a aceitar clipe 16:9 em tela cheia, com tarja de crédito do streamer e cartão "explica" (a nossa camada).
+- **No que ajuda:** sempre há clipes para o longo diário e o vídeo conta como conteúdo transformado.
+- **O que muda:** nada no ar até o dono aprovar o 1º longo de cortes.
+
 ## 2026-12-04 — Cortes de lives da Kick (em teste, aguardando o dono)
 - **O que é:** `ferramentas/kick_clipes.py` lista os clipes de GTA 6 de canais da Kick (API pública de clipes), sem repetir os já usados, para os longos de cortes do YouTube. Pedido do dono. O formato escolhido é o compilado com a nossa camada: voz do dono, cartões "peça por peça" e crédito ao streamer.
 - **No que ajuda:** aproveita o hype do GTA 6 para os longos, que são o que soma horas de exibição.

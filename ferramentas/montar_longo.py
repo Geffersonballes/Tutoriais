@@ -64,8 +64,17 @@ def gerar_pngs(cfg, tmp):
         d.text((rx, 940), "PEÇA POR PEÇA", font=fo(34, b"ExtraBold"), fill=BR, anchor="mm")
         d.text((W - 40, 1040), "Conteúdo gerado com IA", font=fo(24, b"SemiBold"), fill=(220, 220, 220), anchor="rm")
         im.save(os.path.join(tmp, f"lat{i}.png"))
+        if p.get("formato") == "169":   # clipe 16:9: tarja de baixo com a peça e o crédito do streamer
+            im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            t = f"PEÇA {i + 1} · {p['titulo']}"; f = fo(34)
+            w = d.textlength(t, font=f); d.rounded_rectangle((40, 980, 40 + w + 40, 1040), 16, fill=VM); d.text((60, 1010), t, font=f, fill=BR, anchor="lm")
+            cr = p.get("credito", ""); f2 = fo(28, b"ExtraBold"); w2 = d.textlength(cr, font=f2)
+            if cr: d.rounded_rectangle((W - 60 - w2 - 30, 985, W - 40, 1035), 14, fill=(0, 0, 0, 170)); d.text((W - 55, 1010), cr, font=f2, fill=BR, anchor="rm")
+            d.rounded_rectangle((W - 330, 30, W - 40, 80), 14, fill=(0, 0, 0, 150)); d.text((W - 185, 55), "PEÇA POR PEÇA", font=fo(30, b"ExtraBold"), fill=AM, anchor="mm")
+            d.text((W - 40, 1065), "Edição com IA", font=fo(18, b"SemiBold"), fill=(220, 220, 220), anchor="rm")
+            im.save(os.path.join(tmp, f"lat{i}.png"))
 
-    def card(nome, topo, grande, peq=None):
+    def card(nome, topo, grande, peq=None, explica=None):
         im = Image.new("RGB", (W, H), (14, 16, 22)); d = ImageDraw.Draw(im)
         for k in range(0, W, 6): d.line((k, 0, k - 300, H), fill=(18, 20, 28))
         if topo:
@@ -77,9 +86,13 @@ def gerar_pngs(cfg, tmp):
             while fo(t).getbbox(ln, stroke_width=6)[2] > 1800: t -= 6
             d.text((W // 2, yy), ln, font=fo(t), fill=BR if topo else AM, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0)); yy += 140
         if peq: d.text((W // 2, yy + 20), peq, font=fo(46, b"ExtraBold"), fill=BR, anchor="mm")
+        if explica:
+            import textwrap
+            for k, ln in enumerate(textwrap.wrap(explica, 52)[:3]):
+                d.text((W // 2, yy + 10 + k * 56), ln, font=fo(42, b"Bold"), fill=AM, anchor="mm")
         d.text((W - 40, 1040), "Conteúdo gerado com IA", font=fo(24, b"SemiBold"), fill=(200, 200, 200), anchor="rm")
         im.save(os.path.join(tmp, nome))
-    for i, p in enumerate(cfg["pecas"]): card(f"card{i}.png", f"PEÇA {i + 1}", p["titulo"].upper())
+    for i, p in enumerate(cfg["pecas"]): card(f"card{i}.png", f"PEÇA {i + 1}", p["titulo"].upper(), None, p.get("explica"))
     card("titulo.png", None, cfg["titulo_card"], cfg.get("subtitulo_card", "explicada peça por peça"))
     card("fim.png", None, "SE INSCREVE\nPARA A PRÓXIMA PEÇA", "PEÇA POR PEÇA")
 
@@ -89,13 +102,16 @@ def main(pasta):
     tmp = os.path.join(pasta, "_tmp"); src = os.path.join(pasta, "_src"); os.makedirs(tmp, exist_ok=True); os.makedirs(src, exist_ok=True)
     for p in cfg["pecas"]:
         dst = os.path.join(src, p["id"] + ".mp4")
-        if not os.path.exists(dst): urllib.request.urlretrieve(p["url"], dst)
+        if os.path.exists(dst): continue
+        if ".m3u8" in p["url"]: ff("-i", p["url"], "-c", "copy", dst)      # clipe da Kick (HLS)
+        else: urllib.request.urlretrieve(p["url"], dst)
     gerar_pngs(cfg, tmp)
     T = lambda n: os.path.join(tmp, n)
     crf = str(cfg.get("crf", 24)); esc = "scale=960:540," if previa else ""
     ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", crf, "-pix_fmt", "yuv420p", "-r", "30",
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]
     AB = "vignette=a=PI/4.5,noise=alls=4:allf=u"
+    FR169 = "[0:v]fps=30,scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2[m];[m][1:v]overlay=0:0," + esc + AB
     FR = ("[0:v]fps=30,split[a][b];[a]scale=1920:-2,crop=1920:1080,boxblur=25:2,eq=brightness=-0.28:saturation=0.7[bg];"
           "[b]scale=608:1080[fg];[bg][fg]overlay=656:0[m];[m][1:v]overlay=0:0," + esc + AB)
     def card(png, d, out):
@@ -109,7 +125,7 @@ def main(pasta):
     for k, pid in enumerate(ab):
         p = cfg["pecas"][ids.index(pid)]; o = T(f"i{k}.mp4"); lst.append(o)
         ff("-ss", str(p.get("abertura_em", 30)), "-t", f"{fatia:.3f}", "-i", os.path.join(src, pid + ".mp4"), "-i", T(f"lat{ids.index(pid)}.png"),
-           "-f", "lavfi", "-t", f"{fatia:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", FR + "[v]",
+           "-f", "lavfi", "-t", f"{fatia:.3f}", "-i", "anullsrc=r=48000:cl=stereo", "-filter_complex", (FR169 if p.get("formato") == "169" else FR) + "[v]",
            "-map", "[v]", "-map", "2:a", *ENC, o)
     def concat(arqs, out, copiar=True):
         with open(out + ".txt", "w") as f: f.writelines(f"file '{a}'\n" for a in arqs)
@@ -120,11 +136,11 @@ def main(pasta):
     card(T("titulo.png"), 2.5, T("s01.mp4"))
     partes = [T("s00.mp4"), T("s01.mp4")]; caps = ["00:00 Abertura"]; t = dur(T("s00.mp4")) + dur(T("s01.mp4"))
     for i, p in enumerate(cfg["pecas"]):
-        card(T(f"card{i}.png"), 2.2, T(f"c{i}.mp4"))
+        card(T(f"card{i}.png"), 4.5 if p.get("explica") else 2.2, T(f"c{i}.mp4"))
         caps.append(f"{int(t // 60):02d}:{int(t % 60):02d} Peça {i + 1} — {p['titulo']}")
         fim = min(p["fim"], 8.0) if previa else p["fim"]
-        ff("-ss", "0", "-t", str(fim), "-i", os.path.join(src, p["id"] + ".mp4"), "-i", T(f"lat{i}.png"),
-           "-filter_complex", FR + "[v];[0:a]loudnorm=I=-14:TP=-1.5,aresample=48000[a]", "-map", "[v]", "-map", "[a]", *ENC, T(f"p{i}.mp4"))
+        ff("-ss", str(p.get("inicio", 0)), "-t", str(fim - p.get("inicio", 0)), "-i", os.path.join(src, p["id"] + ".mp4"), "-i", T(f"lat{i}.png"),
+           "-filter_complex", (FR169 if p.get("formato") == "169" else FR) + "[v];[0:a]loudnorm=I=-14:TP=-1.5,aresample=48000[a]", "-map", "[v]", "-map", "[a]", *ENC, T(f"p{i}.mp4"))
         partes += [T(f"c{i}.mp4"), T(f"p{i}.mp4")]; t += dur(T(f"c{i}.mp4")) + dur(T(f"p{i}.mp4"))
     do = dur(os.path.join(pasta, cfg["outro"])) + 1.4
     ff("-loop", "1", "-t", f"{do:.2f}", "-i", T("fim.png"), "-i", os.path.join(pasta, cfg["outro"]),
