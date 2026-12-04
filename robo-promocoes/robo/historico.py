@@ -73,7 +73,8 @@ def recentes(horas: float) -> list[dict]:
     limite = time.time() - horas * 3600
     with _con() as con:
         linhas = con.execute("SELECT DISTINCT id, nome, quando FROM postados WHERE quando>? "
-                             "AND id NOT LIKE 'top:%' AND id NOT LIKE 'boasvindas:%' ORDER BY quando DESC",
+                             "AND id NOT LIKE 'top:%' AND id NOT LIKE 'boasvindas:%' AND id NOT LIKE 'relatorio:%' "
+                             "ORDER BY quando DESC",
                              (limite,)).fetchall()
     return [dict(zip(("id", "nome", "quando"), l)) for l in linhas]
 
