@@ -8,6 +8,7 @@ Slots & Casino, Special Events…). Cena de sexo ou nudez é barrada olhando a f
 import json, os, sys, time, urllib.request
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CD = os.path.join(RAIZ, "produto", "youtube", "cortes"); CAN = os.path.join(CD, "canais.json"); USA = os.path.join(CD, "usados.json")
+MIN_DUR = 90   # dono 04/12: "os clipes têm que ser mais longos" → só clipes de 90 s ou mais (o máximo da Kick é 180 s)
 NAO_JOGO = {"Just Chatting", "IRL", "Slots & Casino", "Special Events", "Pools, Hot Tubs & Bikinis", "Kings League",
             "Music", "Sports", "Talk Shows & Podcasts", "Casino", "Crypto", "Food & Drink", "Travel & Outdoors"}
 def get(u):
@@ -38,9 +39,9 @@ def escolher(minutos):
     canais = json.load(open(CAN))["canais"]; usados = set(json.load(open(USA))) if os.path.exists(USA) else set()
     todos = []
     for ch in canais:
-        d = get(f"https://kick.com/api/v2/channels/{ch}/clips?sort=view&time=week")
+        d = get(f"https://kick.com/api/v2/channels/{ch}/clips?sort=view&time=month")
         for c in d.get("clips", []):
-            if c["id"] in usados or c["duration"] < 20 or c.get("is_mature") or not ok_jogo(cat(c)): continue
+            if c["id"] in usados or c["duration"] < MIN_DUR or c.get("is_mature") or not ok_jogo(cat(c)): continue
             todos.append({"id": c["id"], "canal": ch, "url": c["clip_url"], "dur": round(c["duration"], 1), "views": c["view_count"],
                           "jogo": cat(c), "titulo_clipe": c.get("title", ""), "criado": c.get("created_at", "")})
         time.sleep(0.7)
