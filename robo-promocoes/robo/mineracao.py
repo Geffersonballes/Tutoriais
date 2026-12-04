@@ -58,6 +58,17 @@ CANDIDATAS = {
               "suporte de controle", "mousepad gamer"],
     "bem-estar": ["massageador elétrico", "almofada massageadora", "difusor de aromas", "umidificador de ar",
                   "bolsa térmica", "escova de massagem"],
+    # Mais nichos das categorias da Shopee (04/12, aprovados pelo dono)
+    "moda feminina": ["vestido feminino", "blusa feminina", "calça feminina", "conjunto feminino", "saia midi",
+                      "cropped", "short feminino", "macacão feminino"],
+    "moda praia": ["biquíni", "maiô", "saída de praia", "sunga", "bermuda de praia", "chapéu de praia",
+                   "bolsa de praia", "toalha de praia"],
+    "calcados masculinos": ["tênis masculino", "sapatênis", "chinelo masculino", "sapato social masculino",
+                            "bota masculina", "sandália masculina"],
+    "celular e informatica": ["capinha de celular", "película de celular", "cartão de memória", "pen drive",
+                              "ssd", "hub usb", "suporte para notebook", "webcam"],
+    "motos": ["capacete", "baú para moto", "capa de chuva motoqueiro", "luva motociclista",
+              "suporte celular moto", "jaqueta motociclista"],
 }
 
 

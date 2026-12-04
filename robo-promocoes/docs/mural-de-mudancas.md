@@ -9,6 +9,16 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Mais 5 nichos das categorias da Shopee (regra 36)
+
+- **O que é:** entram 5 nichos novos: moda feminina, moda praia, calçados masculinos, celular e informática e motos.
+  - Para celular e informática, entram só acessórios (capinha, película, cartão de memória, pen drive, SSD…), porque
+    o filtro de preço vai até R$ 300.
+  - Agora são 27 nichos e 235 palavras, e a lista do dia passa a ter cerca de 59 palavras (2 por nicho).
+- **No que ajuda:** cobre categorias que vendem muito na Shopee (a moda feminina foi a nº 1 em 2025) e públicos novos
+  (motociclistas).
+- **O que muda para cada um:** o dono roda `./robo.sh atualizar`. Ficaram de fora, por decisão do dono: móveis, livros,
+  alimentos e bebidas, câmeras e drones.
 ## 2026-12-04 — Mais nichos e rodízio no grupo (regra 36)
 
 - **O que é:**
