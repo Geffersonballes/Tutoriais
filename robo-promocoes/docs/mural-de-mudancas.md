@@ -9,6 +9,27 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Mais 9 nichos (43 no total) e mineração refeita na hora (regra 36)
+
+- **O que é:**
+  - **Nichos novos:**
+    - acessórios de cabelo (adulto e infantil);
+    - utilidades do dia a dia (cozinha, quarto, banheiro);
+    - utilidades tecnológicas;
+    - piscina e verão;
+    - móveis;
+    - eletrodomésticos;
+    - cama, mesa e banho;
+    - brinquedos educativos;
+    - hobbies e jogos para adultos (quebra-cabeça de 1000 peças, LEGO Technic, drone, pintura por números).
+  - "Brinquedo para adulto" no sentido erótico continua proibido (regra de produtos proibidos; WhatsApp e Meta).
+  - Agora a mineração refaz a lista do dia na hora sempre que a lista de candidatas muda, sem esperar as 05h.
+- **No que ajuda:** o grupo fica mais variado. Quem procura algo da casa, das crianças ou de hobby acha oferta.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`. A 1ª mineração depois disso leva mais tempo (~390 buscas), e os posts
+    esperam até ela terminar.
+  - **Móveis e eletrodomésticos:** muitos passam de R$ 300 (`PRECO_MAXIMO`) e ficam de fora. É só aumentar o limite
+    se quiser.
 ## 2026-12-04 — Mais 6 nichos: geek, moda masculina, moda infantil e calçados (regra 36)
 
 - **O que é:** entram 6 nichos novos:

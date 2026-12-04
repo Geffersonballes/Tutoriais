@@ -81,6 +81,35 @@ CANDIDATAS = {
                            "papete feminina", "bota feminina", "mule feminino", "chinelo feminino"],
     "calcados infantis": ["tênis infantil", "sandália infantil", "chinelo infantil", "tênis de led infantil",
                           "sapato infantil", "crocs infantil"],
+    # 04/12 (pedido do dono): cabelo, utilitários, móveis, eletrodomésticos, cama-mesa-banho, brinquedos
+    "acessorios de cabelo": ["presilha de cabelo", "piranha de cabelo", "tiara", "scrunchie", "kit xuxinha",
+                             "laço de cabelo", "presilha infantil", "tiara infantil", "faixa de cabelo",
+                             "kit acessórios cabelo infantil", "pente de cabelo", "touca de cetim"],
+    "utilidades do dia a dia": ["utilidades domésticas", "organizador multiuso", "dispenser automático",
+                                "porta objetos", "gancho adesivo", "suporte adesivo", "cabide organizador",
+                                "organizador de cabos", "lixeira de pia", "escorredor de louça",
+                                "organizador de quarto", "prateleira de banheiro"],
+    "utilidades tecnologicas": ["gadget", "lâmpada com sensor de presença", "tomada inteligente",
+                                "mini ventilador portátil", "luz noturna led", "balança digital",
+                                "termômetro digital cozinha", "carregador por indução", "localizador bluetooth",
+                                "escova de dente elétrica"],
+    "piscina e verao": ["boia de piscina", "boia infantil", "piscina inflável", "colchão inflável",
+                        "óculos de natação", "bomba de ar elétrica", "cooler", "guarda-sol", "cadeira de praia",
+                        "ventilador de mesa"],
+    "moveis": ["mesa de cabeceira", "escrivaninha", "rack para tv", "estante", "banqueta", "cadeira de escritório",
+               "penteadeira", "sapateira de madeira", "nicho decorativo", "mesa dobrável"],
+    "eletrodomesticos": ["sanduicheira", "chaleira elétrica", "panela elétrica de arroz", "grill elétrico",
+                         "ferro de passar a vapor", "aspirador vertical", "ventilador", "climatizador",
+                         "pipoqueira elétrica", "batedeira", "espremedor de frutas", "cafeteira expresso"],
+    "cama mesa e banho": ["jogo de cama casal", "colcha", "manta de sofá", "protetor de colchão",
+                          "jogo de toalhas", "toalha de rosto", "roupão", "toalha de mesa", "jogo americano",
+                          "capa de almofada", "tapete de cozinha", "kit cama infantil"],
+    "brinquedos educativos": ["brinquedo educativo", "brinquedo montessori", "quebra-cabeça infantil de madeira",
+                              "jogo da memória", "alfabeto móvel", "kit ciência infantil", "lousa mágica",
+                              "brinquedo de encaixe", "livro infantil interativo", "tablet educativo infantil"],
+    "hobbies e jogos": ["quebra-cabeça 1000 peças", "lego technic", "fidget toy", "jogo de cartas",
+                        "pintura por números", "kit bordado", "drone com câmera", "carrinho de controle remoto 4x4",
+                        "jogo de tabuleiro estratégia", "kit de mágica"],
     "coreanos": ["skincare coreano", "cosmético coreano", "máscara facial coreana", "protetor solar coreano",
                  "sérum coreano", "tônico facial coreano", "essência de snail", "cleansing oil", "lip tint",
                  "bb cream coreano", "patch de espinha", "creme coreano"],
@@ -196,7 +225,9 @@ def rodar_se_for_hora() -> dict | None:
         return None
     try:
         d = json.loads(_arq().read_text(encoding="utf-8"))
-        feito = d.get("data") == agora.strftime("%Y-%m-%d") and "nichos" in d  # lista antiga (sem nichos): refaz
+        total = sum(len(v) for v in CANDIDATAS.values())
+        # refaz na hora se a lista de hoje é de antes de mudarem as candidatas (nichos novos entram no mesmo dia)
+        feito = d.get("data") == agora.strftime("%Y-%m-%d") and d.get("candidatas") == total
     except (OSError, ValueError):
         feito = False
     if feito:
@@ -204,7 +235,8 @@ def rodar_se_for_hora() -> dict | None:
     escolha = selecionar(minerar())
     if len(escolha["palavras"]) < 10:  # mineração ruim (API fora?): mantém a lista anterior
         return None
-    escolha.update({"data": agora.strftime("%Y-%m-%d"), "ts": time.time()})
+    escolha.update({"data": agora.strftime("%Y-%m-%d"), "ts": time.time(),
+                    "candidatas": sum(len(v) for v in CANDIDATAS.values())})
     _arq().write_text(json.dumps(escolha, ensure_ascii=False, indent=1), encoding="utf-8")
     return escolha
 
