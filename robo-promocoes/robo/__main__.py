@@ -51,17 +51,28 @@ def candidatas(exemplo: bool = False) -> list[dict]:
         ofertas = exemplos()
     else:
         from . import mineracao
-        lista = mineracao.ativas()
-        ofertas, palavras = None, random.sample(lista, min(3, len(lista)))
-        for palavra in palavras:  # se a Shopee recusar uma palavra (erro 10000), tenta outra na hora
-            log(f"Buscando na Shopee: '{palavra}'")
+        tentados, falhas = 0, []
+        for nicho, palavras in mineracao.ordem_de_nichos(mineracao.ativas()):  # rodízio de nichos (regra 36)
+            if tentados >= 4:
+                break
+            tentados += 1
+            palavra = random.choice(palavras)
+            log(f"Buscando na Shopee: '{palavra}' (nicho: {nicho})")
             try:
                 ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 3))
-                break
-            except shopee.ErroShopee as e:
-                log(f"Shopee recusou '{palavra}' ({str(e)[:60]}); tentando outra palavra")
-        if ofertas is None:
-            raise shopee.ErroShopee(f"todas as palavras falharam: {palavras}")
+            except shopee.ErroShopee as e:  # se a Shopee recusar uma palavra (erro 10000), tenta outro nicho
+                log(f"Shopee recusou '{palavra}' ({str(e)[:60]}); tentando outro nicho")
+                falhas.append(palavra)
+                continue
+            boas = filtrar_repetidos(ofertas)
+            if boas:
+                for o in boas:
+                    o["nicho"] = nicho
+                return boas
+            log(f"Nada novo em '{palavra}'; tentando o próximo nicho")
+        if falhas and len(falhas) == tentados:
+            raise shopee.ErroShopee(f"todas as palavras falharam: {falhas}")
+        return []
     return filtrar_repetidos(ofertas)
 
 
@@ -282,13 +293,16 @@ def postar_uma() -> bool:
     o = ofertas[0] if ofertas[0].get("manual") else \
         com_link_afiliado(ofertas[0], exemplo=False, formato=formato)
     texto = mensagem.montar(o, formato)
+    if o.get("nicho"):
+        from . import mineracao
+        mineracao.marcar_nicho(o["nicho"])
     for grupo in config.GRUPOS:
         if o.get("sem_preco") or not o.get("imagem"):
             whatsapp.enviar_texto(grupo, texto, previa_link=True)
         else:
             whatsapp.enviar_imagem(grupo, o["imagem"], texto)
         historico.registrar(o, grupo, formato)
-        log(f"Postado em {grupo} [{formato}]: {o['nome'][:60]}")
+        log(f"Postado em {grupo} [{formato}]" + (f" ({o['nicho']})" if o.get("nicho") else "") + f": {o['nome'][:60]}")
         time.sleep(config.PAUSA_ENTRE_GRUPOS + random.uniform(0, 10))
     return True
 

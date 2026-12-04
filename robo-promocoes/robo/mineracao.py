@@ -1,6 +1,7 @@
 """Mineração de palavras-chave pela própria Shopee: testa uma lista grande de candidatas e ranqueia pelo que mais
 VENDE entre as ofertas que passam no nosso filtro. Uso na VPS: ./robo.sh minerar  (só lê; não posta nada)."""
 import json
+import random
 import math
 import statistics
 import time
@@ -34,7 +35,29 @@ CANDIDATAS = {
     "ano novo": ["roupa branca", "vestido branco", "decoração de ano novo", "taça de champanhe", "balão metalizado",
                  "kit festa", "copo de acrílico", "agenda 2027", "planner 2027", "calendário 2027", "sandália feminina",
                  "maquiagem com glitter"],
-    "carro": ["suporte celular carro", "aspirador automotivo", "organizador de carro", "capa de banco"],
+    "carro": ["suporte celular carro", "aspirador automotivo", "organizador de carro", "capa de banco",
+              "câmera de ré", "carregador veicular", "aromatizador de carro", "kit limpeza automotiva"],
+    # Nichos novos (04/12, pedido do dono: "mais nichos no grupo")
+    "bebe": ["bolsa maternidade", "toalha de bebê", "body bebê", "trocador portátil", "kit higiene bebê",
+             "babador", "porta mamadeira", "fralda de pano"],
+    "banheiro": ["organizador de banheiro", "tapete de banheiro", "chuveiro", "porta escova de dente",
+                 "kit banheiro", "cortina de box", "dispenser de sabonete"],
+    "papelaria": ["caneta colorida", "caderno inteligente", "estojo escolar", "marca texto", "mochila escolar",
+                  "material escolar", "post it", "lancheira"],
+    "ferramentas": ["parafusadeira", "furadeira", "jogo de chaves", "kit ferramentas", "trena digital",
+                    "lanterna recarregável", "fita isolante", "alicate"],
+    "jardim": ["vaso de planta", "regador", "kit jardinagem", "planta artificial", "luminária solar",
+               "mangueira jardim"],
+    "masculino": ["barbeador elétrico", "máquina de cortar cabelo", "carteira couro", "camiseta masculina",
+                  "cueca", "perfume masculino", "kit barba"],
+    "viagem": ["mala de bordo", "organizador de mala", "nécessaire", "travesseiro de pescoço", "garrafa dobrável",
+               "mochila de viagem"],
+    "festa": ["balões", "kit festa aniversário", "vela de aniversário", "forminha de doce", "painel de festa",
+              "lembrancinha"],
+    "games": ["controle bluetooth", "headset gamer", "mouse gamer", "teclado gamer", "cadeira gamer",
+              "suporte de controle", "mousepad gamer"],
+    "bem-estar": ["massageador elétrico", "almofada massageadora", "difusor de aromas", "umidificador de ar",
+                  "bolsa térmica", "escova de massagem"],
 }
 
 
@@ -85,23 +108,29 @@ ARQ_ATIVAS = "palavras_ativas.json"
 
 
 def selecionar(ranking: list[dict], qtd: int | None = None) -> dict:
-    """Escolhe a lista do dia: fixas + campeãs, máximo de ~30% por categoria, sem proibidas nem palavras sem resultado."""
-    qtd = qtd or config.MINERACAO_QTD
-    teto = max(1, int(qtd * 0.3))
+    """Escolhe a lista do dia (regra 36): fixas + as 2 melhores de CADA nicho que tem oferta boa (variedade),
+    depois as campeãs gerais até completar, com no máximo ~20% por nicho; sem proibidas nem palavras sem resultado."""
+    qtd = max(qtd or config.MINERACAO_QTD, 2 * len(CANDIDATAS) + 5)
+    teto = max(3, int(qtd * 0.2))
     boas = [r for r in ranking if "erro" not in r and r.get("passam", 0) > 0
             and not any(p in r["palavra"].lower() for p in PROIBIDAS)]
     escolhidas = [p for p in config.PALAVRAS_FIXAS if not any(x in p.lower() for x in PROIBIDAS)]
     por_cat: dict = {}
-    for r in boas:
-        if len(escolhidas) >= qtd:
-            break
+
+    def pegar(r) -> None:
         c = categoria_de(r["palavra"])
-        if r["palavra"] in escolhidas or por_cat.get(c, 0) >= teto:
-            continue
-        escolhidas.append(r["palavra"])
-        por_cat[c] = por_cat.get(c, 0) + 1
+        if len(escolhidas) < qtd and r["palavra"] not in escolhidas and por_cat.get(c, 0) < teto:
+            escolhidas.append(r["palavra"])
+            por_cat[c] = por_cat.get(c, 0) + 1
+
+    for c in CANDIDATAS:  # 1º: piso de 2 palavras por nicho (as que mais vendem dentro dele)
+        for r in [r for r in boas if categoria_de(r["palavra"]) == c][:2]:
+            pegar(r)
+    for r in boas:  # 2º: completa com as campeãs gerais
+        pegar(r)
     sairam = [r["palavra"] for r in ranking if r["palavra"] in config.SHOPEE_PALAVRAS and r["palavra"] not in escolhidas]
-    return {"palavras": escolhidas, "top5": [r["palavra"] for r in boas[:5]], "sairam": sairam}
+    return {"palavras": escolhidas, "top5": [r["palavra"] for r in boas[:5]], "sairam": sairam,
+            "nichos": sorted(por_cat)}
 
 
 def _arq() -> Path:
@@ -153,3 +182,53 @@ def rodar_se_for_hora() -> dict | None:
 
 def categoria_de(palavra: str) -> str:
     return next((c for c, l in CANDIDATAS.items() if palavra in l), "atual")
+
+
+# --- Rodízio de nichos (regra 36): cada post vem do nicho que está há mais tempo sem aparecer no grupo ---
+ARQ_RODIZIO = "rodizio_nichos.json"
+
+
+def _rodizio() -> dict:
+    try:
+        return json.loads((Path(config.BANCO).parent / ARQ_RODIZIO).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+# Nichos da época com vez dobrada no rodízio. NICHOS_DESTAQUE no .env substitui o calendário ("nenhum" desliga).
+CALENDARIO_DESTAQUE = {11: ["natal"], 12: ["natal", "ano novo"], 1: ["papelaria"], 2: ["papelaria"],
+                       5: ["beleza"], 6: ["festa"], 8: ["masculino"], 10: ["infantil"]}
+
+
+def nichos_em_destaque() -> list[str]:
+    import os
+    v = os.getenv("NICHOS_DESTAQUE", "").strip()
+    if v:
+        return [] if v.lower() == "nenhum" else [x.strip() for x in v.split(",") if x.strip()]
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return CALENDARIO_DESTAQUE.get(datetime.now(ZoneInfo(config.FUSO)).month, [])
+
+
+def ordem_de_nichos(palavras: list[str]) -> list[tuple[str, list[str]]]:
+    """Agrupa as palavras ativas por nicho e põe primeiro o nicho postado há mais tempo (nunca postado = primeiro)."""
+    grupos: dict = {}
+    for p in palavras:
+        grupos.setdefault(categoria_de(p), []).append(p)
+    ultimo, agora, destaque = _rodizio(), time.time(), nichos_em_destaque()
+    def vez(c):  # nicho em destaque "envelhece" 2x mais rápido = aparece cerca de 2x mais
+        u = ultimo.get(c, 0)
+        return (2 * u - agora if c in destaque and u else u, random.random())
+    ordem = sorted(grupos, key=vez)
+    return [(c, grupos[c]) for c in ordem]
+
+
+def marcar_nicho(nicho: str) -> None:
+    d = _rodizio()
+    d[nicho] = time.time()
+    try:
+        arq = Path(config.BANCO).parent / ARQ_RODIZIO
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        arq.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass

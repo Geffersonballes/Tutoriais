@@ -9,6 +9,20 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Mais nichos e rodízio no grupo (regra 36)
+
+- **O que é:**
+  - **22 nichos e cerca de 200 palavras:** antes eram 12 nichos e 126 palavras. Os nichos novos são bebê, banheiro,
+    papelaria, ferramentas, jardim, masculino, viagem, festa, games e bem-estar; a categoria carro ganhou mais palavras.
+  - **Lista do dia:** a mineração das 05h garante as 2 melhores palavras de cada nicho.
+  - **Rodízio:** cada post vem do nicho que está há mais tempo sem aparecer.
+  - **Nichos da época:** têm vez dobrada (em dezembro, Natal e Ano Novo; em janeiro, papelaria).
+  - O log passa a mostrar o nicho de cada post.
+- **No que ajuda:** o grupo para de ficar só em casa, beleza e Natal; mais gente encontra algo do seu interesse.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`. Pode mudar o destaque com `NICHOS_DESTAQUE` no `.env`.
+  - **Minerador de palavras:** cura as novas listas.
+  - **Analista de postagens:** compara os cliques por nicho.
 ## 2026-12-04 — Produto parecido não repete (regra 35)
 
 - **O que é:**
