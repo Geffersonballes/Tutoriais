@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-02 — Vídeos longos do YouTube também no PC
+- **O que é:** o renderizador do PC aceita o pedido novo `"tipo": "longo"`, e os longos 16:9 do YouTube passam a ser montados lá. O montador é `ferramentas/montar_longo.py` (só ffmpeg, com o mesmo formato aprovado em 25/11). Decisão do dono na sessão do YouTube.
+- **No que ajuda:** cumpre a regra "final só no PC" e libera a nuvem.
+- **O que muda:** a sessão do YouTube grava `longo.json` + voz e cria o pedido em `render_fila/pendente/`. O worker do PC reinicia sozinho com a versão nova; ele precisa de Python com Pillow e ffmpeg, que já estão instalados. Nas outras sessões, nada muda.
+
 ## 2026-12-02 — Agente novo: roteirista-magnetico (Parte 1, regra 25)
 - **O que é:** pedido do dono ("roteiros magnéticos"). Agente de copy e roteiro para Negócio e Automação. Ele entrega 3 ganchos com nota, o roteiro com um motivo para ficar a cada 3 a 5 s e loops abertos, a autocrítica com nota e o pacote de copy (título, capa, legenda, mensagem do Direct). O `roteirista` da Parte 2 (guerra e games) não muda.
 - **No que ajuda:** mais retenção e mais comentários, que viram leads do negócio.

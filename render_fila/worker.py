@@ -191,7 +191,27 @@ def render_parte1(job_id, job):
     url = subir_picsart(os.path.join(pasta, "final.mp4"))
     return {"url": url, "quadros": n, "quadros_feitos": contar_png(pasta), "min_render": round(t_render / 60, 1)}
 
+def render_longo(job_id, job):
+    """Pedido "longo" (YouTube 16:9): só ffmpeg, sem Blender. Roda ferramentas/montar_longo.py <pasta>
+    (baixa os Shorts das URLs do longo.json, monta final.mp4 + folha.jpg + capitulos.txt) e sobe no Picsart."""
+    pasta = os.path.join(RAIZ, job["pasta"]); t0 = time.time(); job["inicio_render"] = agora()
+    env = dict(os.environ); env.pop("PREVIA", None)
+    with open(os.path.join(pasta, "render_pc.log"), "w") as log:
+        proc = subprocess.Popen([PY, os.path.join(RAIZ, "ferramentas", "montar_longo.py"), pasta],
+                                cwd=RAIZ, env=env, stdout=log, stderr=subprocess.STDOUT)
+        proximo = 0.0
+        while proc.poll() is None:
+            if time.time() >= proximo:
+                bater(job_id, job, pasta, 0); proximo = time.time() + BATIMENTO_S
+            time.sleep(5)
+    if proc.returncode != 0: raise RuntimeError("montar_longo falhou (veja render_pc.log)")
+    url = subir_picsart(os.path.join(pasta, "final.mp4"))
+    cap = os.path.join(pasta, "capitulos.txt")
+    return {"url": url, "capitulos": open(cap, encoding="utf-8").read() if os.path.exists(cap) else "",
+            "min_render": round((time.time() - t0) / 60, 1)}
+
 def render(job_id, job):
+    if job.get("tipo") == "longo": return render_longo(job_id, job)
     if job.get("tipo") == "parte1": return render_parte1(job_id, job)
     pasta = os.path.join(RAIZ, job["pasta"]); cena = os.path.join(RAIZ, job["cena"])
     env = dict(os.environ, RES="1080", PASSO="1", **{k: str(v) for k, v in job.get("env", {}).items()})
@@ -256,9 +276,9 @@ def entregar(job_id, job):
         destino = caminho("pronto", job_id)
         if os.path.exists(em_and): os.remove(em_and)
     json.dump(job, open(destino, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    capa = os.path.join(job["pasta"], "capa.jpg")
+    extras = [os.path.join(job["pasta"], n) for n in ("capa.jpg", "folha.jpg", "capitulos.txt")]
     git_push(f"render: {job_id} {job['status']}" + (" (registro do PC)" if destino.endswith("__pc.json") else ""),
-             ["render_fila", capa] if os.path.exists(os.path.join(RAIZ, capa)) else ["render_fila"])
+             ["render_fila"] + [e for e in extras if os.path.exists(os.path.join(RAIZ, e))])
     print(f"== {job_id}: {job['status']} {job.get('url','')} -> {os.path.relpath(destino, RAIZ)}", flush=True)
 
 def instancia_unica():

@@ -58,3 +58,7 @@ automacao-ia/producao/*/frames_previa_anterior/
 empreendedorismo/producao/*/frames_previa_anterior/
 automacao-ia/producao/*/previa_*.mp4
 empreendedorismo/producao/*/previa_*.mp4
+produto/youtube/longos/*/_src/
+produto/youtube/longos/*/_tmp/
+produto/youtube/longos/*/final.mp4
+produto/youtube/longos/*/render_pc.log

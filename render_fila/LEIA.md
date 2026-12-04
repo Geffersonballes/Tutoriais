@@ -80,3 +80,10 @@ Teste/prévia para o dono aprovar pode ser renderizado na nuvem em qualidade bai
   e o `capa.jpg`.
 - Prévia continua na nuvem (540x960, passo 2). Vale a regra "final só no PC": sem plano B na nuvem; se der alerta,
   avisar o dono.
+
+## Vídeo LONGO do YouTube no PC (tipo "longo", dono 02/12)
+O dono pediu que os longos 16:9 também saiam do renderizador do PC. Eles não usam Blender, só ffmpeg.
+- Na nuvem: crie a pasta `produto/youtube/longos/<nome>/` com `longo.json` (formato no topo de `ferramentas/montar_longo.py`: peças com a URL do Short no Metricool, corte `fim` sem o "deixa o like", títulos, `abertura_ids`), `intro.mp3` e `outro.mp3` (voz do dono, ElevenLabs). Faça commit.
+- Pedido: `render_fila/pendente/<data>_longo-<nome>.json` = `{"tipo": "longo", "pasta": "produto/youtube/longos/<nome>", "sessao": "youtube", "criado": "<UTC>Z"}`. Depois commit + push.
+- No PC, o worker roda `python ferramentas/montar_longo.py <pasta>` (baixa os Shorts, monta final.mp4 com anti-borda e −14 LUFS, folha.jpg e capitulos.txt), sobe no Picsart e devolve `pronto/<id>.json` com a `url` e os `capitulos`. Leva cerca de 10 min.
+- Vigie com `python3 ferramentas/vigiar_render.py <id> --post <horário>`, como os outros. Prévia na nuvem só com `PREVIA=1` (960x540, 8 s por peça).
