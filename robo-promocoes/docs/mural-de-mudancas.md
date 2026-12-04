@@ -9,6 +9,19 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Roteirista aprende com o 1º roteiro
+
+- **O que é:** o `promo-roteirista` passou a seguir 5 lições do 1º roteiro (potes de vidro), vindas do crítico e da
+  conformidade:
+  - o Reels sai sem preço por padrão;
+  - o CTA tem até 12 palavras e diz "grupo do WhatsApp";
+  - o aviso de afiliado vai na 1ª linha da legenda;
+  - quando usa a voz clonada, é preciso ativar o rótulo "Informações de IA";
+  - nada de isca como "espera o preço".
+- **No que ajuda:** os próximos roteiros já saem aprovados na 1ª rodada, sem gastar crédito refazendo voz.
+- **O que muda para cada um:**
+  - **Dono:** ao postar Reels com voz, ativa o rótulo de IA.
+  - **Sessões Instagram e Tráfego:** seguem essas regras ao montar o vídeo.
 ## 2026-12-02 — Novo agente `promo-roteirista` (roteiros de vídeo magnéticos)
 
 - **O que é:** um agente só para roteiro de Reels, Stories e anúncios em vídeo. Ele segue uma estrutura fixa: gancho nos

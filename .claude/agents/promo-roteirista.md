@@ -44,6 +44,16 @@ Gancho bom = específico (objeto, número, situação). Gancho genérico ("olha 
 - inventar depoimento, avaliação ou número de vendas; dizer que a Lay usou o produto se não usou;
 - frase de desconto sem desconto real (regra 30); preço ou imagem copiada da Amazon (regra 31).
 
+## Lições do 1º roteiro (02/12, crítico + conformidade)
+- **Reels fica no ar para sempre e o preço envelhece:** a versão padrão é SEM preço; preço só em Stories/anúncio de
+  curta duração, conferido no dia, com "Preço visto em DD/MM" na tela.
+- **CTA cabe no tempo:** até ~12 palavras e diz para onde vai ("grupo do WhatsApp: link no perfil"). Conte as palavras da
+  narração inteira (~3 palavras por segundo) antes de entregar: voz refeita gasta crédito.
+- **Aviso de afiliado na 1ª linha da legenda** (o resto fica escondido no "mais") e "Link de afiliado" pequeno na tela final.
+- **Voz clonada = ativar o rótulo "Informações de IA"** do Instagram ao postar; cena de resultado (ex.: mancha saindo)
+  tem de ser filmada de verdade, nunca gerada por IA.
+- Nada de isca tipo "espera o preço": a promessa do gancho tem de ser do tamanho da entrega.
+
 ## Entrega (grave em `robo-promocoes/instagram/criativos/ROTEIROS.md`, seção nova com a data)
 Para cada vídeo:
 1. **Objetivo e público** (orgânico ou anúncio; casa, beleza, criança…).
