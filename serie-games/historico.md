@@ -43,3 +43,4 @@ No 3º dia depois do post, anote 1 linha por vídeo. Sem dado na rede: "sem dado
 | Post (data) | Tema | Views (soma, rede: n) | % que continuou depois dos 1ºs s | % conclusão | Replay / cliques no perfil | Lição do vídeo (repetir: … / evitar: …) |
 |---|---|---|---|---|---|---|
 
+| 2026-12-04 | O GTA 6 te pune por ser violento? (perfil criminoso; pedido do dono; tela dividida com imagens oficiais da Rockstar; voz do dono gerada em 02/12; render no PC) | serie-games/producao/2026-12-02_gta6-perfil-criminoso | [post 454844261](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-7719707308799671453) 04/12 21:30 TikTok + YouTube + FB + IG |
