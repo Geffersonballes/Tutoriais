@@ -1,37 +1,64 @@
 {
  "titulo_card": "MELHORES MOMENTOS\nDAS LIVES",
  "subtitulo_card": "da semana, peça por peça",
- "lado": ["OS MELHORES", "MOMENTOS", "DA SEMANA"],
- "pecas": [
-  {"id": "clip_01M8D7CTBV63CBBXCZCVR0X2YT", "url": "https://clips.kick.com/clips/90/clip_01M8D7CTBV63CBBXCZCVR0X2YT/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/absoluttlol", "inicio": 0, "fim": 70, "abertura_em": 45,
-   "titulo": "Assalto no GTA 6",
-   "explica": "No GTA 6, assaltar uma loja rende estrelas de procurado: quanto mais estrelas, mais polícia atrás até você despistar."},
-  {"id": "clip_01M8Z2YVAT1THHK1AQ27AP5AMY", "url": "https://clips.kick.com/clips/42/clip_01M8Z2YVAT1THHK1AQ27AP5AMY/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/yoda", "inicio": 0, "fim": 125, "abertura_em": 20,
-   "titulo": "A vila do yodismo",
-   "explica": "Montado num Moltres do mod de Pokémon, o yoda mostra a vila que a comunidade constrói junta no servidor de Minecraft."},
-  {"id": "clip_01M90ZEZADHKECE9MAH6CYKY51", "url": "https://clips.kick.com/clips/93/clip_01M90ZEZADHKECE9MAH6CYKY51/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/gaules", "inicio": 0.5, "fim": 155, "abertura_em": 18,
-   "titulo": "KSCERATO, coronel no GTA RP",
-   "explica": "No Major de CS2, KSCERATO conta que joga GTA RP: no roleplay cada um vive um papel, como policial, com regras e até prova."},
-  {"id": "clip_01M8WTRZK7TTDGRKWH33450GKN", "url": "https://clips.kick.com/clips/19/clip_01M8WTRZK7TTDGRKWH33450GKN/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/minerva", "inicio": 0, "fim": 56,
-   "titulo": "Meu bebê Larvitar",
-   "explica": "Nos mods de Pokémon para Minecraft, os Pokémon nascem soltos pelo mapa e você precisa achar e capturar cada um."},
-  {"id": "clip_01M8S90DHQWMKPW608MHJJ8TYA", "url": "https://clips.kick.com/clips/3a/clip_01M8S90DHQWMKPW608MHJJ8TYA/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/yoda", "inicio": 0, "fim": 37,
-   "titulo": "As regras do desafio",
-   "explica": "As regras do desafio: cada um só pode usar um lendário, o inicial e um Pokémon com mega ou gigantamax."},
-  {"id": "clip_01M8FMG1EDQ32WTW1CQA3GN619", "url": "https://clips.kick.com/clips/25/clip_01M8FMG1EDQ32WTW1CQA3GN619/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/revolta", "inicio": 0, "fim": 35, "abertura_em": 3,
-   "titulo": "Respawn no Deadlock",
-   "explica": "Deadlock é o jogo de tiro com MOBA da Valve: dois times de 6 e, ao morrer, você espera o tempo de respawn."},
-  {"id": "clip_01M8Q9ZPX9NWA3X093Y2XYQ7HZ", "url": "https://clips.kick.com/clips/17/clip_01M8Q9ZPX9NWA3X093Y2XYQ7HZ/master.m3u8",
-   "formato": "169", "credito": "Clipe: kick.com/yoda", "inicio": 0, "fim": 32, "abertura_em": 8,
-   "titulo": "Nadando na lava",
-   "explica": "No Nether, a dimensão de fogo do Minecraft, um passo errado na lava é morte na hora, e os itens queimam junto."}
+ "lado": [
+  "OS MELHORES",
+  "MOMENTOS",
+  "DA SEMANA"
  ],
- "abertura_ids": ["clip_01M8D7CTBV63CBBXCZCVR0X2YT", "clip_01M8Z2YVAT1THHK1AQ27AP5AMY", "clip_01M90ZEZADHKECE9MAH6CYKY51", "clip_01M8FMG1EDQ32WTW1CQA3GN619", "clip_01M8Q9ZPX9NWA3X093Y2XYQ7HZ"],
- "intro": "intro.mp3", "outro": "outro.mp3", "crf": 24
+ "pecas": [
+  {
+   "id": "clip_01M90ZEZADHKECE9MAH6CYKY51",
+   "url": "https://clips.kick.com/clips/93/clip_01M90ZEZADHKECE9MAH6CYKY51/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/gaules",
+   "inicio": 0.5,
+   "fim": 175,
+   "abertura_em": 18,
+   "titulo": "KSCERATO, coronel no GTA RP",
+   "explica": "No Major de CS2, KSCERATO conta que joga GTA RP: no roleplay cada um vive um papel, como policial, com regras e até prova."
+  },
+  {
+   "id": "clip_01M6VV2GJKZR547TCV2PCY7YHC",
+   "url": "https://clips.kick.com/clips/33/clip_01M6VV2GJKZR547TCV2PCY7YHC/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/patopapao2",
+   "inicio": 4,
+   "fim": 154,
+   "abertura_em": 42,
+   "titulo": "Táxi contra zumbis",
+   "explica": "No Project Zomboid, carro achado tem gasolina, bateria e motor com desgaste: cada batida ou zumbi atropelado estraga mais."
+  },
+  {
+   "id": "clip_01M8Z2YVAT1THHK1AQ27AP5AMY",
+   "url": "https://clips.kick.com/clips/42/clip_01M8Z2YVAT1THHK1AQ27AP5AMY/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/yoda",
+   "inicio": 3.4,
+   "fim": 168,
+   "abertura_em": 20,
+   "titulo": "A vila do yodismo",
+   "explica": "Montado num Moltres do mod de Pokémon, o yoda mostra a vila que a comunidade constrói junta no servidor de Minecraft."
+  },
+  {
+   "id": "clip_01M7EJ8YENW4E1VC7WMBQPZRCJ",
+   "url": "https://clips.kick.com/clips/c3/clip_01M7EJ8YENW4E1VC7WMBQPZRCJ/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/tck10",
+   "inicio": 0,
+   "fim": 103.5,
+   "abertura_em": 80,
+   "titulo": "Replay no Valorant",
+   "explica": "O Valorant tem replay: dá para rever a rodada de qualquer ângulo, em câmera lenta, e ver o que cada um fez."
+  }
+ ],
+ "abertura_ids": [
+  "clip_01M90ZEZADHKECE9MAH6CYKY51",
+  "clip_01M6VV2GJKZR547TCV2PCY7YHC",
+  "clip_01M8Z2YVAT1THHK1AQ27AP5AMY",
+  "clip_01M7EJ8YENW4E1VC7WMBQPZRCJ"
+ ],
+ "intro": "intro.mp3",
+ "outro": "outro.mp3",
+ "crf": 24
 }
