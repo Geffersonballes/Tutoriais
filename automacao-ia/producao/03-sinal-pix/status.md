@@ -1,7 +1,7 @@
 | Etapa | Dono da etapa | Entrada → saída | Pronto quando | Data | Decisão | Motivo / custo |
 |---|---|---|---|---|---|---|
 | Pauta | roteirista-magnetico | negocios/agenda-salao/pautas.md nº 4 → roteiro.md | números com 2 fontes | 02/12 | feita | dono: "volta a rotina normalmente" |
-| Roteiro (dono) | dono aprova | pauta → roteiro.md | dono escreveu "aprovado" | | | |
+| Roteiro (dono) | dono aprova | pauta → roteiro.md | dono escreveu "aprovado" | 02/12 | aprovado | dono: "sim" (com o corte a R$ 50) |
 | Voz de teste e legendas | nuvem | roteiro → narracao.mp3 (edge-tts), legendas.json | palavras batem com o texto | | | |
 | Cena 3D e 2D | nuvem | roteiro → cena.py, tex/, compor.py | quadros de teste conferidos | | | |
 | Prévia (dono) | dono aprova | cena → previa.mp4 (540x960, nuvem) | dono aprovou | | | |

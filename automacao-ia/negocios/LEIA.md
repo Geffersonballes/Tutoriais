@@ -25,3 +25,5 @@ Palavras dos vídeos: **AUTOMAÇÃO** = PDF grátis; **NEGÓCIO** = quer contrat
 |---|---|---|
 | `atendimento-ia-whatsapp/` | Automação 01, "Cliente mandou mensagem às 22h" | IA que responde o WhatsApp fora do horário |
 | `agenda-salao/` | Automação 02, "A agenda que se preenche sozinha" | Agenda automática para salão, barbearia, estética e consultório |
+| `anuncios-animados/` | análise de referências (04/12) | Reels e comerciais animados para negócios locais |
+| `time-de-agentes/` | análise de referências (04/12) | Um agente de IA por setor da PME (próximo passo depois dos pacotes Completo) |

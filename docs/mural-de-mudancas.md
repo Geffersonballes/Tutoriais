@@ -5,6 +5,17 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Análise de 13 vídeos de referência: 6 melhorias aprovadas (regras 26 a 28)
+- **O que é:** o dono mandou 13 vídeos (edição com o Claude, Blender + IA, negócios de automação) e aprovou todas as 6 melhorias ("bora fazer todos"):
+  1. Dono na câmera: roteiro → gravação → edição pelo Claude (regra 26). Guia e 3 roteiros em `automacao-ia/dono-na-camera/`.
+  2. Negócio novo: anúncios animados para negócios locais (`negocios/anuncios-animados/`).
+  3. Negócio novo: time de agentes por setor (`negocios/time-de-agentes/`).
+  4. Storyboard antes da prévia (regra 27).
+  5. Diagnóstico interativo do lead NEGÓCIO (regra 28; a página vem depois).
+  6. O caminho vídeo → comentário → implementação foi confirmado pelas referências.
+- **No que ajuda:** o rosto do dono dá confiança para vender. Ficam 2 produtos novos e menos retrabalho.
+- **O que muda:** os próximos vídeos alternam animação e dono na câmera. IA de vídeo paga e geração local de vídeo ficam de fora (custo e placa de 6 GB).
+
 ## 2026-12-04 — Só games em todas as redes; guerra pausada; método do outlier (V34, Parte 2)
 - **O que é:** decisão do dono: o canal vira de um tema só, games, em TikTok, YouTube Shorts, Facebook, Instagram e Kwai. A série de guerra fica pausada (nada apagado); a rotina dela foi desligada e os testes T2–T4 acabaram sem conclusão (lembrete de 10/12 cancelado). Dos relatórios "Como Crescer no YouTube" e "Efeito Outlier" entram nos games: nota de outlier no radar (views ÷ média do canal, priorizar ≥ 5x), título e capa decididos antes do roteiro (3 opções), nada de silêncio ou tela parada no 1º segundo nem despedida arrastada, e a "lição do vídeo" ao 3º dia no `serie-games/historico.md`.
 - **No que ajuda:** o algoritmo entende o público do canal; a pauta vem de ideia já validada; cada vídeo ensina o próximo.
