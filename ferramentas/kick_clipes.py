@@ -1,36 +1,55 @@
 #!/usr/bin/env python3
-"""Lista os clipes de GTA dos canais da Kick (API pública de clipes) e escolhe os do próximo longo.
-Uso: python3 ferramentas/kick_clipes.py <min_alvo> [canal ...]   (padrão: canais de produto/youtube/cortes/canais.json)
-Não repete clipe: guarda os já usados em produto/youtube/cortes/usados.json. Imprime JSON com a seleção."""
+"""Cortes de lives da Kick para os longos do YouTube (dono 04/12: canais escolhidos sozinhos, em português,
+sem +18, de qualquer game; GTA 6 na frente).
+  python3 ferramentas/kick_clipes.py descobrir        → acha canais BR jogando agora e soma em produto/youtube/cortes/canais.json
+  python3 ferramentas/kick_clipes.py escolher <min>   → escolhe os clipes do próximo longo (sem repetir; imprime JSON)
+Regras: só language Portuguese; fora is_mature, "+18" no título e categorias que não são jogo (Just Chatting, IRL,
+Slots & Casino, Special Events…). Cena de sexo ou nudez é barrada olhando a folha de contato antes de montar."""
 import json, os, sys, time, urllib.request
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-CD = os.path.join(RAIZ, "produto", "youtube", "cortes")
+CD = os.path.join(RAIZ, "produto", "youtube", "cortes"); CAN = os.path.join(CD, "canais.json"); USA = os.path.join(CD, "usados.json")
+NAO_JOGO = {"Just Chatting", "IRL", "Slots & Casino", "Special Events", "Pools, Hot Tubs & Bikinis", "Kings League",
+            "Music", "Sports", "Talk Shows & Podcasts", "Casino", "Crypto", "Food & Drink", "Travel & Outdoors"}
 def get(u):
     for _ in range(3):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
         except Exception: time.sleep(3)
     return {}
-def clipes(ch, paginas=8):
-    cur, out = "", []
-    for _ in range(paginas):
-        d = get(f"https://kick.com/api/v2/channels/{ch}/clips?sort=view&time=all" + (f"&cursor={cur}" if cur else ""))
-        cl = d.get("clips", []); out += cl; cur = d.get("nextCursor") or ""
-        if not cur or not cl: break
+def cat(o):
+    c = o.get("category") or (o.get("categories") or [{}])[0]
+    return (c or {}).get("name", "")
+def ok_jogo(nome): return nome and nome not in NAO_JOGO
+def descobrir():
+    base = json.load(open(CAN)) if os.path.exists(CAN) else {"canais": []}
+    novos = set()
+    urls = [f"https://kick.com/stream/livestreams/pt?page={p}&limit=50&sort=desc" for p in range(1, 9)]
+    urls += [f"https://kick.com/stream/livestreams/pt?page={p}&limit=50&subcategory=grand-theft-auto-vi&sort=desc" for p in range(1, 4)]
+    for u in urls:
+        for s in get(u).get("data", []):
+            if s.get("language") != "Portuguese" or s.get("is_mature") or "+18" in s.get("session_title", ""): continue
+            if not ok_jogo(cat(s)) or s.get("viewer_count", 0) < 300: continue
+            novos.add(s["channel"]["slug"])
         time.sleep(1)
-    return [c for c in out if "GTA" in ((c.get("category") or {}).get("name", "")) and "VI" in ((c.get("category") or {}).get("name", ""))]
-def main():
-    alvo = float(sys.argv[1]) * 60 if len(sys.argv) > 1 else 540
-    canais = sys.argv[2:] or json.load(open(os.path.join(CD, "canais.json")))["canais"]
-    usados = set(json.load(open(os.path.join(CD, "usados.json")))) if os.path.exists(os.path.join(CD, "usados.json")) else set()
+    base["canais"] = sorted(set(base["canais"]) | novos)
+    base["atualizado"] = time.strftime("%Y-%m-%d")
+    json.dump(base, open(CAN, "w"), ensure_ascii=False, indent=1)
+    print(json.dumps({"novos_hoje": sorted(novos), "total": len(base["canais"])}, ensure_ascii=False))
+def escolher(minutos):
+    canais = json.load(open(CAN))["canais"]; usados = set(json.load(open(USA))) if os.path.exists(USA) else set()
     todos = []
     for ch in canais:
-        for c in clipes(ch):
-            if c["id"] in usados or c["duration"] < 20: continue
-            todos.append({"id": c["id"], "canal": ch, "url": c["clip_url"], "dur": round(c["duration"], 1),
-                          "views": c["view_count"], "titulo_clipe": c.get("title", ""), "criado": c.get("created_at", "")})
-    todos.sort(key=lambda c: -c["views"]); sel, t = [], 0
-    for c in todos:
-        if t >= alvo: break
-        sel.append(c); t += c["dur"]
-    print(json.dumps({"total_disponivel_min": round(sum(c["dur"] for c in todos) / 60, 1), "selecionados_min": round(t / 60, 1), "clipes": sel}, ensure_ascii=False, indent=1))
-if __name__ == "__main__": main()
+        d = get(f"https://kick.com/api/v2/channels/{ch}/clips?sort=view&time=week")
+        for c in d.get("clips", []):
+            if c["id"] in usados or c["duration"] < 20 or c.get("is_mature") or not ok_jogo(cat(c)): continue
+            todos.append({"id": c["id"], "canal": ch, "url": c["clip_url"], "dur": round(c["duration"], 1), "views": c["view_count"],
+                          "jogo": cat(c), "titulo_clipe": c.get("title", ""), "criado": c.get("created_at", "")})
+        time.sleep(0.7)
+    todos.sort(key=lambda c: (-("GTA" in c["jogo"] and "VI" in c["jogo"]), -c["views"]))
+    sel, t, por_canal = [], 0, {}
+    for c in todos:                       # no máximo 3 clipes por canal, para variar
+        if t >= minutos * 60: break
+        if por_canal.get(c["canal"], 0) >= 3: continue
+        sel.append(c); t += c["dur"]; por_canal[c["canal"]] = por_canal.get(c["canal"], 0) + 1
+    print(json.dumps({"disponivel_min": round(sum(c["dur"] for c in todos) / 60, 1), "selecionados_min": round(t / 60, 1), "clipes": sel}, ensure_ascii=False, indent=1))
+if __name__ == "__main__":
+    descobrir() if sys.argv[1] == "descobrir" else escolher(float(sys.argv[2]) if len(sys.argv) > 2 else 12)
