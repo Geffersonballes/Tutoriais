@@ -9,6 +9,20 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Mais 6 nichos: geek, moda masculina, moda infantil e calçados (regra 36)
+
+- **O que é:** entram 6 nichos novos:
+  - **geek:** action figure, Funko, anime, cubo mágico, card game…
+  - **moda masculina**;
+  - **moda menino** e **moda menina**;
+  - **calçados femininos** e **calçados infantis**, além dos calçados masculinos que já existiam.
+
+  Agora são 34 nichos e 293 palavras. A lista do dia fica com cerca de 73 palavras, 2 por nicho.
+- **No que ajuda:** o grupo atende homens, crianças e o público geek, e não só casa e beleza.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`.
+  - **Todos:** a mineração das 05h passa a levar mais tempo (~290 buscas), e os posts esperam até ela terminar.
+  - **Loja "koksara":** é a Koksara (nome corrigido pelo dono).
 ## 2026-12-04 — Produtos coreanos e lojas favoritas (regra 37)
 
 - **O que é:**
