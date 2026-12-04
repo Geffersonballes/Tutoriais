@@ -1,0 +1,307 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA (teste do dono 29/11–06/12). Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Evitados prints com arma, mira, tiros, sangue, nudez e o Lucia_Caminos_08 (arma na mão).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_detalhes_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/ccd49436-0bd4-4585-95b6-910f325a25c3.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "KALAGA": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_02.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_02 (helicóptero sobre o parque)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_02.jpg)"
+  },
+  "IGUANA": {
+   "arquivo": "broll/jogo/Leonida_Keys_06.jpg",
+   "nome": "Print oficial Leonida_Keys_06 (iguana na pedra, praia e mar)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_06.jpg)"
+  },
+  "PRAIA": {
+   "arquivo": "broll/jogo/Leonida_Keys_03.jpg",
+   "nome": "Print oficial Leonida_Keys_03 (bar de praia com pedestres)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_03.jpg)"
+  },
+  "NUVENS": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (nuvens sobre a cidade)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "TEMP": {
+   "arquivo": "broll/jogo/Ambrosia_04.jpg",
+   "nome": "Print oficial Ambrosia_04 (tempestade e sol no campo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  },
+  "LONGE": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (céu fechado ao longe)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "MOLHADO": {
+   "arquivo": "broll/jogo/Ambrosia_02.jpg",
+   "nome": "Print oficial Ambrosia_02 (cidade à noite, chão molhado)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_02.jpg)"
+  },
+  "ARVORES": {
+   "arquivo": "broll/jogo/Grassrivers_05.jpg",
+   "nome": "Print oficial Grassrivers_05 (árvores e cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com barcos)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "AVIAO": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (hidroavião sobre as ilhas)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "BALADA1": {
+   "arquivo": "broll/jogo/Lucia_Caminos_06.jpg",
+   "nome": "Print oficial Lucia_Caminos_06 (Lucia dançando na balada)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_06.jpg)"
+  },
+  "BALADA2": {
+   "arquivo": "broll/jogo/Vice_City_13.jpg",
+   "nome": "Print oficial Vice_City_13 (pista da balada)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_13.jpg)"
+  },
+  "ACADEMIA": {
+   "arquivo": "broll/jogo/Jason_Duval_15.jpg",
+   "nome": "Print oficial Jason_Duval_15 (Jason na academia, suado)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_15.jpg)"
+  },
+  "POSTO": {
+   "arquivo": "broll/jogo/Vice_City_22.jpg",
+   "nome": "Print oficial Vice_City_22 (posto com loja à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_22.jpg)"
+  },
+  "RESORT": {
+   "arquivo": "broll/jogo/Vice_City_26.jpg",
+   "nome": "Print oficial Vice_City_26 (resort visto de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_26.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "ARVORE": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "PORT": {
+   "arquivo": "broll/jogo/Port_Gellhorn_06.jpg",
+   "nome": "Print oficial Port_Gellhorn_06 (Port Gellhorn ao entardecer)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_06.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.0,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho"
+  },
+  {
+   "de": 3.0,
+   "ate": 6.0,
+   "fonte": "KALAGA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "truque"
+  },
+  {
+   "de": 6.0,
+   "ate": 10.4,
+   "fonte": "IGUANA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "areia"
+  },
+  {
+   "de": 10.4,
+   "ate": 15.7,
+   "fonte": "PRAIA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "pedestres/areia nos pés"
+  },
+  {
+   "de": 15.7,
+   "ate": 18.5,
+   "fonte": "NUVENS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "clima por bairro"
+  },
+  {
+   "de": 18.5,
+   "ate": 22.0,
+   "fonte": "TEMP",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "chuva aqui, sol ali"
+  },
+  {
+   "de": 22.0,
+   "ate": 24.4,
+   "fonte": "LONGE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "tempestade de longe"
+  },
+  {
+   "de": 24.4,
+   "ate": 27.8,
+   "fonte": "MOLHADO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "chão molhado, poças"
+  },
+  {
+   "de": 27.8,
+   "ate": 32.6,
+   "fonte": "ARVORES",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "vento"
+  },
+  {
+   "de": 32.6,
+   "ate": 37.6,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mar calmo/agitado, barco"
+  },
+  {
+   "de": 37.6,
+   "ate": 39.8,
+   "fonte": "AVIAO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "avião treme"
+  },
+  {
+   "de": 39.8,
+   "ate": 45.0,
+   "fonte": "BALADA1",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "suor"
+  },
+  {
+   "de": 45.0,
+   "ate": 46.4,
+   "fonte": "BALADA2",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "balada"
+  },
+  {
+   "de": 46.4,
+   "ate": 48.8,
+   "fonte": "ACADEMIA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "academia"
+  },
+  {
+   "de": 48.8,
+   "ate": 56.6,
+   "fonte": "POSTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "loja malcuidada"
+  },
+  {
+   "de": 56.6,
+   "ate": 59.3,
+   "fonte": "RESORT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mercado chique"
+  },
+  {
+   "de": 59.3,
+   "ate": 63.8,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o mundo reage"
+  },
+  {
+   "de": 63.8,
+   "ate": 68.5,
+   "fonte": "ARVORE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA"
+  },
+  {
+   "de": 68.5,
+   "ate": 73.8,
+   "fonte": "PORT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920 (mesma câmera de cena_gta6_seis_estrelas)",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-11-30_gta6-seis-estrelas"
+}
