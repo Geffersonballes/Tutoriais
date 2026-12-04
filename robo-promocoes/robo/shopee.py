@@ -7,6 +7,7 @@ O corpo assinado precisa ser exatamente o texto enviado no POST.
 """
 import hashlib
 import json
+import re
 import time
 
 import requests
@@ -151,6 +152,31 @@ def _buscar(palavra: str, pagina: int, limite: int, campos: str, sort: int | Non
     query = f"{{ productOfferV2({args}) {{ nodes {{ {' '.join(campos.split())} }} pageInfo {{ page limit hasNextPage }} }} }}"
     dados = _chamar(query)
     return [normalizar(n) for n in dados["productOfferV2"]["nodes"]]
+
+
+def achar_lojas(nome: str, limite: int = 10) -> list[dict]:
+    """Lojas pelo nome (shopOfferV2). Devolve [{id, nome, tipo}] — tipo 1 costuma ser loja oficial (Mall)."""
+    for campos in ("shopId shopName shopType", "shopId shopName"):
+        try:
+            dados = _chamar(f"{{ shopOfferV2({_args(keyword=nome, page=1, limit=limite)}) "
+                            f"{{ nodes {{ {campos} }} }} }}")
+            return [{"id": int(n["shopId"]), "nome": n.get("shopName") or "", "tipo": n.get("shopType") or []}
+                    for n in dados["shopOfferV2"]["nodes"] if n.get("shopId")]
+        except (ErroShopee, KeyError, TypeError, ValueError):
+            continue
+    return []
+
+
+def loja_do_link(link: str) -> int | None:
+    """shopId a partir de um link de produto (…-i.<shopId>.<itemId> ou /product/<shopId>/<itemId>; resolve link curto)."""
+    url = link.strip()
+    if "s.shopee" in url or "shope.ee" in url:
+        try:
+            url = requests.get(url, allow_redirects=True, timeout=15).url
+        except requests.RequestException:
+            return None
+    m = re.search(r"i\.(\d+)\.(\d+)", url) or re.search(r"/product/(\d+)/(\d+)", url)
+    return int(m.group(1)) if m else None
 
 
 def link_curto(url: str, *etiquetas: str) -> str:

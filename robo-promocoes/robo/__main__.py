@@ -31,13 +31,14 @@ def motivo_filtro(o: dict) -> str:
     """'' se passa; senão, o primeiro motivo da recusa (para o log)."""
     if not (o["nome"] and o["imagem"] and (o["link_produto"] or o["link"])):
         return "sem nome/imagem/link"
-    if not config.DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+    fav = o.get("favorita")
+    if not (config.LOJAS_DESCONTO_MINIMO if fav else config.DESCONTO_MINIMO) <= o["desconto"] <= config.DESCONTO_MAXIMO:
         return "desconto fora da faixa"
     if not config.PRECO_MINIMO <= o["preco"] <= config.PRECO_MAXIMO:
         return "preço fora da faixa"
     if o["nota"] and o["nota"] < config.NOTA_MINIMA:
         return "nota baixa"
-    if o["vendas"] < config.VENDAS_MINIMAS:
+    if o["vendas"] < (config.LOJAS_VENDAS_MINIMAS if fav else config.VENDAS_MINIMAS):
         return "poucas vendas"
     return ""
 
@@ -57,9 +58,13 @@ def candidatas(exemplo: bool = False) -> list[dict]:
                 break
             tentados += 1
             palavra = random.choice(palavras)
-            log(f"Buscando na Shopee: '{palavra}' (nicho: {nicho})")
+            loja = mineracao.lojas_favoritas().get(nicho[5:]) if nicho.startswith("loja:") else None
+            log(f"Buscando na Shopee: '{palavra or nicho[5:]}' (nicho: {nicho})")
             try:
-                ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 3))
+                ofertas = shopee.buscar_ofertas(palavra, pagina=random.randint(1, 2) if loja else random.randint(1, 3),
+                                                shop_id=loja)
+                for o in ofertas:
+                    o["favorita"] = bool(loja)
             except shopee.ErroShopee as e:  # se a Shopee recusar uma palavra (erro 10000), tenta outro nicho
                 log(f"Shopee recusou '{palavra}' ({str(e)[:60]}); tentando outro nicho")
                 falhas.append(palavra)
@@ -69,7 +74,8 @@ def candidatas(exemplo: bool = False) -> list[dict]:
                 for o in boas:
                     o["nicho"] = nicho
                 return boas
-            log(f"Nada novo em '{palavra}'; tentando o próximo nicho")
+            mineracao.marcar_nicho(nicho)  # sem nada novo agora: vai para o fim da fila do rodízio
+            log(f"Nada novo em '{palavra or nicho}'; tentando o próximo nicho")
         if falhas and len(falhas) == tentados:
             raise shopee.ErroShopee(f"todas as palavras falharam: {falhas}")
         return []
@@ -330,6 +336,43 @@ def cmd_repetidos(args) -> None:
     print("Nenhum." if not achou else f"{achou} par(es). Com a regra 35 ligada, os de 70% ou mais não saem mais.")
 
 
+def cmd_lojas(args) -> None:
+    """Cadastra lojas favoritas (regra 37) por nome ou por link de um produto da loja; sem nada, lista as cadastradas."""
+    from . import mineracao
+    for alvo in args.alvos:
+        if "shopee" in alvo or "shope.ee" in alvo:
+            sid = shopee.loja_do_link(alvo)
+            if not sid:
+                print(f"✗ Não achei a loja no link: {alvo}")
+                continue
+            nome = args.nome or f"loja{sid}"
+            mineracao.salvar_loja(nome, sid)
+            print(f"✓ {nome} = {sid} (pelo link)")
+            continue
+        achadas = shopee.achar_lojas(alvo)
+        if not achadas:
+            print(f"✗ '{alvo}': a Shopee não devolveu lojas. Mande um link de produto da loja: "
+                  f"./robo.sh lojas --nome {alvo.replace(' ', '')} <link>")
+            continue
+        termo = alvo.lower().replace(" ", "")
+        parecidas = [l for l in achadas if termo in l["nome"].lower().replace(" ", "")] or achadas
+        melhor = sorted(parecidas, key=lambda l: (1 not in (l["tipo"] or []), len(l["nome"])))[0]
+        mineracao.salvar_loja(alvo, melhor["id"])
+        outras = ", ".join(f"{l['nome']} ({l['id']})" for l in achadas if l is not melhor)[:300]
+        print(f"✓ {alvo} = {melhor['nome']} ({melhor['id']}, tipo {melhor['tipo']})" +
+              (f"\n   outras com esse nome: {outras}" if outras else ""))
+    lojas = mineracao.lojas_favoritas()
+    print("\nLojas favoritas:", ", ".join(f"{n} ({i})" for n, i in lojas.items()) or "nenhuma")
+    for n, i in lojas.items():
+        try:
+            ofs = shopee.buscar_ofertas("", limite=20, shop_id=i)
+            for o in ofs:
+                o["favorita"] = True
+            print(f"  {n}: {len(ofs)} produtos, {sum(1 for o in ofs if passa_no_filtro(o))} passam no filtro")
+        except shopee.ErroShopee as e:
+            print(f"  {n}: erro na Shopee ({str(e)[:60]})")
+
+
 def cmd_relatorio(args) -> None:
     if not config.DONO_NUMERO:
         sys.exit("Defina DONO_NUMERO no .env (55 + DDD + número, só dígitos).")
@@ -403,6 +446,10 @@ def main() -> None:
     mi = sub.add_parser("minerar", help="ranqueia palavras-chave pelo que mais vende (não posta)")
     mi.add_argument("--top", type=int, default=40)
     mi.set_defaults(func=cmd_minerar)
+    lj = sub.add_parser("lojas", help="cadastra lojas favoritas (nome ou link de produto) e testa")
+    lj.add_argument("alvos", nargs="*")
+    lj.add_argument("--nome", default="")
+    lj.set_defaults(func=cmd_lojas)
     sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)

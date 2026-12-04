@@ -9,6 +9,20 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Produtos coreanos e lojas favoritas (regra 37)
+
+- **O que é:**
+  - Entra o nicho "coreanos": skincare, protetor solar, máscara facial, lip tint, BB cream…
+  - Entram as **lojas favoritas**: o dono cadastra lojas da Shopee com `./robo.sh lojas medicube "glory of seoul"
+    kokeshi lovito`, e cada loja ganha uma vez própria no rodízio.
+  - Nas lojas favoritas, o desconto mínimo é 10% e as vendas mínimas são 10, porque loja oficial dá desconto menor.
+- **No que ajuda:** entram no grupo produtos de marcas que o público já procura e de lojas oficiais, com menos risco de
+  falsificação.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar` e depois `./robo.sh lojas …`. Se a Shopee não achar a loja pelo nome, manda o
+    link de um produto dela.
+  - **Conformidade:** acompanha os cosméticos coreanos que vêm de vendedor comum (pelo nicho de palavra-chave), por
+    causa da notificação na Anvisa.
 ## 2026-12-04 — Mais 5 nichos das categorias da Shopee (regra 36)
 
 - **O que é:** entram 5 nichos novos: moda feminina, moda praia, calçados masculinos, celular e informática e motos.

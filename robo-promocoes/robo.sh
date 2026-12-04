@@ -13,6 +13,7 @@
 #   grupos         lista os grupos do número do robô
 #   diagnostico    testa a API da Shopee por partes (mostra o que ela rejeita)
 #   convite        mostra o link de convite ATUAL do grupo (use se o convite for redefinido)
+#   lojas          cadastra lojas favoritas: ./robo.sh lojas medicube "glory of seoul" (ou --nome X <link>)
 #   repetidos      mostra os posts repetidos ou parecidos das últimas 48 h
 #   minerar        ranqueia ~120 palavras-chave pelo que mais vende na Shopee e sugere a lista (não posta)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono
@@ -37,6 +38,7 @@ case "${1:-ajuda}" in
   grupos)        "${R[@]}" grupos ;;
   diagnostico)   "${R[@]}" diagnostico-shopee ;;
   convite)       "${R[@]}" convite ;;
+  lojas)         shift; "${R[@]}" lojas "$@" ;;
   repetidos)     "${R[@]}" repetidos ;;
   minerar)       "${R[@]}" minerar ;;
   boasvindas)    "${R[@]}" boasvindas-previa ;;
@@ -45,5 +47,5 @@ case "${1:-ajuda}" in
   chaves-shopee) read -p "AppID: " A && read -s -p "Senha: " S && echo && \
                  sed -i "s|^SHOPEE_APP_ID=.*|SHOPEE_APP_ID=$A|; s|^SHOPEE_SECRET=.*|SHOPEE_SECRET=$S|" .env && unset A S && \
                  echo "Chaves gravadas. Agora rode: ./robo.sh teste" ;;
-  *)             sed -n '2,21p' "$0" ;;
+  *)             sed -n '2,22p' "$0" ;;
 esac

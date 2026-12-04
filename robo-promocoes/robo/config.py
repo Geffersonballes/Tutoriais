@@ -83,6 +83,12 @@ PARECIDO_DIAS = _num("PARECIDO_DIAS", 3)
 PARECIDO_LIMITE = float(os.getenv("PARECIDO_LIMITE", "0.7"))  # 70% das palavras do nome em comum
 # Variedade: produto do mesmo tipo de um dos últimos VARIEDADE_POSTS posts vai para o fim da fila.
 VARIEDADE_POSTS = _num("VARIEDADE_POSTS", 6)
+# Lojas favoritas (regra 37): cada uma entra no rodízio de nichos. Cadastre com ./robo.sh lojas <nome ou link>
+# (fica em dados/lojas_favoritas.json) ou aqui: LOJAS_FAVORITAS=medicube=123456,lovito=654321
+LOJAS_FAVORITAS = os.getenv("LOJAS_FAVORITAS", "")
+# Loja oficial dá desconto menor: para as favoritas, o desconto mínimo e as vendas mínimas são mais baixos.
+LOJAS_DESCONTO_MINIMO = _num("LOJAS_DESCONTO_MINIMO", 10)
+LOJAS_VENDAS_MINIMAS = _num("LOJAS_VENDAS_MINIMAS", 10)
 
 # Banco de histórico
 BANCO = os.getenv("BANCO", str(Path(__file__).resolve().parent.parent / "dados" / "historico.db"))

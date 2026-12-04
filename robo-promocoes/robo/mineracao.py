@@ -67,6 +67,9 @@ CANDIDATAS = {
                             "bota masculina", "sandália masculina"],
     "celular e informatica": ["capinha de celular", "película de celular", "cartão de memória", "pen drive",
                               "ssd", "hub usb", "suporte para notebook", "webcam"],
+    "coreanos": ["skincare coreano", "cosmético coreano", "máscara facial coreana", "protetor solar coreano",
+                 "sérum coreano", "tônico facial coreano", "essência de snail", "cleansing oil", "lip tint",
+                 "bb cream coreano", "patch de espinha", "creme coreano"],
     "motos": ["capacete", "baú para moto", "capa de chuva motoqueiro", "luva motociclista",
               "suporte celular moto", "jaqueta motociclista"],
 }
@@ -227,6 +230,8 @@ def ordem_de_nichos(palavras: list[str]) -> list[tuple[str, list[str]]]:
     grupos: dict = {}
     for p in palavras:
         grupos.setdefault(categoria_de(p), []).append(p)
+    for nome in lojas_favoritas():  # cada loja favorita tem a sua vez no rodízio
+        grupos["loja:" + nome] = [""]
     ultimo, agora, destaque = _rodizio(), time.time(), nichos_em_destaque()
     def vez(c):  # nicho em destaque "envelhece" 2x mais rápido = aparece cerca de 2x mais
         u = ultimo.get(c, 0)
@@ -244,3 +249,34 @@ def marcar_nicho(nicho: str) -> None:
         arq.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     except OSError:
         pass
+
+
+# --- Lojas favoritas (regra 37): cada loja é um "nicho" do rodízio, buscado pelo shopId ---
+ARQ_LOJAS = "lojas_favoritas.json"
+
+
+def lojas_favoritas() -> dict:
+    """{nome: shopId}: as do .env (LOJAS_FAVORITAS) + as cadastradas com ./robo.sh lojas."""
+    lojas = {}
+    try:
+        lojas.update({k: int(v) for k, v in json.loads(
+            (Path(config.BANCO).parent / ARQ_LOJAS).read_text(encoding="utf-8")).items()})
+    except (OSError, ValueError):
+        pass
+    for par in config.LOJAS_FAVORITAS.split(","):
+        if "=" in par:
+            nome, _, sid = par.partition("=")
+            if sid.strip().isdigit():
+                lojas[nome.strip()] = int(sid)
+    return lojas
+
+
+def salvar_loja(nome: str, shop_id: int) -> None:
+    arq = Path(config.BANCO).parent / ARQ_LOJAS
+    try:
+        d = json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    d[nome] = int(shop_id)
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
