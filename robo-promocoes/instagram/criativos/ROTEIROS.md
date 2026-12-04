@@ -6,7 +6,7 @@ Estrutura persuasiva: **gancho (dor ou curiosidade) → solução (produto + 1 o
 Duração-alvo: 12 a 15 s.
 
 ## 02/12/2026: 1º Reels orgânico, kit de 10 potes de vidro com tampa (agente `promo-roteirista`)
-Status: **crítico 8/10 (rodada 2, PODE IR; CTA encurtado)** · **conformidade: aprovado com condições (02/12)**: a variante SEM preço é o padrão; a COM preço só com o preço conferido no dia (de riscado na página) e "Preço visto em DD/MM" na tela · aguarda OK do dono para a voz.
+Status: **crítico 8/10 (rodada 2, PODE IR; CTA encurtado)** · **conformidade: aprovado com condições (02/12)**: a variante SEM preço é o padrão; a COM preço só com o preço conferido no dia (de riscado na página) e "Preço visto em DD/MM" na tela · **dono aprovou em 04/12; voz gerada (1 geração, ~281 créditos)**: `2026-12-04_reels-potes-de-vidro_voz-laynner.mp3`, 17,1 s, variante SEM preço. Tempos da fala para a edição: gancho 0–2,4 s · alho/molho 2,6–5,0 · dez potes 5,0–8,2 · não pega cheiro 8,2–10,6 · ver de longe 10,6–13,0 · CTA 13,1–17,1 s.
 **Na hora de postar:** ativar o rótulo **"Informações de IA"** do Instagram (a voz é clonada); aviso de afiliado na 1ª linha da legenda; só postar com a landing na bio e o botão testado; registrar loja e link do produto (se for Amazon: sem foto do anúncio e com a frase de Associado); conferir no anúncio: 10 potes + 10 tampas, vidro transparente. Histórico: rodada 2 do `promo-critico` (rodada 1: 7/10 REFAZER; 5 correções aplicadas: CTA diz WhatsApp e "link do perfil", sem "Espera o preço", fecho sem preço sem tampa repetida). Sem voz e sem vídeo gerados. Preço **não conferido hoje**.
 
 ### 1. Objetivo e público
