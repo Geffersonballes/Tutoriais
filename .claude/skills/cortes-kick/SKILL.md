@@ -26,6 +26,7 @@ Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descr
    - **Horário:** amanhã às 12:00 de Cuiabá.
    - **youtubeData:** type "video", category GAMING, madeForKids false, isAiGeneratedContent true, privacy public.
    - **Título:** "Melhores momentos das lives: <3 destaques> | Cortes peça por peça #NN".
+   - **Descrição (dono 04/12, obrigatório):** a linha "Imagens usadas com autorização dos criadores." e o link de cada streamer que aparece (Kick e, se tiver, YouTube).
    - **Texto:** descricao.txt + os capítulos do pronto/<id>.json + a linha "▶ Mais peças: <link do longo de games mais recente>".
    - **Capa e comentário:** videoCoverMilliseconds 17500 e firstCommentText pedindo inscrição.
    - **Antes:** confira se não há outro post do YouTube às 12:00 (getScheduledPosts).
