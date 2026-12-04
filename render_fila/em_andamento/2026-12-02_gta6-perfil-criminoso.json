@@ -1,0 +1,15 @@
+{
+ "pasta": "serie-games/producao/2026-12-02_gta6-perfil-criminoso",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_perfil_criminoso.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-04T22:22:51Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-04T22:23:16Z",
+ "inicio_render": "2026-12-04T22:23:33Z",
+ "batimento": "2026-12-04T22:23:34Z",
+ "quadros_feitos": 0,
+ "quadros_total": 2064
+}
