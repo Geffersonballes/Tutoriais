@@ -294,3 +294,16 @@ def salvar_loja(nome: str, shop_id: int) -> None:
     d[nome] = int(shop_id)
     arq.parent.mkdir(parents=True, exist_ok=True)
     arq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def remover_loja(nome: str) -> bool:
+    arq = Path(config.BANCO).parent / ARQ_LOJAS
+    try:
+        d = json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if nome not in d:
+        return False
+    del d[nome]
+    arq.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True

@@ -13,7 +13,7 @@
 #   grupos         lista os grupos do número do robô
 #   diagnostico    testa a API da Shopee por partes (mostra o que ela rejeita)
 #   convite        mostra o link de convite ATUAL do grupo (use se o convite for redefinido)
-#   lojas          cadastra lojas favoritas: ./robo.sh lojas medicube "glory of seoul" (ou --nome X <link>)
+#   lojas          cadastra lojas favoritas: ./robo.sh lojas medicube "glory of seoul" (--nome X <link>; --remover X)
 #   repetidos      mostra os posts repetidos ou parecidos das últimas 48 h
 #   minerar        ranqueia ~120 palavras-chave pelo que mais vende na Shopee e sugere a lista (não posta)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono

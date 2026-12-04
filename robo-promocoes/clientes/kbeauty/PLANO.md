@@ -28,6 +28,11 @@ Anúncios e criativos próprios (Instagram/Meta) → **landing própria** → **
 
 ## Pendências do dono (uma por vez)
 1. 👉 Lista das lojas confiáveis (nome + link da loja na Shopee + de onde veio a lista).
+   Já conferidas pelo dono em 04/12 (lojas oficiais, tipo 1 na API):
+   - **GLORY OF SEOUL** (gloryofseoul.br, shopId 920292999): reservada para este robô; tirada do Achadinhos da Lay em 04/12.
+   - koksara.kbeauty (457864097, vende Medicube e Arencia) e KOKESHI OFICIAL (395166866): estão também no Achadinhos.
+   - Para cadastrar neste robô: `./robo.sh lojas "glory of seoul" koksara kokeshi`. O código já busca por `shopId`
+     (regra 37).
 2. Nome da marca/grupo e @ do Instagram (se houver um perfil próprio).
 3. Logo e cores (ou peço para criar).
 4. Subdomínio da landing (sugestão: `kbeauty.ballestech.com.br` ou um domínio próprio).

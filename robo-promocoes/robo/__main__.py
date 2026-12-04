@@ -339,6 +339,8 @@ def cmd_repetidos(args) -> None:
 def cmd_lojas(args) -> None:
     """Cadastra lojas favoritas (regra 37) por nome ou por link de um produto da loja; sem nada, lista as cadastradas."""
     from . import mineracao
+    for nome in args.remover:
+        print(f"✓ {nome} saiu das favoritas" if mineracao.remover_loja(nome) else f"✗ {nome} não estava cadastrada")
     for alvo in args.alvos:
         if "shopee" in alvo or "shope.ee" in alvo:
             sid = shopee.loja_do_link(alvo)
@@ -449,6 +451,7 @@ def main() -> None:
     lj = sub.add_parser("lojas", help="cadastra lojas favoritas (nome ou link de produto) e testa")
     lj.add_argument("alvos", nargs="*")
     lj.add_argument("--nome", default="")
+    lj.add_argument("--remover", action="append", default=[], metavar="NOME")
     lj.set_defaults(func=cmd_lojas)
     sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
