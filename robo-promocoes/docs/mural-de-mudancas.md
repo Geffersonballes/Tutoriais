@@ -9,6 +9,18 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Sem limite de preço (regra 38)
+
+- **O que é:**
+  - O robô deixou de barrar produto por preço. Antes, só postava entre R$ 10 e R$ 300.
+  - Os outros filtros continuam: desconto de 20% a 80%, nota mínima, vendas mínimas e sem repetidos.
+- **No que ajuda:** móveis, eletrodomésticos, celulares e outros produtos mais caros passam a entrar. Produtos
+  baratinhos de R$ 2 a R$ 9 (presilha, chaveiro) também.
+- **O que muda para cada um:**
+  - **Dono:** na VPS, troca no `.env` `PRECO_MINIMO=0` e `PRECO_MAXIMO=0`. O `.env` antigo tem 10 e 300, e ele vale
+    mais que o código.
+  - **Curador:** vigia se os itens muito baratos viram "spam" no grupo. Se virarem, volta um mínimo pequeno
+    (ex.: `PRECO_MINIMO=5`).
 ## 2026-12-04 — Mais 9 nichos (43 no total) e mineração refeita na hora (regra 36)
 
 - **O que é:**

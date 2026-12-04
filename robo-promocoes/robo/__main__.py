@@ -34,7 +34,8 @@ def motivo_filtro(o: dict) -> str:
     fav = o.get("favorita")
     if not (config.LOJAS_DESCONTO_MINIMO if fav else config.DESCONTO_MINIMO) <= o["desconto"] <= config.DESCONTO_MAXIMO:
         return "desconto fora da faixa"
-    if not config.PRECO_MINIMO <= o["preco"] <= config.PRECO_MAXIMO:
+    if o["preco"] <= 0 or (config.PRECO_MINIMO and o["preco"] < config.PRECO_MINIMO) \
+            or (config.PRECO_MAXIMO and o["preco"] > config.PRECO_MAXIMO):
         return "preço fora da faixa"
     if o["nota"] and o["nota"] < config.NOTA_MINIMA:
         return "nota baixa"
