@@ -28,3 +28,21 @@ Testes da guerra no YouTube (V32, dono 30/11; skill tiktok-peca-por-peca, TESTES
   A voz fica mais lenta (+0 a +5 %): mire ≈ 180–210 palavras para caber em 75–90 s.
 - **30/11 a 06/12 (T4):** a 1ª frase liga o tema à vida de quem assiste; o título do YouTube leva um nome forte e buscado,
   sempre verdadeiro e respondido no vídeo.
+
+## Roteiro magnético (V33, dono 02/12) — vale para os próximos vídeos de games e guerra
+Método completo e fontes: `melhorias/relatorios/2026-12-02_roteiro_magnetico.md`; checklist com nota no `critico-de-retencao`;
+ganchos no `doutor-de-gancho`. Estrutura (os "Se você… então você… Esse é o…" continuam dentro dos elos):
+1. **Gancho (0–3 s):** 1ª frase ≤ 12 palavras com número checado, pergunta da vida de quem assiste ou "falsa resposta →
+   virada" ("Você acha que é X? Não é."). Escreva 3 versões (A número, B pergunta, C virada) e escolha a de maior nota.
+2. **Loop aberto (3–6 s):** a pergunta do vídeo com a palavra buscada; a resposta inteira só no fim.
+3. **Elos com re-hook:** cada elo de 8–12 s termina com uma virada que puxa o próximo (número novo, contradição,
+   pergunta, "mas tem um problema"). Varie a virada; não use "Mas…" em todos.
+4. **Especificidade e imagem:** número, nome e objeto concreto por elo (algo que o `diretor-de-arte` consiga mostrar).
+5. **Ritmo:** frases de 6–12 palavras (máx. 15), fala de conversa, uma ideia por frase.
+6. **Payoff:** antes do CTA, responda a pergunta do gancho com a mesma palavra buscada ("Parabéns. Você montou…" segue).
+7. **CTA em pergunta** binária: "Você já sabia? Comenta general. Não sabia? Comenta recruta."
+Proibido na abertura: "Neste vídeo…", "Hoje eu vou…", "Fala, galera", "Olá, pessoal", "Vamos lá", "Fica até o final",
+"Você não vai acreditar" e, na guerra durante o T3, "Peça por peça." Nada de clickbait: número só do `checagem.md`
+(2 fontes), arredondado para baixo ou com "quase/cerca de"; guerra com os dois lados e tom neutro; viral só como molde de
+estrutura, nunca o texto. Games: etiquetas do ElevenLabs no gancho e nas viradas (ver `doutor-de-gancho`).
+Antes de entregar: `python3 ferramentas/conferir_gancho.py <narracao_tts.txt>` (só aviso).

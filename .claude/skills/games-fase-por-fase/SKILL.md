@@ -25,6 +25,11 @@ mecanismo: custo, tecnologia, economia, bastidores, recordes ("Por que GTA 6 cus
 `roteirista` com 6–8 blocos, 150–200 palavras (60–80 s), `critico-de-retencao`, `revisor-de-portugues`,
 `revisor-de-conformidade` ⛔ com as regras de games: sem arte/personagem/logotipo de jogo, sem gameplay,
 sem incentivo a pirataria ou builds vazadas, sem apostas/loot box como promoção.
+**Roteiro magnético (V33, dono 02/12):** o `roteirista` escreve pelo método (gancho ≤ 12 palavras com número checado, pergunta
+ou falsa resposta → virada; loop aberto com a palavra buscada; re-hook a cada 8–12 s; payoff; CTA em pergunta), o
+`critico-de-retencao` dá nota 0–10 em 7 critérios (segue com gancho ≥ 8, nenhum < 7 e média ≥ 8; até 2 rodadas) e, se o
+gancho ficar < 8, o `doutor-de-gancho` traz 3 versões. Etiquetas do ElevenLabs no gancho e nas viradas. Antes da voz:
+`python3 ferramentas/conferir_gancho.py serie-games/producao/<pasta>/narracao_tts.txt --serie games` (só aviso) e notas no `status.md`.
 
 ## Estilo visual C — cartoon 3D com o mascote Pixel (desde 23/11)
 - Use `tiktok-geopolitica/motor/cartoon.py`: `pixel()` (mascote ORIGINAL: moletom laranja, fone verde-limão,

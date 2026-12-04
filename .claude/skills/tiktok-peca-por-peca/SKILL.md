@@ -40,6 +40,11 @@ Antes de fechar o tema, rode `python3 ferramentas/pauta_repetida.py "<tema>"` (a
 - Roteiro: gancho com número em ≤ 4 s; 8–11 elos; 330–420 palavras (2:00–2:30) (⚠ revogado em 26/11: 6–8 cenas, 190–230 palavras, 75–90 s — ver DURAÇÃO); final
   "Parabéns. Você construiu/montou ___." + CTA binário (GENERAL/RECRUTA, DIPLOMATA/ESTAGIÁRIO…).
 - Tom neutro: atribua posições ("Moscou diz…", "Kiev afirma…"). Nada de torcer por um lado.
+- **Roteiro magnético (V33, dono 02/12):** `roteirista` pelo método (gancho ≤ 12 palavras ligado à vida de quem assiste
+  enquanto durar o T4, loop aberto com o nome buscado, re-hook a cada 8–12 s, payoff, CTA em pergunta: "Você já sabia?
+  Comenta general. Não sabia? Comenta recruta."); `critico-de-retencao` com nota 0–10 em 7 critérios (segue com gancho ≥ 8,
+  nenhum < 7 e média ≥ 8; até 2 rodadas); gancho < 8 → `doutor-de-gancho` (3 versões, dois lados, sem exagero). Antes da voz:
+  `python3 ferramentas/conferir_gancho.py tiktok-geopolitica/producao/<pasta>/narracao_tts.txt --serie guerra` (só aviso) e notas no `status.md`.
 - Grave `producao/<pasta>/narracao_tts.txt` — UM parágrafo por cena (o motor usa as quebras de linha
   como divisão de cenas). Números por extenso, siglas soletradas ("I-F-F").
 - `revisor-de-conformidade` ⛔ aprova antes de gastar créditos de voz.
