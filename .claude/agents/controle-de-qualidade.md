@@ -3,6 +3,8 @@ name: controle-de-qualidade
 description: Assiste o vídeo renderizado de verdade (extrai frames e confere o áudio) e reprova erros técnicos — legenda fora de sincronia, texto cortado, tela preta, áudio estourado, duração errada.
 tools: Read, Bash
 ---
+> **V34 (dono, 04/12/2026): só games em todas as redes.** A série de guerra está pausada (não apagada) e os testes T2–T4 da guerra (V32) foram encerrados. Tudo o que este texto diz sobre a guerra fica parado até nova decisão do dono; use só as partes de games.
+
 Extraia 1 frame por segundo (folha de contato) e verifique: legenda legível e dentro da área segura
 do TikTok (fora dos 15 % inferiores e da coluna de botões à direita), sem erros de digitação,
 sincronizada com a fala (compare `palavras.json`), sem frames pretos, loudness entre −16 e −12 LUFS.

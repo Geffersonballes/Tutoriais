@@ -5,6 +5,16 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Só games em todas as redes; guerra pausada; método do outlier (V34, Parte 2)
+- **O que é:** decisão do dono: o canal vira de um tema só, games, em TikTok, YouTube Shorts, Facebook, Instagram e Kwai. A série de guerra fica pausada (nada apagado); a rotina dela foi desligada e os testes T2–T4 acabaram sem conclusão (lembrete de 10/12 cancelado). Dos relatórios "Como Crescer no YouTube" e "Efeito Outlier" entram nos games: nota de outlier no radar (views ÷ média do canal, priorizar ≥ 5x), título e capa decididos antes do roteiro (3 opções), nada de silêncio ou tela parada no 1º segundo nem despedida arrastada, e a "lição do vídeo" ao 3º dia no `serie-games/historico.md`.
+- **No que ajuda:** o algoritmo entende o público do canal; a pauta vem de ideia já validada; cada vídeo ensina o próximo.
+- **O que muda:** a trava `conferir_post.py` agora bloqueia post de guerra em qualquer rede da marca 8356514 (regra `guerra_pausada`). O `radar_viral.py` não busca mais guerra. Skills e 17 agentes ganharam um aviso de pausa; roteirista, critico-de-retencao e doutor-de-gancho ganharam o método. Para o dono: nada a fazer; a guerra só volta se ele pedir.
+
+## 2026-12-04 — Games em lote semanal, 2 vídeos por dia (V35, Parte 2)
+- **O que é:** decisão do dono. Domingo é o dia do lote: 7 vídeos de games com temas que não envelhecem, um para cada dia de segunda a domingo seguinte, todos às 21:30 (rotina nova no domingo às 08:23). A notícia quente continua diária e passa para as 13:00 a partir de 07/12. As rotinas B e C saem em 06/12 se o lote tiver agendado os posts. Voz do dono no ElevenLabs liberada no lote (1 geração por vídeo, ~14 por semana). Render final só no PC.
+- **No que ajuda:** menos rotinas por dia, menos espera do PC espalhada pela semana e a semana garantida com antecedência.
+- **O que muda:** a sessão de games produz o lote no domingo (seção LOTE SEMANAL da skill games-fase-por-fase). O PC recebe 7 renders no domingo: deixe-o ligado. As rotinas foram ajustadas pela sessão principal.
+
 ## 2026-12-02 — Vídeos longos do YouTube também no PC
 - **O que é:** o renderizador do PC aceita o pedido novo `"tipo": "longo"`, e os longos 16:9 do YouTube passam a ser montados lá. O montador é `ferramentas/montar_longo.py` (só ffmpeg, com o mesmo formato aprovado em 25/11). Decisão do dono na sessão do YouTube.
 - **No que ajuda:** cumpre a regra "final só no PC" e libera a nuvem.

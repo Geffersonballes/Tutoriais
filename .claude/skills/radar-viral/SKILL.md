@@ -5,6 +5,8 @@ description: Radar diário de virais e "engenharia reversa" de vídeo viral para
 
 # Radar viral + desmontar viral
 
+> **V34 (dono, 04/12/2026): temas só GAMES.** A guerra saiu do radar (série pausada): o `radar_viral.py` não busca mais guerra e o TOP 5 só traz games (tecnologia entra só quando o tema é de games: console, placa, preço de jogo). Cada item do TOP 5 leva a **nota de outlier** (ver passo 5).
+
 Pedido do dono (29/11): "precisamos bombar e viralizar também". Regra de sempre: copiar **só a estrutura**. Nunca usar imagem, trecho, voz, personagem, logo ou texto de outro canal. **Não baixar vídeo de terceiros** do YouTube ou do TikTok (fere as regras das plataformas). Só se lê o que é público na página. A análise por dentro é feita só em arquivo que o dono mandou.
 
 ## A. Radar diário (07:30)
@@ -16,8 +18,9 @@ Pedido do dono (29/11): "precisamos bombar e viralizar também". Regra de sempre
    - tema/pauta;
    - por que está bombando (views por dia, padrão do título e da capa);
    - a nossa versão "peça por peça" (pergunta-gancho no formato "Por que…?", "Como…?");
-   - a série certa (games ou guerra);
-   - nota de 0 a 10 (nº de virais com o mesmo tema + encaixe no canal + dá para checar em 2 fontes).
+   - a série: games (V34: só games);
+   - **nota de outlier** = views do vídeo ÷ média de views do canal que postou (média dos últimos vídeos públicos da página do canal; sem dado, "sem dado"). **Priorize ≥ 5x**: é a ideia que já provou que funciona fora do público do canal. Copie só a ideia e a embalagem;
+   - nota de 0 a 10 (outlier + nº de virais com o mesmo tema + encaixe no canal + dá para checar em 2 fontes). O TOP sai em ordem de nota, com o outlier desempatando.
 6. Padrões de formato que se repetem em 3 ou mais virais (título, duração, gancho) vão para `radar_viral/padroes.md`, com data.
 7. Faça commit e push. Mande à sessão principal (session_01DxZEAGsFhNPqFvLAMQCk6V) 1 linha com os 2 melhores temas.
 8. As sessões de games e de guerra leem o TOP 5 do dia antes de escolher a pauta. Pedido direto do dono e notícia urgente continuam na frente.

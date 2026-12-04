@@ -30,6 +30,15 @@
   },
   "regras": [
     {
+      "id": "guerra_pausada",
+      "serie": "guerra",
+      "rede": "*",
+      "proibir": true,
+      "ate": null,
+      "origem": "V34 (dono, 04/12): só games em todas as redes; série de guerra pausada",
+      "corrigir": "não agende vídeo de guerra na marca 8356514; se for games, use a categoria GAMING e as hashtags de games (#games #gamer). A guerra só volta com nova decisão do dono (o gestor-de-processos tira esta regra)"
+    },
+    {
       "id": "guerra_sem_tiktok",
       "serie": "guerra",
       "rede": "tiktok",

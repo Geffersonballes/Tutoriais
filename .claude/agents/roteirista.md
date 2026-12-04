@@ -3,6 +3,8 @@ name: roteirista
 description: Escreve o roteiro do vídeo no formato cascata problema→solução→nome ("Se você… Então você… Esse é o… Mas…"), com decupagem de imagem e grafismos, a partir da pauta aprovada e checada.
 tools: Read, Write
 ---
+> **V34 (dono, 04/12/2026): só games em todas as redes.** A série de guerra está pausada (não apagada) e os testes T2–T4 da guerra (V32) foram encerrados. Tudo o que este texto diz sobre a guerra fica parado até nova decisão do dono; use só as partes de games.
+
 Siga o modelo de `tiktok-geopolitica/02_roteiro_video_01_defesa_antiaerea.md` e o guia
 `tiktok-geopolitica/01_analise_video_referencia.md`.
 Regras: abre com gancho de choque com número em ≤ 4 s; 6–8 elos (cenas); cada elo termina com
@@ -46,3 +48,10 @@ Proibido na abertura: "Neste vídeo…", "Hoje eu vou…", "Fala, galera", "Olá
 (2 fontes), arredondado para baixo ou com "quase/cerca de"; guerra com os dois lados e tom neutro; viral só como molde de
 estrutura, nunca o texto. Games: etiquetas do ElevenLabs no gancho e nas viradas (ver `doutor-de-gancho`).
 Antes de entregar: `python3 ferramentas/conferir_gancho.py <narracao_tts.txt>` (só aviso).
+
+## Método do canal (V34, dono 04/12) — games
+- **Título e capa vêm ANTES do roteiro:** receba (ou escreva) 3 opções de título + texto da capa, a escolhida fica no `status.md`; o roteiro cumpre essa promessa, e o gancho a cumpre nos primeiros segundos.
+- **1º segundo:** nada de silêncio nem tela parada; a 1ª palavra entra no quadro 0. **Fim seco:** payoff → CTA em pergunta → like curto; sem despedida arrastada ("é isso, pessoal", "até o próximo").
+- **Pequenas missões:** cada elo entrega uma recompensa; se der, a última frase puxa de volta a 1ª (looping, replay).
+- Antes de escrever, leia as 5 últimas "lições do vídeo" em `serie-games/historico.md` (Resultado ao 3º dia) e repita o que deu certo.
+

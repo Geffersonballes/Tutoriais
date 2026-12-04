@@ -5,6 +5,8 @@ description: Rotina diária da série "Peça por Peça" no TikTok pessoal (geffe
 
 # Série "Peça por Peça" — rotina de produção
 
+> **⏸ PAUSADA por decisão do dono (V34, 04/12/2026): só games em todas as redes.** Não produza nem agende vídeo de guerra. A rotina da guerra (trig_018ZKVhcPBmQZssDAimkcPya) foi desligada em 04/12 e os testes T2–T4 (V32) foram encerrados sem conclusão. A skill fica guardada (não apagada) para uma volta futura, só com nova decisão do dono. A trava `ferramentas/conferir_post.py` bloqueia post de guerra na marca 8356514.
+
 Leia antes de começar: `tiktok-geopolitica/01_analise_video_referencia.md` (o formato),
 `tiktok-geopolitica/03_pipeline.md` (agentes e portões), `tiktok-geopolitica/config.md` (contas, voz, IDs)
 e o vídeo-modelo já pronto: `tiktok-geopolitica/producao/2026-11-23_defesa-antiaerea/`.

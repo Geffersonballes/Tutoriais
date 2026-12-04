@@ -8,7 +8,8 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
     instagramData.isAiGenerated);
   - há TikTok num post de guerra (YouTube NEWS_POLITICS, texto/hashtags #geopolitica #guerra ou palavras de
     guerra; e, se nada disso disser a série, YouTube EDUCATION, que só a guerra usa no teste T2 da V32);
-  - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá).
+  - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá);
+  - há post de guerra em qualquer rede (V34, dono 04/12: só games; regra com "rede": "*").
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
 Erro inesperado na própria trava: avisa e deixa passar (nunca trava por bug).
 
@@ -140,10 +141,12 @@ def conferir(ti, regras):
         return bloqueios, avisos
 
     for r in regras["regras"]:
-        if r.get("serie") != serie or r.get("rede") not in redes or not vale(r, dt):
+        todas = r.get("rede") == "*"  # "*" = qualquer rede (a série inteira está fora)
+        if r.get("serie") != serie or (not todas and r.get("rede") not in redes) or not vale(r, dt):
             continue
         if r.get("proibir"):
-            bloqueios.append(f"post de {serie} ({porque}) com {r['rede']}: proibido ({r['origem']}). "
+            onde = "em qualquer rede" if todas else f"com {r['rede']}"
+            bloqueios.append(f"post de {serie} ({porque}) {onde}: proibido ({r['origem']}). "
                              f"Corrija: {r['corrigir']}.")
         elif r.get("horarios"):
             if dt is None:

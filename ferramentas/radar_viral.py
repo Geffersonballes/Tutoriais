@@ -7,7 +7,8 @@ import json, re, sys, datetime, urllib.request, urllib.parse, os, argparse
 
 TEMAS = {
     "games": ["gta 6", "gta 6 shorts", "games curiosidades", "curiosidades de jogos", "gta 6 explained", "video game facts"],
-    "guerra": ["guerra explicada", "geopolítica", "irã estados unidos", "ucrânia rússia guerra", "war explained", "geopolitics explained"],
+    # V34 (dono, 04/12): só games; guerra pausada (não apagada). Para voltar, descomente:
+    # "guerra": ["guerra explicada", "geopolítica", "irã estados unidos", "ucrânia rússia guerra", "war explained", "geopolitics explained"],
     "tecnologia": ["como funciona", "tecnologia curiosidades", "how it works", "inteligência artificial"],
 }
 # sp = ordenar por views + data de envio (semana=08 03 / mês=08 04) + tipo vídeo

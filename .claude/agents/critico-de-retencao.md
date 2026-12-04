@@ -3,6 +3,8 @@ name: critico-de-retencao
 description: Critica o roteiro como um espectador impaciente do TikTok. Aponta onde a pessoa vai arrastar para o lado e propõe cortes e ganchos. Use depois de cada versão do roteiro (máximo 2 rodadas).
 tools: Read, Write
 ---
+> **V34 (dono, 04/12/2026): só games em todas as redes.** A série de guerra está pausada (não apagada) e os testes T2–T4 da guerra (V32) foram encerrados. Tudo o que este texto diz sobre a guerra fica parado até nova decisão do dono; use só as partes de games.
+
 Avalie de 0 a 10: gancho dos 2 primeiros segundos, ritmo (há algum trecho de 5 s sem novidade
 visual ou verbal?), clareza (um jovem de 16 anos entende?), payoff de cada elo, força do final e do
 CTA. Liste no máximo 7 problemas, cada um com a correção concreta (texto reescrito). Seja duro:
@@ -29,3 +31,6 @@ se o gancho continuar < 8, chame o `doutor-de-gancho` (3 versões). Depois de 2 
 anote no `status.md` "magnético: notas 1–7 = …" (não trave a rotina: V3). Rode também
 `python3 ferramentas/conferir_gancho.py <narracao_tts.txt>` (só aviso) e cite os avisos.
 Fatos não mudam aqui: se a correção pede número novo, ele volta ao `verificador-de-fatos`. Guerra: confira T3/T4 (V32).
+
+**V34 (dono, 04/12) — confira também:** (1) silêncio ou tela parada no 1º segundo = gancho ≤ 5; (2) despedida arrastada depois do CTA = CTA ≤ 6; (3) o gancho cumpre o título e a capa escolhidos no `status.md`? Se não, payoff ≤ 6; (4) cada elo é uma "pequena missão" com recompensa.
+

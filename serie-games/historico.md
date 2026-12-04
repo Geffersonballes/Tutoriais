@@ -36,3 +36,10 @@
 | 2026-11-30 | Por que um jogo de 2018 bateu recorde agora? (RDR2 com 105 mil jogadores na Steam; tela dividida com imagens oficiais da Rockstar na Steam; voz do dono; render no PC; aprovado pelo dono) | serie-games/producao/2026-11-30_rdr2-recorde-steam | [post 447087549](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=5553692647998180668) 30/11 13:00 TikTok + YouTube + FB + IG |
 | 2026-12-01 | Como um jogo chegou ao nº 1 da Billboard? (trilha do GTA 6 no topo da Billboard 200; tela dividida com imagens oficiais da Rockstar; voz do dono; render no PC depois da formatação; publicado assim que ficou pronto, autorizado pelo dono) | serie-games/producao/2026-11-30_gta6-billboard | [post 450284597](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-8109631597611300411) 01/12 20:30 TikTok + YouTube + FB + IG (TikTok por exceção do dono, só hoje) |
 | 2026-12-01 | Como funcionam as 6 estrelas de procurado no GTA 6? (radar viral; tela dividida com imagens oficiais da Rockstar; voz do dono; prévia aprovada pelo dono; render no PC) | serie-games/producao/2026-11-30_gta6-seis-estrelas | [post 450308132](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-7928474519186552352) 01/12 21:30 TikTok + YouTube + FB + IG |
+
+## Resultado ao 3º dia (V34, dono 04/12 — consistência inteligente)
+No 3º dia depois do post, anote 1 linha por vídeo. Sem dado na rede: "sem dados" (nunca chute). Fonte: Windsor/Metricool/estúdio de cada rede.
+
+| Post (data) | Tema | Views (soma, rede: n) | % que continuou depois dos 1ºs s | % conclusão | Replay / cliques no perfil | Lição do vídeo (repetir: … / evitar: …) |
+|---|---|---|---|---|---|---|
+

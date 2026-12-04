@@ -4,6 +4,8 @@ description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + You
 ---
 # Série 2 — Fase por Fase
 
+> **V34 (dono, 04/12/2026): SÓ GAMES em todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai). A guerra está pausada. Esta skill é hoje a única série da sessão principal. Método do canal (outlier, título e capa antes, 1º segundo, lição do vídeo): seção **MÉTODO DO CANAL (V34)** no fim. **Ritmo novo (V35, 04/12): 2 vídeos por dia, lote semanal no domingo + notícia diária às 13:00** — seção **LOTE SEMANAL (V35)** no fim (vale acima dos horários antigos).
+
 Mesmo pipeline da skill `tiktok-peca-por-peca` (leia-a: máquina, narração, Blender, composição, QC,
 Picsart, Metricool), com estas diferenças. Configuração em `serie-games/config.md`.
 
@@ -190,3 +192,22 @@ Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio a
 
 ## TESTE "TELA DIVIDIDA" — padrão dos games de 29/11 a 06/12 (decisão do dono)
 Em **todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai): **metade de cima** = imagens/vídeos **oficiais** do assunto (prioridade a material já vertical, objeto inteiro; nada baixado do YouTube); **metade de baixo** = cena 3D do Pixel; **linha amarela** na emenda; **legenda logo acima da emenda**. Técnica: `fundo_jogo.json` com `"layout": "dividida"` (compor.py e montar_fundo_jogo.py já suportam — exemplo: serie-games/producao/2026-11-29_ps5-100-milhoes). Continua valendo: **mandar o vídeo ao dono aprovar antes de agendar**. Em 07/12 avaliar junto com o teste do TikTok.
+
+## MÉTODO DO CANAL (V34, dono 04/12 — relatórios "Como Crescer no YouTube" e "Efeito Outlier") — vale acima do texto antigo
+O canal agora é de **um tema só: games**. O algoritmo precisa entender o público; nada de guerra, nem "só um".
+1. **Pauta por outlier:** prefira o tema com maior **nota de outlier** no radar (views do vídeo ÷ média de views do canal que postou; ≥ 5x = ideia validada). Copie só a ideia e a embalagem (tema, tipo de título, tipo de capa), nunca o vídeo.
+2. **Título e capa ANTES do roteiro:** escreva 3 opções de título + capa (texto curto da capa e a imagem do 1º quadro) e escolha uma no `status.md` ("título/capa: opção X, porque…"). O roteiro nasce para cumprir essa promessa; promessa honesta, respondida no vídeo.
+3. **1º segundo:** proibido silêncio ou tela parada no 1º segundo (a voz e o movimento começam no quadro 0; o 1º quadro mostra a promessa do título). **Fim seco:** proibida despedida arrastada; o payoff, o CTA em pergunta e o like curto, e acabou.
+4. **Pequenas missões:** cada elo é uma recompensa (número, revelação, virada) e o fim pode voltar à 1ª frase (looping) para puxar o replay.
+5. **Lição do vídeo (consistência inteligente):** no **3º dia** depois do post, anote em `serie-games/historico.md`, seção "Resultado ao 3º dia", as views, a % que continuou assistindo (depois dos primeiros segundos), a % de conclusão e **1 lição** ("repetir: …" ou "evitar: …"). Sem dado na rede: "sem dados", nunca chute. Antes de escolher a pauta, leia as 5 últimas lições.
+6. **Shorts testados em bolha:** os primeiros 300–2.000 views dizem se o vídeo foi bem. O que olhar: retenção dos 1ºs segundos, conclusão, replay e cliques no perfil. Não apague nem reposte por causa dos primeiros números (fala com o dono antes).
+
+## LOTE SEMANAL (V35, dono 04/12) — vale acima dos horários antigos (A 15:30, B 21:30, C 13:00)
+- **2 vídeos de games por dia:** 1 do lote às **21:30** + 1 notícia quente às **13:00**.
+- **Domingo = dia do lote** (rotina trig_01PNQfb4bgCF7rYwbYbQwYao, domingo 08:23 Cuiabá, sessão de games): produz **7 vídeos com temas que não envelhecem** (mecanismo, bastidores, recordes, "como funciona"; nada que dependa de notícia da semana), um para cada dia de **segunda a domingo da semana seguinte**, todos agendados às **21:30**. Cada vídeo passa pelos mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), pelo método do canal (V34) e pela pauta sem repetir (`pauta_repetida.py`, também entre os 7).
+- **Notícia quente diária:** segue na rotina A, que passa de 15:30 para **13:00 a partir de 07/12** (TikTok incluso: 13:00 e 21:30 já são os horários do TikTok).
+- **Rotinas B e C saem:** o lembrete trig_01Dr6G94rVr6tzzhiVgRM1hv as desliga em 06/12 às 12:00, **só se o lote tiver agendado os posts** (quem cuida das rotinas é a sessão principal).
+- **Voz do dono no ElevenLabs liberada no lote** (dono, 04/12): 1 geração por vídeo, nunca repetir a chamada (`trava_elevenlabs.py`); cerca de **14 por semana** contando a notícia. Sem crédito → Antonio e aviso ao dono.
+- **Render final só no PC** (V13): os 7 do lote entram na fila do PC no domingo, com o vigia; prévia em qualidade baixa na nuvem pode (V27). Post que não ficar pronto é adiado e o dono avisado.
+- Registre os 7 no `serie-games/historico.md` (data e hora do post) e no `kwai/fila.json`.
+
