@@ -36,8 +36,9 @@ Os 3 temas abaixo estão sendo produzidos AGORA pela sessão de games para posta
 - "Como funcionam os cheats do GTA 6?" → post hoje 21:30 COM TikTok (viral mais forte)
 Próximo tema da fila depois deles: escolher pelo radar viral do dia (V31), fora destes.
 
-## 05/12 — horários JÁ OCUPADOS (vídeos de 02/12 terminando; a voz já foi gerada)
-O limite de uso do Claude parou a produção de 02/12. Os 3 vídeos estão sendo terminados agora, com a voz que já existe, e ocupam os horários de 05/12. As rotinas A, B e C não produzem nada novo para estes horários:
-- 05/12 13:00 COM TikTok: "Como funcionam os cheats do GTA 6?" (2026-12-02_gta6-cheats)
-- 05/12 15:30 sem TikTok: "O GTA 6 te pune por ser violento?" (2026-12-02_gta6-perfil-criminoso)
-- 05/12 21:30 COM TikTok: "Detalhes do GTA 6 que ninguém percebe" (2026-12-02_gta6-detalhes)
+## 04/12 21:30 e 05/12 — horários JÁ OCUPADOS (vídeos de 02/12 terminando; a voz já foi gerada)
+Pedido do dono (04/12, 18h): "faça esses 3 vídeos para postarmos 1 hje e os dois amanhã". Os 3 vídeos (cheats, perfil criminoso, detalhes) ocupam:
+- 04/12 21:30 COM TikTok: o primeiro que ficar pronto (se passar das 21:15, sai pronto + 15 min)
+- 05/12 13:00 e 21:30 COM TikTok: os outros dois
+- 05/12 15:30: nada
+As rotinas A, B e C não produzem nada novo para esses horários.
