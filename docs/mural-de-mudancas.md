@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-04 — Worker do PC não trava mais com arquivo local no caminho
+- **O que é:** pedido do dono ("sim, ajusta o worker"). O worker parou em 04/12 porque um `final.mp4` antigo, fora do git, impedia o merge. Agora ele move o arquivo que trava para `C:\Render\backup_conflitos\<data>\` (não apaga) e atualiza de novo.
+- **No que ajuda:** o PC não fica dias sem pegar render por causa de um arquivo solto.
+- **O que muda:** nada para o dono no dia a dia; se sentir falta de um arquivo, ele está nessa pasta de backup.
+
 ## 2026-12-04 — Cortes: canais escolhidos sozinhos + montador aceita clipe 16:9
 - **O que é:** o dono autorizou: os canais da Kick são escolhidos sozinhos (`kick_clipes.py descobrir`), só em português, sem +18 e de qualquer game, com o GTA 6 na frente. O `montar_longo.py` passa a aceitar clipe 16:9 em tela cheia, com tarja de crédito do streamer e cartão "explica" (a nossa camada).
 - **No que ajuda:** sempre há clipes para o longo diário e o vídeo conta como conteúdo transformado.
