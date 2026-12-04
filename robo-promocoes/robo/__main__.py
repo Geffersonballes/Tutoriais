@@ -31,6 +31,9 @@ def motivo_filtro(o: dict) -> str:
     """'' se passa; senão, o primeiro motivo da recusa (para o log)."""
     if not (o["nome"] and o["imagem"] and (o["link_produto"] or o["link"])):
         return "sem nome/imagem/link"
+    from .mineracao import PROIBIDOS_NO_PRODUTO
+    if any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO):
+        return "produto proibido (NBCAL)"
     fav = o.get("favorita")
     if not (config.LOJAS_DESCONTO_MINIMO if fav else config.DESCONTO_MINIMO) <= o["desconto"] <= config.DESCONTO_MAXIMO:
         return "desconto fora da faixa"
@@ -287,8 +290,10 @@ def postar_top_se_for_hora() -> None:
 
 def postar_uma() -> bool:
     """Posta a próxima oferta (fila manual primeiro, depois Shopee) em todos os GRUPOS."""
+    from .mineracao import PROIBIDOS_NO_PRODUTO
     ofertas = [o for o in fila.ler() if not historico.ja_postado(o["id"])
-               and not historico.parecido_postado(o["nome"])]
+               and not historico.parecido_postado(o["nome"])
+               and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]  # NBCAL vale também na planilha
     if ofertas:
         log(f"Fila manual: {len(ofertas)} item(ns) para hoje")
     elif config.SHOPEE_APP_ID:

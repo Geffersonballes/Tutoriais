@@ -38,8 +38,16 @@ CANDIDATAS = {
     "carro": ["suporte celular carro", "aspirador automotivo", "organizador de carro", "capa de banco",
               "câmera de ré", "carregador veicular", "aromatizador de carro", "kit limpeza automotiva"],
     # Nichos novos (04/12, pedido do dono: "mais nichos no grupo")
-    "bebe": ["bolsa maternidade", "toalha de bebê", "body bebê", "trocador portátil", "kit higiene bebê",
-             "babador", "porta mamadeira", "fralda de pano"],
+    # Bebê: tudo o que é permitido (04/12). Fora: mamadeira, chupeta, bico, protetor de mamilo e fórmula infantil
+    # (Lei 11.265/2006, NBCAL, proíbe promover) e brinquedo de bebê/mordedor (certificação Inmetro: só pela planilha).
+    "bebe": ["bolsa maternidade", "mochila maternidade", "toalha de bebê", "body bebê", "macacão bebê",
+             "kit enxoval bebê", "saída de maternidade", "manta bebê", "cobertor bebê", "sapatinho bebê",
+             "meia antiderrapante bebê", "touca bebê", "trocador portátil", "kit higiene bebê", "banheira bebê",
+             "termômetro de banho bebê", "cortador de unha bebê", "escova de cabelo bebê", "lenço umedecido",
+             "fralda descartável", "fralda de pano", "babador", "prato de silicone bebê", "cadeira de alimentação",
+             "almofada de amamentação", "babá eletrônica", "carrinho de bebê", "cadeirinha para carro",
+             "canguru bebê", "organizador de fraldas", "protetor de tomada", "trava de segurança infantil",
+             "kit berço", "mosquiteiro berço"],
     "banheiro": ["organizador de banheiro", "tapete de banheiro", "chuveiro", "porta escova de dente",
                  "kit banheiro", "cortina de box", "dispenser de sabonete"],
     "papelaria": ["caneta colorida", "caderno inteligente", "estojo escolar", "marca texto", "mochila escolar",
@@ -159,7 +167,11 @@ def minerar(extras: list[str] | None = None, pausa: float = 1.0) -> list[dict]:
 
 
 # Nunca entram na lista automática (regras da marca e da conformidade). Brinquedo de bebê: só pela planilha (INMETRO).
+# Proibidos no NOME DO PRODUTO (vale para qualquer nicho e loja): NBCAL (Lei 11.265/2006) e itens de risco.
+PROIBIDOS_NO_PRODUTO = ("mamadeira", "chupeta", "bico de silicone", "bico ortodôntico", "protetor de mamilo",
+                        "fórmula infantil", "formula infantil", "leite em pó", "composto lácteo", "andador infantil")
 PROIBIDAS = ("remédio", "remedio", "suplemento", "emagrec", "sexual", "adulto", "vape", "cigarro", "arma",
+             "mamadeira", "chupeta",
              "brinquedo bebê", "brinquedo bebe", "fogos", "rojão", "bombinha")
 ARQ_ATIVAS = "palavras_ativas.json"
 

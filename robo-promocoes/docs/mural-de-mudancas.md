@@ -9,6 +9,23 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-04 — Bebê: tudo o que é permitido + trava da NBCAL (regra 39)
+
+- **O que é:** o nicho bebê passou de 8 para 34 palavras:
+  - enxoval, roupa, manta, sapatinho;
+  - higiene, banho, fralda, lenço;
+  - alimentação (prato de silicone, cadeira de alimentação);
+  - passeio (carrinho, cadeirinha, canguru);
+  - segurança (protetor de tomada, trava);
+  - quarto (kit berço, mosquiteiro, babá eletrônica).
+
+  **Trava nova:** o robô barra pelo **nome do produto**, em qualquer nicho, loja ou planilha, mamadeira, chupeta,
+  bico, protetor de mamilo, fórmula infantil e leite em pó. A Lei 11.265/2006 (NBCAL) proíbe promover esses itens.
+  Andador também fica de fora.
+- **No que ajuda:** mais ofertas para mães e pais, sem risco de denúncia nem de multa.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`.
+  - **Brinquedo de bebê e mordedor:** continuam só pela planilha, conferidos à mão (selo do Inmetro).
 ## 2026-12-04 — Sem limite de preço (regra 38)
 
 - **O que é:**
