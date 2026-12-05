@@ -27,3 +27,4 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 | Data | Longo | Metricool |
 |---|---|---|
 | 04/12 21:37 (1ª tentativa às 21:00 falhou: título com mais de 100 caracteres) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454951293 — https://www.youtube.com/watch?v=cMyFcpF46xw |
+- 05/12: o dono atualizou o canal no Studio: descrição nova, identificador @, links (TikTok, Instagram, Facebook) e marca-d'água do mascote em 'Todo o vídeo'.
