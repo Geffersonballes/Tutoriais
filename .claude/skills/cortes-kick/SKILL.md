@@ -28,6 +28,7 @@ Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descr
    - **Horário:** amanhã às 13:00 de Cuiabá.
    - **youtubeData:** type "video", category GAMING, madeForKids false, isAiGeneratedContent true, privacy public.
    - **Título:** "Melhores momentos das lives: <2 destaques> e mais | Cortes #NN". **No máximo 100 caracteres**: o YouTube recusa título maior, como aconteceu no cortes 01 em 04/12.
+   - **Título nunca em 1ª pessoa** (dono, 05/12, via sessão principal): o título narra o momento de fora ("DAVY JONES CHOROU NA LIVE"), nunca como se o streamer falasse ("CHOREI NA LIVE"). Vale também para os Shorts de cortes do Gaules.
    - **Descrição (dono 04/12, obrigatório):** a linha "Imagens usadas com autorização dos criadores." e o link de cada streamer que aparece (Kick e, se tiver, YouTube).
    - **Texto:** descricao.txt + os capítulos do pronto/<id>.json + a linha "▶ Mais peças: <link do longo de games mais recente>".
    - **Capa e comentário:** videoCoverMilliseconds 17500 e firstCommentText pedindo inscrição.
