@@ -8,6 +8,9 @@ import numpy as np
 CH, WD = sys.argv[1], os.path.abspath(sys.argv[2])
 ENVIAR = os.path.abspath(sys.argv[sys.argv.index("--enviar") + 1]) if "--enviar" in sys.argv else None
 BRANCH = "claude/nifty-noether-jtt32a"
+EU = open(os.path.abspath(__file__), "rb").read()   # se o git trouxer versão nova, o vigia sai e o .bat religa
+STAT = {"inicio": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "picos": 0, "pgl": 0, "enviados": 0,
+        "erros": 0, "chat_msgs15s": None, "segmentos": 0}
 SEG, RAW = os.path.join(WD, "seg"), os.path.join(WD, "raw")
 os.makedirs(SEG, exist_ok=True); os.makedirs(RAW, exist_ok=True)
 LAUGH = re.compile(r"(k{3,}|K{3,}|kek|lul|lmao|hahah|ahaha|rsrs|😂|🤣|xd\b|omegalul|pepelaugh|icant)", re.I)
@@ -55,8 +58,12 @@ def seg_t(f):
     return time.mktime(time.strptime(os.path.basename(f)[:14], "%Y%m%d%H%M%S"))
 
 async def janitor():
+    ultimo_bat = 0
     while True:
         now = time.time()
+        if ENVIAR and now - ultimo_bat > 3600:
+            ultimo_bat = now
+            await asyncio.to_thread(batimento)
         for f in glob.glob(SEG + "/*.ts"):
             try:
                 if now - seg_t(f) > KEEP_SEC: os.remove(f)
@@ -86,6 +93,7 @@ def cut(t_center, score, top):
         os.makedirs(os.path.join(RAW, "pgl"), exist_ok=True)
         for x in (out, out[:-4] + ".meta.json"):
             shutil.move(x, os.path.join(RAW, "pgl", os.path.basename(x)))
+        STAT["pgl"] += 1
         log("SKIP pgl", name, "laughs", score, "pgl", round(share, 2)); return
     log("CLIP", out, "laughs", score, "pgl", round(share, 2))
     if ENVIAR:
@@ -104,14 +112,31 @@ def enviar(out, name, score, top, share):
     json.dump({"canal": CH, "nome": name, "url": url, "score": score, "chat": top, "pgl": round(share, 2),
                "criado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
               open(os.path.join(ENVIAR, rel), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if git_push(rel, f"corte da live {CH} {name}"):
+        STAT["enviados"] += 1; log("ENVIADO", rel)
+    else:
+        STAT["erros"] += 1; log("ERR push", rel)
+
+def git_push(rel, msg):
     g = lambda *a: subprocess.run(["git", *a], cwd=ENVIAR, capture_output=True, text=True)
-    g("add", rel); g("commit", "-q", "-m", f"corte da live {CH} {name}")
+    g("add", rel); g("commit", "-q", "-m", msg)
     for _ in range(4):
         g("pull", "-q", "--rebase", "origin", BRANCH)
         if g("push", "-q", "origin", "HEAD:" + BRANCH).returncode == 0:
-            log("ENVIADO", rel); return
+            return True
         time.sleep(10)
-    log("ERR push", rel)
+    return False
+
+def batimento():
+    """PC → nuvem, 1×/hora: status do vigia (a nuvem vê se o PC está gravando mesmo sem corte bom)."""
+    STAT["agora"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    STAT["segmentos"] = len(glob.glob(SEG + "/*.ts"))
+    rel = f"render_fila/cortes_live/status_{CH}.json"
+    os.makedirs(os.path.join(ENVIAR, "render_fila", "cortes_live"), exist_ok=True)
+    json.dump(STAT, open(os.path.join(ENVIAR, rel), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    git_push(rel, f"vigia da live {CH}: batimento")
+    if open(os.path.abspath(__file__), "rb").read() != EU:
+        log("versão nova do vigia no git: saindo para o .bat religar"); os._exit(0)
 
 async def chat():
     cid = channel_info()["id"]
@@ -144,13 +169,14 @@ async def chat():
             if base is not None and laughs >= max(MIN_LAUGHS, 3 * base + 4) and now - last_clip > COOLDOWN:
                 last_clip = now
                 top = [t[2] for t in times if t[1]][:15]
+                STAT["picos"] += 1
                 log("SPIKE laughs", laughs, "base", base)
                 async def later(t=now, sc=laughs, tp=top):
                     await asyncio.sleep(POST + 12)
                     await asyncio.to_thread(cut, t - 8, sc, tp)
                 asyncio.create_task(later())
             if now - last_stat > 600:
-                last_stat = now
+                last_stat = now; STAT["chat_msgs15s"] = len(times)
                 log("stat laughs", laughs, "base", base, "msgs15s", len(times))
         await asyncio.sleep(3.0)   # 1,5 s dava 429 da Kick
 
