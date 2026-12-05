@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (V38)
+- **O que é:** o dono pediu para liberar também nudez e sexo explícito, ódio e aposta. Passa agora o cassino e a loot box DENTRO do jogo (o cassino do GTA, o pacote do FC). Continuam fora: aposta com dinheiro real (live de slots ou bet, patrocínio, link ou código de casa de aposta), porque o YouTube proíbe direcionar para aposta não aprovada; nudez e sexo explícito, que dão strike e remoção pelas regras do YouTube; e ódio contra grupos, que o Claude não publica.
+- **No que ajuda:** mais clipes aproveitáveis (pacote do FC, cassino do GTA) sem risco de strike.
+- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem a V38.
+
 ## 2026-12-05 — Cortes de live: xingamento e insinuação passam no corpo, embalagem limpa (V37)
 - **O que é:** regra nova do dono: "insinuação, xingamento pesado, cenas +18 de jogo pode passar, isso prende a atenção". Nos longos de cortes da Kick e nos Shorts de cortes do Gaules, **passam no corpo** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo (tiroteio, sangue, biquíni, flerte, beijo no GTA). **Continuam fora:** nudez explícita, ato sexual mostrado (inclusive sexo do GTA), cassino/aposta, ódio ou ofensa a grupo e canal +18 da Kick. **Embalagem sem palavrão:** primeiros 15 s (abertura e 1ª peça do longo; 1º segundo do Short), título, capa e descrição. A trava `conferir_youtube.py` ganhou `--capa` e `--descricao` e bloqueia palavrão no título, na capa e na descrição.
 - **No que ajuda:** mais clipes bons por longo (menos descarte) e mais retenção, sem perder anúncios nem atrasar a aprovação do YPP (palavrão na embalagem limita anúncios; nudez e sexo levam a restrição de idade).
