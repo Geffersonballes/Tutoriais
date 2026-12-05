@@ -1,6 +1,7 @@
 """Vigia uma live da Kick: grava pedaços de 10 s (guarda 15 min) e olha o chat; quando as risadas disparam, corta o trecho.
 uso: python3 -I gaules_live.py <canal> <pasta_de_trabalho>   (handoff da 'Sessão filha 2', 05/12)"""
-import asyncio, json, os, re, subprocess, sys, time, glob, collections, urllib.request
+import asyncio, json, os, re, shutil, subprocess, sys, time, glob, collections, urllib.request
+import numpy as np
 
 CH, WD = sys.argv[1], os.path.abspath(sys.argv[2])
 SEG, RAW = os.path.join(WD, "seg"), os.path.join(WD, "raw")
@@ -8,6 +9,16 @@ os.makedirs(SEG, exist_ok=True); os.makedirs(RAW, exist_ok=True)
 LAUGH = re.compile(r"(k{3,}|K{3,}|kek|lul|lmao|hahah|ahaha|rsrs|😂|🤣|xd\b|omegalul|pepelaugh|icant)", re.I)
 KEEP_SEC = 15 * 60
 PRE, POST, COOLDOWN = 45, 12, 150
+MIN_LAUGHS = 15        # 10 dava alarme falso em lance de jogo (dono, 05/12)
+PGL_REF = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pgl_ref.npy")).astype(float)
+
+def pgl_share(f):
+    """Fração dos quadros (1 a cada 5 s) com o placar da PGL no topo: partida no ar = não serve para Short."""
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-vf",
+                        "fps=1/5,crop=600:80:660:20,scale=96:16,format=gray", "-f", "rawvideo", "-"],
+                       capture_output=True).stdout
+    a = np.frombuffer(r, np.uint8).astype(float).reshape(-1, 16, 96)
+    return float(np.mean([np.abs(x - PGL_REF).mean() < 15 for x in a])) if len(a) else 0.0
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
@@ -53,7 +64,13 @@ def cut(t_center, score, top):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
                     "-ss", str(max(0, t0 - first)), "-t", str(t1 - t0), "-c", "copy", out])
     json.dump({"score": score, "chat": top}, open(out[:-4] + ".meta.json", "w"), ensure_ascii=False)
-    log("CLIP", out, "laughs", score)
+    share = pgl_share(out)
+    if share >= 0.5:   # partida da PGL em destaque: guarda à parte e não avisa (economia de token, dono 05/12)
+        os.makedirs(os.path.join(RAW, "pgl"), exist_ok=True)
+        for x in (out, out[:-4] + ".meta.json"):
+            shutil.move(x, os.path.join(RAW, "pgl", os.path.basename(x)))
+        log("SKIP pgl", name, "laughs", score, "pgl", round(share, 2)); return
+    log("CLIP", out, "laughs", score, "pgl", round(share, 2))
 
 async def chat():
     cid = channel_info()["id"]
@@ -83,7 +100,7 @@ async def chat():
             laughs = sum(1 for t in times if t[1])
             base = sorted(hist)[len(hist) // 2] if len(hist) >= 24 else None
             hist.append(laughs)
-            if base is not None and laughs >= max(10, 3 * base + 4) and now - last_clip > COOLDOWN:
+            if base is not None and laughs >= max(MIN_LAUGHS, 3 * base + 4) and now - last_clip > COOLDOWN:
                 last_clip = now
                 top = [t[2] for t in times if t[1]][:15]
                 log("SPIKE laughs", laughs, "base", base)
