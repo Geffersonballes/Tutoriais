@@ -1,9 +1,13 @@
 """Vigia uma live da Kick: grava pedaços de 10 s (guarda 15 min) e olha o chat; quando as risadas disparam, corta o trecho.
-uso: python3 -I gaules_live.py <canal> <pasta_de_trabalho>   (handoff da 'Sessão filha 2', 05/12)"""
+uso: python3 -I gaules_live.py <canal> <pasta_de_trabalho> [--enviar <clone_do_repo>]
+  --enviar (PC do dono, 05/12): cada corte bom sobe no Picsart e vira render_fila/cortes_live/<canal>_<nome>.json
+  (url + risadas + chat) com commit/push nesse clone; a sessão da nuvem baixa no lote. Roda em Linux e Windows."""
 import asyncio, json, os, re, shutil, subprocess, sys, time, glob, collections, urllib.request
 import numpy as np
 
 CH, WD = sys.argv[1], os.path.abspath(sys.argv[2])
+ENVIAR = os.path.abspath(sys.argv[sys.argv.index("--enviar") + 1]) if "--enviar" in sys.argv else None
+BRANCH = "claude/nifty-noether-jtt32a"
 SEG, RAW = os.path.join(WD, "seg"), os.path.join(WD, "raw")
 os.makedirs(SEG, exist_ok=True); os.makedirs(RAW, exist_ok=True)
 LAUGH = re.compile(r"(k{3,}|K{3,}|kek|lul|lmao|hahah|ahaha|rsrs|😂|🤣|xd\b|omegalul|pepelaugh|icant)", re.I)
@@ -35,30 +39,43 @@ async def recorder():
             log("ERR info", e); await asyncio.sleep(30); continue
         if not info.get("livestream"):
             log("OFFLINE"); await asyncio.sleep(120); continue
-        cmd = (f"streamlink --stdout https://kick.com/{CH} best 2>>{WD}/streamlink.err | "
-               f"ffmpeg -loglevel error -i - -map 0:v:0 -map 0:a:0 -c copy -f segment -segment_time 10 "
-               f"-reset_timestamps 1 -strftime 1 '{SEG}/%s.ts'")
-        p = await asyncio.create_subprocess_shell(cmd, stdin=subprocess.DEVNULL)
-        await p.wait()
-        log("recorder restarted rc", p.returncode); await asyncio.sleep(5)
+        err = open(os.path.join(WD, "streamlink.err"), "ab")
+        sl = subprocess.Popen([sys.executable, "-m", "streamlink", "--stdout", f"https://kick.com/{CH}", "best"],
+                              stdout=subprocess.PIPE, stderr=err, stdin=subprocess.DEVNULL)
+        ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", "-", "-map", "0:v:0", "-map", "0:a:0", "-c", "copy",
+                               "-f", "segment", "-segment_time", "10", "-reset_timestamps", "1", "-strftime", "1",
+                               os.path.join(SEG, "%Y%m%d%H%M%S.ts")], stdin=sl.stdout)
+        sl.stdout.close()
+        rc = await asyncio.to_thread(ff.wait)
+        sl.kill(); err.close()
+        log("recorder restarted rc", rc); await asyncio.sleep(5)
+
+def seg_t(f):
+    """Hora (epoch) do início do pedaço, pelo nome AAAAMMDDhhmmss.ts (o %s do ffmpeg não existe no Windows)."""
+    return time.mktime(time.strptime(os.path.basename(f)[:14], "%Y%m%d%H%M%S"))
 
 async def janitor():
     while True:
         now = time.time()
         for f in glob.glob(SEG + "/*.ts"):
-            if now - int(os.path.basename(f)[:-3]) > KEEP_SEC:
-                os.remove(f)
+            try:
+                if now - seg_t(f) > KEEP_SEC: os.remove(f)
+            except (ValueError, OSError): pass
+        for f in glob.glob(RAW + "/**/*.mp4", recursive=True):   # cortes brutos: guarda 2 dias
+            if now - os.path.getmtime(f) > 2 * 86400:
+                try: os.remove(f)
+                except OSError: pass
         await asyncio.sleep(30)
 
 def cut(t_center, score, top):
     t0, t1 = t_center - PRE, t_center + POST
-    segs = sorted((int(os.path.basename(f)[:-3]), f) for f in glob.glob(SEG + "/*.ts"))
+    segs = sorted((seg_t(f), f) for f in glob.glob(SEG + "/*.ts"))
     use = [f for s, f in segs if s + 10 > t0 and s < t1]
     if not use:
         log("ERR no segments"); return
-    first = min(int(os.path.basename(f)[:-3]) for f in use)
+    first = min(seg_t(f) for f in use)
     lst = os.path.join(RAW, "list.txt")
-    open(lst, "w").write("".join(f"file '{f}'\n" for f in use))
+    open(lst, "w").write("".join("file '" + f.replace("\\", "/") + "'\n" for f in use))
     name = time.strftime("%Y%m%d_%H%M%S", time.localtime(t_center))
     out = os.path.join(RAW, name + ".mp4")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
@@ -71,6 +88,30 @@ def cut(t_center, score, top):
             shutil.move(x, os.path.join(RAW, "pgl", os.path.basename(x)))
         log("SKIP pgl", name, "laughs", score, "pgl", round(share, 2)); return
     log("CLIP", out, "laughs", score, "pgl", round(share, 2))
+    if ENVIAR:
+        enviar(out, name, score, top, share)
+
+def enviar(out, name, score, top, share):
+    """PC → nuvem: sobe o corte no Picsart e registra o link no git (render_fila/cortes_live/)."""
+    try:
+        r = subprocess.run(["curl", "-sS", "--fail-with-body", "-F", "file=@" + out + ";type=video/mp4",
+                            "-F", "type=picsart-mcp", "https://upload.picsart.com/v2/files"], capture_output=True, text=True)
+        url = json.loads(r.stdout)["response"]["url"]
+    except Exception as e:
+        log("ERR upload", repr(e)[:120]); return
+    d = os.path.join(ENVIAR, "render_fila", "cortes_live"); os.makedirs(d, exist_ok=True)
+    rel = f"render_fila/cortes_live/{CH}_{name}.json"
+    json.dump({"canal": CH, "nome": name, "url": url, "score": score, "chat": top, "pgl": round(share, 2),
+               "criado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())},
+              open(os.path.join(ENVIAR, rel), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    g = lambda *a: subprocess.run(["git", *a], cwd=ENVIAR, capture_output=True, text=True)
+    g("add", rel); g("commit", "-q", "-m", f"corte da live {CH} {name}")
+    for _ in range(4):
+        g("pull", "-q", "--rebase", "origin", BRANCH)
+        if g("push", "-q", "origin", "HEAD:" + BRANCH).returncode == 0:
+            log("ENVIADO", rel); return
+        time.sleep(10)
+    log("ERR push", rel)
 
 async def chat():
     cid = channel_info()["id"]

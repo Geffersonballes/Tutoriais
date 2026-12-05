@@ -90,3 +90,10 @@ O dono pediu que os longos 16:9 também saiam do renderizador do PC. Eles não u
 - Pedido: `render_fila/pendente/<data>_longo-<nome>.json` = `{"tipo": "longo", "pasta": "produto/youtube/longos/<nome>", "sessao": "youtube", "criado": "<UTC>Z"}`. Depois commit + push.
 - No PC, o worker roda `python ferramentas/montar_longo.py <pasta>` (baixa os Shorts, monta final.mp4 com anti-borda e −14 LUFS, folha.jpg e capitulos.txt), sobe no Picsart e devolve `pronto/<id>.json` com a `url` e os `capitulos`. Leva cerca de 10 min.
 - Vigie com `python3 ferramentas/vigiar_render.py <id> --post <horário>`, como os outros. Prévia na nuvem só com `PREVIA=1` (960x540, 8 s por peça).
+
+## Vigia da live do Gaules no PC (dono, 05/12)
+O computador da nuvem desliga quando a conversa fica parada, e o vigia caía junto. Agora ele roda no PC.
+- **Instalar (uma vez):** duplo clique em `render_fila\instalar_vigia_live.bat` (a partir do clone `C:\Render\Tutoriais`, depois de um `git pull`). Ele instala o streamlink, faz um clone próprio em `C:\Render\vigia_live\Tutoriais` (para não brigar com o renderizador no git) e cria 2 tarefas: abrir o vigia ao entrar no Windows e conferir a cada 10 min.
+- **O que roda:** `iniciar_vigia_live.bat` executa `ferramentas/live_cortes/gaules_live.py gaules C:\Render\live_gaules --enviar <clone>`. Ele grava a live, corta quando o chat dispara de risada e descarta sozinho a partida da PGL. Cada corte bom sobe no Picsart e vira `render_fila/cortes_live/gaules_<hora>.json` (commit e push). Registro em `C:\Render\live_gaules.log`.
+- **Nuvem:** o lote (11:13, 17:13 e 20:13 de Cuiabá) roda `ferramentas/live_cortes/lote.sh`, que faz o `git fetch`, baixa os cortes do PC (`baixar_cortes_pc.py`) e revisa tudo de uma vez.
+- **Desfazer:** `render_fila\desinstalar_vigia_live.bat`.
