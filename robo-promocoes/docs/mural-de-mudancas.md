@@ -9,6 +9,22 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-05 — Mineração em segundo plano (incidente: robô parado desde 8h40)
+
+- **O que é:**
+  - **O problema:** com cerca de 420 palavras, a mineração rodava antes de cada post e segurava o robô. Cada `atualizar`
+    que mudava a lista disparava uma nova mineração. Se a Shopee ficasse lenta ou recusasse buscas, cada palavra podia
+    levar até ~2 min (5 tentativas), e o robô passava horas sem postar.
+  - **Agora:**
+    - a mineração roda **em segundo plano**, e os posts continuam com a lista anterior;
+    - cada palavra tem só 2 tentativas;
+    - se a Shopee recusar 15 buscas seguidas, o robô pausa 2 min. Na 4ª vez, para e usa o que já conseguiu;
+    - se a mineração falhar, só tenta de novo depois de 3 h (`MINERACAO_REPETIR_HORAS`).
+- **No que ajuda:** mudar nicho ou palavra nunca mais para os posts.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`. O log mostra "Mineração começou em segundo plano" e, ao terminar,
+    "Mineração do dia: N palavras em X min".
+  - **Gestor:** lição registrada no manual: tarefa longa nunca roda no mesmo fluxo dos posts.
 ## 2026-12-04 — Bebê: tudo o que é permitido + trava da NBCAL (regra 39)
 
 - **O que é:** o nicho bebê passou de 8 para 34 palavras:

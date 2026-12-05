@@ -130,7 +130,7 @@ CANDIDATAS = {
 def avaliar(palavra: str) -> dict:
     from .__main__ import motivo_filtro  # mesmo filtro do robô
     try:
-        ofertas = shopee.buscar_ofertas(palavra)
+        ofertas = shopee.buscar_ofertas(palavra, rapido=True)
     except Exception as e:  # noqa: BLE001
         return {"palavra": palavra, "erro": str(e)[:80]}
     boas = [o for o in ofertas if not motivo_filtro(o)]
@@ -152,18 +152,28 @@ def minerar(extras: list[str] | None = None, pausa: float = 1.0) -> list[dict]:
     for p in (extras or []) + list(config.SHOPEE_PALAVRAS):
         if p not in palavras:
             palavras.append(p)
-    resultado = []
+    resultado, seguidos, pausas = [], 0, 0
     for p in palavras:
-        resultado.append(avaliar(p))
+        r = avaliar(p)
+        resultado.append(r)
+        seguidos = seguidos + 1 if "erro" in r else 0
+        if seguidos >= 15:  # disjuntor: a Shopee está recusando tudo; espera e, se continuar, para
+            pausas += 1
+            if pausas > 3:
+                _log("Mineração interrompida: a Shopee recusou 15 buscas seguidas 4 vezes. Uso o que já deu.")
+                break
+            _log(f"Shopee recusando buscas em sequência; pausa de 2 min ({pausas}/3).")
+            time.sleep(120)
+            seguidos = 0
         time.sleep(pausa)
-    for i, r in enumerate(resultado):  # 2ª chance para quem falhou (o erro 10000 costuma ser passageiro)
-        if "erro" in r or r.get("passam", 0) == 0:
+    falhas = [i for i, r in enumerate(resultado) if "erro" in r]
+    if len(falhas) <= 60 and pausas <= 3:  # 2ª chance só para poucas falhas (o erro 10000 costuma ser passageiro)
+        for i in falhas:
             time.sleep(pausa * 2)
-            resultado[i] = avaliar(r["palavra"])
+            resultado[i] = avaliar(resultado[i]["palavra"])
     resultado.sort(key=lambda r: r.get("nota", -1), reverse=True)
     destino = Path(config.BANCO).parent / "palavras_ranking.json"
-    destino.write_text(json.dumps({"gerado_em": time.strftime("%Y-%m-%d %H:%M"), "ranking": resultado},
-                                  ensure_ascii=False, indent=1), encoding="utf-8")
+    _gravar(destino, {"gerado_em": time.strftime("%Y-%m-%d %H:%M"), "ranking": resultado})
     return resultado
 
 
@@ -227,31 +237,76 @@ def resumo_de_hoje() -> dict | None:
         return None
 
 
-def rodar_se_for_hora() -> dict | None:
-    """Chamado no loop do robô: roda 1x por dia, a partir de HORA_MINERACAO."""
+_THREAD = None
+ARQ_TENTATIVA = "mineracao_tentativa.json"
+
+
+def _log(msg: str) -> None:
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    print(datetime.now(ZoneInfo(config.FUSO)).strftime("%d/%m %H:%M:%S"), msg, flush=True)
+
+
+def _gravar(arq: Path, dados: dict) -> None:
+    """Grava de forma atômica (o loop de posts lê o arquivo enquanto a mineração roda em paralelo)."""
+    tmp = arq.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(arq)
+
+
+def _minerar_e_salvar(dia: str) -> None:
+    inicio = time.time()
+    try:
+        escolha = selecionar(minerar())
+        if len(escolha["palavras"]) < 10:  # mineração ruim (API fora?): mantém a lista anterior
+            _log(f"Mineração terminou com só {len(escolha['palavras'])} palavras boas: mantive a lista anterior "
+                 f"(tento de novo em {config.MINERACAO_REPETIR_HORAS} h).")
+            return
+        escolha.update({"data": dia, "ts": time.time(), "candidatas": sum(len(v) for v in CANDIDATAS.values())})
+        _gravar(_arq(), escolha)
+        _log(f"Mineração do dia: {len(escolha['palavras'])} palavras em {int((time.time() - inicio) / 60)} min; "
+             f"top 5: {', '.join(escolha['top5'])}")
+    except Exception as e:  # noqa: BLE001 - a mineração nunca para o robô
+        _log(f"ERRO na mineração: {e}")
+
+
+def rodar_se_for_hora() -> None:
+    """Chamado no loop do robô. Roda 1x por dia (a partir de HORA_MINERACAO) EM SEGUNDO PLANO: os posts continuam
+    com a lista anterior enquanto ela roda. Se falhar, só tenta de novo depois de MINERACAO_REPETIR_HORAS."""
+    global _THREAD
+    import threading
     from datetime import datetime
     from zoneinfo import ZoneInfo
     if not config.MINERACAO_AUTO or not config.SHOPEE_APP_ID:
         return None
+    if _THREAD is not None and _THREAD.is_alive():
+        return None
     agora = datetime.now(ZoneInfo(config.FUSO))
     if agora.hour < config.HORA_MINERACAO:
         return None
+    dia = agora.strftime("%Y-%m-%d")
     try:
         d = json.loads(_arq().read_text(encoding="utf-8"))
         total = sum(len(v) for v in CANDIDATAS.values())
-        # refaz na hora se a lista de hoje é de antes de mudarem as candidatas (nichos novos entram no mesmo dia)
-        feito = d.get("data") == agora.strftime("%Y-%m-%d") and d.get("candidatas") == total
+        # refaz se a lista de hoje é de antes de mudarem as candidatas (nichos novos entram no mesmo dia)
+        feito = d.get("data") == dia and d.get("candidatas") == total
     except (OSError, ValueError):
         feito = False
     if feito:
         return None
-    escolha = selecionar(minerar())
-    if len(escolha["palavras"]) < 10:  # mineração ruim (API fora?): mantém a lista anterior
+    arq_t = Path(config.BANCO).parent / ARQ_TENTATIVA
+    try:
+        ultima = json.loads(arq_t.read_text(encoding="utf-8")).get("ts", 0)
+    except (OSError, ValueError):
+        ultima = 0
+    if time.time() - ultima < config.MINERACAO_REPETIR_HORAS * 3600:
         return None
-    escolha.update({"data": agora.strftime("%Y-%m-%d"), "ts": time.time(),
-                    "candidatas": sum(len(v) for v in CANDIDATAS.values())})
-    _arq().write_text(json.dumps(escolha, ensure_ascii=False, indent=1), encoding="utf-8")
-    return escolha
+    _gravar(arq_t, {"ts": time.time()})
+    _log(f"Mineração começou em segundo plano ({sum(len(v) for v in CANDIDATAS.values())} palavras); "
+         f"os posts continuam com a lista atual.")
+    _THREAD = threading.Thread(target=_minerar_e_salvar, args=(dia,), daemon=True)
+    _THREAD.start()
+    return None
 
 
 def categoria_de(palavra: str) -> str:
@@ -305,7 +360,7 @@ def marcar_nicho(nicho: str) -> None:
     try:
         arq = Path(config.BANCO).parent / ARQ_RODIZIO
         arq.parent.mkdir(parents=True, exist_ok=True)
-        arq.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        _gravar(arq, d)
     except OSError:
         pass
 

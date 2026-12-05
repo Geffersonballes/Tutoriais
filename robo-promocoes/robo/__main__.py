@@ -414,9 +414,7 @@ def cmd_rodar(args) -> None:
             log(f"ERRO no painel: {e}")
         try:
             from . import mineracao
-            m = mineracao.rodar_se_for_hora()
-            if m:
-                log(f"Mineração do dia: {len(m['palavras'])} palavras; top 5: {', '.join(m['top5'])}")
+            mineracao.rodar_se_for_hora()  # em segundo plano: não segura os posts
         except Exception as e:  # noqa: BLE001 - a mineração nunca para o robô
             log(f"ERRO na mineração: {e}")
         if not dentro_do_horario():

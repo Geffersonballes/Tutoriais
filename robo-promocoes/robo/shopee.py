@@ -118,7 +118,8 @@ def descobrir(forcar: bool = False) -> dict:
     return _DESCOBERTO
 
 
-def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int | None = None) -> list[dict]:
+def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int | None = None,
+                   rapido: bool = False) -> list[dict]:
     """Busca com plano B: se a Shopee responder 10000, tenta de novo com combinações mais simples."""
     d = descobrir()
     campos = " ".join(d["campos"])
@@ -126,6 +127,8 @@ def buscar_ofertas(palavra: str, pagina: int = 1, limite: int = 50, shop_id: int
     # Sem ordenação a API devolveu ofertas sem desconto/vendas ("20 ofertas, 0 passam"): o plano B mantém a ordenação.
     tentativas = [(pagina, lim, d["ordem"]), (pagina, lim, d["ordem"]), (1, lim, d["ordem"]),
                   (1, 20, d["ordem"]), (1, 10, d["ordem"])]
+    if rapido:  # mineração: 2 tentativas só (são centenas de palavras; o plano B inteiro levaria horas)
+        tentativas = tentativas[:2]
     ultimo = None
     for pg, li, ordem in tentativas:
         try:
