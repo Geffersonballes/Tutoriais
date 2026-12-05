@@ -1,0 +1,17 @@
+{
+ "tipo": "longo",
+ "pasta": "produto/youtube/longos/cortes-01",
+ "sessao": "youtube",
+ "criado": "2026-12-04T23:09:30Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-05T00:38:29Z",
+ "inicio_render": "2026-12-05T00:38:33Z",
+ "batimento": "2026-12-05T00:48:43Z",
+ "quadros_feitos": 0,
+ "quadros_total": 0,
+ "url": "https://gcdn.picsart.com/picsart-mcp/b7c0f6d6-954d-48bd-9b88-57ee22c37362.mp4",
+ "capitulos": "00:00 Abertura\n00:16 Peça 1 — KSCERATO, coronel no GTA RP\n03:14 Peça 2 — Táxi contra zumbis\n05:48 Peça 3 — A vila do yodismo\n08:36 Peça 4 — Replay no Valorant\n10:24 A próxima peça\n",
+ "min_render": 13.7,
+ "fim": "2026-12-05T00:52:14Z",
+ "status": "ok"
+}
