@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Diretrizes de conteúdo do YouTube (V36) + trava do título e do 1º segundo
+- **O que é:** regra nova do dono, dada na sessão do YouTube. Toda ideia, título, capa, roteiro e orientação de produção para o YouTube segue 5 critérios: demanda dentro do nicho, título + capa como promessa única (com 2 a 3 variações para teste A/B), abertura direto ao ponto (Promessa + Prova + Plano), valor editorial com fatos checados e CTA para o próximo vídeo com leitura de dados. Checklist curto em `produto/youtube/DIRETRIZES_CONTEUDO.md`. Trava nova: `python3 ferramentas/conferir_youtube.py --titulo "<título>" --video <mp4> [--short]` bloqueia título com mais de 100 caracteres, silêncio ou tela preta no começo e tela preta no fim.
+- **No que ajuda:** mais cliques (capa e título testados) e menos gente saindo no começo. A trava já achou um caso: o Short do Gaules de 05/12 (feijoada) abre com 1,8 s de silêncio.
+- **O que muda:** **dono:** a cada longo, usa o "Testar e comparar" do Studio com as variações prontas (`GUIA_STUDIO.md`, seção 8). **Sessão do YouTube:** 3 títulos e 3 capas em cada longo de cortes, abertura com Promessa + Prova + Plano e a trava antes de agendar longos e Shorts do Gaules. **Sessão principal (games):** prova da pauta e 3 opções de título/capa no `status.md` e a trava com `--short` no QC. **PC:** nada muda.
+
 ## 2026-12-05 — Cortes do Gaules: filtro, PGL fora e análise em lote (economia de token)
 - **O que é:** decisão do dono ("pode fazer a 1, 2 e a 3"). (1) O vigia só corta com risada forte (15 ou mais). (2) Ele reconhece o placar da PGL na tela e guarda à parte, sem avisar, os cortes em que a partida está em destaque (`raw/pgl/`). (3) O Claude não analisa mais corte por corte: analisa tudo de uma vez às 11:13, 17:13 e 20:13 (Cuiabá) com `ferramentas/live_cortes/lote.sh`, e `ligar_vigia.sh` religa o vigia se o container reiniciou.
 - **No que ajuda:** hoje 4 de 5 cortes eram lance de jogo da PGL. Agora o filtro descarta esses cortes sem gastar token, e o Claude só "acorda" 3 vezes por dia.
