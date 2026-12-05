@@ -83,7 +83,7 @@ def gerar_pngs(cfg, tmp):
         yy = 520
         for ln in grande.split("\n"):
             t = 120
-            while fo(t).getbbox(ln, stroke_width=6)[2] > 1800: t -= 6
+            while fo(t).getbbox(ln, stroke_width=6)[2] > 1680: t -= 6
             d.text((W // 2, yy), ln, font=fo(t), fill=BR if topo else AM, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0)); yy += 140
         if peq: d.text((W // 2, yy + 20), peq, font=fo(46, b"ExtraBold"), fill=BR, anchor="mm")
         if explica:
