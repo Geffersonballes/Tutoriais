@@ -94,7 +94,7 @@ async def chat():
             if now - last_stat > 600:
                 last_stat = now
                 log("stat laughs", laughs, "base", base, "msgs15s", len(times))
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(3.0)   # 1,5 s dava 429 da Kick
 
 async def main():
     await asyncio.gather(recorder(), janitor(), chat())
