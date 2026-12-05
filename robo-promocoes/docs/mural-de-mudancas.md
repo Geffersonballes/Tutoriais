@@ -9,6 +9,20 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-05 — Posts têm prioridade na API da Shopee (incidente 2: 1 post e parou)
+
+- **O que é:**
+  - A API de afiliados tem limite de chamadas por hora. A mineração em paralelo competia com os posts. Além disso,
+    a recusa por limite (HTTP 429) ou um erro de rede não era tratada como "tente de novo".
+  - **Agora:**
+    - toda chamada passa por um controle de ritmo;
+    - os **posts passam na frente**, esperando no máximo cerca de 1 s;
+    - a mineração só chama a cada 4 s (`SHOPEE_INTERVALO_MINERACAO`) e sempre espera os posts;
+    - erros HTTP viram "tente de novo" no plano B.
+- **No que ajuda:** a mineração nunca mais tira a vez dos posts, e o robô respeita a cota da Shopee.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar`.
+  - **Todos:** a mineração de cerca de 420 palavras passa a levar uns 30 a 40 min, sempre em segundo plano.
 ## 2026-12-05 — Mineração em segundo plano (incidente: robô parado desde 8h40)
 
 - **O que é:**

@@ -55,6 +55,8 @@ HORA_MINERACAO = int(_num("HORA_MINERACAO", 5))
 MINERACAO_QTD = int(_num("MINERACAO_QTD", 40))
 # Se a mineração falhar, só tenta de novo depois de tantas horas (ela roda em segundo plano).
 MINERACAO_REPETIR_HORAS = _num("MINERACAO_REPETIR_HORAS", 3)
+# Intervalo mínimo (s) entre chamadas da mineração à Shopee: protege a cota por hora para os posts.
+SHOPEE_INTERVALO_MINERACAO = float(os.getenv("SHOPEE_INTERVALO_MINERACAO", "4"))
 PALAVRAS_FIXAS = _lista("PALAVRAS_FIXAS")  # sempre entram na lista do dia (ex.: as de Natal)
 
 # Fila manual (Amazon etc.): link CSV de uma planilha publicada na web. Vazio = desligado.

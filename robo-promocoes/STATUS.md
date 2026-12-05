@@ -26,6 +26,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Sem limite de preço (regra 38, 04/12): `./robo.sh atualizar` + trocar no `.env` PRECO_MINIMO=0 e PRECO_MAXIMO=0 — resp.: dono
 - 👉 Bebê ampliado + trava NBCAL (regra 39, 04/12): entra no mesmo `./robo.sh atualizar` — resp.: dono
 - ✅ 05/12: incidente do robô parado desde 8h40 resolvido (mineração em segundo plano + disjuntor) — revisão: dono viu "Postado em" no log depois do atualizar
+- 🔴 05/12 (2): 1 post e parou de novo → correção (posts com prioridade na API, mineração a cada 4 s) no repositório; dono roda `./robo.sh atualizar` e manda o texto do log — resp.: dono
   - Lojas oficiais conferidas pelo dono na Shopee (04/12): koksara.kbeauty (Oficial; vende Medicube e Arencia), gloryofseoul.br (Lojas Oficiais), KOKESHI OFICIAL (Oficial), lovito.br (Lovito Loja Oficial). Medicube: sem loja própria encontrada; entra pela Koksara.
 - 👉 Boas-vindas no grupo (regra 33): prévia `./robo.sh boasvindas` → dono aprova → `BOASVINDAS_ATIVO=sim` no `.env` — resp.: dono (código pronto; revisão: crítico 8/10 + conformidade com condições)
 - ⬜ LGPD: conferir se a Evolution guarda contatos/chats dos membros e desligar se não for necessário — resp.: sessão principal + dono

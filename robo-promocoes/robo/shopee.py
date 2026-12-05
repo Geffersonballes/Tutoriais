@@ -8,6 +8,7 @@ O corpo assinado precisa ser exatamente o texto enviado no POST.
 import hashlib
 import json
 import re
+import threading
 import time
 
 import requests
@@ -40,9 +41,39 @@ class ErroShopee(Exception):
     pass
 
 
+# Ritmo das chamadas (05/12): a API tem limite por hora. Os posts (thread principal) esperam no máximo ~1 s;
+# a mineração (segundo plano) só chama a cada SHOPEE_INTERVALO_MINERACAO s, para nunca tomar a cota dos posts.
+_TRAVA = threading.Lock()
+_ULTIMA = [0.0]          # última chamada de qualquer um
+_PRINCIPAL_QUER = threading.Event()  # os posts têm prioridade: a mineração espera enquanto ele estiver ligado
+
+
+def _no_ritmo() -> None:
+    if threading.current_thread() is threading.main_thread():
+        _PRINCIPAL_QUER.set()  # posts: passam na frente; só respeitam 1 s desde a última chamada
+        try:
+            while True:
+                with _TRAVA:
+                    falta = _ULTIMA[0] + 1.0 - time.time()
+                    if falta <= 0:
+                        _ULTIMA[0] = time.time()
+                        return
+                time.sleep(falta)
+        finally:
+            _PRINCIPAL_QUER.clear()
+    while True:  # mineração: no ritmo lento e nunca na frente dos posts
+        with _TRAVA:
+            falta = _ULTIMA[0] + config.SHOPEE_INTERVALO_MINERACAO - time.time()
+            if falta <= 0 and not _PRINCIPAL_QUER.is_set():
+                _ULTIMA[0] = time.time()
+                return
+        time.sleep(max(min(falta, 1.0), 0.2))
+
+
 def _chamar(query: str, variaveis: dict | None = None) -> dict:
     if not config.SHOPEE_APP_ID or not config.SHOPEE_SECRET:
         raise ErroShopee("Defina SHOPEE_APP_ID e SHOPEE_SECRET no .env")
+    _no_ritmo()
     corpo = {"query": query}
     if variaveis:
         corpo["variables"] = variaveis
@@ -51,6 +82,20 @@ def _chamar(query: str, variaveis: dict | None = None) -> dict:
     assinatura = hashlib.sha256(
         (config.SHOPEE_APP_ID + ts + texto + config.SHOPEE_SECRET).encode("utf-8")
     ).hexdigest()
+    try:
+        resp = _post(texto, ts, assinatura)
+    except requests.RequestException as e:  # 429 (limite), 5xx, timeout: vira ErroShopee para o plano B tratar
+        raise ErroShopee(f"HTTP: {str(e)[:120]}") from e
+    try:
+        dados = resp.json()
+    except ValueError as e:
+        raise ErroShopee(f"resposta inválida (HTTP {resp.status_code})") from e
+    if dados.get("errors"):
+        raise ErroShopee(json.dumps(dados["errors"], ensure_ascii=False))
+    return dados["data"]
+
+
+def _post(texto: str, ts: str, assinatura: str):
     resp = requests.post(
         config.SHOPEE_ENDPOINT,
         data=texto.encode("utf-8"),
@@ -64,10 +109,7 @@ def _chamar(query: str, variaveis: dict | None = None) -> dict:
         timeout=20,
     )
     resp.raise_for_status()
-    dados = resp.json()
-    if dados.get("errors"):
-        raise ErroShopee(json.dumps(dados["errors"], ensure_ascii=False))
-    return dados["data"]
+    return resp
 
 
 # Campos que tentamos pedir; só os aceitos pela API do país entram na consulta (descoberta automática).
