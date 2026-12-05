@@ -168,6 +168,8 @@ O compor.py gera voz tratada + trilha original + efeitos (motor/audio.py). Escol
 
 **YOUTUBE NA GUERRA (25/11):** acrescente `{"network":"youtube"}` em `providers` e `"youtubeData": {"title": "<título curto> #shorts", "type": "short", "privacy": "public", "category": "NEWS_POLITICS", "madeForKids": false, "isAiGeneratedContent": true}`. Os vídeos de guerra antigos vão ao YouTube pela sessão do YouTube, não pela rotina diária.
 
+**DIRETRIZES DO YOUTUBE (V36, dono 05/12/2026; só a parte do YouTube, série pausada pela V34):** quando a guerra voltar, título, capa, abertura e CTA do YouTube seguem `produto/youtube/DIRETRIZES_CONTEUDO.md`; 3 opções de título/capa no `status.md` e, antes de agendar, `python3 ferramentas/conferir_youtube.py --titulo "<título> #shorts" --video <final.mp4> --short`.
+
 ## KWAI (25/11)
 Depois de agendar no Metricool, acrescente o vídeo à lista do Kwai no OneDrive, seguindo kwai/LEIA.md.
 

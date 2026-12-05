@@ -7,6 +7,8 @@ description: Rotina diária do longo de CORTES de lives da Kick para o YouTube P
 
 Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descricao.txt). Montagem: `ferramentas/montar_longo.py` no PC (tipo "longo" do `render_fila`).
 
+> **V36 (dono, 05/12/2026): diretrizes do YouTube.** Toda pauta, título, capa, abertura e CTA destes longos (e dos Shorts de cortes do Gaules) seguem `produto/youtube/DIRETRIZES_CONTEUDO.md`. Na prática: abertura de ~15 s com **Promessa + Prova + Plano** ("4 momentos que o chat mais pediu: …"); **3 títulos e 3 textos de capa** no LEIA.md (opção 1 vai ao ar, as outras para o "Testar e comparar", `GUIA_STUDIO.md` seção 8); antes de agendar, `python3 ferramentas/conferir_youtube.py --titulo "<título>" --video <final.mp4>` (bloqueia título > 100, silêncio ou tela preta no começo, tela preta no fim). Shorts do Gaules: a mesma trava com `--short` antes de agendar; corte que começa em silêncio é recortado para começar na 1ª fala ou risada.
+
 ## Passos
 1. `git fetch origin claude/nifty-noether-jtt32a && git merge --no-edit FETCH_HEAD`.
 2. `python3 ferramentas/kick_clipes.py descobrir` e depois `python3 ferramentas/kick_clipes.py escolher 40`. A descoberta soma canais em português, sem +18 e só de jogo; a escolha pega clipes de 90 s ou mais do último mês, sem repetir os de `usados.json`.

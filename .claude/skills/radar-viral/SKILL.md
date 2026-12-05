@@ -7,6 +7,8 @@ description: Radar diário de virais e "engenharia reversa" de vídeo viral para
 
 > **V34 (dono, 04/12/2026): temas só GAMES.** A guerra saiu do radar (série pausada): o `radar_viral.py` não busca mais guerra e o TOP 5 só traz games (tecnologia entra só quando o tema é de games: console, placa, preço de jogo). Cada item do TOP 5 leva a **nota de outlier** (ver passo 5).
 
+> **V36 (dono, 05/12/2026): diretrizes do YouTube** (`produto/youtube/DIRETRIZES_CONTEUDO.md`, critério 1). Cada item do TOP 5 diz também: **pico ou perene** (segue dando view depois de 48 h?), se **traz o mesmo espectador** do canal (fora do nicho = descarta, mesmo com hype) e a promessa em palavras simples, sem termo técnico. Para a pauta, prefira misturar 1 pico com perenes.
+
 Pedido do dono (29/11): "precisamos bombar e viralizar também". Regra de sempre: copiar **só a estrutura**. Nunca usar imagem, trecho, voz, personagem, logo ou texto de outro canal. **Não baixar vídeo de terceiros** do YouTube ou do TikTok (fere as regras das plataformas). Só se lê o que é público na página. A análise por dentro é feita só em arquivo que o dono mandou.
 
 ## A. Radar diário (07:30)

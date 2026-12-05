@@ -41,3 +41,11 @@ Já vão prontos na descrição (00:00 …). Confira em Detalhes que "Capítulos
 - As horas de exibição vêm só dos vídeos **longos e públicos**. Shorts não contam para as 3.000 h.
 - Não apague nem deixe privado um longo que já tem horas: as horas somem junto.
 - Nada de comprar views ou inscritos, nem "sub4sub": isso derruba a monetização.
+
+## 8. Teste A/B de título e capa ("Testar e comparar")
+A API do Metricool não faz este teste. Cada longo chega com 2 a 3 títulos e capas prontos no `LEIA.md` (ou no `status.md`); a opção 1 já vai ao ar (V36, `DIRETRIZES_CONTEUDO.md`).
+1. Studio → Conteúdo → abra o vídeo → Detalhes → na miniatura (ou no título), clique em **Testar e comparar**.
+2. Escolha o que testar: **só capa**, **só título** ou **título e capa**. Envie as opções 2 e 3 (capa 1280x720, JPG ou PNG, até 2 MB).
+3. Clique em **Concluído** e salve. O YouTube divide as impressões e escolhe sozinho a que der mais **tempo de exibição** (leva de alguns dias a 2 semanas).
+4. Quando terminar, me conte qual ganhou (Detalhes → "Testar e comparar" → resultado). Eu anoto em `historico.md` e repito o padrão que venceu.
+- Se o botão não aparecer: o recurso pede canal com recursos avançados liberados (seção 0) e acesso pelo computador. Shorts ainda não têm este teste.

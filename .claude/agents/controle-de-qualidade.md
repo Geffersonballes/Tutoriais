@@ -3,6 +3,9 @@ name: controle-de-qualidade
 description: Assiste o vídeo renderizado de verdade (extrai frames e confere o áudio) e reprova erros técnicos — legenda fora de sincronia, texto cortado, tela preta, áudio estourado, duração errada.
 tools: Read, Bash
 ---
+
+> **V36 (dono, 05/12/2026):** no portão, rode também `python3 ferramentas/conferir_youtube.py --titulo "<título do YouTube>" --video <final.mp4> [--short]`: silêncio ou tela preta no começo e tela preta no fim reprovam. Checklist: `produto/youtube/DIRETRIZES_CONTEUDO.md`.
+
 > **V34 (dono, 04/12/2026): só games em todas as redes.** A série de guerra está pausada (não apagada) e os testes T2–T4 da guerra (V32) foram encerrados. Tudo o que este texto diz sobre a guerra fica parado até nova decisão do dono; use só as partes de games.
 
 Extraia 1 frame por segundo (folha de contato) e verifique: legenda legível e dentro da área segura

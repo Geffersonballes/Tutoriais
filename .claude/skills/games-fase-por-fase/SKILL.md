@@ -211,3 +211,5 @@ O canal agora é de **um tema só: games**. O algoritmo precisa entender o públ
 - **Render final só no PC** (V13): os 7 do lote entram na fila do PC no domingo, com o vigia; prévia em qualidade baixa na nuvem pode (V27). Post que não ficar pronto é adiado e o dono avisado.
 - Registre os 7 no `serie-games/historico.md` (data e hora do post) e no `kwai/fila.json`.
 
+## DIRETRIZES DO YOUTUBE (V36, dono 05/12/2026) — vale acima do texto antigo
+Checklist: `produto/youtube/DIRETRIZES_CONTEUDO.md` (5 critérios). No que muda esta rotina: (1) a prova da pauta (radar/outlier, pico ou perene) vai em 1 linha no `status.md`; (2) as 3 opções de título + capa do MÉTODO DO CANAL ficam no `status.md` para o "Testar e comparar" do Studio (`GUIA_STUDIO.md` seção 8) e o título do YouTube tem ≤ 70 caracteres com o `#shorts`; (3) antes de agendar, `python3 ferramentas/conferir_youtube.py --titulo "<título do YouTube>" --video <final.mp4> --short` passa (bloqueia título > 100, silêncio ou tela preta no começo e tela preta no fim); (5) CTA leva ao próximo vídeo do mesmo tema ("Vídeo relacionado").
