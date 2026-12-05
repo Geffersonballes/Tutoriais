@@ -32,4 +32,4 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 ## Shorts de cortes (12h · 18h · 21h; Gaules nas 18h até 08/12)
 | Quando | Short | Metricool |
 |---|---|---|
-| 05/12 18:00 | GAULES E A FEIJOADA LIGHT?! (42 s) | 455358435 |
+| 05/12 18:00 | GAULES E A FEIJOADA LIGHT?! (41 s, refeito sem silêncio no início + link do longo) | 455399988 |
