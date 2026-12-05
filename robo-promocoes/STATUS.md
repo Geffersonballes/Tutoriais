@@ -25,7 +25,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Coreanos + lojas favoritas (regra 37, 04/12; no ar na VPS): 4 lojas oficiais cadastradas (tipo 1): koksara.kbeauty 457864097 (18/20 passam), KOKESHI OFICIAL 395166866 (20/20), Lovito Loja Oficial 426378412 (19/20) + Lovito Brasil Oficial 1632995122 (lovito2). Glory of Seoul saiu em 04/12: fica para o robô de coreanos (frente E) — revisão: dono conferiu os nomes nos prints da Shopee
 - 👉 Sem limite de preço (regra 38, 04/12): `./robo.sh atualizar` + trocar no `.env` PRECO_MINIMO=0 e PRECO_MAXIMO=0 — resp.: dono
 - 👉 Bebê ampliado + trava NBCAL (regra 39, 04/12): entra no mesmo `./robo.sh atualizar` — resp.: dono
-- 🔴 05/12: robô parado desde 8h40 → correção (mineração em segundo plano) no repositório; dono roda `./robo.sh atualizar` e manda print do `./robo.sh logs` — resp.: dono
+- ✅ 05/12: incidente do robô parado desde 8h40 resolvido (mineração em segundo plano + disjuntor) — revisão: dono viu "Postado em" no log depois do atualizar
   - Lojas oficiais conferidas pelo dono na Shopee (04/12): koksara.kbeauty (Oficial; vende Medicube e Arencia), gloryofseoul.br (Lojas Oficiais), KOKESHI OFICIAL (Oficial), lovito.br (Lovito Loja Oficial). Medicube: sem loja própria encontrada; entra pela Koksara.
 - 👉 Boas-vindas no grupo (regra 33): prévia `./robo.sh boasvindas` → dono aprova → `BOASVINDAS_ATIVO=sim` no `.env` — resp.: dono (código pronto; revisão: crítico 8/10 + conformidade com condições)
 - ⬜ LGPD: conferir se a Evolution guarda contatos/chats dos membros e desligar se não for necessário — resp.: sessão principal + dono
