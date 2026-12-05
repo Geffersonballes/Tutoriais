@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Vigia da live no PC manda batimento a cada hora
+- **O que é:** o PC passou 6 h sem mandar corte e a nuvem não tinha como saber se ele estava gravando. Agora o vigia do PC grava `render_fila/cortes_live/status_gaules.json` a cada hora (picos, PGL descartados, enviados, erros, segmentos) e o `lote.sh` mostra esse batimento. Quando chega versão nova pelo git, ele sai sozinho e o `.bat` religa.
+- **No que ajuda:** dá para diferenciar "PC parado" de "só teve partida da PGL".
+- **O que muda:** nada para o dono se o vigia estiver aberto. Desta vez é preciso fechar e abrir a janela "Vigia da live do Gaules" (ou reiniciar o PC) para ele pegar a versão nova.
+
 ## 2026-12-05 — Câmera dinâmica com zoom de ênfase (regra 29)
 - **O que é:** pedido do dono. Os vídeos ganham zoom: na gravação de tela, a câmera aproxima no ponto que a fala explica e volta antes da troca. Nos cartões, há um zoom curto na palavra-chave. Funções novas `camera` e `envelope` em `automacao-ia/motor/passo.py`. Já foi aplicado na Automação 04 (Muse).
 - **No que ajuda:** o vídeo fica dinâmico e a pessoa vê exatamente onde clicar.
