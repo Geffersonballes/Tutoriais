@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Longos de cortes: 1º clipe até 15 s (cartões encurtáveis)
+- **O que é:** para cumprir a V36 (1º clipe até 15 s), o `montar_longo.py` aceita duas chaves opcionais no `longo.json`: `"titulo_card_s"` (duração do cartão de título; 0 = sem cartão) e `"card_s"` por peça (duração do cartão de capítulo). Sem elas, tudo fica como antes (2,5 s e 4,5 s). Primeiro uso: `cortes-02` (abertura 12,6 s + cartão da peça 1 de 2,4 s → 1º clipe aos ~15 s).
+- **No que ajuda:** menos gente saindo no começo do longo, sem mexer nos longos antigos.
+- **O que muda:** **sessão do YouTube:** confere o tempo até o 1º clipe em cada longo de cortes e ajusta as chaves. **PC:** nada muda (mesmo comando de montagem).
+
 ## 2026-12-05 — Vigia da live do Gaules passa a rodar no PC do dono
 - **O que é:** decisão do dono. O computador da nuvem desliga quando a conversa fica parada, e o vigia caía junto (perdemos cerca de 2 h de live em 05/12). Agora o vigia roda no PC: `render_fila\instalar_vigia_live.bat` (uma vez) cria um clone próprio e 2 tarefas do Windows. Cada corte bom sobe no Picsart e chega à nuvem por `render_fila/cortes_live/`. O lote da nuvem (`lote.sh`) baixa e revisa os cortes.
 - **No que ajuda:** a live é gravada o dia todo sem gastar token, e os 3 Shorts por dia ficam garantidos.
