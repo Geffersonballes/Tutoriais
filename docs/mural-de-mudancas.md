@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Vigia da live: chat lido a cada 3 s
+- **O que é:** o vigia da live do Gaules lia o chat da Kick a cada 1,5 s e a Kick respondia "muitas requisições" (429). Agora lê a cada 3 s.
+- **No que ajuda:** menos bloqueios do chat, então o pico de risada é medido com mais dados.
+- **O que muda:** nada para o dono. O corte continua automático quando o chat dispara.
+
 ## 2026-12-05 — Notícia de games fica às 15:30 (V35 ajustada)
 - **O que é:** decisão do dono. A sessão do YouTube passou o longo de cortes para as 13:00 e os Shorts de cortes para 12h, 18h e 21h. Por isso a notícia diária de games não vai para as 13:00 e fica às 15:30. O lote continua às 21:30.
 - **No que ajuda:** nenhum post de games bate com os cortes no YouTube.
