@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Notícia de games fica às 15:30 (V35 ajustada)
+- **O que é:** decisão do dono. A sessão do YouTube passou o longo de cortes para as 13:00 e os Shorts de cortes para 12h, 18h e 21h. Por isso a notícia diária de games não vai para as 13:00 e fica às 15:30. O lote continua às 21:30.
+- **No que ajuda:** nenhum post de games bate com os cortes no YouTube.
+- **O que muda:** a rotina A segue às 15:30. A rotina C (13:00) sai em 06/12 junto com a B, que sai quando o lote estiver rodando.
+
 ## 2026-12-05 — Shorts de cortes ao vivo (Gaules) + longo de cortes às 13:00
 - **O que é:** a sessão do YouTube assumiu o trabalho da "Sessão filha 2", aprovado pelo dono em 05/12 ("pode fazer tudo"). Ela vigia a live do Gaules na Kick (`ferramentas/live_cortes/`: grava 15 min e corta quando o chat dispara de risada) e faz Shorts de até 60 s com a reação do Gaules em destaque. A partida da PGL (CS2) nunca vai em destaque, por risco de reivindicação ou strike. Regra de ritmo: 3 Shorts por dia (12h, 18h e 21h).
 - **No que ajuda:** mais Shorts com hype e com crédito ao streamer.

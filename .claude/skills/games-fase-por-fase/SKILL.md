@@ -203,9 +203,9 @@ O canal agora é de **um tema só: games**. O algoritmo precisa entender o públ
 6. **Shorts testados em bolha:** os primeiros 300–2.000 views dizem se o vídeo foi bem. O que olhar: retenção dos 1ºs segundos, conclusão, replay e cliques no perfil. Não apague nem reposte por causa dos primeiros números (fala com o dono antes).
 
 ## LOTE SEMANAL (V35, dono 04/12) — vale acima dos horários antigos (A 15:30, B 21:30, C 13:00)
-- **2 vídeos de games por dia:** 1 do lote às **21:30** + 1 notícia quente às **13:00**.
+- **2 vídeos de games por dia:** 1 do lote às **21:30** + 1 notícia quente às **15:30** (dono, 05/12: 13:00 é do longo de cortes no YouTube).
 - **Domingo = dia do lote** (rotina trig_01PNQfb4bgCF7rYwbYbQwYao, domingo 08:23 Cuiabá, sessão de games): produz **7 vídeos com temas que não envelhecem** (mecanismo, bastidores, recordes, "como funciona"; nada que dependa de notícia da semana), um para cada dia de **segunda a domingo da semana seguinte**, todos agendados às **21:30**. Cada vídeo passa pelos mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), pelo método do canal (V34) e pela pauta sem repetir (`pauta_repetida.py`, também entre os 7).
-- **Notícia quente diária:** segue na rotina A, que passa de 15:30 para **13:00 a partir de 07/12** (TikTok incluso: 13:00 e 21:30 já são os horários do TikTok).
+- **Notícia quente diária:** segue na rotina A, às **15:30** (decisão do dono em 05/12; não vai mais para as 13:00, porque no YouTube 12h, 13h, 18h e 21h são dos cortes).
 - **Rotinas B e C saem:** o lembrete trig_01Dr6G94rVr6tzzhiVgRM1hv as desliga em 06/12 às 12:00, **só se o lote tiver agendado os posts** (quem cuida das rotinas é a sessão principal).
 - **Voz do dono no ElevenLabs liberada no lote** (dono, 04/12): 1 geração por vídeo, nunca repetir a chamada (`trava_elevenlabs.py`); cerca de **14 por semana** contando a notícia. Sem crédito → Antonio e aviso ao dono.
 - **Render final só no PC** (V13): os 7 do lote entram na fila do PC no domingo, com o vigia; prévia em qualidade baixa na nuvem pode (V27). Post que não ficar pronto é adiado e o dono avisado.
