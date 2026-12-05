@@ -42,6 +42,7 @@ entra em `docs/mural-de-mudancas.md` (trava: `ferramentas/conferir_mural.py`). L
 | 26 | **Dono na câmera:** o Claude escreve o roteiro em blocos (`automacao-ia/dono-na-camera/<nn>-<tema>/roteiro.md`), o dono grava seguindo o `GUIA_GRAVACAO.md` e manda o arquivo bruto na conversa, e o Claude edita (corta silêncios e erros, legenda, cartões, zoom, trilha, capa) e manda a prévia para aprovar. | 04/12 | dono | automacao-ia/dono-na-camera/ | não |
 | 27 | **Storyboard antes da prévia:** em vídeo novo (animado ou editado), o Claude mostra de 4 a 6 quadros parados das cenas principais para o dono aprovar antes de montar a prévia inteira. | 04/12 | dono | status.md (linha "Storyboard (dono)" quando houver) | não |
 | 28 | **Diagnóstico de quem manda NEGÓCIO:** uma página de perguntas (setor, volume de mensagens, dores) que o lead responde sozinho, e a proposta sai da pasta do negócio. Até a página ficar pronta, valem as 3 perguntas do Direct. | 04/12 | dono | automacao-ia/comercial/ | não |
+| 29 | **Câmera dinâmica:** todo vídeo da Parte 1 tem zoom de ênfase. Na gravação de tela, a câmera aproxima no ponto que a fala explica (campo, botão, mensagem) e volta antes de trocar de tela. Nos cartões, há um zoom curto na palavra-chave. Nada fica parado mais de 3 a 4 s. Motor: `automacao-ia/motor/passo.py` (`camera`, `envelope`). | 05/12 | dono | passo.py, compor.py de cada vídeo | não (conferir na folha de quadros) |
 
 ## Fluxo atual (resumo)
 

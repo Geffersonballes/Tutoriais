@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Câmera dinâmica com zoom de ênfase (regra 29)
+- **O que é:** pedido do dono. Os vídeos ganham zoom: na gravação de tela, a câmera aproxima no ponto que a fala explica e volta antes da troca. Nos cartões, há um zoom curto na palavra-chave. Funções novas `camera` e `envelope` em `automacao-ia/motor/passo.py`. Já foi aplicado na Automação 04 (Muse).
+- **No que ajuda:** o vídeo fica dinâmico e a pessoa vê exatamente onde clicar.
+- **O que muda:** todo `compor.py` novo da Parte 1 define os focos (`FOCO`/`ENFASE`).
+
 ## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (V38)
 - **O que é:** o dono pediu para liberar também nudez e sexo explícito, ódio e aposta. Passa agora o cassino e a loot box DENTRO do jogo (o cassino do GTA, o pacote do FC). Continuam fora: aposta com dinheiro real (live de slots ou bet, patrocínio, link ou código de casa de aposta), porque o YouTube proíbe direcionar para aposta não aprovada; nudez e sexo explícito, que dão strike e remoção pelas regras do YouTube; e ódio contra grupos, que o Claude não publica.
 - **No que ajuda:** mais clipes aproveitáveis (pacote do FC, cassino do GTA) sem risco de strike.

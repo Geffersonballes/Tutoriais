@@ -22,13 +22,38 @@ def quadro_tela(nome, frac):
         _cache[k] = Image.open(fs[i]).convert("RGB")
     return _cache[k]
 
+ULTIMO = {"clipe": None, "frac": 0.0, "dur": 1.0}
 def montagem(t, t0, t1, nomes):
-    """Toca os trechos em sequência, cada um com tempo proporcional ao seu tamanho."""
-    tot = sum(len(TELA[n]) for n in nomes); p = max(0, min(0.999, (t - t0) / max(0.1, t1 - t0))) * tot
+    """Toca os trechos em sequência, cada um com tempo proporcional ao seu tamanho (guarda qual trecho está na tela)."""
+    tot = sum(len(TELA[n]) for n in nomes); fr = max(0, min(0.999, (t - t0) / max(0.1, t1 - t0))); p = fr * tot
     for n in nomes:
-        if p < len(TELA[n]): return quadro_tela(n, p / len(TELA[n]))
+        if p < len(TELA[n]):
+            ULTIMO.update(clipe=n, frac=p / len(TELA[n]), dur=(t1 - t0) * len(TELA[n]) / tot)
+            return quadro_tela(n, p / len(TELA[n]))
         p -= len(TELA[n])
-    return quadro_tela(nomes[-1], 0.99)
+    ULTIMO.update(clipe=nomes[-1], frac=0.99, dur=1.0); return quadro_tela(nomes[-1], 0.99)
+
+# foco de cada trecho da gravação (x, y na tela 480x1040) e zoom
+FOCO = {"b_email": (240, 230, 1.6), "c_codigo": (240, 455, 2.0), "d_comece": (240, 380, 1.9), "f_nome": (240, 560, 1.9),
+        "g_apps": (240, 760, 1.9), "h_gmailok": (240, 330, 1.7), "i_meudia": (300, 650, 1.8), "j_resumo": (300, 420, 1.8),
+        "k_ideias": (240, 420, 1.6), "e_config": (240, 520, 1.3)}
+def zoom_tela(im):
+    """Durante o trecho, aproxima no ponto que importa e volta antes de trocar de tela."""
+    n = ULTIMO["clipe"]
+    if n not in FOCO: return im
+    fx, fy, z = FOCO[n]; dur = max(0.6, ULTIMO["dur"]); tt = ULTIMO["frac"] * dur
+    e = envelope(tt, 0.25 * dur, dur - 0.1, rampa=min(0.45, dur / 3))
+    return camera(im, 1 + (z - 1) * e, 300 + fx, 260 + fy)
+
+# ênfase nos cartões: (segmento, palavra, duração, x, y, zoom)
+ENFASE = [(1, "executa", 1.6, 760, 760, 1.18), (2, "aprovação", 1.4, 650, 1010, 1.22), (3, "viagens", 1.2, 540, 900, 1.08),
+          (6, "libere", 1.6, 540, 960, 1.15), (7, "sim", 2.2, 540, 820, 1.15)]
+def zoom_cartao(im, t, seg):
+    for s, p, d, x, y, z in ENFASE:
+        if s == seg:
+            t0 = tw(s, p) - 0.15; e = envelope(t, t0, t0 + d, rampa=0.3)
+            if e > 0: return camera(im, 1 + (z - 1) * e, x, y)
+    return im
 
 def celular(im, tela, t, t0):
     q = entra(t, t0, 0.35); x, y = 300, 260 + int(30 * (1 - q))
@@ -143,30 +168,39 @@ PASSOS4 = [("baixe o app Muse", "baixa"), ("entre com seu e-mail", "entra"), ("c
 def quadro(t):
     seg = V.seg(t); im = P.base(t)
     if seg in (0, 4, 5):
+        pil = None
         if seg == 0:
-            titulo_topo(im, "A IA DA META QUE FAZ", "AS COISAS POR VOCÊ")
+            tit = ("A IA DA META QUE FAZ", "AS COISAS POR VOCÊ")
             tela = montagem(t, 0, FIM[0], ["a_splash", "a_splash", "h_gmailok", "k_ideias"]); celular(im, tela, t, -1)
         elif seg == 4:
-            titulo_topo(im, "COMO INSTALAR")
+            tit = ("COMO INSTALAR", None)
             marcos = [INI[4] - 0.15] + [tw(4, p) - 0.1 for _, p in PASSOS4[1:]] + [FIM[4]]
             clipes = [["a_splash"], ["b_email"], ["c_codigo"], ["d_comece"], ["e_config", "f_nome"]]
             k = max(i for i in range(5) if t >= marcos[i]) if t >= marcos[0] else 0
             tela = montagem(t, marcos[k], marcos[k + 1], clipes[k]); celular(im, tela, t, INI[4] - 0.15)
-            d = ImageDraw.Draw(im); atual = [i for i, (_, p) in enumerate(PASSOS4) if t >= tw(4, p) - 0.1]
-            if atual:
-                i = atual[-1]; s = f"{i + 1}/5 · {PASSOS4[i][0]}"; f = fonte(32, "Bold"); w = d.textlength(s, font=f)
-                pilula(d, (W - w - 40) // 2, 196, s, AZ_MUSE, f)
+            atual = [i for i, (_, p) in enumerate(PASSOS4) if t >= tw(4, p) - 0.1]
+            if atual: i = atual[-1]; pil = (f"{i + 1}/5 · {PASSOS4[i][0]}", AZ_MUSE)
         else:
-            titulo_topo(im, "MEU PRIMEIRO PEDIDO")
+            tit = ("MEU PRIMEIRO PEDIDO", None)
             tela = montagem(t, INI[5], FIM[5], ["g_apps", "h_gmailok", "i_meudia", "j_resumo"]); celular(im, tela, t, INI[5] - 0.15)
-            if t >= tw(5, "pronto") - 0.1:
-                d = ImageDraw.Draw(im); s = "✓ resumo do dia configurado"; f = fonte(32, "Bold"); w = d.textlength(s, font=f)
-                pilula(d, (W - w - 40) // 2, 196, s, (30, 150, 80), f)
+            if t >= tw(5, "pronto") - 0.1: pil = ("✓ resumo do dia configurado", (30, 150, 80))
+        im = zoom_tela(im)
+        faixa = Image.new("RGBA", (W, 280), (0, 0, 0, 0)); dfx = ImageDraw.Draw(faixa)
+        for yy in range(280): dfx.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(200 * (1 - yy / 280) ** 0.8)))
+        im.alpha_composite(faixa, (0, 0))
+        base = Image.new("RGBA", (W, 330), (0, 0, 0, 0)); dbs = ImageDraw.Draw(base)
+        for yy in range(330): dbs.line([(0, yy), (W, yy)], fill=(0, 0, 0, int(210 * min(1, yy / 90))))
+        im.alpha_composite(base, (0, 1270))
+        titulo_topo(im, *tit)
+        if pil:
+            d = ImageDraw.Draw(im); f = fonte(32, "Bold"); w = d.textlength(pil[0], font=f)
+            pilula(d, (W - w - 40) // 2, 196 if tit[1] is None else 214, pil[0], pil[1], f)
         P.legenda(im, t, y=1330)
         P.perfil_tag(im, y=1440)
     else:
         P.topo(im); P.selo(im, t, SELOS[seg], INI[seg] - 0.15)
         P.colar_cartao(im, CARTOES[seg](t), t, INI[seg] - 0.15, FIM[seg] - 0.15 if seg < V.nseg - 1 else V.dur + 5)
+        im = zoom_cartao(im, t, seg)
         P.perfil_tag(im); P.legenda(im, t)
     if seg in (0, 1, 2, 3): chip_fonte(im, FONTE)
     return im.convert("RGB")

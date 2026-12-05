@@ -28,6 +28,7 @@ Referência: um Reel de terceiros (90 s, tutorial de configurar um editor autom�
   - linha pontilhada ligando a pasta ao app ("conectado").
 - **Legenda:** 2 a 3 palavras por vez, abaixo do cartão. A palavra-chave fica em **itálico serifado**, com brilho ou desfoque ao entrar, e as demais em sans branca.
 - **Marca:** ícone pequeno da rede com o @ do canal ao lado da legenda (no nosso caso, o @ do perfil do dono).
+- **Câmera dinâmica (dono, 05/12):** zoom de ênfase no ponto que a fala explica; na gravação de tela, aproximar no campo, botão ou mensagem e voltar antes da troca; nos cartões, zoom curto na palavra-chave (regra 29).
 - **Transição:** troca rápida de cartão, com leve zoom e fade. Sem cortes secos para preto.
 - **Trilha:** batida eletrônica baixa, contínua, e um "clique" de interface a cada item que aparece.
 

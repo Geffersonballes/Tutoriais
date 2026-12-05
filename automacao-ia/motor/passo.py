@@ -192,3 +192,20 @@ def balao(d, x, y, txt, f, larg_max=560, cor=(32, 82, 62), cor_t=BRANCO, dir=Tru
     d.rounded_rectangle([x0, y, x0 + larg, y + alt], radius=22, fill=cor)
     for i, l in enumerate(linhas): d.text((x0 + 22, y + 14 + i * lh), l, font=f, fill=cor_t)
     return alt
+
+
+# ---------- câmera dinâmica (zoom de ênfase; pedido do dono 05/12) ----------
+def suave(x):
+    x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+
+def envelope(t, t0, t1, rampa=0.35):
+    """0→1 em t0..t0+rampa, segura, 1→0 em t1-rampa..t1."""
+    if t <= t0 or t >= t1: return 0.0
+    return min(suave((t - t0) / rampa), suave((t1 - t) / rampa))
+
+def camera(im, z, fx, fy):
+    """Zoom no quadro inteiro, centrado em (fx, fy) do quadro 1080x1920, sem sair da borda."""
+    if z <= 1.001: return im
+    w, h = im.size; cw, ch = w / z, h / z
+    x0 = min(max(fx - cw / 2, 0), w - cw); y0 = min(max(fy - ch / 2, 0), h - ch)
+    return im.resize((w, h), Image.LANCZOS, box=(x0, y0, x0 + cw, y0 + ch))
