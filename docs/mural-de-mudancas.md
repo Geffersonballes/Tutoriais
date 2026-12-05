@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Shorts de cortes ao vivo (Gaules) + longo de cortes às 13:00
+- **O que é:** a sessão do YouTube assumiu o trabalho da "Sessão filha 2", aprovado pelo dono em 05/12 ("pode fazer tudo"). Ela vigia a live do Gaules na Kick (`ferramentas/live_cortes/`: grava 15 min e corta quando o chat dispara de risada) e faz Shorts de até 60 s com a reação do Gaules em destaque. A partida da PGL (CS2) nunca vai em destaque, por risco de reivindicação ou strike. Regra de ritmo: 3 Shorts por dia (12h, 18h e 21h).
+- **No que ajuda:** mais Shorts com hype e com crédito ao streamer.
+- **O que muda:** o longo de cortes diário passa para as 13:00 (as 12:00 ficam com os Shorts). Os 9 Shorts do Davy Jones (de 05/12 a 09/12) seguem agendados, e o do Macaco (07/12) foi para as 20:00 para não encostar no da polícia das 21:30.
+
 ## 2026-12-05 — Montador de longos: título do cartão não corta mais
 - **O que é:** no cortes 01, o título comprido do cartão ("KSCERATO, CORONEL NO GTA RP") encostou na borda. O limite de largura do texto caiu de 1800 para 1680 px.
 - **No que ajuda:** os títulos ficam inteiros na tela.
