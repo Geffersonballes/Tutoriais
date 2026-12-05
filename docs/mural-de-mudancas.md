@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Cortes do Gaules: filtro, PGL fora e análise em lote (economia de token)
+- **O que é:** decisão do dono ("pode fazer a 1, 2 e a 3"). (1) O vigia só corta com risada forte (15 ou mais). (2) Ele reconhece o placar da PGL na tela e guarda à parte, sem avisar, os cortes em que a partida está em destaque (`raw/pgl/`). (3) O Claude não analisa mais corte por corte: analisa tudo de uma vez às 11:13, 17:13 e 20:13 (Cuiabá) com `ferramentas/live_cortes/lote.sh`, e `ligar_vigia.sh` religa o vigia se o container reiniciou.
+- **No que ajuda:** hoje 4 de 5 cortes eram lance de jogo da PGL. Agora o filtro descarta esses cortes sem gastar token, e o Claude só "acorda" 3 vezes por dia.
+- **O que muda:** os Shorts do Gaules continuam nos horários livres de 12h, 18h e 21h, só que são escolhidos em lote.
+
 ## 2026-12-05 — Vigia da live: chat lido a cada 3 s
 - **O que é:** o vigia da live do Gaules lia o chat da Kick a cada 1,5 s e a Kick respondia "muitas requisições" (429). Agora lê a cada 3 s.
 - **No que ajuda:** menos bloqueios do chat, então o pico de risada é medido com mais dados.
