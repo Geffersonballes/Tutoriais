@@ -28,3 +28,8 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 |---|---|---|
 | 04/12 21:37 (1ª tentativa às 21:00 falhou: título com mais de 100 caracteres) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454951293 — https://www.youtube.com/watch?v=cMyFcpF46xw |
 - 05/12: o dono atualizou o canal no Studio: descrição nova, identificador @, links (TikTok, Instagram, Facebook) e marca-d'água do mascote em 'Todo o vídeo'.
+
+## Shorts de cortes (12h · 18h · 21h; Gaules nas 18h até 08/12)
+| Quando | Short | Metricool |
+|---|---|---|
+| 05/12 18:00 | GAULES E A FEIJOADA LIGHT?! (42 s) | 455358435 |
