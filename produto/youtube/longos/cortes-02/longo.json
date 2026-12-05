@@ -1,0 +1,66 @@
+{
+ "titulo_card": "MELHORES MOMENTOS\nDAS LIVES",
+ "subtitulo_card": "da semana, peça por peça",
+ "titulo_card_s": 0,
+ "lado": [
+  "OS MELHORES",
+  "MOMENTOS",
+  "DA SEMANA"
+ ],
+ "pecas": [
+  {
+   "id": "clip_01M8D7CTBV63CBBXCZCVR0X2YT",
+   "url": "https://clips.kick.com/clips/90/clip_01M8D7CTBV63CBBXCZCVR0X2YT/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/absoluttlol",
+   "inicio": 0,
+   "fim": 126,
+   "abertura_em": 108,
+   "card_s": 2.4,
+   "titulo": "Assalto e fuga no GTA 6",
+   "explica": "No GTA 6, o assalto liga as estrelas de procurado e a missão vira “Despiste a polícia”."
+  },
+  {
+   "id": "clip_01M6SX3GG3ES5JDB4C2VBHN8A4",
+   "url": "https://clips.kick.com/clips/92/clip_01M6SX3GG3ES5JDB4C2VBHN8A4/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/jukes",
+   "inicio": 0,
+   "fim": 175,
+   "abertura_em": 120,
+   "titulo": "Escolha errada no DDTank",
+   "explica": "No DDTank, cada um atira na sua vez: escolhe ângulo e força, e o relógio no centro conta o tempo da jogada."
+  },
+  {
+   "id": "clip_01M6SW4X9E7CQK0EC95XKEMJG8",
+   "url": "https://clips.kick.com/clips/c1/clip_01M6SW4X9E7CQK0EC95XKEMJG8/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/jukes",
+   "inicio": 0,
+   "fim": 139.5,
+   "abertura_em": 100,
+   "titulo": "Outro duelo no DDTank",
+   "explica": "As tabelas nas laterais cruzam distância e força para cada ângulo: no DDTank, é a cola para acertar o tiro."
+  },
+  {
+   "id": "clip_01M91FT0A5EQH6TCQ55QV27ZC0",
+   "url": "https://clips.kick.com/clips/3b/clip_01M91FT0A5EQH6TCQ55QV27ZC0/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/brtt",
+   "inicio": 0,
+   "fim": 104,
+   "abertura_em": 78,
+   "titulo": "Pokémon no Minecraft",
+   "explica": "Com o mod Cobblemon, o Minecraft ganha batalha Pokémon por turnos; cada golpe usado aparece no Battle Log."
+  }
+ ],
+ "abertura_ids": [
+  "clip_01M8D7CTBV63CBBXCZCVR0X2YT",
+  "clip_01M6SX3GG3ES5JDB4C2VBHN8A4",
+  "clip_01M6SW4X9E7CQK0EC95XKEMJG8",
+  "clip_01M91FT0A5EQH6TCQ55QV27ZC0"
+ ],
+ "intro": "intro.mp3",
+ "outro": "outro.mp3",
+ "crf": 24
+}

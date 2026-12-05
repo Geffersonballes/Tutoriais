@@ -6,15 +6,27 @@ Bloqueia:
   1. título vazio ou com mais de 100 caracteres (o YouTube recusa; cortes 01 em 04/12);
   2. silêncio de 0,5 s ou mais começando no quadro 0 (Shorts e longos: voz ou som já no 1º segundo);
   3. tela preta de 0,5 s ou mais no começo do vídeo;
-  4. tela preta de 0,5 s ou mais no fim do vídeo (fechamento limpo).
+  4. tela preta de 0,5 s ou mais no fim do vídeo (fechamento limpo);
+  5. palavrão no título, no texto da capa (--capa) ou na descrição (--descricao <arquivo>)
+     (V37, dono 05/12: xingamento passa no corpo do corte, nunca na embalagem — limita anúncios).
 Só avisa:
   - título de Short com mais de 70 caracteres (corta no celular);
   - silêncio de 1,5 s ou mais no fim (despedida arrastada / respiro morto).
 
 Uso:
   python3 ferramentas/conferir_youtube.py --titulo "<título>" [--video <arquivo.mp4>] [--short]
+      [--capa "<texto da capa>"] [--descricao <descricao.txt>]
 """
-import re, subprocess, sys
+import re, subprocess, sys, unicodedata
+
+# V37: palavrão forte fora da embalagem (título, capa, descrição). Comparação sem acento e sem caixa.
+PALAVRAO = re.compile(r"\b(porra|caralh\w*|putas?|putos?|putaria\w*|merdas?|fod\w*|fud\w*|fdp|pqp|vsf|vtnc|tnc|"
+                      r"bucet\w*|cu|cuzao|arromb\w*|piroc\w*|desgracad\w*)\b")
+
+
+def palavroes(txt):
+    t = unicodedata.normalize("NFKD", txt.lower()).encode("ascii", "ignore").decode()
+    return sorted(set(m.group(1) for m in PALAVRAO.finditer(t)))
 
 MAX_TITULO, AVISO_SHORT = 100, 70
 MIN_SIL_INICIO, MIN_PRETO, MIN_SIL_FIM = 0.5, 0.5, 1.5
@@ -62,6 +74,14 @@ def main():
         erros.append(f"título com {n} caracteres (máx. {MAX_TITULO})")
     elif short and n > AVISO_SHORT:
         avisos.append(f"título de Short com {n} caracteres (acima de {AVISO_SHORT} corta no celular)")
+    embal = [("no título", titulo)]
+    if "--capa" in a:
+        embal.append(("na capa", a[a.index("--capa") + 1]))
+    if "--descricao" in a:
+        embal.append(("na descrição", open(a[a.index("--descricao") + 1], encoding="utf-8").read()))
+    for onde, txt in embal:
+        if palavroes(txt):
+            erros.append(f"palavrão {onde}: {', '.join(palavroes(txt))} (V37: só no corpo do vídeo, nunca na embalagem)")
 
     if video:
         if not subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",

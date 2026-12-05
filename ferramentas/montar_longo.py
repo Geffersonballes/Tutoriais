@@ -133,10 +133,12 @@ def main(pasta):
     concat(lst, T("introv.mp4"))
     ff("-i", T("introv.mp4"), "-i", os.path.join(pasta, cfg["intro"]), "-filter_complex", "[1:a]loudnorm=I=-14:TP=-1.5,aresample=48000,apad[a]",
        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-shortest", T("s00.mp4"))
-    card(T("titulo.png"), 2.5, T("s01.mp4"))
-    partes = [T("s00.mp4"), T("s01.mp4")]; caps = ["00:00 Abertura"]; t = dur(T("s00.mp4")) + dur(T("s01.mp4"))
+    # V36: o 1º clipe entra até ~15 s → "titulo_card_s" encurta (0 = sem cartão de título) e cada peça aceita "card_s"
+    tc = float(cfg.get("titulo_card_s", 2.5)); partes = [T("s00.mp4")]
+    if tc > 0: card(T("titulo.png"), tc, T("s01.mp4")); partes.append(T("s01.mp4"))
+    caps = ["00:00 Abertura"]; t = sum(dur(x) for x in partes)
     for i, p in enumerate(cfg["pecas"]):
-        card(T(f"card{i}.png"), 4.5 if p.get("explica") else 2.2, T(f"c{i}.mp4"))
+        card(T(f"card{i}.png"), float(p.get("card_s", 4.5 if p.get("explica") else 2.2)), T(f"c{i}.mp4"))
         caps.append(f"{int(t // 60):02d}:{int(t % 60):02d} Peça {i + 1} — {p['titulo']}")
         fim = min(p["fim"], 8.0) if previa else p["fim"]
         ff("-ss", str(p.get("inicio", 0)), "-t", str(fim - p.get("inicio", 0)), "-i", os.path.join(src, p["id"] + ".mp4"), "-i", T(f"lat{i}.png"),

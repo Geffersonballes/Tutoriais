@@ -5,6 +5,21 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (V38)
+- **O que é:** o dono pediu para liberar também nudez e sexo explícito, ódio e aposta. Passa agora o cassino e a loot box DENTRO do jogo (o cassino do GTA, o pacote do FC). Continuam fora: aposta com dinheiro real (live de slots ou bet, patrocínio, link ou código de casa de aposta), porque o YouTube proíbe direcionar para aposta não aprovada; nudez e sexo explícito, que dão strike e remoção pelas regras do YouTube; e ódio contra grupos, que o Claude não publica.
+- **No que ajuda:** mais clipes aproveitáveis (pacote do FC, cassino do GTA) sem risco de strike.
+- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem a V38.
+
+## 2026-12-05 — Cortes de live: xingamento e insinuação passam no corpo, embalagem limpa (V37)
+- **O que é:** regra nova do dono: "insinuação, xingamento pesado, cenas +18 de jogo pode passar, isso prende a atenção". Nos longos de cortes da Kick e nos Shorts de cortes do Gaules, **passam no corpo** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo (tiroteio, sangue, biquíni, flerte, beijo no GTA). **Continuam fora:** nudez explícita, ato sexual mostrado (inclusive sexo do GTA), cassino/aposta, ódio ou ofensa a grupo e canal +18 da Kick. **Embalagem sem palavrão:** primeiros 15 s (abertura e 1ª peça do longo; 1º segundo do Short), título, capa e descrição. A trava `conferir_youtube.py` ganhou `--capa` e `--descricao` e bloqueia palavrão no título, na capa e na descrição.
+- **No que ajuda:** mais clipes bons por longo (menos descarte) e mais retenção, sem perder anúncios nem atrasar a aprovação do YPP (palavrão na embalagem limita anúncios; nudez e sexo levam a restrição de idade).
+- **O que muda:** **sessão do YouTube:** a curadoria segue o passo 3 novo da skill cortes-kick; a peça com xingamento não vai em 1º; roda a trava com `--capa` e `--descricao` antes de agendar. **Dono:** nada. **PC:** nada. Séries 3D (games/guerra) não mudam.
+
+## 2026-12-05 — Longos de cortes: 1º clipe até 15 s (cartões encurtáveis)
+- **O que é:** para cumprir a V36 (1º clipe até 15 s), o `montar_longo.py` aceita duas chaves opcionais no `longo.json`: `"titulo_card_s"` (duração do cartão de título; 0 = sem cartão) e `"card_s"` por peça (duração do cartão de capítulo). Sem elas, tudo fica como antes (2,5 s e 4,5 s). Primeiro uso: `cortes-02` (abertura 12,6 s + cartão da peça 1 de 2,4 s → 1º clipe aos ~15 s).
+- **No que ajuda:** menos gente saindo no começo do longo, sem mexer nos longos antigos.
+- **O que muda:** **sessão do YouTube:** confere o tempo até o 1º clipe em cada longo de cortes e ajusta as chaves. **PC:** nada muda (mesmo comando de montagem).
+
 ## 2026-12-05 — Vigia da live do Gaules passa a rodar no PC do dono
 - **O que é:** decisão do dono. O computador da nuvem desliga quando a conversa fica parada, e o vigia caía junto (perdemos cerca de 2 h de live em 05/12). Agora o vigia roda no PC: `render_fila\instalar_vigia_live.bat` (uma vez) cria um clone próprio e 2 tarefas do Windows. Cada corte bom sobe no Picsart e chega à nuvem por `render_fila/cortes_live/`. O lote da nuvem (`lote.sh`) baixa e revisa os cortes.
 - **No que ajuda:** a live é gravada o dia todo sem gastar token, e os 3 Shorts por dia ficam garantidos.

@@ -50,7 +50,12 @@ Como conferir:
   nos cortes (cartão "peça por peça" com explicação, crédito, voz do dono). Estilo e personagem (Pixel) consistentes.
 - Número, data e afirmação com 2 fontes (V17); fonte única vira "segundo X" ou sai. Nos cortes, o `explica` não
   inventa: só o que se vê ou ouve no clipe.
-- Barra +18, aposta, ódio e partida da PGL em destaque (risco de strike) e mantém o selo e a declaração de IA (V8).
+- Barra nudez explícita, ato sexual mostrado (inclusive cena de sexo do GTA), canal +18 da Kick, aposta, ódio ou
+  ofensa a grupo e partida da PGL em destaque (risco de strike) e mantém o selo e a declaração de IA (V8).
+- **Cortes de live (V37, dono 05/12):** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo
+  (tiroteio, sangue, biquíni, flerte, beijo no GTA) **passam no corpo** do vídeo, porque prendem a atenção. A
+  embalagem fica limpa: sem palavrão nos primeiros 15 s (longo: abertura e 1ª peça; Short: o 1º segundo), no título,
+  na capa e na descrição (palavrão ali limita os anúncios). A trava `--capa`/`--descricao` bloqueia.
 
 ## 5. CTA natural e ciclo de melhoria por dados
 Próximo passo útil, sem venda fora de hora.
