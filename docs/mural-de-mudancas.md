@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — G8 e G9 aprovados: Short sem silêncio no começo e 3 capas por longo
+- **O que é:** o dono aprovou as duas propostas da V36. G8: `gaules_render.py` começa o corte no primeiro som (acima de −40 dB, no máximo 5 s de avanço) e roda `conferir_youtube.py --short` no fim. G9: cada longo de cortes sai com 3 títulos e 3 capas 1280x720 feitas com `ferramentas/capa_youtube.py` (quadro do rosto ou reação mais até 4 palavras). A capa A vai no agendamento, e B e C vão para o "Testar e comparar" do Studio.
+- **No que ajuda:** o Short não perde gente no 1º segundo, e a capa passa a ser uma promessa clara, com teste A/B.
+- **O que muda:** o Short da feijoada (hoje, 18:00) foi refeito sem o 1,8 s mudo e ganhou o link do longo de cortes (Metricool 455399988). No longo de cortes, o dono sobe as capas B e C no Studio (cerca de 2 min).
+
 ## 2026-12-05 — Diretrizes de conteúdo do YouTube (V36) + trava do título e do 1º segundo
 - **O que é:** regra nova do dono, dada na sessão do YouTube. Toda ideia, título, capa, roteiro e orientação de produção para o YouTube segue 5 critérios: demanda dentro do nicho, título + capa como promessa única (com 2 a 3 variações para teste A/B), abertura direto ao ponto (Promessa + Prova + Plano), valor editorial com fatos checados e CTA para o próximo vídeo com leitura de dados. Checklist curto em `produto/youtube/DIRETRIZES_CONTEUDO.md`. Trava nova: `python3 ferramentas/conferir_youtube.py --titulo "<título>" --video <mp4> [--short]` bloqueia título com mais de 100 caracteres, silêncio ou tela preta no começo e tela preta no fim.
 - **No que ajuda:** mais cliques (capa e título testados) e menos gente saindo no começo. A trava já achou um caso: o Short do Gaules de 05/12 (feijoada) abre com 1,8 s de silêncio.
