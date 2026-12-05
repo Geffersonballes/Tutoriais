@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Vigia da live do Gaules passa a rodar no PC do dono
+- **O que é:** decisão do dono. O computador da nuvem desliga quando a conversa fica parada, e o vigia caía junto (perdemos cerca de 2 h de live em 05/12). Agora o vigia roda no PC: `render_fila\instalar_vigia_live.bat` (uma vez) cria um clone próprio e 2 tarefas do Windows. Cada corte bom sobe no Picsart e chega à nuvem por `render_fila/cortes_live/`. O lote da nuvem (`lote.sh`) baixa e revisa os cortes.
+- **No que ajuda:** a live é gravada o dia todo sem gastar token, e os 3 Shorts por dia ficam garantidos.
+- **O que muda:** o dono roda o instalador uma vez e deixa o PC ligado durante a live. O vigia da nuvem só é religado se o PC não mandar cortes há mais de 6 h.
+
 ## 2026-12-05 — Cortes: título nunca em primeira pessoa
 - **O que é:** pedido da sessão principal, com ok do dono: o título de corte narra o momento de fora ("DAVY JONES CHOROU NA LIVE"), nunca como se fosse o streamer falando. A linha "Imagens usadas com autorização dos criadores." continua obrigatória na descrição.
 - **No que ajuda:** não parece que o canal se passa pelo streamer.
