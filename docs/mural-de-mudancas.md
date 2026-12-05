@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-05 — Montador de longos: título do cartão não corta mais
+- **O que é:** no cortes 01, o título comprido do cartão ("KSCERATO, CORONEL NO GTA RP") encostou na borda. O limite de largura do texto caiu de 1800 para 1680 px.
+- **No que ajuda:** os títulos ficam inteiros na tela.
+- **O que muda:** nada para as sessões.
+
 ## 2026-12-04 — Exceção: cortes autorizados de lives da Kick no YouTube principal
 - **O que é:** o dono aprovou 1 longo de cortes por dia às 12:00 (sem +18) no canal principal ("todos autorizam"). É exceção à regra "não cortar vídeos de terceiros", só para streamers que autorizam.
 - **No que ajuda:** mais horas assistidas de vídeo longo, que contam para a monetização.
