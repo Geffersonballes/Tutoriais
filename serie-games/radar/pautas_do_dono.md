@@ -45,6 +45,6 @@ As rotinas A, B e C não produzem nada novo para esses horários.
 
 ## LOTE DE 06/12 — 2 pautas do dono (pedido de 05/12, sessão principal)
 Pedido do dono: "ok, coloca esses dois no lote de amanhã" (radar viral de 05/12, radar_viral/2026-12-05.md). Entram OBRIGATORIAMENTE entre as 7 pautas do lote de 06/12 (semana de 07 a 13/12, 21:30). Do viral, só o tema e a embalagem: nada de roteiro, fala, imagem ou corte dos vídeos de referência.
-- "Como a polícia do GTA 6 te encontra?" (outlier: Techno Gamerz, 9,8 mi e 5 mi). Sugestão: vídeo 1 do lote (segunda 07/12), o que vai para o dono validar.
+- "Como despistar a polícia no GTA 6?" (ângulo escolhido pelo dono em 05/12: "pode fazer o de como despistar a polícia"; tema do outlier Techno Gamerz, 9,8 mi e 5 mi). Foco: a perseguição e as formas de sumir do mapa. NÃO repetir o Short das 6 estrelas de 01/12 (testemunha, ícones do que a polícia sabe, cores das estrelas, helicóptero). Vídeo 1 do lote (segunda 07/12), o que vai para o dono validar. Avisar a sessão YouTube (horário + link do Metricool): entra no longo "GTA 6 por dentro — parte 3" de 09/12.
 - "Por que as chaves do GTA 6 parecem tão reais?" (outlier: Any Austin, 3,7 mi em 4 dias).
 Checar em 2 fontes; o que for só especulação vira "segundo X" ou sai. Não repetir perfil criminoso, cheats nem detalhes (pauta_repetida.py).
