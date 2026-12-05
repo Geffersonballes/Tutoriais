@@ -9,6 +9,22 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-05 — Ofertas mais relevantes: economia em reais e produtos de alto valor (regra 40)
+
+- **O que é:**
+  - **Por que só vinha produto barato:**
+    - as palavras eram só de "achadinhos";
+    - o filtro exigia 20% de desconto, e um PS5 com R$ 300 a menos dá ~8%;
+    - o robô escolhia pela maior %, e a presilha de 70% ganhava da TV com R$ 500 a menos.
+  - **Agora:**
+    - escolhe pela **economia em reais** × vendas;
+    - produto de **R$ 500 ou mais** passa com **5%** de desconto e 10 vendas;
+    - nicho novo **"alto valor"** (PS5, Xbox, Switch, iPhone, Galaxy, Smart TV, notebook, iPad, AirPods, Apple
+      Watch, robô aspirador, geladeira…), **sempre com vez dobrada**.
+- **No que ajuda:** o grupo passa a ter ofertas que chamam atenção e são compartilhadas, além dos achadinhos.
+- **O que muda para cada um:**
+  - **Dono:** roda `./robo.sh atualizar` e confere `PRECO_MAXIMO=0` no `.env` (com 300, o caro continua barrado).
+  - **Curador:** vigia se o "de" dos produtos caros é real, porque desconto pequeno também pode vir inflado.
 ## 2026-12-05 — Posts têm prioridade na API da Shopee (incidente 2: 1 post e parou)
 
 - **O que é:**

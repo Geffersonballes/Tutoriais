@@ -89,6 +89,11 @@ CANDIDATAS = {
                            "papete feminina", "bota feminina", "mule feminino", "chinelo feminino"],
     "calcados infantis": ["tênis infantil", "sandália infantil", "chinelo infantil", "tênis de led infantil",
                           "sapato infantil", "crocs infantil"],
+    # 05/12 (regra 40): produtos de alto valor que o público procura (PS5, iPhone, TV...); vez dobrada no rodízio
+    "alto valor": ["ps5", "playstation 5", "xbox series", "nintendo switch", "iphone", "samsung galaxy",
+                   "xiaomi redmi", "smart tv", "notebook", "macbook", "ipad", "tablet samsung", "airpods",
+                   "apple watch", "jbl", "robô aspirador", "air fryer mondial", "fritadeira philips walita",
+                   "monitor gamer", "kindle", "câmera gopro", "cafeteira dolce gusto", "geladeira", "máquina de lavar"],
     # 04/12 (pedido do dono): cabelo, utilitários, móveis, eletrodomésticos, cama-mesa-banho, brinquedos
     "acessorios de cabelo": ["presilha de cabelo", "piranha de cabelo", "tiara", "scrunchie", "kit xuxinha",
                              "laço de cabelo", "presilha infantil", "tiara infantil", "faixa de cabelo",
@@ -203,8 +208,9 @@ def selecionar(ranking: list[dict], qtd: int | None = None) -> dict:
             escolhidas.append(r["palavra"])
             por_cat[c] = por_cat.get(c, 0) + 1
 
-    for c in CANDIDATAS:  # 1º: piso de 2 palavras por nicho (as que mais vendem dentro dele)
-        for r in [r for r in boas if categoria_de(r["palavra"]) == c][:2]:
+    destaque = nichos_em_destaque()
+    for c in CANDIDATAS:  # 1º: piso de 2 palavras por nicho (4 nos nichos em destaque), as que mais vendem nele
+        for r in [r for r in boas if categoria_de(r["palavra"]) == c][:4 if c in destaque else 2]:
             pegar(r)
     for r in boas:  # 2º: completa com as campeãs gerais
         pegar(r)
@@ -336,7 +342,7 @@ def nichos_em_destaque() -> list[str]:
         return [] if v.lower() == "nenhum" else [x.strip() for x in v.split(",") if x.strip()]
     from datetime import datetime
     from zoneinfo import ZoneInfo
-    return CALENDARIO_DESTAQUE.get(datetime.now(ZoneInfo(config.FUSO)).month, [])
+    return ["alto valor"] + CALENDARIO_DESTAQUE.get(datetime.now(ZoneInfo(config.FUSO)).month, [])  # regra 40
 
 
 def ordem_de_nichos(palavras: list[str]) -> list[tuple[str, list[str]]]:

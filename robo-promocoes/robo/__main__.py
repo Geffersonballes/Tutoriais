@@ -35,14 +35,25 @@ def motivo_filtro(o: dict) -> str:
     if any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO):
         return "produto proibido (NBCAL)"
     fav = o.get("favorita")
-    if not (config.LOJAS_DESCONTO_MINIMO if fav else config.DESCONTO_MINIMO) <= o["desconto"] <= config.DESCONTO_MAXIMO:
+    caro = config.PRECO_CARO and o["preco"] >= config.PRECO_CARO
+    minimo = config.DESCONTO_MINIMO
+    if fav:
+        minimo = min(minimo, config.LOJAS_DESCONTO_MINIMO)
+    if caro:  # regra 40: no caro, 5% já é dinheiro de verdade
+        minimo = min(minimo, config.DESCONTO_MINIMO_CAROS)
+    if not minimo <= o["desconto"] <= config.DESCONTO_MAXIMO:
         return "desconto fora da faixa"
     if o["preco"] <= 0 or (config.PRECO_MINIMO and o["preco"] < config.PRECO_MINIMO) \
             or (config.PRECO_MAXIMO and o["preco"] > config.PRECO_MAXIMO):
         return "preço fora da faixa"
     if o["nota"] and o["nota"] < config.NOTA_MINIMA:
         return "nota baixa"
-    if o["vendas"] < (config.LOJAS_VENDAS_MINIMAS if fav else config.VENDAS_MINIMAS):
+    vendas_min = config.VENDAS_MINIMAS
+    if fav:
+        vendas_min = min(vendas_min, config.LOJAS_VENDAS_MINIMAS)
+    if caro:
+        vendas_min = min(vendas_min, config.VENDAS_MINIMAS_CAROS)
+    if o["vendas"] < vendas_min:
         return "poucas vendas"
     return ""
 
@@ -86,6 +97,14 @@ def candidatas(exemplo: bool = False) -> list[dict]:
     return filtrar_repetidos(ofertas)
 
 
+def relevancia(o: dict) -> float:
+    """Regra 40: ordena pela ECONOMIA EM REAIS (com peso das vendas), não pela % de desconto.
+    Uma TV R$ 2.500 → R$ 2.000 (R$ 500 a menos) passa na frente de uma presilha R$ 10 → R$ 3."""
+    import math
+    economia = max(o.get("preco_antigo", 0) - o.get("preco", 0), 0)
+    return economia * (1 + math.log10(1 + o.get("vendas", 0))) + o.get("desconto", 0) / 100
+
+
 def filtrar_repetidos(ofertas: list[dict]) -> list[dict]:
     """Tira o que não passa no filtro, o já postado (mesmo id) e o mesmo produto de outro vendedor (regra 35);
     joga para o fim o produto do mesmo tipo de um dos últimos posts, para o grupo ter variedade."""
@@ -104,7 +123,7 @@ def filtrar_repetidos(ofertas: list[dict]) -> list[dict]:
         vistos.append({"nome": o["nome"]})  # duas versões do mesmo produto na mesma busca: fica só a 1ª
         return "ok"
 
-    ofertas = sorted(ofertas, key=lambda o: (o.get("desconto", 0), o.get("vendas", 0)), reverse=True)
+    ofertas = sorted(ofertas, key=relevancia, reverse=True)
     marcados = [(o, motivo(o)) for o in ofertas]
     motivos = Counter(m for _, m in marcados)
     boas = [o for o, m in marcados if m == "ok"]

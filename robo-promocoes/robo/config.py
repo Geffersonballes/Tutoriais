@@ -94,6 +94,10 @@ LOJAS_FAVORITAS = os.getenv("LOJAS_FAVORITAS", "")
 # Loja oficial dá desconto menor: para as favoritas, o desconto mínimo e as vendas mínimas são mais baixos.
 LOJAS_DESCONTO_MINIMO = _num("LOJAS_DESCONTO_MINIMO", 10)
 LOJAS_VENDAS_MINIMAS = _num("LOJAS_VENDAS_MINIMAS", 10)
+# Produto caro (regra 40): a partir de PRECO_CARO, desconto pequeno em % já é muito dinheiro (PS5 com 8% = R$ 300).
+PRECO_CARO = _num("PRECO_CARO", 500)
+DESCONTO_MINIMO_CAROS = _num("DESCONTO_MINIMO_CAROS", 5)
+VENDAS_MINIMAS_CAROS = _num("VENDAS_MINIMAS_CAROS", 10)
 
 # Banco de histórico
 BANCO = os.getenv("BANCO", str(Path(__file__).resolve().parent.parent / "dados" / "historico.db"))
