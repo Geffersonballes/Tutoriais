@@ -26,4 +26,4 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 ## Cortes das lives da Kick (1 por dia às 12:00; dono 04/12; descrição com 'Imagens usadas com autorização dos criadores.')
 | Data | Longo | Metricool |
 |---|---|---|
-| 04/12 21:00 (publicado na hora, a pedido do dono) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454928487 |
+| 04/12 21:37 (1ª tentativa às 21:00 falhou: título com mais de 100 caracteres) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454951293 |
