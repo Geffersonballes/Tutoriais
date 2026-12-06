@@ -1,0 +1,454 @@
+{
+ "capa": {
+  "linhas": [
+   "R$ 350",
+   "POR QUÊ?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: O DÓLAR",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: O PREÇO REGIONAL",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: O IMPOSTO",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: QUEM FICA COM O QUÊ",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "JOGO NOVO: R$ 349,90",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Jogo"
+   ],
+   "ate": [
+    0,
+    "Sony",
+    0,
+    -0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "JOGOS DA SONY: R$ 399,90",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Sony",
+    0,
+    -0.3
+   ],
+   "ate": [
+    0,
+    "Para"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "PARA ONDE VAI O DINHEIRO?",
+   "ponto": "azul",
+   "de": [
+    0,
+    "Para"
+   ],
+   "ate": [
+    0,
+    "São"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "4 PEÇAS · A ÚLTIMA NINGUÉM VÊ",
+   "ponto": "azul",
+   "de": [
+    0,
+    "São"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "LÁ FORA: US$ 70 (ALGUNS, US$ 80)",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Lá"
+   ],
+   "ate": [
+    1,
+    "Com"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "DÓLAR ≈ R$ 5,70 (BC, 04/12)",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Com"
+   ],
+   "ate": [
+    1,
+    "viram",
+    0,
+    -0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "US$ 70 ≈ R$ 399",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "viram",
+    0,
+    -0.3
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "CADA PAÍS, UMA TABELA",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Cada"
+   ],
+   "ate": [
+    2,
+    "Desde"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "PADRÃO: R$ 349,90 ≈ US$ 61",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Desde"
+   ],
+   "ate": [
+    2,
+    "desconto"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "ISSO É UM DESCONTO",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "desconto"
+   ],
+   "ate": [
+    2,
+    "Mas"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SONY, OUT/2025: R$ 399,90",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "Mas"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "DISCO IMPORTADO: II + IPI + ICMS",
+   "ponto": "azul",
+   "de": [
+    3,
+    "disco"
+   ],
+   "ate": [
+    3,
+    "que"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "ICMS: ATÉ 25% (VARIA POR ESTADO)",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "que"
+   ],
+   "ate": [
+    3,
+    "paga",
+    0,
+    -0.4
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "+ FÁBRICA, FRETE, DISTRIBUIDORA, LOJA",
+   "ponto": "azul",
+   "de": [
+    3,
+    "paga",
+    0,
+    -0.4
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "NO DIGITAL, A LOJA MORDE PRIMEIRO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "digital"
+   ],
+   "ate": [
+    4,
+    "Steam"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "STEAM: ATÉ 30%",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "Steam"
+   ],
+   "ate": [
+    4,
+    "Epic"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "EPIC: 12%",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "Epic"
+   ],
+   "ate": [
+    4,
+    "resto"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "O RESTO: EDITORA (ESTÚDIO E MARKETING)",
+   "ponto": "azul",
+   "de": [
+    4,
+    "resto"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: Canaltech, O Povo, Tecnoblog",
+   "de": [
+    0,
+    "Jogo"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: VGC, Fortune, Banco Central, Jornal do Comércio",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Canaltech, O Povo, Pushsquare, Steamworks",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Canaltech, TecMundo, Numerando",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: PC Gamer, Fortune, Wccftech",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   5,
+   "Comenta"
+  ],
+  "t1a": "COMPRA NO LANÇAMENTO? COMENTE",
+  "t1b": "“LANÇAMENTO”",
+  "linha2": [
+   5,
+   "comenta",
+   1
+  ],
+  "t2a": "ESPERA? COMENTE",
+  "t2b": "“PROMOÇÃO”",
+  "marca_de": [
+   5,
+   "promoção",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "dois mil e vinte e cinco": "2025",
+  "trezentos e cinquenta reais": "R$ 350",
+  "trezentos e cinquenta": "R$ 350",
+  "quatrocentos reais": "R$ 400",
+  "quatrocentos": "R$ 400",
+  "setenta dólares": "US$ 70",
+  "oitenta": "US$ 80",
+  "cinco e setenta": "R$ 5,70",
+  "sessenta e um dólares": "US$ 61",
+  "vinte e cinco por cento": "25%",
+  "trinta por cento": "30%",
+  "doze": "12%",
+  "PlayStation 5": "PlayStation 5",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4",
+  "quatro": "4"
+ }
+}
