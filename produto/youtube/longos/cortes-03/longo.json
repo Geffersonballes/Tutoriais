@@ -1,0 +1,66 @@
+{
+ "titulo_card": "MELHORES MOMENTOS\nDAS LIVES",
+ "subtitulo_card": "da semana, peça por peça",
+ "titulo_card_s": 0,
+ "lado": [
+  "OS MELHORES",
+  "MOMENTOS",
+  "DA SEMANA"
+ ],
+ "pecas": [
+  {
+   "id": "clip_01M7RB4FP2NCD3WXPPDQWBH4CW",
+   "url": "https://clips.kick.com/clips/fe/clip_01M7RB4FP2NCD3WXPPDQWBH4CW/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/tck10",
+   "inicio": 0,
+   "fim": 166,
+   "abertura_em": 100,
+   "card_s": 2.0,
+   "titulo": "A pia da Mandy, parte 1",
+   "explica": "No GTA 6, a vizinha Mandy cobra o conserto da pia: Jason procura a pia entupida pela casa e acha o desentupidor."
+  },
+  {
+   "id": "clip_01M6WGZ4SY8AZTDM7SYXT2W8D2",
+   "url": "https://clips.kick.com/clips/c1/clip_01M6WGZ4SY8AZTDM7SYXT2W8D2/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/sennadobone",
+   "inicio": 0,
+   "fim": 90,
+   "abertura_em": 30,
+   "titulo": "Mbappé no pacote",
+   "explica": "No Ultimate Team do FC 27, ele abre um pacote de atletas ouro e a última carta revelada é Mbappé, 91: festa na live."
+  },
+  {
+   "id": "clip_01M6W4B0BT9PXP5PP7T72C2R2X",
+   "url": "https://clips.kick.com/clips/85/clip_01M6W4B0BT9PXP5PP7T72C2R2X/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/minerva",
+   "inicio": 0,
+   "fim": 180,
+   "abertura_em": 150,
+   "titulo": "Vitória no LoL",
+   "explica": "No LoL, o time precisa derrubar as torres até o Nexus inimigo; quem destrói o Nexus primeiro leva a partida."
+  },
+  {
+   "id": "clip_01M7RBKPK9TYCWDF1HNTGG0EB4",
+   "url": "https://clips.kick.com/clips/c3/clip_01M7RBKPK9TYCWDF1HNTGG0EB4/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/tck10",
+   "inicio": 0,
+   "fim": 157,
+   "abertura_em": 20,
+   "titulo": "A pia da Mandy, parte 2",
+   "explica": "De volta à casa da Mandy no GTA 6: o conserto da pia vira discussão sobre a ex-namorada de Jason na prisão."
+  }
+ ],
+ "abertura_ids": [
+  "clip_01M7RB4FP2NCD3WXPPDQWBH4CW",
+  "clip_01M7RBKPK9TYCWDF1HNTGG0EB4",
+  "clip_01M6WGZ4SY8AZTDM7SYXT2W8D2",
+  "clip_01M6W4B0BT9PXP5PP7T72C2R2X"
+ ],
+ "intro": "intro.mp3",
+ "outro": "outro.mp3",
+ "crf": 24
+}
