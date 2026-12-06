@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-06 — Grade fixa de games: 3 por dia às 13:00, 15:30 e 21:30, tudo no lote (V38)
+- **O que é:** todo dia, 3 Shorts de games às 13:00, 15:30 e 21:30 em TikTok, YouTube Shorts, Facebook, Instagram e Kwai, feitos e agendados com antecedência. O lote de domingo passa a fazer 21 vídeos (3 por dia), com a voz do dono (1 geração por vídeo). Extras (notícia, viral, longo, corte) entram além da grade em horário livre (10:00 ou 17:00). A notícia fixa das 15:30 (V35) sai. Rotinas B e C desligadas (não apagadas); A vira rotina de extra. O teste do TikTok (V24) terminou: até o dono decidir, TikTok nos 3 horários. Atualiza a V35.
+- **No que ajuda:** nada fica para o próprio dia, então o render no PC não aperta o horário do post e a grade não falha. O que é quente entra por cima, sem tirar vídeo da grade.
+- **O que muda:** dono: aprova o lote uma vez por semana e só encaixa extras. Sessão principal/de games: produz 21 no domingo (1ª semana 07 a 13/12) e ajusta o prompt da rotina A. PC: recebe ~21 renders no domingo. Trava: `conferir_post.py` já aceita TikTok às 15:30 (a regra V24 venceu em 06/12).
+
 ## 2026-12-06 — Projeto 3: canal Crônicas da Varinha (Harry Potter, PT + EN)
 - **O que é:** projeto novo, numa sessão própria. É um canal dark e bilíngue sobre o universo Harry Potter: **Crônicas da Varinha** (PT) e **Chronicles of the Wand** (EN), com longos no YouTube e Shorts de funil. O Gemini faz a pauta e o roteiro, e o Claude checa, produz, pede o render ao PC e agenda. Foram criados a pasta `projeto3/cronicas-da-varinha/`, a skill `cronicas-da-varinha` e a seção "Parte 3" em `docs/processos.md`. A trava `conferir_post.py` ganhou o bloco `projeto3` em `regras_post.json`: as marcas novas valem só para este projeto, e nelas a trava confere o selo de IA e barra post de games/guerra.
 - **No que ajuda:** o canal novo fica separado das Partes 1 e 2. Nenhum post dele cai na marca 8356514, e nenhum post de games cai na marca dele.

@@ -4,7 +4,7 @@ description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + You
 ---
 # Série 2 — Fase por Fase
 
-> **V34 (dono, 04/12/2026): SÓ GAMES em todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai). A guerra está pausada. Esta skill é hoje a única série da sessão principal. Método do canal (outlier, título e capa antes, 1º segundo, lição do vídeo): seção **MÉTODO DO CANAL (V34)** no fim. **Ritmo novo (V35, 04/12): 2 vídeos por dia, lote semanal no domingo + notícia diária às 13:00** — seção **LOTE SEMANAL (V35)** no fim (vale acima dos horários antigos).
+> **V34 (dono, 04/12/2026): SÓ GAMES em todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai). A guerra está pausada. Esta skill é hoje a única série da sessão principal. Método do canal (outlier, título e capa antes, 1º segundo, lição do vídeo): seção **MÉTODO DO CANAL (V34)** no fim. **Ritmo atual (V38, dono 06/12): GRADE FIXA de 3 vídeos por dia às 13:00, 15:30 e 21:30, todos feitos no lote de domingo (21 por semana); extras (notícia, viral, longo, corte) entram além da grade em horário livre** — seção **GRADE FIXA (V38)** no fim (vale acima da V35 e dos horários antigos).
 
 Mesmo pipeline da skill `tiktok-peca-por-peca` (leia-a: máquina, narração, Blender, composição, QC,
 Picsart, Metricool), com estas diferenças. Configuração em `serie-games/config.md`.
@@ -62,7 +62,7 @@ servidores, consoles genéricos sem marca). Prévias na nuvem (`preview` ou PCT�
 ## 7. Publicação
 UM post no Metricool na marca **geffersonballes1, blogId `8356514`** (America/Cuiaba), horário do config
 (games C 13:00, games A 15:30, games B 21:30), autoPublish true, providers **YouTube Shorts + Facebook Reel +
-Instagram Reel**, mais **TikTok só às 13:00 e 21:30** até 06/12 (teste V24; games A sai sem TikTok).
+Instagram Reel** + **TikTok** (V38: TikTok nos 3 horários da grade; o teste V24 de 13:00/21:30 terminou em 06/12).
 Declaração de IA em todas as redes: `tiktokData.isAigc` true, `youtubeData {type short, category GAMING,
 madeForKids false, isAiGeneratedContent true, title "<título> #shorts"}`, `instagramData.isAiGenerated` true.
 A trava `ferramentas/conferir_post.py` (hook) barra o agendamento fora dessas regras.
@@ -102,6 +102,8 @@ Depois de agendar no Metricool, acrescente o vídeo à lista do Kwai no OneDrive
 Todo post na marca 8356514 inclui também {"network":"instagram"} (@pecaporpeca95) com "instagramData": {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}.
 
 ## VÍDEO DE NOTÍCIA DIÁRIO (decisão do dono, 25/11)
+> **Revogado pela V38 (06/12):** as 15:30 viraram grade feita no lote; a notícia agora é EXTRA, só se houver notícia ou viral forte, em horário livre (rotina games A). O texto abaixo vale só para o "como" da pauta de notícia.
+
 Todo dia, a rotina **games A (post 15:30)** é um vídeo de **NOTÍCIA de games** (prioridade GTA 6): antes da pauta, rode o agente `noticias-games` (Agent, subagent_type "noticias-games") e use a pauta de maior nota com 2 fontes (ou atribuída "segundo X" se fonte única). As rotinas B e C continuam com o `cacador-de-tendencias`. Pedidos diretos do dono têm prioridade sobre o radar.
 
 ## MARCA laycmballes (8357037) — NÃO USAR (decisão do dono, 26/11)
@@ -174,7 +176,8 @@ frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mã
   a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
   DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.
 
-## TESTE TIKTOK 2/DIA — SÓ GAMES (decisão do dono, 29/11 → 06/12)
+## TESTE TIKTOK 2/DIA — SÓ GAMES (decisão do dono, 29/11 → 06/12) — ENCERRADO em 06/12
+> V38: o teste terminou; o lembrete de 07/12 (trig_01YVvSNkeHpnwgqNkKe3mRjN) traz o resultado. Até o dono decidir, o TikTok entra nos 3 horários da grade (13:00, 15:30 e 21:30).
 Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos de GAMES por dia**: **games C (post 13:00)** e **games B (post 21:30)**. Na rotina **games A (15:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). **Guerra não vai ao TikTok.** Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara e o dono decide.
 
 ## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
@@ -202,7 +205,18 @@ O canal agora é de **um tema só: games**. O algoritmo precisa entender o públ
 5. **Lição do vídeo (consistência inteligente):** no **3º dia** depois do post, anote em `serie-games/historico.md`, seção "Resultado ao 3º dia", as views, a % que continuou assistindo (depois dos primeiros segundos), a % de conclusão e **1 lição** ("repetir: …" ou "evitar: …"). Sem dado na rede: "sem dados", nunca chute. Antes de escolher a pauta, leia as 5 últimas lições.
 6. **Shorts testados em bolha:** os primeiros 300–2.000 views dizem se o vídeo foi bem. O que olhar: retenção dos 1ºs segundos, conclusão, replay e cliques no perfil. Não apague nem reposte por causa dos primeiros números (fala com o dono antes).
 
-## LOTE SEMANAL (V35, dono 04/12) — vale acima dos horários antigos (A 15:30, B 21:30, C 13:00)
+## GRADE FIXA (V38, dono 06/12/2026) — vale acima da V35 e dos horários antigos
+Dono: "já deixa fixo os das 13, das 15h30 e das 21h30 ... todos os dias. Aí depois, se tiver coisa viral, se tiver algum longa ou algum corte específico, a gente encaixa durante o dia."
+- **3 vídeos curtos de games por dia, às 13:00, 15:30 e 21:30**, em TikTok, YouTube Shorts, Facebook, Instagram e Kwai. **Todos feitos e agendados com antecedência no lote**; nada fica para o próprio dia.
+- **Lote de domingo** (rotina trig_01PNQfb4bgCF7rYwbYbQwYao): **21 vídeos**, 3 por dia, de segunda a domingo da semana seguinte. Temas que não envelhecem; mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), método do canal (V34) e `pauta_repetida.py` (também entre os 21).
+- **Voz do dono no ElevenLabs liberada no lote:** 1 geração por vídeo (`trava_elevenlabs.py`), ~21 por semana. Sem crédito → Antonio e aviso ao dono.
+- **Primeira semana:** 07 a 13/12 (21 vídeos), em produção na sessão de games em 06/12.
+- **EXTRAS** (notícia quente, viral, longo, corte especial) entram **além da grade**, em horário livre (sugestão: **10:00 ou 17:00**). Ocupados: 12:00, 18:00 e 21:00 (Shorts de cortes no YouTube), 13:00 (longo de cortes no YouTube; pode dividir com o Short de games) e 19:00 (longo de games, quando houver).
+- **Rotinas:** games B (trig_019Dj1iP7KxmuWYRRezRHADJ) e C (trig_01XSTsAnnMWqY1SL29isk5zt) **desligadas em 06/12** (não apagadas). Games A (trig_01HoqBXzWXKuSLPGyJsvMZZS) vira **rotina de extra**: só posta se houver notícia ou viral forte, em horário livre. A notícia diária fixa das 15:30 (V35) deixou de existir.
+- **TikTok:** o teste V24 terminou em 06/12; até o dono decidir (lembrete de 07/12), entra nos 3 horários.
+- Render final só no PC (V13), com o vigia; post que não ficar pronto é adiado e o dono avisado. Registre os 21 no `serie-games/historico.md` e no `kwai/fila.json`.
+
+## LOTE SEMANAL (V35, dono 04/12) — SUBSTITUÍDO pela GRADE FIXA (V38) acima; fica só como histórico
 - **2 vídeos de games por dia:** 1 do lote às **21:30** + 1 notícia quente às **15:30** (dono, 05/12: 13:00 é do longo de cortes no YouTube).
 - **Domingo = dia do lote** (rotina trig_01PNQfb4bgCF7rYwbYbQwYao, domingo 08:23 Cuiabá, sessão de games): produz **7 vídeos com temas que não envelhecem** (mecanismo, bastidores, recordes, "como funciona"; nada que dependa de notícia da semana), um para cada dia de **segunda a domingo da semana seguinte**, todos agendados às **21:30**. Cada vídeo passa pelos mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), pelo método do canal (V34) e pela pauta sem repetir (`pauta_repetida.py`, também entre os 7).
 - **Notícia quente diária:** segue na rotina A, às **15:30** (decisão do dono em 05/12; não vai mais para as 13:00, porque no YouTube 12h, 13h, 18h e 21h são dos cortes).
