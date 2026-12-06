@@ -1,7 +1,7 @@
 # YouTube — canal Peça por Peça (UCzmRI5RdTmEY_xcG8KxWVOQ) — sessão dedicada
 
 Meta: nível 1 de monetização (500 inscritos + 3.000 h em vídeos longos em 365 dias). Marca Metricool 8356514.
-Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de games, 13:00/15:30/21:30, e de guerra, 10:00/18:00).
+Horários desta sessão no YouTube: **08:00 e 20:00** (⚠ V40, 06/12: games às 10:00/15:30/21:30, longo de cortes às 12:00, Shorts de cortes às 14:00/18:00/21:00; guerra pausada).
 
 ## Shorts de guerra (catálogo) — NEWS_POLITICS, isAiGeneratedContent true, madeForKids false
 | Data/hora | Vídeo | Metricool |
@@ -23,7 +23,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 - 27/11: o dono ativou a verificação em duas etapas da Conta Google (requisito da monetização).
 - 01/12: o dono pediu para PAUSAR a operação. Rotinas desta sessão desligadas (radar viral, relatório semanal e longo 4) e o longo 3 virou rascunho. Para retomar: religar os gatilhos e tirar o rascunho.
 
-## Cortes das lives da Kick (1 por dia às 12:00; dono 04/12; descrição com 'Imagens usadas com autorização dos criadores.')
+## Cortes das lives da Kick (1 por dia, fixo às 12:00 desde 07/12, V40; foi 13:00 em 06 e 07/12; dono 04/12; descrição com 'Imagens usadas com autorização dos criadores.')
 | Data | Longo | Metricool |
 |---|---|---|
 | 04/12 21:37 (1ª tentativa às 21:00 falhou: título com mais de 100 caracteres) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454951293 — https://www.youtube.com/watch?v=cMyFcpF46xw |
@@ -31,7 +31,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 | 07/12 13:00 | Cortes 03 — A pia da Mandy no GTA 6 (2 partes), Mbappé no pacote do FC, vitória no LoL (10:29; montado no PC; V37: biquíni sem nudez conferido; capa A "ERA SÓ A PIA") | 456316838 |
 - 05/12: o dono atualizou o canal no Studio: descrição nova, identificador @, links (TikTok, Instagram, Facebook) e marca-d'água do mascote em 'Todo o vídeo'.
 
-## Shorts de cortes (12h · 18h · 21h; Gaules nas 18h até 08/12)
+## Shorts de cortes (14h · 18h · 21h desde a V40, 06/12; antes 12h; Gaules nas 18h até 08/12)
 | Quando | Short | Metricool |
 |---|---|---|
 | 05/12 18:00 | GAULES E A FEIJOADA LIGHT?! (41 s, refeito sem silêncio no início + link do longo) | 455399988 |

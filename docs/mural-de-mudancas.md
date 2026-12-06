@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-06 — Longo de cortes fixo às 12:00 e games da manhã às 10:00 (V40)
+- **O que é:** o longo de cortes de lives de games (skill `cortes-kick`) sai todo dia às **12:00** no YouTube (era 13:00). Os Shorts de cortes das 12:00 vão para as **14:00** (18:00 e 21:00 iguais). O Short fixo de games das 13:00 vai para as **10:00** em todas as redes, num post só: é o melhor horário da manhã medido no Metricool em 06/12 para 07 a 13/12 (TikTok, YouTube e Facebook 10:00; Instagram sem dado, usa o do Facebook). Grade de games: 10:00, 15:30 e 21:30. Extras em horário livre, a pelo menos 1 h de um fixo; 10:00 deixa de ser sugestão. Atualiza os horários da V38/V39.
+- **No que ajuda:** cada formato ganha o seu horário, sem dois posts do YouTube no mesmo minuto, e o Short da manhã sai no pico medido.
+- **O que muda:** dono: vai mandar mais links de streamers para monitorar. Sessão de games: lote e posts com o fixo às 10:00 (ajusta o prompt da rotina). Sessão do YouTube: longo de cortes às 12:00 e Shorts de cortes às 14:00, 18:00 e 21:00 (ajusta os prompts das rotinas). PC: nada muda. Trava: `regras_post.json` não trava esses horários; conferir na auditoria semanal.
+
 ## 2026-12-06 — Lote de games no sábado, agenda da semana no domingo (V39)
 - **O que é:** o lote semanal de games (21 vídeos da grade 13:00, 15:30 e 21:30) passa a ser feito no **sábado**, não mais no domingo. A rotina LOTE (trig_01PNQfb4bgCF7rYwbYbQwYao) foi para sábado às 13:47 (Cuiabá); 1º disparo em 12/12. Os renders finais rodam no PC no sábado à noite. No domingo às 08:41 a rotina trig_01UGdHrCgqFEVHzKCJHEmzXX manda ao dono a agenda da semana (grade fixa, extras e o que falta). Extras saem em qualquer horário livre, a pelo menos 1 h de um fixo (10:00 e 17:00 viram só sugestão). Atualiza o dia do lote da V35/V38.
 - **No que ajuda:** o PC renderiza à noite, sem disputar o dia, e o dono começa a semana vendo tudo o que vai sair e o que falta.
