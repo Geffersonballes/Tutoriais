@@ -1,0 +1,265 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Evitados prints com arma, tiro, sangue ou conteúdo sensual (recusados: Jason_Duval_07 e Jason_and_Lucia_06 por arma, Vice_City_06 por conteúdo sensual).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_zerar_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/4741e02d-6cd4-4edf-bbdb-8782ee6ce94c.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "CONV": {
+   "arquivo": "broll/jogo/conversivel.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (Jason e Lucia no conversível)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/cidade_noite.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "PRISAO": {
+   "arquivo": "broll/jogo/prisao.jpg",
+   "nome": "Print oficial Lucia_Caminos_05 (Lucia de uniforme laranja na prisão)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_05.jpg)"
+  },
+  "PATIO": {
+   "arquivo": "broll/jogo/lucia_treino.jpg",
+   "nome": "Print oficial Lucia_Caminos_09 (Lucia sentada no aparelho de treino)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_09.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/rua_carro.jpg",
+   "nome": "Print oficial Vice_City_09 (carro azul na rua)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "ROSA": {
+   "arquivo": "broll/jogo/carro_rosa.jpg",
+   "nome": "Print oficial Vice_City_24 (carro rosa personalizado)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "MON": {
+   "arquivo": "broll/jogo/monitores.jpg",
+   "nome": "Print oficial Raul_Bautista_01 (ao telefone, monitores)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Raul_Bautista_01.jpg)"
+  },
+  "DIR": {
+   "arquivo": "broll/jogo/dirigindo.jpg",
+   "nome": "Print oficial Jason_Duval_19 (dirigindo à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_19.jpg)"
+  },
+  "CIDADE": {
+   "arquivo": "broll/jogo/cidade_dia.jpg",
+   "nome": "Print oficial Vice_City_03 (cidade de dia, de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/marina.jpg",
+   "nome": "Print oficial Vice_City_15 (marina e prédios)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "ARV": {
+   "arquivo": "broll/jogo/arvore.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol (casal ao longe))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "ILHA": {
+   "arquivo": "broll/jogo/ilhas.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas de Leonida Keys)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/torres_baia.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "POLI": {
+   "arquivo": "broll/jogo/perseguicao.jpg",
+   "nome": "Print oficial Vice_City_17 (viaturas na ponte, ao longe)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_17.jpg)"
+  },
+  "PANT": {
+   "arquivo": "broll/jogo/pantano.jpg",
+   "nome": "Print oficial Grassrivers_05 (pântano com a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/por_do_sol.jpg",
+   "nome": "Print oficial Ambrosia_04 (campo no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.3,
+   "fonte": "CONV",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: zerar o GTA 6"
+  },
+  {
+   "de": 3.3,
+   "ate": 7.08,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "resposta curta: não"
+  },
+  {
+   "de": 7.08,
+   "ate": 11.5,
+   "fonte": "PRISAO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a Lucia presa"
+  },
+  {
+   "de": 11.5,
+   "ate": 15.04,
+   "fonte": "PATIO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "ficha suja"
+  },
+  {
+   "de": 15.04,
+   "ate": 19.9,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "as missões"
+  },
+  {
+   "de": 19.9,
+   "ate": 25.14,
+   "fonte": "ROSA",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "roubar carro, assalto, banco"
+  },
+  {
+   "de": 25.14,
+   "ate": 30.5,
+   "fonte": "MON",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "Rob Nelson / dinheiro"
+  },
+  {
+   "de": 30.5,
+   "ate": 36.5,
+   "fonte": "DIR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "vender carro / assaltar"
+  },
+  {
+   "de": 36.5,
+   "ate": 40.0,
+   "fonte": "CIDADE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a lei de verdade"
+  },
+  {
+   "de": 40.0,
+   "ate": 43.58,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "roubar carro é crime"
+  },
+  {
+   "de": 43.58,
+   "ate": 48.5,
+   "fonte": "ARV",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada"
+  },
+  {
+   "de": 48.5,
+   "ate": 53.56,
+   "fonte": "ILHA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "sem vítimas, 45 h"
+  },
+  {
+   "de": 53.56,
+   "ate": 59.0,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o truque: salvar"
+  },
+  {
+   "de": 59.0,
+   "ate": 64.9,
+   "fonte": "POLI",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "a polícia resolveu"
+  },
+  {
+   "de": 64.9,
+   "ate": 70.0,
+   "fonte": "PANT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA"
+  },
+  {
+   "de": 70.0,
+   "ate": 78.14,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-12-06_gta6-despistar-policia"
+}
