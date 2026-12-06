@@ -30,10 +30,10 @@ e conta ao dono o que é novo.
 - **No que ajuda:** o vídeo fica dinâmico e a pessoa vê exatamente onde clicar.
 - **O que muda:** todo `compor.py` novo da Parte 1 define os focos (`FOCO`/`ENFASE`).
 
-## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (V38)
+## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (complemento da V37)
 - **O que é:** o dono pediu para liberar também nudez e sexo explícito, ódio e aposta. Passa agora o cassino e a loot box DENTRO do jogo (o cassino do GTA, o pacote do FC). Continuam fora: aposta com dinheiro real (live de slots ou bet, patrocínio, link ou código de casa de aposta), porque o YouTube proíbe direcionar para aposta não aprovada; nudez e sexo explícito, que dão strike e remoção pelas regras do YouTube; e ódio contra grupos, que o Claude não publica.
 - **No que ajuda:** mais clipes aproveitáveis (pacote do FC, cassino do GTA) sem risco de strike.
-- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem a V38.
+- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem esse complemento da V37. (Corrigido em 06/12: o rótulo era "V38", mas a V38 é a grade fixa de games.)
 
 ## 2026-12-05 — Cortes de live: xingamento e insinuação passam no corpo, embalagem limpa (V37)
 - **O que é:** regra nova do dono: "insinuação, xingamento pesado, cenas +18 de jogo pode passar, isso prende a atenção". Nos longos de cortes da Kick e nos Shorts de cortes do Gaules, **passam no corpo** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo (tiroteio, sangue, biquíni, flerte, beijo no GTA). **Continuam fora:** nudez explícita, ato sexual mostrado (inclusive sexo do GTA), cassino/aposta, ódio ou ofensa a grupo e canal +18 da Kick. **Embalagem sem palavrão:** primeiros 15 s (abertura e 1ª peça do longo; 1º segundo do Short), título, capa e descrição. A trava `conferir_youtube.py` ganhou `--capa` e `--descricao` e bloqueia palavrão no título, na capa e na descrição.
