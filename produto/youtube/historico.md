@@ -35,3 +35,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (fora dos horários de gam
 | Quando | Short | Metricool |
 |---|---|---|
 | 05/12 18:00 | GAULES E A FEIJOADA LIGHT?! (41 s, refeito sem silêncio no início + link do longo) | 455399988 |
+| 06/12 18:00 | PIZZA DE FRANGO COM CATUPIRI VAI QUEIJO? (31 s, 1º lote do PC) | 456679870 |
+| 07/12 18:00 | O PATO PENDURADO NO RESTAURANTE (38 s, IRL em Singapura, tela cheia) | 456680030 |
+| 08/12 18:00 | A DÚVIDA SINCERA DO CHAT SOBRE O CABO HDMI (23 s, insinuação — V37) | 456680073 |
+| 09/12 18:00 | DINO X TORO LOCO: A LUTA COM FANTASIA (38 s) | 456680130 |
