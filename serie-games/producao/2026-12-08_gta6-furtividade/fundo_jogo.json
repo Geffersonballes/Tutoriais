@@ -1,0 +1,265 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados: todos os prints com arma (Jason_Duval_05/08/09/10/12/16/17, Jason_and_Lucia_02/04/06/07/08/09/11/12/15/17/19, Lucia_Caminos_04/07/08/11/12/13/14, Vice_City_12/14, Mount_Kalaga_National_Park_03), Port_Gellhorn_02/03 (droga) e os de conteúdo sensual (Port_Gellhorn_04/07, Vice_City_06/07/18/23, Boobie_Ike_04, DreQuan_Priest_01, Jason_and_Lucia_10/14).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_furtividade_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/d3af49de-2832-4909-9d98-67f2e0b2a5c3.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite vista de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "MOTEL": {
+   "arquivo": "broll/jogo/Port_Gellhorn_01.jpg",
+   "nome": "Print oficial Port_Gellhorn_01 (motel Starlet à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_01.jpg)"
+  },
+  "AMB": {
+   "arquivo": "broll/jogo/Ambrosia_02.jpg",
+   "nome": "Print oficial Ambrosia_02 (cidade de Ambrosia à noite, de longe)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_02.jpg)"
+  },
+  "CIMA": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (Vice City vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "VIADUTO": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (rua embaixo do viaduto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "GAS": {
+   "arquivo": "broll/jogo/Vice_City_22.jpg",
+   "nome": "Print oficial Vice_City_22 (posto à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_22.jpg)"
+  },
+  "BARCO": {
+   "arquivo": "broll/jogo/Grassrivers_03.jpg",
+   "nome": "Print oficial Grassrivers_03 (aerobarco no meio do mato, visto de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_03.jpg)"
+  },
+  "PANT": {
+   "arquivo": "broll/jogo/Grassrivers_05.jpg",
+   "nome": "Print oficial Grassrivers_05 (pântano com a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "BICHOS": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_05.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_05 (bichos no mato do parque)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_05.jpg)"
+  },
+  "PESCA": {
+   "arquivo": "broll/jogo/Jason_Duval_03.jpg",
+   "nome": "Print oficial Jason_Duval_03 (Jason pescando no barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_03.jpg)"
+  },
+  "VILA": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (vila sobre a água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "NOITE2": {
+   "arquivo": "broll/jogo/Vice_City_08.jpg",
+   "nome": "Print oficial Vice_City_08 (cidade à noite com roda-gigante)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  },
+  "CAIAQUE": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_06.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "ILHA": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas de Leonida Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/Port_Gellhorn_06.jpg",
+   "nome": "Print oficial Port_Gellhorn_06 (Port Gellhorn no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_06.jpg)"
+  },
+  "ARVORE": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.0,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o guarda te pega de 2 jeitos"
+  },
+  {
+   "de": 4.0,
+   "ate": 8.25,
+   "fonte": "MOTEL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "só o escuro?"
+  },
+  {
+   "de": 8.25,
+   "ate": 12.8,
+   "fonte": "AMB",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 1: o olho"
+  },
+  {
+   "de": 12.8,
+   "ate": 17.55,
+   "fonte": "CIMA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o alerta sobe"
+  },
+  {
+   "de": 17.55,
+   "ate": 22.8,
+   "fonte": "VIADUTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 2: agachar"
+  },
+  {
+   "de": 22.8,
+   "ate": 28.19,
+   "fonte": "GAS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "não é invisível"
+  },
+  {
+   "de": 28.19,
+   "ate": 33.0,
+   "fonte": "BARCO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: o ouvido"
+  },
+  {
+   "de": 33.0,
+   "ate": 38.31,
+   "fonte": "PANT",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "devagar = menos barulho"
+  },
+  {
+   "de": 38.31,
+   "ate": 42.9,
+   "fonte": "BICHOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 4: a cobertura"
+  },
+  {
+   "de": 42.9,
+   "ate": 47.59,
+   "fonte": "PESCA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "mato alto"
+  },
+  {
+   "de": 47.59,
+   "ate": 51.5,
+   "fonte": "VILA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada"
+  },
+  {
+   "de": 51.5,
+   "ate": 55.0,
+   "fonte": "NOITE2",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "garrafa no canto"
+  },
+  {
+   "de": 55.0,
+   "ate": 58.97,
+   "fonte": "CAIAQUE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "assobio: caminho livre"
+  },
+  {
+   "de": 58.97,
+   "ate": 63.5,
+   "fonte": "ILHA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "nem visto, nem ouvido"
+  },
+  {
+   "de": 63.5,
+   "ate": 68.0,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA"
+  },
+  {
+   "de": 68.0,
+   "ate": 73.3,
+   "fonte": "ARVORE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "modelo 2026-12-08_gta6-assalto, mas a linha de fontes subiu para 0.405 (metade de cima, logo acima do crédito): em 0.80 ela cruzava a cabeça do Pixel, o cone e os guardas"
+}
