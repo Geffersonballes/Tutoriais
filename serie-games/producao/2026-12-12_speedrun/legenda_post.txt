@@ -1,0 +1,17 @@
+Como funciona um speedrun recorde? ⏱️⭐ No Super Mario 64, o jogo pede 70 estrelas para chegar ao fim, mas os recordistas zeram com 16. Trapaça? Não: são 4 regras. 1) A categoria: no any%, vale chegar ao fim de qualquer jeito; no 100%, precisa completar tudo. 2) O glitch: na maioria das categorias, falha do jogo vale. No Mario 64, o "pulo longo para trás" repetido na escada infinita ganha tanta velocidade que passa dela sem as 70 estrelas; o recorde da categoria 16 estrelas está abaixo de 15 minutos (14min32s, julho de 2026, segundo a GamesRadar). Quem não quer falha corre no "glitchless". 3) O relógio: no RTA vale o tempo real, do começo ao fim, sem pausar; no IGT, vale o cronômetro do próprio jogo. 4) A prova: no speedrun.com, moderadores conferem os tempos, e quem chega perto do topo manda o vídeo inteiro, sem corte. Em 2020, um recorde famoso de Minecraft foi removido porque a sorte nos itens era boa demais; meses depois, o jogador admitiu que o jogo estava modificado (ele disse que não sabia). Recorde é ser rápido dentro da regra. Fontes: Wikipedia, sm64.com, GamesRadar, Speedrun History, guia de speedrun de 0xabad1dea, PC Gamer. Super Mario 64 é marca da Nintendo e Minecraft é marca da Mojang/Microsoft; este vídeo não é oficial e não tem endosso delas. Animação original (sem imagens dos jogos). E você: prefere any% ou 100%?
+
+#games #gamer #speedrun #supermario64 #pecaporpeca
+
+Título TikTok: Como funciona um speedrun recorde?
+Título YouTube: Como funciona um speedrun recorde? #shorts
+Título Facebook: Como funciona um speedrun recorde?
+Título Instagram: Como funciona um speedrun recorde?
+
+Opções de título/capa (V34, 3 opções; escolhida a 1 — ver status.md):
+1. Como funciona um speedrun recorde? (capa: 70 ESTRELAS? / ZEROU COM 16)
+2. O jogo pede 70 estrelas. O recorde zera com 16 (capa: PEDE 70 / ZERA COM 16)
+3. Glitch é trapaça no speedrun? (capa: GLITCH / VALE?)
+
+Produto Kwai Shop: cronômetro digital de mesa / timer de cozinha com alarme (buscar: "cronometro digital timer mesa") — alternativa: controle sem fio genérico para PC/celular ("controle gamer sem fio pc celular"). Genéricos, SEM marca Nintendo, Mario ou Minecraft.
+
+Obs.: lote semanal 06/12, vídeo 17 — post sábado 12/12 às 15:30 (Cuiabá) COM TikTok: TikTok + YouTube Shorts + Facebook Reel + Instagram Reel + Kwai, marca 8356514. NÃO agendado nesta sessão (render só no PC; agendar depois do QC do final.mp4). Formato: Pixel em tela inteira (sem tela dividida, sem fundo_jogo.json).
