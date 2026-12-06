@@ -1,9 +1,11 @@
 ---
 name: cortes-kick
-description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 90 s ou mais (GTA 6 na frente, qualquer game), barra sexo e nudez explícitos, aposta com dinheiro real e ódio (insinuação, xingamento, cena madura de jogo e cassino/loot box DENTRO do jogo passam no corpo desde 05/12, V37/V38), põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 13:00 do dia seguinte. Use quando a rotina disparar ou o dono pedir um longo de cortes.
+description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 90 s ou mais (GTA 6 na frente, qualquer game), barra sexo e nudez explícitos, aposta com dinheiro real e ódio (insinuação, xingamento, cena madura de jogo e cassino/loot box DENTRO do jogo passam no corpo desde 05/12, V37/V38), põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 12:00 do dia seguinte (fixo todo dia, V40). Use quando a rotina disparar ou o dono pedir um longo de cortes.
 ---
 
-# Longo de cortes da Kick (1 por dia, post às 13:00 de Cuiabá; era 12:00 até 05/12)
+# Longo de cortes da Kick (1 por dia, post FIXO às 12:00 de Cuiabá; V40, dono 06/12)
+
+> **V40 (dono, 06/12/2026):** "O vídeo longo você pode colocar como fixo também todos os dias às 12 horas." O longo de cortes de lives de games sai **todo dia às 12:00** no YouTube (foi 13:00 de 05 a 06/12). Os **Shorts de cortes** saem às **14:00**, 18:00 e 21:00 (o das 12:00 foi para as 14:00). Às 10:00, 15:30 e 21:30 saem os Shorts de games. O dono vai mandar mais links de streamers para monitorar: some à lista da descoberta.
 
 Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descricao.txt). Montagem: `ferramentas/montar_longo.py` no PC (tipo "longo" do `render_fila`).
 
@@ -26,14 +28,14 @@ Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descr
    - Atualizar usados.json e fazer commit e push.
    - Se não houver material bom para 8,5 min, avisar em vez de forçar.
 4. Pedido ao PC: `render_fila/pendente/<data>_longo-cortes-NN.json` = `{"tipo": "longo", "pasta": "produto/youtube/longos/cortes-NN", "sessao": "youtube", "criado": "<UTC>Z"}`, commit e push.
-5. Vigie com `python3 ferramentas/vigiar_render.py <id> --post <amanhã>T13:00`. Em ALERTA, avise o dono (PushNotification + 1 linha), repita a cada 30 min e continue esperando. Não renderizar na nuvem.
+5. Vigie com `python3 ferramentas/vigiar_render.py <id> --post <amanhã>T12:00`. Em ALERTA, avise o dono (PushNotification + 1 linha), repita a cada 30 min e continue esperando. Não renderizar na nuvem.
 6. Quando ficar PRONTO, baixe a url, faça a folha e confira. Agende no Metricool, marca 8356514, só YouTube:
-   - **Horário:** amanhã às 13:00 de Cuiabá.
+   - **Horário:** amanhã às 12:00 de Cuiabá (fixo, V40).
    - **youtubeData:** type "video", category GAMING, madeForKids false, isAiGeneratedContent true, privacy public.
    - **Título:** "Melhores momentos das lives: <2 destaques> e mais | Cortes #NN". **No máximo 100 caracteres**: o YouTube recusa título maior, como aconteceu no cortes 01 em 04/12.
    - **Título nunca em 1ª pessoa** (dono, 05/12, via sessão principal): o título narra o momento de fora ("DAVY JONES CHOROU NA LIVE"), nunca como se o streamer falasse ("CHOREI NA LIVE"). Vale também para os Shorts de cortes do Gaules.
    - **Descrição (dono 04/12, obrigatório):** a linha "Imagens usadas com autorização dos criadores." e o link de cada streamer que aparece (Kick e, se tiver, YouTube).
    - **Texto:** descricao.txt + os capítulos do pronto/<id>.json + a linha "▶ Mais peças: <link do longo de games mais recente>".
    - **Capa e comentário:** videoCoverMilliseconds 17500 e firstCommentText pedindo inscrição.
-   - **Antes:** confira se não há outro post do YouTube às 13:00 (getScheduledPosts).
+   - **Antes:** confira se não há outro post do YouTube às 12:00 (getScheduledPosts). Os Shorts de cortes ficam às 14:00, 18:00 e 21:00.
 7. Faça a linha em `produto/youtube/historico.md` (seção Cortes), commit e push, e mande ao dono 3 linhas (link/horário e destaques).
