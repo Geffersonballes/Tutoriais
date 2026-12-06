@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-06 — Lote de games no sábado, agenda da semana no domingo (V39)
+- **O que é:** o lote semanal de games (21 vídeos da grade 13:00, 15:30 e 21:30) passa a ser feito no **sábado**, não mais no domingo. A rotina LOTE (trig_01PNQfb4bgCF7rYwbYbQwYao) foi para sábado às 13:47 (Cuiabá); 1º disparo em 12/12. Os renders finais rodam no PC no sábado à noite. No domingo às 08:41 a rotina trig_01UGdHrCgqFEVHzKCJHEmzXX manda ao dono a agenda da semana (grade fixa, extras e o que falta). Extras saem em qualquer horário livre, a pelo menos 1 h de um fixo (10:00 e 17:00 viram só sugestão). Atualiza o dia do lote da V35/V38.
+- **No que ajuda:** o PC renderiza à noite, sem disputar o dia, e o dono começa a semana vendo tudo o que vai sair e o que falta.
+- **O que muda:** dono: deixa o PC ligado no sábado à noite e lê a agenda no domingo de manhã. Sessão de games: produz o lote no sábado (ajusta o prompt da LOTE). Sessão principal: manda a agenda no domingo. PC: recebe os ~21 renders no sábado à noite.
+
 ## 2026-12-06 — Grade fixa de games: 3 por dia às 13:00, 15:30 e 21:30, tudo no lote (V38)
 - **O que é:** todo dia, 3 Shorts de games às 13:00, 15:30 e 21:30 em TikTok, YouTube Shorts, Facebook, Instagram e Kwai, feitos e agendados com antecedência. O lote de domingo passa a fazer 21 vídeos (3 por dia), com a voz do dono (1 geração por vídeo). Extras (notícia, viral, longo, corte) entram além da grade em horário livre (10:00 ou 17:00). A notícia fixa das 15:30 (V35) sai. Rotinas B e C desligadas (não apagadas); A vira rotina de extra. O teste do TikTok (V24) terminou: até o dono decidir, TikTok nos 3 horários. Atualiza a V35.
 - **No que ajuda:** nada fica para o próprio dia, então o render no PC não aperta o horário do post e a grade não falha. O que é quente entra por cima, sem tirar vídeo da grade.

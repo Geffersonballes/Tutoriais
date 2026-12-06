@@ -4,7 +4,7 @@ description: Rotina da série 2 "Fase por Fase" no TikTok geffersonballes1 + You
 ---
 # Série 2 — Fase por Fase
 
-> **V34 (dono, 04/12/2026): SÓ GAMES em todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai). A guerra está pausada. Esta skill é hoje a única série da sessão principal. Método do canal (outlier, título e capa antes, 1º segundo, lição do vídeo): seção **MÉTODO DO CANAL (V34)** no fim. **Ritmo atual (V38, dono 06/12): GRADE FIXA de 3 vídeos por dia às 13:00, 15:30 e 21:30, todos feitos no lote de domingo (21 por semana); extras (notícia, viral, longo, corte) entram além da grade em horário livre** — seção **GRADE FIXA (V38)** no fim (vale acima da V35 e dos horários antigos).
+> **V34 (dono, 04/12/2026): SÓ GAMES em todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai). A guerra está pausada. Esta skill é hoje a única série da sessão principal. Método do canal (outlier, título e capa antes, 1º segundo, lição do vídeo): seção **MÉTODO DO CANAL (V34)** no fim. **Ritmo atual (V38, dono 06/12): GRADE FIXA de 3 vídeos por dia às 13:00, 15:30 e 21:30, todos feitos no lote de sábado (V39; 21 por semana, render no PC sábado à noite, agenda ao dono domingo de manhã); extras (notícia, viral, longo, corte) entram além da grade em horário livre** — seção **GRADE FIXA (V38)** no fim (vale acima da V35 e dos horários antigos).
 
 Mesmo pipeline da skill `tiktok-peca-por-peca` (leia-a: máquina, narração, Blender, composição, QC,
 Picsart, Metricool), com estas diferenças. Configuração em `serie-games/config.md`.
@@ -208,10 +208,12 @@ O canal agora é de **um tema só: games**. O algoritmo precisa entender o públ
 ## GRADE FIXA (V38, dono 06/12/2026) — vale acima da V35 e dos horários antigos
 Dono: "já deixa fixo os das 13, das 15h30 e das 21h30 ... todos os dias. Aí depois, se tiver coisa viral, se tiver algum longa ou algum corte específico, a gente encaixa durante o dia."
 - **3 vídeos curtos de games por dia, às 13:00, 15:30 e 21:30**, em TikTok, YouTube Shorts, Facebook, Instagram e Kwai. **Todos feitos e agendados com antecedência no lote**; nada fica para o próprio dia.
-- **Lote de domingo** (rotina trig_01PNQfb4bgCF7rYwbYbQwYao): **21 vídeos**, 3 por dia, de segunda a domingo da semana seguinte. Temas que não envelhecem; mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), método do canal (V34) e `pauta_repetida.py` (também entre os 21).
+- **Lote de SÁBADO** (V39, dono 06/12; rotina trig_01PNQfb4bgCF7rYwbYbQwYao, sábado 13:47 Cuiabá, 1º disparo 12/12; antes era domingo): **21 vídeos**, 3 por dia, de segunda a domingo da semana seguinte. Temas que não envelhecem; mesmos portões (fatos ⛔, conformidade ⛔, QC ⛔), método do canal (V34) e `pauta_repetida.py` (também entre os 21).
 - **Voz do dono no ElevenLabs liberada no lote:** 1 geração por vídeo (`trava_elevenlabs.py`), ~21 por semana. Sem crédito → Antonio e aviso ao dono.
 - **Primeira semana:** 07 a 13/12 (21 vídeos), em produção na sessão de games em 06/12.
-- **EXTRAS** (notícia quente, viral, longo, corte especial) entram **além da grade**, em horário livre (sugestão: **10:00 ou 17:00**). Ocupados: 12:00, 18:00 e 21:00 (Shorts de cortes no YouTube), 13:00 (longo de cortes no YouTube; pode dividir com o Short de games) e 19:00 (longo de games, quando houver).
+- **Render no sábado à noite (V39):** os 21 entram na fila do PC no sábado e renderizam à noite, com o vigia; tudo agendado até domingo de manhã.
+- **Agenda da semana no domingo de manhã (V39):** a rotina trig_01UGdHrCgqFEVHzKCJHEmzXX (domingo 08:41 Cuiabá, sessão principal) manda ao dono a agenda da semana: grade fixa (dia, horário, tema, status), extras e o que falta.
+- **EXTRAS** (notícia quente, viral, longo, corte especial) entram **além da grade**, em **qualquer horário livre**, com pelo menos **1 h de distância de um fixo** (V39, dono 06/12: "entre esses horários, ou quando encaixar, ou quando fizer o vídeo pode encaixar como extra"); 10:00 ou 17:00 são só sugestão. Ocupados: 12:00, 18:00 e 21:00 (Shorts de cortes no YouTube), 13:00 (longo de cortes no YouTube; pode dividir com o Short de games) e 19:00 (longo de games, quando houver).
 - **Rotinas:** games B (trig_019Dj1iP7KxmuWYRRezRHADJ) e C (trig_01XSTsAnnMWqY1SL29isk5zt) **desligadas em 06/12** (não apagadas). Games A (trig_01HoqBXzWXKuSLPGyJsvMZZS) vira **rotina de extra**: só posta se houver notícia ou viral forte, em horário livre. A notícia diária fixa das 15:30 (V35) deixou de existir.
 - **TikTok:** o teste V24 terminou em 06/12; até o dono decidir (lembrete de 07/12), entra nos 3 horários.
 - Render final só no PC (V13), com o vigia; post que não ficar pronto é adiado e o dono avisado. Registre os 21 no `serie-games/historico.md` e no `kwai/fila.json`.
