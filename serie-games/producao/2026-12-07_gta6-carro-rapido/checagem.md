@@ -1,0 +1,19 @@
+# Checagem — Qual é o carro mais rápido do GTA 6? — 06/12 (lote 06/12, grade nº 1, post 07/12 13:00)
+
+Feita na sessão (papel do `verificador-de-fatos`). O jogo saiu em 19/11/2026. A Rockstar não publica velocidade máxima em km/h nem mph; os guias usam a nota de velocidade (0 a 10) do menu do jogo. Por isso o vídeo fala em NOTA, nunca em km/h (estimativas em mph de guias anteriores ao lançamento, como "Itali RSX 135 mph", ficaram de fora). progameguides e grandtheft.gg deram 403 (não usados).
+
+| Afirmação | Fonte 1 | Fonte 2 | Status |
+|---|---|---|---|
+| O jogo não mostra velocidade em km/h/mph; cada carro tem nota de 0 a 10 | [Red Bull](https://www.redbull.com/int-en/gta-6-fastest-cars-and-vehicles) ("Actual top speeds in mph or kph aren't shown in the game") | [GTAScoop](https://gtascoop.com/guides/gta-6-fastest-cars/) ("GTA 6 doesn't show a top speed in mph", barra 0–10) · [OP.GG](https://op.gg/gta6/vehicles/fastest) ("Speed is the menu's rating, not a measured top speed") · [games.gg](https://games.gg/grand-theft-auto-vi/guides/fastest-cars-in-gta-6/) | OK |
+| Carro de série mais rápido: Truffade Thrax, nota 8,7 | GTAScoop (30/11: "stock speed rating of 8.7 out of 10") | OP.GG (Thrax 8.7, 1º de 104) · Red Bull ("the fastest standard car") · games.gg (8.7) · [KeenGamer](https://www.keengamer.com/articles/guides/gta-6-truffade-thrax-location-and-andrew-node-quest/) | OK |
+| O Thrax foi inspirado no Bugatti Divo | KeenGamer ("Bugatti Divo and Italdesign Zerouno") | [OfZen](https://www.ofzenandcomputing.com/fastest-cars-in-gta-6-top-10-ranked-vehicles-by-top-speed/) ("Blends the Bugatti Divo and the Zerouno") | OK |
+| O Thrax comum aparece num reboque no estacionamento do Boone Speedway; nem sempre aparece | games.gg ("trailer beside a SCOOP container in the outside car park at Boone Speedway"; "spawn isn't guaranteed") | GTAScoop ("On a trailer at Boone Speedway") · KeenGamer ("vehicle transporter… random spawn") | OK |
+| Versões especiais do Progen Emerus têm nota 8,9 (acima do Thrax comum) | Red Bull ("three-way tie at 8.9 between the Progen Black Widow, Honeycomb, and Seaspray Emerus") | games.gg (Seaspray, Black Widow e Honeycomb Emerus: 8.9) | OK |
+| O mais rápido do jogo: Thrax do Andrew Node, nota 9,2 | Red Bull (9.2 nas classificações) | KeenGamer ("Speed rating of 9.2") · games.gg (9.2) · [The Tab](https://thetab.com/2026/11/25/the-fastest-car-in-gta-6-is-andrew-nodes-truffade-thrax-and-heres-how-to-get-it) (título) | OK (a ficha da Red Bull e a ConsolePulse dizem 9,3; a maioria diz 9,2 → usado 9,2) |
+| Por quê: peças de preparação, mais velocidade e aceleração | Red Bull ("aftermarket parts that give it a noticeable performance boost") | KeenGamer ("upgraded performance parts") · games.gg ("improves speed and acceleration over the stock model") | OK |
+| Fica na garagem de uma mansão em Starfish Island; libera escaneando 10 pichações (No Flusher) em Vice Beach | Red Bull ("scan 10 of the 15 tags around Vice Beach"; mansão em Starfish Island) | KeenGamer ("scan ten of the fifteen No Flusher graffiti tags on Vice Beach") · games.gg | OK |
+| Registro custa 70 mil dólares do jogo | Red Bull ("registration costs $70,000") | games.gg ("Registration costs $70,000") | OK |
+
+Fora do roteiro: mph estimados (sem medição), Itali RSX "135 mph" (estimativa de fã), registro grátis do Moses (fonte única), Vitello (nota de veículo maior, mas não de velocidade), 9,3 (minoria).
+
+**Portão: APROVADO.** Conformidade (games): sem arma, tiro, sangue ou violência na fala, na cena e nas imagens. "Pichações" = coletáveis de investigação (escanear), nada de crime incentivado. Cena 3D só com objetos genéricos (superesportivo de brinquedo sem marca nem logotipo, reboque, garagem, barras de nota). Imagens do jogo SÓ na metade de cima, oficiais (GTAVI_Screenshots.zip de rockstargames.com/VI/media), crédito "Imagens: Rockstar Games".
