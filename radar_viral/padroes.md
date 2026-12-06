@@ -1,2 +1,3 @@
 - 30/11: 'Eu testei TODOS os X' (cheats de GTA 6) virou 3,7 mi em 1 dia: formato de teste e lista completa.
 - 05/12: GTA 6 domina tudo; as séries de gameplay por episódio (Techno Gamerz, de 5 a 11 mi cada) mostram que 'polícia', 'roubo' e 'carro dos sonhos' são os ganchos.
+- 06/12: o desafio "sem infringir nenhuma lei" (MrBeast) fez 19,4 mi em 19 h — regra/restrição + GTA 6 é o gancho mais forte da semana; furtividade e polícia seguem quentes.
