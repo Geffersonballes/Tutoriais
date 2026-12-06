@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-12-09_minecraft-mundos-infinitos",
+ "cena": "tiktok-geopolitica/motor/cena_minecraft_mundos_infinitos.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T19:34:48Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-06T22:12:30Z"
+}
