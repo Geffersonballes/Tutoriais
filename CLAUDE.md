@@ -26,6 +26,6 @@ Os renders dos vídeos são feitos **somente** no PC do dono (`render_fila/LEIA.
 ## Gestor de processos
 Regra nova do dono ("nova regra", "padronize", "a partir de agora") → agente `gestor-de-processos`: ele registra em `docs/processos.md`, aplica onde precisa ser cumprida (CLAUDE.md, fluxo, skills, agentes), cria uma trava em `ferramentas/` quando der, e escreve no `docs/mural-de-mudancas.md`. Ele também audita as etapas, mede tempo, custo e retrabalho, e propõe melhorias. No começo de cada sessão, leia o mural e conte ao dono o que é novo.
 
-O registro tem duas partes em `docs/processos.md`: Parte 1 (Negócio e Automação, na sessão própria) e Parte 2 (games, guerra, Metricool, Kwai, YouTube longo e render no PC, na sessão principal). Cada sessão cuida só da sua parte.
+O registro tem duas partes em `docs/processos.md`: Parte 1 (Negócio e Automação, na sessão própria) e Parte 2 (games, guerra, Metricool, Kwai, YouTube longo e render no PC, na sessão principal). Parte 3 (Crônicas da Varinha / Chronicles of the Wand, canal de Harry Potter, sessão própria; skill `cronicas-da-varinha`, pasta `projeto3/`) fica no fim do mesmo arquivo. Cada sessão cuida só da sua parte.
 
 Regras fixas (dono, 29/11): nada que gaste dinheiro ou crédito sem aprovação do dono na conversa; não apagar nada sem perguntar. Antes de push que mexa em processo, rode `python3 ferramentas/conferir_mural.py`.

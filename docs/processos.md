@@ -4,6 +4,8 @@ Duas partes, cada uma mantida pela sua sessão:
 - **Parte 1 — Negócio Peça por Peça e Automação Peça por Peça** (sessão própria, perfil pessoal do dono).
 - **Parte 2 — Games e Guerra** (sessão principal): séries "Fase por Fase" e "Peça por Peça", Metricool (marca 8356514),
   Kwai, YouTube longo e render no PC do dono. Fica no fim deste arquivo.
+- **Parte 3 — Crônicas da Varinha / Chronicles of the Wand** (sessão própria): canal dark bilíngue de Harry Potter,
+  marcas próprias no Metricool. Fica depois da Parte 2.
 
 # Parte 1 — Negócio Peça por Peça e Automação Peça por Peça
 
@@ -228,3 +230,33 @@ Pendentes de outra fonte (não repetidas aqui): as 6 propostas do `melhoria-cont
 `getAnalyticsDataByMetrics` aos agentes de métricas, que é de processo e espera o ok do dono; prints do TikTok
 Studio; like trocado por pergunta no TikTok; games de 40–55 s; teste API x app). Também seguem pendentes G3 (Kwai),
 G4 (modelo de status) e P6 (retomada do worker após queda, Parte 1, compartilhada).
+
+# Parte 3 — Crônicas da Varinha / Chronicles of the Wand (sessão própria)
+
+Canal dark bilíngue sobre o universo Harry Potter (PT-BR @cronicasdavarinha e EN @chroniclesofthewand), longos de
+YouTube + Shorts de funil (Facebook a definir). Configuração: `projeto3/cronicas-da-varinha/config.md`. Skill:
+`.claude/skills/cronicas-da-varinha/`. Separado das Partes 1 e 2: não usa as pastas, rotinas nem marcas delas.
+
+## Regras vigentes (Parte 3)
+
+| # | Regra | Desde | Origem | Onde está aplicada | Trava |
+|---|---|---|---|---|---|
+| T1 | Marcas próprias no Metricool, liberadas só para os posts do projeto 3. Nunca 8356514, 8049742, 8357037 ou 8368938. | 06/12 | dono | config.md, skill, regras_post.json (`projeto3`) | sim: `conferir_post.py` |
+| T2 | Selo de IA sempre (na tela + `isAiGeneratedContent` no YouTube). | 06/12 | dono | config.md, skill | sim: `conferir_post.py` |
+| T3 | Nada que gaste crédito (ElevenLabs, Picsart pago, anúncios) sem OK do dono na conversa. | 06/12 | dono | config.md, skill | sim: `trava_elevenlabs.py` (1 geração) |
+| T4 | Render final só no PC (`render_fila/`); na nuvem só prévia baixa. | 06/12 | dono (CLAUDE.md, 29/11) | skill | sim: `bloquear_render_nuvem.py` (Blender completo) |
+| T5 | Fatos em 2 fontes; o roteiro do Gemini não é fonte; teoria dita como teoria. | 06/12 | dono | config.md, skill (`verificador-de-fatos`) | não |
+| T6 | Proteção de direitos: sem cena corrida (trailer só 3–5 s, sem áudio), sem John Williams, sem deepfake/rosto de ator, sem página escaneada; do viral só tema e estrutura. | 06/12 | dono + briefing 01 do Gemini | config.md, skill (`revisor-de-conformidade`) | não |
+| T7 | Não apagar nada sem perguntar. | 06/12 | dono | config.md | não |
+
+## Fluxo atual (resumo, Parte 3)
+Pacote do Gemini (Drive) → checagem 2 fontes ⛔ → revisão do roteiro (magnético, PT/EN) → conformidade ⛔ → arte autoral
+(OK de crédito) → voz ElevenLabs PT/EN (OK de crédito) → prévia baixa ao dono → render final no PC → QC → Metricool
+(marcas do projeto 3) → histórico.
+
+## Pendências (Parte 3)
+- blogId da(s) marca(s) nova(s) (o dono cria em 06/12; PT e EN = 2 marcas, pois cada marca conecta 1 canal do YouTube).
+- OK do dono ao ritmo (proposta: 2 longos/semana em PT+EN + 5 Shorts/semana por idioma = 14) e ao orçamento de voz/imagem.
+- Facebook: página própria ou não.
+- Formato do pedido ao worker do PC para o longo 16:9 do projeto 3.
+

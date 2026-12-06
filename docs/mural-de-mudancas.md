@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-06 — Projeto 3: canal Crônicas da Varinha (Harry Potter, PT + EN)
+- **O que é:** projeto novo, numa sessão própria. É um canal dark e bilíngue sobre o universo Harry Potter: **Crônicas da Varinha** (PT) e **Chronicles of the Wand** (EN), com longos no YouTube e Shorts de funil. O Gemini faz a pauta e o roteiro, e o Claude checa, produz, pede o render ao PC e agenda. Foram criados a pasta `projeto3/cronicas-da-varinha/`, a skill `cronicas-da-varinha` e a seção "Parte 3" em `docs/processos.md`. A trava `conferir_post.py` ganhou o bloco `projeto3` em `regras_post.json`: as marcas novas valem só para este projeto, e nelas a trava confere o selo de IA e barra post de games/guerra.
+- **No que ajuda:** o canal novo fica separado das Partes 1 e 2. Nenhum post dele cai na marca 8356514, e nenhum post de games cai na marca dele.
+- **O que muda:** nada para as Partes 1 e 2 (a lista `projeto3.marcas` começa vazia). O dono cria a(s) marca(s) no Metricool e aprova o ritmo e o orçamento de voz/imagem antes de qualquer rotina. O PC vai receber pedidos com `"sessao": "projeto3"` quando o formato estiver combinado.
+
 ## 2026-12-05 — Vigia da live no PC manda batimento a cada hora
 - **O que é:** o PC passou 6 h sem mandar corte e a nuvem não tinha como saber se ele estava gravando. Agora o vigia do PC grava `render_fila/cortes_live/status_gaules.json` a cada hora (picos, PGL descartados, enviados, erros, segmentos) e o `lote.sh` mostra esse batimento. Quando chega versão nova pelo git, ele sai sozinho e o `.bat` religa.
 - **No que ajuda:** dá para diferenciar "PC parado" de "só teve partida da PGL".

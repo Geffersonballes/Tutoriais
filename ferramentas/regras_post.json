@@ -1,5 +1,5 @@
 {
-  "_leia": "Regras da trava ferramentas/conferir_post.py (hook antes de createScheduledPost/updateScheduledPost no Metricool). Parte 2 (games e guerra). Mudou a regra do dono? Mude aqui (gestor-de-processos), registre em docs/processos.md e no mural. 'ate' = último dia (data do post, horário de Cuiabá) em que a regra vale; null = sem prazo.",
+  "_leia": "Regras da trava ferramentas/conferir_post.py (hook antes de createScheduledPost/updateScheduledPost no Metricool). Parte 2 (games e guerra). Mudou a regra do dono? Mude aqui (gestor-de-processos), registre em docs/processos.md e no mural. 'ate' = último dia (data do post, horário de Cuiabá) em que a regra vale; null = sem prazo. Projeto 3 (Crônicas da Varinha): bloco 'projeto3' abaixo; marcas próprias só para os posts dele.",
   "marca": "8356514",
   "marcas_conhecidas": {
     "8049742": "ballestech (revogada em 25-26/11: duplicaria o post)",
@@ -10,21 +10,61 @@
   "fuso": "America/Cuiaba",
   "fuso_offset_reserva": "-04:00",
   "declaracao_ia": {
-    "tiktok": ["tiktokData", "isAigc"],
-    "youtube": ["youtubeData", "isAiGeneratedContent"],
-    "instagram": ["instagramData", "isAiGenerated"]
+    "tiktok": [
+      "tiktokData",
+      "isAigc"
+    ],
+    "youtube": [
+      "youtubeData",
+      "isAiGeneratedContent"
+    ],
+    "instagram": [
+      "instagramData",
+      "isAiGenerated"
+    ]
   },
   "deteccao": {
     "guerra": {
-      "categorias_youtube": ["NEWS_POLITICS"],
-      "hashtags": ["geopolitica", "guerra"],
-      "palavras": ["guerra", "geopolitica", "missil", "misseis", "otan", "nuclear", "invasao", "bombardeio", "exercito", "cessar-fogo", "ucrania", "russia", "israel", "conflito", "sancoes", "tropas", "bloqueio naval"],
-      "categorias_youtube_reserva": ["EDUCATION"],
+      "categorias_youtube": [
+        "NEWS_POLITICS"
+      ],
+      "hashtags": [
+        "geopolitica",
+        "guerra"
+      ],
+      "palavras": [
+        "guerra",
+        "geopolitica",
+        "missil",
+        "misseis",
+        "otan",
+        "nuclear",
+        "invasao",
+        "bombardeio",
+        "exercito",
+        "cessar-fogo",
+        "ucrania",
+        "russia",
+        "israel",
+        "conflito",
+        "sancoes",
+        "tropas",
+        "bloqueio naval"
+      ],
+      "categorias_youtube_reserva": [
+        "EDUCATION"
+      ],
       "_reserva": "V32/T2 (dono, 30/11): a guerra alterna EDUCATION e NEWS_POLITICS de 01 a 08/12. EDUCATION não diz a série sozinha: vale o texto e as hashtags; só se eles não disserem nada, EDUCATION conta como guerra (os games nunca usam EDUCATION)."
     },
     "games": {
-      "categorias_youtube": ["GAMING"],
-      "hashtags": ["games", "gamer", "gamesnotiktok"],
+      "categorias_youtube": [
+        "GAMING"
+      ],
+      "hashtags": [
+        "games",
+        "gamer",
+        "gamesnotiktok"
+      ],
       "palavras": []
     }
   },
@@ -51,10 +91,18 @@
       "id": "games_tiktok_so_13h_21h30",
       "serie": "games",
       "rede": "tiktok",
-      "horarios": ["13:00", "21:30"],
+      "horarios": [
+        "13:00",
+        "21:30"
+      ],
       "ate": "2026-12-06",
       "origem": "V24 (dono, 29/11): teste TikTok 2/dia de 29/11 a 06/12, só games C (13:00) e games B (21:30)",
       "corrigir": "games A (15:30) e post adiado saem sem TikTok: tire {\"network\":\"tiktok\"} de providers e o tiktokData, ou use 13:00/21:30"
     }
-  ]
+  ],
+  "projeto3": {
+    "_leia": "Projeto 3 (Crônicas da Varinha PT / Chronicles of the Wand EN), sessão própria. 'marcas' = blogIds liberados SÓ para os posts deste projeto (confirmar com getBrandSettings). Nesses blogIds a trava confere só a declaração de IA e barra post de games/guerra da Parte 2. As marcas da Parte 2 e as de marcas_conhecidas nunca valem aqui.",
+    "marcas": [],
+    "pendente": "o dono cria a(s) marca(s) em 06/12 (PT e EN: o Metricool conecta 1 canal do YouTube por marca)"
+  }
 }
