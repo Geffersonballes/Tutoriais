@@ -1,0 +1,282 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Escolhidos só prints de cidade, carros, celular, pesca, marina e motel, sem arma, droga ou conteúdo sensual. Recusados nesta produção: Jason_Duval_13 (motos com arma na mão), Jason_Duval_14 (faca e arma), Boobie_Ike_01 (dinheiro com arma na mesa), Brian_Heder_03 (pacote suspeito), Cal_Hampton_02/03 (bebida), Lucia_Caminos_03 (bar de bebida), Raul_Bautista_04 e DreQuan_Priest_02 (festa com gente de roupa de banho), Vice_City_26 (piscina com gente de roupa de banho), mais todos os já recusados no lote (arma, droga, sensual, gangue, bebida, perseguição).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_dinheiro_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/2a9ddce6-b7e6-4b0c-8122-97bbec57b871.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "VICE": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro VICE CITY no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na beira da baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_08.jpg",
+   "nome": "Print oficial Vice_City_08 (cidade à noite com roda-gigante)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  },
+  "CELULAR": {
+   "arquivo": "broll/jogo/Jason_Duval_04.jpg",
+   "nome": "Print oficial Jason_Duval_04 (Jason olhando o celular na rua à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_04.jpg)"
+  },
+  "BAIA": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (torre e baía no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (carros e motos numa rua com murais)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "CARROS": {
+   "arquivo": "broll/jogo/Vice_City_24.jpg",
+   "nome": "Print oficial Vice_City_24 (encontro de carros personalizados na orla)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "PESCA": {
+   "arquivo": "broll/jogo/Jason_Duval_03.jpg",
+   "nome": "Print oficial Jason_Duval_03 (pesca com vara no barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_03.jpg)"
+  },
+  "PREDIOS": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (prédios residenciais vistos do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "CASAL": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_03.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (Jason e Lucia num conversível)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com iates e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "TERNO": {
+   "arquivo": "broll/jogo/Raul_Bautista_03.jpg",
+   "nome": "Print oficial Raul_Bautista_03 (homem de camisa social no barco ao pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Raul_Bautista_03.jpg)"
+  },
+  "MOTEL": {
+   "arquivo": "broll/jogo/Port_Gellhorn_01.jpg",
+   "nome": "Print oficial Port_Gellhorn_01 (letreiro do Starlet Motel à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_01.jpg)"
+  },
+  "ARVORE": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no morro ao pôr do sol, com a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 5.1,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "67 lojas; bolsa zero"
+  },
+  {
+   "de": 5.1,
+   "ate": 9.0,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "como funciona o dinheiro?"
+  },
+  {
+   "de": 9.0,
+   "ate": 13.2,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "4 peças; nunca mais sai"
+  },
+  {
+   "de": 13.2,
+   "ate": 17.4,
+   "fonte": "CELULAR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "peça 1: carteira, BuckMe"
+  },
+  {
+   "de": 17.4,
+   "ate": 21.3,
+   "fonte": "BAIA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "caixa eletrônico; poupança"
+  },
+  {
+   "de": 21.3,
+   "ate": 24.2,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "peça 2: ganhar sem crime"
+  },
+  {
+   "de": 24.2,
+   "ate": 27.5,
+   "fonte": "CARROS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "corrida paga até 6.300"
+  },
+  {
+   "de": 27.5,
+   "ate": 31.5,
+   "fonte": "PESCA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "pesca: zero"
+  },
+  {
+   "de": 31.5,
+   "ate": 36.0,
+   "fonte": "PREDIOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: casa e empresa não estão à venda"
+  },
+  {
+   "de": 36.0,
+   "ate": 38.5,
+   "fonte": "CASAL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "carro: sem concessionária"
+  },
+  {
+   "de": 38.5,
+   "ate": 42.8,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "8 garagens, 4 a 40 mil"
+  },
+  {
+   "de": 42.8,
+   "ate": 45.2,
+   "fonte": "TERNO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "roupa, cabelo, tatuagem"
+  },
+  {
+   "de": 45.2,
+   "ate": 50.2,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 4: a poupança nunca mais sai"
+  },
+  {
+   "de": 50.2,
+   "ate": 55.4,
+   "fonte": "BAIA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "juros; 100 mil = garagem -20%"
+  },
+  {
+   "de": 55.4,
+   "ate": 59.0,
+   "fonte": "MOTEL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada: Rob Nelson"
+  },
+  {
+   "de": 59.0,
+   "ate": 62.3,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "missões não bastam"
+  },
+  {
+   "de": 62.3,
+   "ate": 66.0,
+   "fonte": "ARVORE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "todo dólar conta"
+  },
+  {
+   "de": 66.0,
+   "ate": 70.7,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA garagem x roupa (volta à 1ª imagem)"
+  },
+  {
+   "de": 70.7,
+   "ate": 75.4,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-10_gta6-agua: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}
