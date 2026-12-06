@@ -1,0 +1,432 @@
+{
+ "capa": {
+  "linhas": [
+   "ZERO VIAGEM",
+   "RÁPIDA?"
+  ],
+  "destaque": [
+   0
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "ATALHO 1: O DIRECIONAL",
+   "de": [
+    1,
+    "Atalho"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "ATALHO 2: A TROCA",
+   "de": [
+    2,
+    "Atalho"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "ATALHO 3: ÔNIBUS E TREM",
+   "de": [
+    3,
+    "Atalho"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "ATALHO 4: PILOTO AUTOMÁTICO",
+   "de": [
+    4,
+    "Atalho"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "ATALHO 5: O RELÓGIO",
+   "de": [
+    5,
+    "Atalho"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A VIRADA",
+   "de": [
+    6,
+    "Mas"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "ZERO VIAGEM RÁPIDA PELO MAPA",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "zero"
+   ],
+   "ate": [
+    0,
+    "Como"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "5 ATALHOS",
+   "ponto": "azul",
+   "de": [
+    0,
+    "São"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SEGURA PARA BAIXO",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Segura"
+   ],
+   "ate": [
+    1,
+    "Escolhe"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "GPS TRAÇA A ROTA",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Escolhe"
+   ],
+   "ate": [
+    1,
+    "Sem"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "SEM ABRIR O MAPA",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "Sem"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "LIBERA NO CAPÍTULO 2",
+   "ponto": "azul",
+   "de": [
+    2,
+    "partir"
+   ],
+   "ate": [
+    2,
+    "aparece"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "VOCÊ VAI ATÉ O OUTRO",
+   "ponto": "azul",
+   "de": [
+    2,
+    "aparece"
+   ],
+   "ate": [
+    2,
+    "É"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "A VIAGEM MAIS BARATA",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "É"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "SOBE E DEIXA LEVAR",
+   "ponto": "azul",
+   "de": [
+    3,
+    "sobe"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "MARCA → LIGA → VAI SOZINHO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "Marca"
+   ],
+   "ate": [
+    4,
+    "ainda"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "DÁ PARA ACELERAR",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "ainda"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "SÓ EM CERTOS HORÁRIOS",
+   "ponto": "azul",
+   "de": [
+    5,
+    "Tem"
+   ],
+   "ate": [
+    5,
+    "Então"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "DORME E PULA O TEMPO",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "Então"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "VÁ COM CALMA",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "Vá"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: Push Square, GTA Zone",
+   "de": [
+    0,
+    "zero"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Kotaku, Thumb Wars, Push Square",
+   "de": [
+    1,
+    "Atalho"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: GTA Zone, GTAinfoHub, Leonida Verse",
+   "de": [
+    2,
+    "Atalho"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: GTA Zone, GTAinfoHub, Thumb Wars",
+   "de": [
+    3,
+    "Atalho"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: GTA Zone, PowerPyx, Thumb Wars",
+   "de": [
+    4,
+    "Atalho"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Leonida Verse, Thumb Wars, PowerPyx",
+   "de": [
+    5,
+    "Atalho"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Kotaku, Thumb Wars",
+   "de": [
+    6,
+    "Mas"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   7,
+   "Comenta"
+  ],
+  "t1a": "CORRE? COMENTE",
+  "t1b": "“CORRE”",
+  "linha2": [
+   7,
+   "comenta",
+   1
+  ],
+  "t2a": "CALMA? COMENTE",
+  "t2b": "“CALMA”",
+  "marca_de": [
+   7,
+   "calma",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "divertido"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4",
+  "número cinco": "nº 5",
+  "capítulo dois": "capítulo 2",
+  "cinco atalhos": "5 atalhos"
+ }
+}
