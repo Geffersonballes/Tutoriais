@@ -1,0 +1,251 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA (teste do dono 29/11–06/12; notícia 06/12 da atualização TU 930.087.001). Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Evitados prints com arma, tiro, sangue ou conteúdo sensual.",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_atualizacao_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/27c4d05d-9fc0-4126-9fde-34992a9ea30b.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "LETR": {
+   "arquivo": "broll/jogo/letreiro.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro VICE CITY e avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/cidade_noite.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "CONV": {
+   "arquivo": "broll/jogo/conversivel.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (Jason e Lucia no conversível)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "ARV": {
+   "arquivo": "broll/jogo/arvore_fim.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "MOTO": {
+   "arquivo": "broll/jogo/motocross.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_01 (motocross na lama, saltos)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_01.jpg)"
+  },
+  "PESCA": {
+   "arquivo": "broll/jogo/pesca.jpg",
+   "nome": "Print oficial Jason_Duval_03 (pescando no barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_03.jpg)"
+  },
+  "IATE": {
+   "arquivo": "broll/jogo/iate.jpg",
+   "nome": "Print oficial Raul_Bautista_03 (no iate (dinheiro))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Raul_Bautista_03.jpg)"
+  },
+  "CLIMA": {
+   "arquivo": "broll/jogo/clima.jpg",
+   "nome": "Print oficial Ambrosia_04 (pôr do sol com nuvens (clima))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  },
+  "NEON": {
+   "arquivo": "broll/jogo/neon.jpg",
+   "nome": "Print oficial Vice_City_13 (boate em neon (filtros))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_13.jpg)"
+  },
+  "LUC": {
+   "arquivo": "broll/jogo/lucia_carro.jpg",
+   "nome": "Print oficial Lucia_Caminos_10 (Lucia no carro, à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_10.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/por_do_sol.jpg",
+   "nome": "Print oficial Port_Gellhorn_06 (Port Gellhorn ao pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_06.jpg)"
+  },
+  "DIR": {
+   "arquivo": "broll/jogo/dirigindo.jpg",
+   "nome": "Print oficial Jason_Duval_19 (dirigindo à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_19.jpg)"
+  },
+  "ILHA": {
+   "arquivo": "broll/jogo/ilhas.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas de Leonida Keys, hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "ROSA": {
+   "arquivo": "broll/jogo/carro_rosa.jpg",
+   "nome": "Print oficial Vice_City_24 (carro rosa personalizado)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/torres_baia.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.6,
+   "fonte": "LETR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: 117 correções"
+  },
+  {
+   "de": 3.6,
+   "ate": 7.6,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "uma ficou de fora"
+  },
+  {
+   "de": 7.6,
+   "ate": 12.0,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "30 de novembro"
+  },
+  {
+   "de": 12.0,
+   "ate": 16.4,
+   "fonte": "DIR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "PS5 e Xbox; só conserto"
+  },
+  {
+   "de": 16.4,
+   "ate": 21.5,
+   "fonte": "CLIMA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "chuva travada"
+  },
+  {
+   "de": 21.5,
+   "ate": 26.1,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "relógio do capítulo 2"
+  },
+  {
+   "de": 26.1,
+   "ate": 31.0,
+   "fonte": "CONV",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "missões voltaram"
+  },
+  {
+   "de": 31.0,
+   "ate": 35.65,
+   "fonte": "LUC",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "travamentos; aviso de salvar"
+  },
+  {
+   "de": 35.65,
+   "ate": 40.6,
+   "fonte": "PESCA",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "peixe flutuando"
+  },
+  {
+   "de": 40.6,
+   "ate": 45.25,
+   "fonte": "MOTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "pedestres; nível de procurado"
+  },
+  {
+   "de": 45.25,
+   "ate": 51.4,
+   "fonte": "NEON",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "30 FPS no Xbox"
+  },
+  {
+   "de": 51.4,
+   "ate": 55.6,
+   "fonte": "IATE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "glitch do dinheiro"
+  },
+  {
+   "de": 55.6,
+   "ate": 60.0,
+   "fonte": "ARV",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "ainda funciona"
+  },
+  {
+   "de": 60.0,
+   "ate": 64.8,
+   "fonte": "ILHA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA: qual erro?"
+  },
+  {
+   "de": 64.8,
+   "ate": 69.8,
+   "fonte": "ROSA",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-12-02_gta6-cheats"
+}
