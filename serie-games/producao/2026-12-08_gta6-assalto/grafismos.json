@@ -1,0 +1,394 @@
+{
+ "capa": {
+  "linhas": [
+   "ASSALTO NO GTA 6",
+   "COMO FUNCIONA?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: O PLANO",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: A EQUIPE",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: O TREINO",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "MAIS TEMPO",
+   "de": [
+    4,
+    "E"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: A ABORDAGEM",
+   "de": [
+    5,
+    "Peça"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A VIRADA: A FUGA",
+   "de": [
+    6,
+    "Mas"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "6 MISSÕES ANTES DO COFRE",
+   "ponto": "azul",
+   "de": [
+    0,
+    "começa"
+   ],
+   "ate": [
+    0,
+    "Só"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SÓ ENTRAR E PEGAR? NADA DISSO",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Só"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "O RAUL MONTA A EQUIPE",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Raul"
+   ],
+   "ate": [
+    1,
+    "golpe"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SÓ SAI COM TUDO PRONTO",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "golpe"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "RAUL: O CHEFE",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Raul"
+   ],
+   "ate": [
+    2,
+    "Lucia"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "LUCIA E NICOLE: O COFRE",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Lucia"
+   ],
+   "ate": [
+    2,
+    "Felipe"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "FELIPE: O VOLANTE",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Felipe"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "UM COFRE DE TREINO",
+   "ponto": "azul",
+   "de": [
+    3,
+    "arruma"
+   ],
+   "ate": [
+    3,
+    "pratica"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "BROCA + CÂMERA NO CABO",
+   "ponto": "azul",
+   "de": [
+    3,
+    "pratica"
+   ],
+   "ate": [
+    3,
+    "faz"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "TREINO = DIA DO GOLPE",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "faz"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "A PREPARAÇÃO COMPRA TEMPO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "preparação"
+   ],
+   "ate": [
+    4,
+    "quase"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "QUASE 11 MIN ATÉ A POLÍCIA",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "quase"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "O ALARME É O RELÓGIO",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "alarme"
+   ],
+   "ate": [
+    5,
+    "Dá"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "TODAS AS PILHAS ANTES DO ALARME?",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "Dá"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "PEGOU TUDO: SAÍDA LIMPA",
+   "ponto": "azul",
+   "de": [
+    6,
+    "Pegou"
+   ],
+   "ate": [
+    6,
+    "Deixou"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "FALTOU $: FUGA DE ÔNIBUS",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "Deixou"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: PowerPyx, Magic Game World, games.gg, GameLeap",
+   "de": [
+    0,
+    "O"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: VGC, games.gg, Insider Gaming, PowerPyx",
+   "de": [
+    4,
+    "E"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   7,
+   "Comenta"
+  ],
+  "t1a": "FUGA LIMPA? COMENTE",
+  "t1b": "“LIMPA”",
+  "linha2": [
+   7,
+   "comenta",
+   1
+  ],
+  "t2a": "DE ÔNIBUS? COMENTE",
+  "t2b": "“ÔNIBUS”",
+  "marca_de": [
+   7,
+   "ônibus",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "tenso"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "seis missões": "6 missões",
+  "onze": "11",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4"
+ }
+}
