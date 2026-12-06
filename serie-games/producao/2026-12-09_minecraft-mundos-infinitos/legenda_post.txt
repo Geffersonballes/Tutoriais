@@ -1,0 +1,17 @@
+Como o Minecraft cria mundos infinitos? 🌍⛏️ Um mapa sete vezes maior que a superfície da Terra, e não é mágica: são 4 peças. 1) A semente: todo mundo do Minecraft nasce de um número, a seed; a mesma seed, na mesma versão, gera o mesmo mundo, e são cerca de 18 quintilhões de seeds possíveis. 2) O ruído: a seed alimenta o ruído de Perlin, criado por Ken Perlin, que trabalhou no filme Tron; ele faz morros suaves em vez de blocos jogados ao acaso, e rendeu ao criador um Oscar técnico. 3) Os pedaços: o jogo não guarda o mapa pronto; cria chunks de 16 x 16 blocos só quando você chega perto, e o bioma sai de mapas de temperatura, umidade e distância do mar. 4) O segredo: não é infinito. A borda fica a 30 milhões de blocos do centro, e nas versões antigas, a mais de 12 milhões de blocos, o terreno quebrava: eram as Far Lands. Fontes: Minecraft Wiki, Game Developer, Alan Zucconi, Wikipedia, Ken Perlin (NYU), Sportskeeda, minecraft.net. Imagens: Mojang Studios (prints oficiais de minecraft.net). E você: já chegou perto da borda?
+
+#games #gamer #minecraft #minecraftbrasil #mojang #pecaporpeca
+
+Título TikTok: Como o Minecraft cria mundos infinitos?
+Título YouTube: Como o Minecraft cria mundos infinitos? #shorts
+Título Facebook: Como o Minecraft cria mundos infinitos?
+Título Instagram: Como o Minecraft cria mundos infinitos?
+
+Opções de título/capa (V34, 3 opções; escolhida a 1 — ver status.md):
+1. Como o Minecraft cria mundos infinitos? (capa: MUNDOS INFINITOS / NO MINECRAFT?)
+2. O mapa do Minecraft é 7 vezes maior que a Terra (capa: 7x MAIOR / QUE A TERRA)
+3. Um número cria o seu mundo inteiro no Minecraft (capa: 1 NÚMERO / = 1 MUNDO)
+
+Produto Kwai Shop: luminária de bloco tipo pixel / abajur de cubo LED para quarto gamer (buscar: "luminaria cubo pixel led gamer") — alternativa: controle sem fio para PC/celular ("controle sem fio pc celular")
+
+Obs.: lote semanal 06/12, vídeo 7 — post quarta 09/12 às 10:00 (Cuiabá) COM TikTok: TikTok + YouTube Shorts + Facebook Reel + Instagram Reel + Kwai, marca 8356514. NÃO agendado nesta sessão (render só no PC; agendar depois do QC do final.mp4).

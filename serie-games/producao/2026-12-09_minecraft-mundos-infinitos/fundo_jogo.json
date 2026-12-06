@@ -1,0 +1,204 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Mojang Studios baixado de minecraft.net (prints da atualização Caves & Cliffs Part II — a da nova geração de mundo — e da galeria oficial). Nada do YouTube nem de fã. As Diretrizes de Uso da Minecraft (minecraft.net/en-us/usage-guidelines, 'Videos, streams, and screenshots') permitem usar capturas do jogo em vídeos, inclusive com receita de anúncios. Recusados: SURVIVE.png e PDP-Gallery_OV_6 (zumbis, esqueleto e espada), key art Caves & Cliffs (logotipo grande), CC2_trailer_videobanner (Steve/Alex em primeiro plano), PDP-Gallery_OV_5 (aranha).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: imagem inteira); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_minecraft_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/f8803095-3d5f-4456-ae5d-ddfb7addfd3c.mp4",
+ "credito": "Imagens: Mojang Studios",
+ "pagina": "https://www.minecraft.net/en-us/updates/caves-and-cliffs",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "MONT": {
+   "arquivo": "broll/jogo/CC2_release_screen1.jpg",
+   "nome": "Print oficial CC2_release_screen1 (montanhas nevadas e floresta, Caves & Cliffs Part II)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen1.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "BIOMAS": {
+   "arquivo": "broll/jogo/explore_biomas.jpg",
+   "nome": "Print oficial EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01 (vários biomas; reduzido de 3840x2160)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01.png (página: https://www.minecraft.net/en-us/about-minecraft)"
+  },
+  "PICOS": {
+   "arquivo": "broll/jogo/CC2_release_screen2.jpg",
+   "nome": "Print oficial CC2_release_screen2 (picos nevados com pinheiros)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen2.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "LAGO": {
+   "arquivo": "broll/jogo/CC2_release_screen7.jpg",
+   "nome": "Print oficial CC2_release_screen7 (lago entre montanhas)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen7.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "PICO": {
+   "arquivo": "broll/jogo/CC2_release_screen5.jpg",
+   "nome": "Print oficial CC2_release_screen5 (pico pontudo e floresta)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen5.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "VALE": {
+   "arquivo": "broll/jogo/CC2_release_screen6.jpg",
+   "nome": "Print oficial CC2_release_screen6 (vale com montanhas)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen6.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "CAV1": {
+   "arquivo": "broll/jogo/CC2_release_screen3.jpg",
+   "nome": "Print oficial CC2_release_screen3 (caverna com cachoeira)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen3.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "CAV2": {
+   "arquivo": "broll/jogo/CC2_release_screen4.jpg",
+   "nome": "Print oficial CC2_release_screen4 (caverna grande com musgo)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen4.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "CONSTR": {
+   "arquivo": "broll/jogo/create_construcao.jpg",
+   "nome": "Print oficial CREATE_BuildAlmostAnything (construções; reduzido de 3840x2160)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CREATE_BuildAlmostAnything.png (página: https://www.minecraft.net/en-us/about-minecraft)"
+  },
+  "NEVE": {
+   "arquivo": "broll/jogo/CC2_release_screen8.jpg",
+   "nome": "Print oficial CC2_release_screen8 (lago entre picos nevados)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CC2_release_screen8.jpg (página: https://www.minecraft.net/en-us/updates/caves-and-cliffs)"
+  },
+  "PORTAL": {
+   "arquivo": "broll/jogo/PDP-Gallery_OV_1_16x9.jpg",
+   "nome": "Print oficial PDP-Gallery_OV_1 (jogadores num portal, galeria da loja)",
+   "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/PDP-Gallery_OV_1_16x9.jpg (página: https://www.minecraft.net/en-us/store/minecraft-java-bedrock-edition-pc)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.0,
+   "fonte": "MONT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: mundo enorme"
+  },
+  {
+   "de": 4.0,
+   "ate": 8.77,
+   "fonte": "BIOMAS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "quatro peças"
+  },
+  {
+   "de": 8.77,
+   "ate": 14.4,
+   "fonte": "PICOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a semente"
+  },
+  {
+   "de": 14.4,
+   "ate": 21.57,
+   "fonte": "LAGO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "mesma seed / 18 quintilhões"
+  },
+  {
+   "de": 21.57,
+   "ate": 29.6,
+   "fonte": "PICO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o ruído de Perlin"
+  },
+  {
+   "de": 29.6,
+   "ate": 35.77,
+   "fonte": "VALE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "morros suaves / Oscar"
+  },
+  {
+   "de": 35.77,
+   "ate": 40.2,
+   "fonte": "CAV1",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "não guarda o mapa"
+  },
+  {
+   "de": 40.2,
+   "ate": 45.5,
+   "fonte": "CAV2",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "chunks 16x16"
+  },
+  {
+   "de": 45.5,
+   "ate": 49.69,
+   "fonte": "CONSTR",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "biomas"
+  },
+  {
+   "de": 49.69,
+   "ate": 57.2,
+   "fonte": "NEVE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a borda"
+  },
+  {
+   "de": 57.2,
+   "ate": 63.31,
+   "fonte": "PORTAL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "Far Lands"
+  },
+  {
+   "de": 63.31,
+   "ate": 74.9,
+   "fonte": "MONT",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA + like (volta à 1ª imagem)"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-12-08_gta6-keys-reais"
+}
