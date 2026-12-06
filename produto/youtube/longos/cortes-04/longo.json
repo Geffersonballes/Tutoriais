@@ -1,0 +1,66 @@
+{
+ "titulo_card": "MELHORES MOMENTOS\nDAS LIVES",
+ "subtitulo_card": "da semana, peça por peça",
+ "titulo_card_s": 0,
+ "lado": [
+  "OS MELHORES",
+  "MOMENTOS",
+  "DA SEMANA"
+ ],
+ "pecas": [
+  {
+   "id": "clip_01M8N7BESHWYGQ22JQ0TZ18B9G",
+   "url": "https://clips.kick.com/clips/e3/clip_01M8N7BESHWYGQ22JQ0TZ18B9G/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/skipnho",
+   "inicio": 0,
+   "fim": 104,
+   "abertura_em": 40,
+   "card_s": 2.0,
+   "titulo": "Helicóptero vira escada",
+   "explica": "No Rob Run, o grupo para o helicóptero colado na casa e usa ele de escada para entrar pela janela, um de cada vez."
+  },
+  {
+   "id": "clip_01M7TDCFX59KB60AKG628XXMQJ",
+   "url": "https://clips.kick.com/clips/49/clip_01M7TDCFX59KB60AKG628XXMQJ/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/4lantv",
+   "inicio": 0,
+   "fim": 150,
+   "abertura_em": 30,
+   "titulo": "Noite no bar do GTA 6",
+   "explica": "No GTA 6, Jason dança no bar, sente o bebê chutar na barriga de uma grávida e vê a Lucia reencontrar a amiga Andy."
+  },
+  {
+   "id": "clip_01M7BM30ZDG6XNB9WZE8DDDZBR",
+   "url": "https://clips.kick.com/clips/81/clip_01M7BM30ZDG6XNB9WZE8DDDZBR/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/adolfz",
+   "inicio": 0,
+   "fim": 98,
+   "abertura_em": 40,
+   "titulo": "Balotelli no pacote",
+   "explica": "No Ultimate Team do FC 27, ele abre um pacote Jumbo Ouro Absoluto e a carta especial que sai é Balotelli, 88: festa na live."
+  },
+  {
+   "id": "clip_01M79P5CH80T388QP1NZEVF11K",
+   "url": "https://clips.kick.com/clips/be/clip_01M79P5CH80T388QP1NZEVF11K/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/skipnho",
+   "inicio": 0,
+   "fim": 141,
+   "abertura_em": 60,
+   "titulo": "Tiroteio pelo terreno",
+   "explica": "No Rob Run, o bonde enfrenta outro grupo à bala, toma o helicóptero e caça um decodificador para invadir a casa da Lamborghini."
+  }
+ ],
+ "abertura_ids": [
+  "clip_01M8N7BESHWYGQ22JQ0TZ18B9G",
+  "clip_01M7TDCFX59KB60AKG628XXMQJ",
+  "clip_01M7BM30ZDG6XNB9WZE8DDDZBR",
+  "clip_01M79P5CH80T388QP1NZEVF11K"
+ ],
+ "intro": "intro.mp3",
+ "outro": "outro.mp3",
+ "crf": 24
+}
