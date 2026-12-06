@@ -1,0 +1,23 @@
+# Checagem — Como funcionam os animais selvagens do GTA 6? — 06/12 (lote semanal, vídeo 9, post 09/12 21:30)
+
+Feita na sessão (papel do `verificador-de-fatos`). O jogo saiu em 19/11/2026. Só a fauna do JOGO: onde vive, como reage ao jogador, como entra no registro e a caça como atividade. Fica de fora qualquer cena de caçar, abater, esfolar ou ferir bicho (regra do lote: sem sangue nem morte explícita de animal; sem arma, tiro nem sangue).
+
+| Afirmação | Fonte 1 | Fonte 2 | Status |
+|---|---|---|---|
+| O registro de animais do jogo tem 255 entradas ("255 bichos para descobrir") | [GTABoss, GTA 6 Animals](https://www.gtaboss.gg/gta-6/guides/gta-6-animals) (21/11: "Study animals… has 255 entries") | [eGamers](https://egamers.io/how-to-study-animals-in-gta-6-and-reach-100-of-255-for-full-completion/) (21/11: "The Progress database holds 255 animals") · [GameTyrant](https://gametyrant.com/news/how-to-easily-study-animals-from-far-away-in-gta-6) ("The animal database alone spans 255 entries") | OK |
+| Os jacarés vivem em Grassrivers, o pântano de mangue | [games.gg](https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-alligators-where-to-find-them-in-leonida/) (28/11: "live in Grassrivers, the swamp region of wetlands and mangroves") | GTABoss ("Gators: the Grassrivers swamp") · [AllThingsHow](https://allthings.how/?p=366656) (25/11: jacaré no mato alto perto da área de lazer de Grassrivers) | OK |
+| Ficam meio submersos; melhor olhar de longe antes de entrar na água | games.gg ("partly submerged"; "watching from a distance and not swimming toward a suspected animal") | AllThingsHow (jacarés nadando no rio Atlee, ao lado da esteira do barco) · eGamers (pântano de Grassrivers) | OK |
+| Chegar a pé perto de um jacaré: ele pode dar o bote | AllThingsHow ("If you approach an alligator on foot, it can lunge, grab you…") | games.gg ("Alligators do attack") · [GTABoom](https://www.gtaboom.com/Alligators) (perigoso para quem está a pé) | OK |
+| Numa missão da história, um jacaré ataca na beira de uma piscina | games.gg ("in Mami Knows Best, one grabs Mia at the edge of a pool") | GTABoss ("A gator attacks in Mami Knows Best") | OK (fala sem nome de missão/personagem, sem spoiler) |
+| Estudar: mira no bicho (binóculo), segura um botão e ele entra no registro, de longe | GameTyrant (binóculo; "hold R1 / RB to scan it into the database from a distance") | eGamers ("hold the study button… Keep R1 held until the study finishes") · GTABoss ("aiming at an animal or viewing it through binoculars") | OK |
+| As aves também entram no registro | eGamers ("birds can also be scanned") | AllThingsHow (aba BIRDS em Pause > PROGRESS > ANIMALS) | OK |
+| Cachorro: chegando a pé aparece a opção de fazer carinho ou dar bronca | GTABoss ("Walk up to some dogs on foot… you can pet or scold them") | GTABoom ("you can pet or scold dogs") · [Gfinity](https://www.gfinityesports.com/article/can-you-pet-the-dog-in-gta-6) (menu pet/scold/study) | OK |
+| A caça existe como atividade: aba própria no registro e lugar no mapa | AllThingsHow (aba HUNTING no registro de animais) | GTABoss (mapa: Activities > Hunting & Fishing) · [Dexerto](https://www.dexerto.com/wikis/gta-6/animals/hunting-animals/) ("Hunting locations" no mapa) | OK |
+| Para registrar um bicho não precisa caçar: o binóculo basta | eGamers ("Binocular studies alone satisfy this checklist item, with no hunting… required") | GameTyrant (escaneia "from a distance" com binóculo) · GTABoss (estudo pelo binóculo) | OK |
+
+Fora do roteiro (fonte única, conflito ou fora das regras):
+- 100 de 255 para os 100% (já é o "truque" do vídeo 8, "zerar 100%", no mesmo dia às 15:30) → fora, para não repetir; aqui o 255 só abre o gancho.
+- Cachorro e gato contam por raça (só eGamers); peixe registrado nadando perto (só eGamers); bicho "se assusta fácil" (só GameTyrant); carinho no cachorro mexe na reputação/perfil (fontes divergem); mais de 170 espécies (número pré-lançamento); 61 animais de caça (KeenGamer, contestado); agência POACH (só wiki de fã); predador caçando cervo nas imagens (morte de animal) → fora.
+- Armas de caça, abate, desafio "matar 3 jacarés", "animais lendários" → fora (regra: sem arma, tiro, sangue nem morte de animal).
+
+**Portão: APROVADO.** Conformidade (games): sem arma, tiro, sangue nem morte de animal na fala, na cena e nas imagens; a caça só é citada como atividade do mapa/registro. Cena 3D só com objetos genéricos (jacaré, ave, cachorro, binóculo, botão, prancheta de registro, mangue, água, barquinho de desenho). Imagens do jogo SÓ na metade de cima, oficiais (pacote GTAVI_Screenshots.zip), sem arma, droga ou conteúdo sensual, crédito "Imagens: Rockstar Games".
