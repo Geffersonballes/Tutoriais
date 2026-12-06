@@ -29,6 +29,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (⚠ V40, 06/12: games às
 | 04/12 21:37 (1ª tentativa às 21:00 falhou: título com mais de 100 caracteres) | Cortes 01 — KSCERATO no GTA RP, táxi contra zumbis, vila do yodismo, replay no Valorant (10:34; montado no PC) | 454951293 — https://www.youtube.com/watch?v=cMyFcpF46xw |
 | 06/12 13:00 | Cortes 02 — Assalto e fuga no GTA 6, 2 duelos de DDTank, Pokémon no Minecraft (9:41; montado no PC em 20 min; capa A "ATÉ O ÚLTIMO TIRO", B e C na pasta para o Testar e comparar) | 455693167 |
 | 07/12 13:00 | Cortes 03 — A pia da Mandy no GTA 6 (2 partes), Mbappé no pacote do FC, vitória no LoL (10:29; montado no PC; V37: biquíni sem nudez conferido; capa A "ERA SÓ A PIA") | 456316838 |
+| 08/12 13:00 | Cortes 04 — Helicóptero vira escada no Rob Run, noite no bar do GTA 6, Balotelli no pacote, tiroteio pelo terreno (8:49; montado no PC; capa A "ENTRARAM PELA JANELA") | 456735687 |
 - 05/12: o dono atualizou o canal no Studio: descrição nova, identificador @, links (TikTok, Instagram, Facebook) e marca-d'água do mascote em 'Todo o vídeo'.
 
 ## Shorts de cortes (14h · 18h · 21h desde a V40, 06/12; antes 12h; Gaules nas 18h até 08/12)
