@@ -48,3 +48,7 @@ Pedido do dono: "ok, coloca esses dois no lote de amanhã" (radar viral de 05/12
 - "Como despistar a polícia no GTA 6?" (ângulo escolhido pelo dono em 05/12: "pode fazer o de como despistar a polícia"; tema do outlier Techno Gamerz, 9,8 mi e 5 mi). Foco: a perseguição e as formas de sumir do mapa. NÃO repetir o Short das 6 estrelas de 01/12 (testemunha, ícones do que a polícia sabe, cores das estrelas, helicóptero). Vídeo 1 do lote (segunda 07/12), o que vai para o dono validar. Avisar a sessão YouTube (horário + link do Metricool): entra no longo "GTA 6 por dentro — parte 3" de 09/12.
 - "Por que as chaves do GTA 6 parecem tão reais?" (outlier: Any Austin, 3,7 mi em 4 dias).
 Checar em 2 fontes; o que for só especulação vira "segundo X" ou sai. Não repetir perfil criminoso, cheats nem detalhes (pauta_repetida.py).
+
+## ROTINA A (notícia 15:30) — pauta do dono para 07/12 (pedido de 06/12, sessão principal)
+Pedido do dono: "Pode fazer" (encaixar o tema nº 1 do radar viral de 06/12 na notícia das 15:30).
+- "Dá para zerar o GTA 6 sem infringir nenhuma lei?" (outlier: MrBeast Gaming, 19,4 mi em 19 h; radar_viral/2026-12-06.md). Para a rotina A de SEGUNDA 07/12, às 15:30. Do viral, só o tema e a embalagem. Checar em 2 fontes o que o jogo permite (missões obrigatórias com crime etc.); o que for especulação vira "segundo X". Não repetir perfil criminoso nem a perseguição da polícia do lote (pauta_repetida.py).
