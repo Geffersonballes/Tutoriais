@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — V42: novo teste TikTok 3 por dia (07 a 20/12), V24 encerrada sem conclusão
+- **O que é:** o dono aprovou ("Aprovo sim o teste do TikTok.") a recomendação do especialista-tiktok. A V24 (TikTok 2/dia, 29/11 a 06/12) terminou sem conclusão confiável: a mediana subiu de 13 para 376 views por vídeo, mas as views por dia caíram de 961 para 426, com fatores de confusão (guerra saindo, 0 Shorts em 02 e 03/12, tela dividida e anúncios). Novo teste de 07 a 20/12: TikTok nos 3 horários da grade (10:00, 15:30 e 21:30, V40). Critério: mediana ≥ 300 e nenhum vídeo abaixo de 10 views → os 3 por dia ficam; se voltarem vídeos com menos de 10 views → reduzir para 2 e investigar no TikTok Studio. Voltar a 5 por dia está descartado. Análise final em 21/12 às 09:37 (Cuiabá), rotina trig_01U11MeNH9EncQJuW8nGE5b1.
+- **No que ajuda:** troca o "até o dono decidir" por um teste com prazo e critério claros; a decisão de 21/12 sai de números, não de impressão.
+- **O que muda:** **Dono:** nada até 21/12; nessa data decide com a análise. **Sessão de games:** todo post da grade leva `{"network":"tiktok"}` e `tiktokData.isAigc` true (skill games-fase-por-fase, seção TESTE TIKTOK 3/DIA); não pular o TikTok em nenhum dos 3 horários até 20/12. **Sessão do YouTube e Claude do PC:** nada muda.
+
 ## 2026-12-07 — Notícias de IA sem a voz do dono, com validação antes de postar; formato BALLES padrão
 - **O que é:** decisão do dono (07/12, tarde): "pode fazer os vídeos sem a minha voz. Mas mande o vídeo aqui para mim antes de postar... vou validar a voz" e "vamos manter nesse formato por enquanto". A regra 31 (`docs/processos.md`) e a tarefa diária das 04:40 foram atualizadas: voz grátis edge-tts pt-BR-AntonioNeural (0 crédito), formato BALLES (`automacao-ia/motor/painel.py`), 30 a 38 s, CTA de seguir e de envio, entrega para validação. Windsor fica para depois. Automações 01 e 04 confirmadas como postadas.
 - **No que ajuda:** resolve o fim dos créditos antes da renovação (P9) e congela o formato (P11), sem refações.
