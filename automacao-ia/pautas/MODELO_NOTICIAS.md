@@ -1,6 +1,6 @@
 # Modelo "Plantão IA" para notícias e tutoriais de IA (proposta, 07/12)
 
-**Status: AGUARDANDO APROVAÇÃO DO DONO.** O 1º vídeo é a Automação 05, "5 pedidos pro Muse". A tarefa diária só produz quando este arquivo disser "APROVADO PELO DONO".
+**Status: APROVADO PELO DONO em 07/12** ("Sim, mas vamos melhorando ele depois"). É o padrão dos vídeos de notícias e tutoriais de IA. As melhorias entram aos poucos e ficam registradas abaixo.
 
 Feito a partir das 3 referências do dono (07/12):
 1. editor automático (fundo escuro, cofre, legenda com itálico);
@@ -22,3 +22,6 @@ Feito a partir das 3 referências do dono (07/12):
 
 ## Ideias para depois (dependem do dono)
 - **Avatar caricatura do dono** para os momentos "PRESTA ATENÇÃO" e o CTA, como na referência 2. O dono precisa mandar uma foto do rosto. A caricatura pode ser gerada com IA, com custo de créditos e só com o ok dele.
+
+## Melhorias (histórico)
+- 07/12: versão 1 aprovada (Muse 5 pedidos).
