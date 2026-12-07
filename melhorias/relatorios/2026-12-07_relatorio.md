@@ -39,3 +39,12 @@
 2. Dar ao `analista-de-desempenho` e ao `melhoria-continua` a leitura de análise do Metricool (#15 → gestor-de-processos).
 3. Para o gestor-de-processos (processo, não é do dono aprovar aqui): conferir o status ~1 h depois de cada post (#17)
    e os dias sem Shorts (#18).
+
+## Complemento (sessão principal, 07/12): números pelo Metricool, analytics da marca 8356514
+YouTube Shorts (views / duração média vista em s), 29/11 a 03/12; os Shorts de 04 a 06/12 ainda não apareciam:
+- Top: Red Dead 2 recorde 1229 / 21 · 100 mi de PS5 1039 / 25 · glitch da bolsa GTA 6 1002 / 24 · 6 estrelas GTA 6 987 / 37 · Jogo do Ano 983 / 17
+- Pior (games): trilha Billboard 183 / 11 · Major CS2 517 / 23. Guerra (pausada): drone x navio 3 · Malvinas 5 · longo guerra parte 2 0
+TikTok (views), 29/11 a 06/12:
+- Top: cheats 436 · 6 estrelas 421 · trilha Billboard 400 · perfil criminoso 393
+- Pior: Red Dead 126 · PS5 134 · Jogo do Ano 143 · corte Pé Grande 151 (12 h)
+Leitura: o YouTube Shorts entrega cerca de 5x o TikTok. A retenção mais alta foi a das 6 estrelas (37 s), um tema de mecânica do GTA 6 explicada.
