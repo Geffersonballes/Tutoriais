@@ -5,9 +5,25 @@ Registro do que entrega e do que não entrega. Desde 07/12 o Claude produz com a
 ## Registro por vídeo (preencher na entrega e 48 h depois)
 | Data | Horário | Tema | Tipo de gancho | Formato | Duração | Aprovado de 1ª? | O que o dono mudou | Views 48 h | Comentários | Compart. | Seguidores ganhos |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 07/12 | 07:30 | Muse: 5 pedidos (tutorial) | lista trancada (loop aberto) | cartões + gravação de tela | 42,8 s | autonomia | — | | | | |
+| 07/12 | (postado antes, ~00h) | Muse: 5 pedidos (tutorial) | pergunta "Você instalou o Muse...?" + lista trancada | Plantão IA azul + gravação de tela | 42,8 s | autonomia | — | 1.625 em ~6 h (IG 1.547, FB 78) | 13 | 2 (+23 salvamentos) | 5 |
 | 07/12 | 12:15 | YouTube/Tidal cortam música 100% IA | número/consequência ("perdeu dinheiro") | cartões (versus, número 43%, etiquetas) | 53,0 s | autonomia | — | | | | |
 | 07/12 | 19:30 | Europa proíbe apps que "despem" fotos | regulação + multa € 35 mi | cartões (carimbo PROIBIDO, número) | 47,2 s | autonomia | — | | | | |
+
+## Leitura do 1º dado (Muse 5 pedidos, print do dono 07/12 06:42, ~6 h no ar)
+- **Alcance:** 1.625 views, 1.324 contas; 99,2% NÃO seguidores; 89,8% pela aba Reels. Instagram 1.547 × Facebook 78 (post cruzado rende pouco no Face).
+- **Retenção:** tempo médio 9 s de 42 s. A curva cai de 100% para ~30% nos 3 primeiros segundos e fica em ~20% até o fim. Taxa de pulo 67,9% (o Instagram marca como "mais baixo" que o típico).
+- **O que foi acima da média:** salvamentos 23 (1,7%) e compartilhamentos 2 (0,9%). Lista prática e copiável = gente salva.
+- **O que foi abaixo:** curtidas 1,5% e comentários 1,0% (13 comentários, provavelmente MUSE). Seguidores +5 e só 1 visita ao perfil.
+- **Público:** 25–34 33%, 35–44 31,5%, 45–54 19,4%.
+
+### Regras para os próximos vídeos (aplicar a partir de 08/12)
+1. **Gancho sem pressupor nada:** quase todo mundo é não seguidor e não instalou o app. Abrir pelo resultado ou pela consequência ("Essa IA respondeu meus e-mails sozinha"), não por pergunta que exige contexto ("Você instalou o X?").
+2. **Movimento já no quadro 0** e primeira palavra falada em até 0,3 s; nada de tela parada nos 3 s.
+3. **Mais curto:** 30 a 38 s; troca de visual a cada 1,5 a 2 s.
+4. **Pedir o salvamento:** "salva pra usar depois" no meio, porque salvamento é o nosso ponto forte.
+5. **Motivo para seguir:** "todo dia eu trago 3 novidades de IA, segue pra não perder" antes do CTA (+5 seguidores em 1.324 contas é pouco).
+6. **Anunciar o brinde cedo:** "no final eu te mando a lista" nos primeiros 5 s, para segurar até o fim.
+7. **Facebook:** testar postar nativo no Face em vez de só cruzar do Instagram.
 
 ## O que estamos testando
 - **Tipo de notícia:** lançamento de grande empresa, ferramenta grátis, Brasil, polêmica ou regulação, "IA que faz X".
