@@ -71,9 +71,11 @@ cartão, não use pílula. Só a estrutura da referência: desenho, cores e text
 **Tela dividida 65/35 (dono 07/12, na sessão principal: tela dividida em todos os vídeos; depois de ver a 75/25: "deixa cobrindo só uns 60% da tela, 65% na verdade") — PRÉVIA ESPERANDO APROVAÇÃO; vale a partir do lote de 12/12:**
 no `fundo_jogo.json`, `"layout": "dividida"`, `"proporcao_topo": 0.65` e `"tamanho": [1080, 1248]`. Em cima ficam as
 imagens oficiais (prints 16:9 com `"encaixe": "caber"` e `"escala": 1.7` por trecho, para encher a altura). Embaixo
-(1080x672) fica uma janela da cena 3D (`"cena_altura"`, padrão 1,28 × 672 = 860 px), reduzida e com as laterais
-preenchidas pela cena desfocada; `"cena_y_centro"` ~1290 mostra o Pixel inteiro, sem o texto 3D do alto. A legenda
-e o crédito ficam logo acima da linha amarela e as fontes logo abaixo dela; não use `"posicoes"` do layout antigo.
+(1080x672) fica uma janela da cena 3D (`"cena_altura"`, padrão 1,5 × 672 = 1008 px), reduzida e com as laterais
+preenchidas pela cena desfocada; `"cena_y_centro"` ~1400 põe o Pixel e o objeto na METADE DE CIMA da faixa, logo abaixo
+da linha amarela (o rodapé fica sob a descrição e os botões do TikTok/Reels). Na cena nova, deixe os objetos perto do
+Pixel (até ~2 m ao lado) para caberem na janela. Legenda, crédito e fontes ficam todos logo acima da linha amarela; não
+use `"posicoes"` do layout antigo.
 Sem `"proporcao_topo"`, nada muda. Exemplo: `serie-games/previas/2026-12-07_dividida_65-35/`. Com a tela dividida
 como padrão em todos os jogos (Fortnite, EA FC, Free Fire e Roblox inclusive: press kit oficial ou imagem de licença
 livre, nunca YouTube), o layout "pixel" em tela cheia sai de uso.
