@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Volta a voz do dono nas notícias (a voz grátis ficou robótica)
+- **O que é:** o dono ouviu a amostra da voz grátis e decidiu: "pode fazer com a minha voz mesmo, porque fica muito ruim, fica muito robótico, fica sem vida". A regra 31 e a tarefa das 04:40 voltam para a voz do dono na ElevenLabs (1 geração por vídeo), com vídeos de 30 a 38 s para economizar e aviso de saldo abaixo de 15 mil e de 5 mil. Formato BALLES e validação na conversa continuam. `automacao-ia/motor/voz_gratis.py` fica só para testes.
+- **No que ajuda:** mantém a qualidade da voz; os vídeos curtos e os 3 vídeos gravados pelo dono na semana seguram o saldo até perto da renovação.
+- **O que muda:** **Dono:** nada além de conferir os vídeos. **Sessão da Parte 1:** voz do dono, textos curtos, aviso de saldo. **Sessão principal:** o saldo da ElevenLabs volta a ser dividido com as notícias.
+
 ## 2026-12-07 — V42: novo teste TikTok 3 por dia (07 a 20/12), V24 encerrada sem conclusão
 - **O que é:** o dono aprovou ("Aprovo sim o teste do TikTok.") a recomendação do especialista-tiktok. A V24 (TikTok 2/dia, 29/11 a 06/12) terminou sem conclusão confiável: a mediana subiu de 13 para 376 views por vídeo, mas as views por dia caíram de 961 para 426, com fatores de confusão (guerra saindo, 0 Shorts em 02 e 03/12, tela dividida e anúncios). Novo teste de 07 a 20/12: TikTok nos 3 horários da grade (10:00, 15:30 e 21:30, V40). Critério: mediana ≥ 300 e nenhum vídeo abaixo de 10 views → os 3 por dia ficam; se voltarem vídeos com menos de 10 views → reduzir para 2 e investigar no TikTok Studio. Voltar a 5 por dia está descartado. Análise final em 21/12 às 09:37 (Cuiabá), rotina trig_01U11MeNH9EncQJuW8nGE5b1.
 - **No que ajuda:** troca o "até o dono decidir" por um teste com prazo e critério claros; a decisão de 21/12 sai de números, não de impressão.
