@@ -13,10 +13,12 @@ Cada linha é postada uma vez (o histórico do robô evita repetir).
 import csv
 import hashlib
 import io
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import requests
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from . import config
 
@@ -41,6 +43,20 @@ def _data(texto: str) -> str:
     return ""
 
 
+def com_tag_amazon(link: str, tag: str | None = None) -> str:
+    """Põe a tag de Associado num link amazon.com.br (troca a de outra pessoa e tira rastros da busca).
+    Links curtos (link.amazon, amzn.to) e de outras lojas voltam iguais."""
+    tag = config.AMAZON_TAG if tag is None else tag
+    partes = urlsplit(link or "")
+    if not tag or not partes.netloc.lower().endswith("amazon.com.br"):
+        return link
+    m = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", partes.path)
+    if m:  # link limpo: https://www.amazon.com.br/dp/ASIN?tag=...
+        return f"https://www.amazon.com.br/dp/{m.group(1)}?tag={tag}"
+    q = [(k, v) for k, v in parse_qsl(partes.query) if k != "tag"] + [("tag", tag)]
+    return urlunsplit((partes.scheme or "https", partes.netloc, partes.path, urlencode(q), ""))
+
+
 def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]:
     """Lê a fila. Se `motivos` for uma lista, recebe (nome, motivo) de cada linha ignorada."""
     if texto_csv is None:
@@ -63,6 +79,8 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
         if l.get("ativo", "").lower() in ("não", "nao", "n", "0"):
             pula(l, "ativo = não"); continue
         loja = (l.get("loja") or "manual").lower()
+        if loja == "amazon" or "amazon.com.br" in l.get("link", ""):
+            l["link"] = com_tag_amazon(l.get("link", ""))
         sem_preco = loja == "amazon" and config.AMAZON_MODO == "seguro"
         if sem_preco:  # Amazon no modo seguro: só nome + link (sem preço, sem imagem, sem data)
             if not l.get("link") or not l.get("nome"):

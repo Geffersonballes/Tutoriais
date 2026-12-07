@@ -9,6 +9,18 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-07 — Amazon: o robô coloca a tag de Associado sozinho
+
+- **O que é:** com `AMAZON_TAG` no `.env`, todo link `amazon.com.br` da planilha recebe a tag da conta e fica limpo
+  (`/dp/ASIN?tag=...`). Se o link vier com a tag de outra pessoa, ela é trocada. Links curtos (link.amazon, amzn.to)
+  já vêm com a tag e ficam como estão.
+- **No que ajuda:** dá para colar o link direto da página do produto, sem passar pelo SiteStripe, e nenhum post sai
+  sem comissão.
+- **O que muda para cada um:**
+  - **Dono:** coloca `AMAZON_TAG=laynnerballes-20` no `.env` da VPS e roda `./robo.sh atualizar`.
+  - **Próximos clientes:** a tag de cada um vai no `.env` dele.
+- **Busca 100% automática na Amazon:** só com a Creators API, que exige 10 vendas em 30 dias.
+
 ## 2026-12-05 — Ofertas mais relevantes: economia em reais e produtos de alto valor (regra 40)
 
 - **O que é:**

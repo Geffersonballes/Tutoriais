@@ -40,7 +40,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Fila manual (planilha → robô posta): 1ª oferta real postada em 28/11
 - ✅ Robô no automático (28/11), por enquanto só no grupo de teste
 - 👉 Cadastrar produtos na planilha todo dia (e marcar ativo = não no Box de Shakespeare) — resp.: dono
-- ⬜ Creators API depois das primeiras vendas → busca automática — resp.: Amazon (análise); depois sessão principal
+- ✅ Tag automática (07/12): link amazon.com.br colado sem tag (ou com tag de outra pessoa) recebe `laynnerballes-20` sozinho — revisão: testes locais OK
+- 👉 Pôr `AMAZON_TAG=laynnerballes-20` no `.env` da VPS + `./robo.sh atualizar` — resp.: dono
+- ⬜ Creators API (busca 100% automática): exige **10 vendas em 30 dias** (a PA-API antiga foi desligada em 2026) — resp.: Amazon (análise); depois sessão principal
 
 ## A3. Mercado Livre
 **Próximo passo:** dono cadastra o 1º produto do Mercado Livre na planilha (link do gerador do painel).
