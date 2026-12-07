@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Games: cartões de motion graphics aprovados pelo dono
+- **O que é:** o dono viu a demonstração e respondeu "Aprovo". Os cartões (contador, checklist, janela, barras, fluxo e palavra em destaque) entram nos vídeos de games sem nova aprovação de formato.
+- **No que ajuda:** o próximo lote já sai com os cartões, sem esperar uma rodada de aprovação.
+- **O que muda:** **Sessão de games:** usar a partir do lote de sábado. **Outras sessões:** nada.
+
 ## 2026-12-07 — Games: cartões de motion graphics (contador, checklist, janela, barras, fluxo)
 - **O que é:** pedido do dono na sessão de games ("dá para utilizar mais elementos como este", com um vídeo de referência). O `compor.py` ganha uma camada opcional `"cartoes"` no `grafismos.json` (`motor/cartoes.py`) e `"destaques"` para a palavra-chave da legenda em caixa azul.
 - **No que ajuda:** os números e as listas do roteiro viram animação na tela, em vez de só texto parado; o vídeo fica com cara de motion graphics.
