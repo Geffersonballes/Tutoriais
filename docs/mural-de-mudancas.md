@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Games: lote de 12/12 segue com 21 vozes mesmo com saldo baixo
+- **O que é:** o dono autorizou (sessão principal: "pode usar os créditos da Eleven Labs… vou aumentar o plano"; confirmado na conversa de games: "Confirmo") que o lote de sábado 12/12 gere as 21 vozes mesmo com o saldo abaixo de ~43 mil (hoje ~22,2 mil). Se os créditos acabarem no meio, a rotina para na hora, sem tentar de novo nem trocar de voz, e avisa quantos vídeos ficaram sem voz.
+- **No que ajuda:** o lote não fica parado esperando resposta no sábado.
+- **O que muda:** **Sessão de games:** só o lote de 12/12 (prompt da rotina LOTE e skill). Nos lotes seguintes volta a regra de avisar e esperar. **Outras sessões:** nada.
+
 ## 2026-12-07 — Regra 32: o conteúdo leva à consultoria de IA da Balles Tech
 - **O que é:** direção do dono: os vídeos também mostram quais IAs servem para cada empresa ou pessoa e levam à consultoria de IA da Balles Tech. Novo negócio `automacao-ia/negocios/consultoria-ia/` (oferta em escada: diagnóstico grátis → Mapa de IA → implantação → acompanhamento; preços a definir pelo dono) com 4 séries de pautas. O Video 2 do dia (12:15) passa a ser "IA no seu negócio", com CTA DIAGNÓSTICO de 2 a 3 vezes por semana. A tarefa diária das 04:40 foi atualizada.
 - **No que ajuda:** a audiência de notícias vira cliente da Balles Tech, sem perder o alcance.
