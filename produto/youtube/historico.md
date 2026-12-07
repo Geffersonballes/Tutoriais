@@ -30,6 +30,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (⚠ V40, 06/12: games às
 | 06/12 13:00 | Cortes 02 — Assalto e fuga no GTA 6, 2 duelos de DDTank, Pokémon no Minecraft (9:41; montado no PC em 20 min; capa A "ATÉ O ÚLTIMO TIRO", B e C na pasta para o Testar e comparar) | 455693167 |
 | 07/12 12:00 (V40; era 13:00) | Cortes 03 — A pia da Mandy no GTA 6 (2 partes), Mbappé no pacote do FC, vitória no LoL (10:29; montado no PC; V37: biquíni sem nudez conferido; capa A "ERA SÓ A PIA") | 456736865 |
 | 08/12 12:00 (V40; era 13:00) | Cortes 04 — Helicóptero vira escada no Rob Run, noite no bar do GTA 6, Balotelli no pacote, tiroteio pelo terreno (8:49; montado no PC; capa A "ENTRARAM PELA JANELA") | 456736916 |
+| 09/12 12:00 | Cortes 05 — Grau de moto e taser no pátio da polícia no GTA 6, boss e macaco hidráulico no Aion 2, carro da ponte e invasão no Rob Run (8:40; 1º com clipes de 60 s; capa A "PERDEU, MANÉ") | 458428669 |
 - 05/12: o dono atualizou o canal no Studio: descrição nova, identificador @, links (TikTok, Instagram, Facebook) e marca-d'água do mascote em 'Todo o vídeo'.
 
 ## Shorts de cortes (14h · 18h · 21h desde a V40, 06/12; antes 12h; Gaules nas 18h até 08/12)
