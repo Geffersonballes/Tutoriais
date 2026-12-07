@@ -9,7 +9,12 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
   - há TikTok num post de guerra (YouTube NEWS_POLITICS, texto/hashtags #geopolitica #guerra ou palavras de
     guerra; e, se nada disso disser a série, YouTube EDUCATION, que só a guerra usa no teste T2 da V32);
   - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá);
-  - há post de guerra em qualquer rede (V34, dono 04/12: só games; regra com "rede": "*").
+  - há post de guerra em qualquer rede (V34, dono 04/12: só games; regra com "rede": "*");
+  - (G11, dono 07/12) o título do YouTube (youtubeData.title) passa de 100 caracteres (o YouTube recusa: o longo
+    de cortes 01 falhou com 114 em 04/12);
+  - (G11) o post tem YouTube (em providers OU só com o bloco youtubeData, como nos Shorts de cortes) sem
+    youtubeData.isAiGeneratedContent true, quando a marca exige o rótulo de IA (regras_post.json →
+    "ia_obrigatoria": true na marca 8356514 e no projeto 3).
 Projeto 3 (Crônicas da Varinha): blogIds em regras_post.json → projeto3.marcas passam com só 2 conferências:
   declaração de IA das redes usadas e nenhum post de games/guerra da Parte 2 nessas marcas.
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
@@ -97,6 +102,31 @@ def classificar(info, regras):
     return None, "sem categoria do YouTube, hashtag ou palavra que diga a série"
 
 
+def redes_do_post(info):
+    """Redes do post: providers + blocos de rede presentes (G11: post só de YouTube às vezes vem sem providers)."""
+    redes = [str((p or {}).get("network", "")).lower() for p in info.get("providers") or [] if isinstance(p, dict)]
+    if isinstance(info.get("youtubeData"), dict) and info["youtubeData"] and "youtube" not in redes:
+        redes.append("youtube")
+    return redes
+
+
+def conferir_youtube(info, redes, regras, onde=""):
+    """G11: título do YouTube <= limite e rótulo de IA do YouTube. Devolve a lista de bloqueios."""
+    bloqueios = []
+    if "youtube" not in redes:
+        return bloqueios
+    yt = info.get("youtubeData") or {}
+    limite = int(regras.get("youtube_titulo_max", 100))
+    titulo = str(yt.get("title") or "")
+    if len(titulo) > limite:
+        bloqueios.append(f"{onde}título do YouTube com {len(titulo)} caracteres (máximo {limite}; o YouTube recusa o "
+                         f"post, G11). Encurte: \"{titulo[:60]}...\"")
+    if regras.get("ia_obrigatoria", True) and yt.get("isAiGeneratedContent") is not True:
+        bloqueios.append(f"{onde}post com YouTube sem \"youtubeData\": {{\"isAiGeneratedContent\": true}} (V8/T2, G11: "
+                         f"vale também para post só de YouTube, Shorts e longos de cortes).")
+    return bloqueios
+
+
 def vale(regra, dt):
     ate = regra.get("ate")
     if not ate:
@@ -127,8 +157,12 @@ def conferir(ti, regras):
     p3 = regras.get("projeto3") or {}
     proibidas = {str(regras["marca"])} | {str(m) for m in regras.get("marcas_conhecidas", {})}
     if blog and blog in {str(m) for m in p3.get("marcas", [])} and blog not in proibidas:
-        redes = [str((p or {}).get("network", "")).lower() for p in info.get("providers") or [] if isinstance(p, dict)]
+        redes = redes_do_post(info)
+        bloqueios += conferir_youtube(info, redes, {**regras, "ia_obrigatoria": p3.get("ia_obrigatoria", True)},
+                                      "projeto 3: ")
         for rede, (bloco, campo) in regras["declaracao_ia"].items():
+            if rede == "youtube":
+                continue  # já conferido acima
             if rede in redes and (info.get(bloco) or {}).get(campo) is not True:
                 bloqueios.append(f"projeto 3: falta a declaração de IA do {rede}: \"{bloco}\": {{\"{campo}\": true}} "
                                  f"(selo de IA sempre).")
@@ -143,8 +177,11 @@ def conferir(ti, regras):
                          f"blogId {regras['marca']} (V1). Troque o blogId para \"{regras['marca']}\".")
         return bloqueios, avisos  # o resto é regra da marca 8356514
 
-    redes = [str((p or {}).get("network", "")).lower() for p in info.get("providers") or [] if isinstance(p, dict)]
+    redes = redes_do_post(info)
+    bloqueios += conferir_youtube(info, redes, regras)
     for rede, (bloco, campo) in regras["declaracao_ia"].items():
+        if rede == "youtube":
+            continue  # G11: conferido em conferir_youtube (também sem providers)
         if rede in redes and (info.get(bloco) or {}).get(campo) is not True:
             bloqueios.append(f"falta a declaração de IA do {rede}: \"{bloco}\": {{\"{campo}\": true}} (V8).")
 

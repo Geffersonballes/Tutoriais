@@ -65,6 +65,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "matcher": "mcp__Metricool_Social_Media_Management__createScheduledPost|mcp__Metricool_Social_Media_Management__updateScheduledPost",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PROJECT_DIR:-.}/ferramentas/hook.sh\" fechar_status.py",
+            "timeout": 20
+          }
+        ]
       }
     ]
   }

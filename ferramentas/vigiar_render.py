@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Vigia do render no PC do dono (proposta G1, aprovada em 29/11). SÓ LEITURA: não grava nada no repositório.
+"""Vigia do render no PC do dono (proposta G1, aprovada em 29/11). Só lê a fila; a única
+coisa que grava é o log de ALERTAs (G11, dono 07/12): 1 linha por ALERTA em docs/alertas_render.log
+(hora UTC | id | onde | post | motivo). --sem-log desliga; --log <arquivo> troca o caminho.
 
 Lê render_fila/ da branch remota (git fetch + git show FETCH_HEAD:...) e imprime uma linha de estado por pedido:
   OK          o PC está renderizando, com progresso e previsão (ETA)
@@ -146,6 +148,25 @@ def aviso(job_id, job, motivo, agora, post):
     return txt
 
 
+LOG_ALERTAS = os.path.join("docs", "alertas_render.log")
+
+
+def gravar_alerta(caminho, job_id, onde, motivo, agora, post):
+    """G11 (dono, 07/12): cada ALERTA vira 1 linha no log, para medir ALERTAs e posts adiados.
+    Formato (separado por " | "): hora UTC | id | onde | horário do post (Cuiabá) ou - | motivo.
+    Falha ao gravar só avisa; o vigia nunca para por causa do log."""
+    try:
+        os.makedirs(os.path.dirname(caminho) or ".", exist_ok=True)
+        linha = " | ".join([agora.astimezone(UTC).strftime("%Y-%m-%dT%H:%MZ"), job_id, onde,
+                            post.astimezone(CUIABA).strftime("%Y-%m-%dT%H:%M") if post else "-",
+                            motivo.replace("\n", " ")])
+        with open(caminho, "a", encoding="utf-8") as f:
+            f.write(linha + "\n")
+        print(f"  (ALERTA gravado em {os.path.relpath(caminho)}; faça commit do log no fim da sessão)")
+    except OSError as e:
+        print(f"aviso: não consegui gravar o ALERTA no log ({e})", file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Vigia da fila de render do PC (só leitura).")
     ap.add_argument("id", nargs="?", help="id do pedido (nome do .json sem extensão); sem id = todos")
@@ -153,6 +174,9 @@ def main():
     ap.add_argument("--local", action="store_true", help="ler a árvore local, sem git fetch")
     ap.add_argument("--raiz", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument("--agora", help="(teste) horário atual, ISO; sem fuso = UTC")
+    ap.add_argument("--log", default=None,
+                    help="arquivo do log de ALERTAs (padrão: docs/alertas_render.log na raiz; G11, dono 07/12)")
+    ap.add_argument("--sem-log", action="store_true", help="não grava o ALERTA no log (testes)")
     a = ap.parse_args()
 
     agora = hora(a.agora, UTC) if a.agora else datetime.datetime.now(UTC)
@@ -181,6 +205,8 @@ def main():
             codigo = 2
             print("  AVISO AO DONO (PushNotification + uma linha na conversa):")
             print("  " + aviso(job_id, job or {}, motivo, agora, post))
+            if not a.sem_log:
+                gravar_alerta(a.log or os.path.join(a.raiz, LOG_ALERTAS), job_id, onde, motivo, agora, post)
     return codigo
 
 
