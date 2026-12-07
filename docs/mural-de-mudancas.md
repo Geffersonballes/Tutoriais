@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Rodada semanal de melhoria: gancho "restrição/desafio" e conferências do analista
+- **O que é:** o `doutor-de-gancho` ganha o tipo de gancho D, "Dá para [fazer X] sem [a coisa óbvia]?" (molde do viral de 19,4 mi da semana, só a estrutura). O `analista-de-desempenho`, mesmo sem números, passa a conferir a página certa do Facebook, o status de cada post no Metricool (ERROR/PENDING) e os dias com menos Shorts que a grade.
+- **No que ajuda:** mais uma opção de gancho forte para os games e erros de publicação que aparecem no relatório em vez de passarem despercebidos.
+- **O que muda:** nada no agendamento, nas rotinas ou nas regras do dono. Só o texto desses dois agentes.
+
 ## 2026-12-06 — Longo de cortes fixo às 12:00 e games da manhã às 10:00 (V40)
 - **O que é:** o longo de cortes de lives de games (skill `cortes-kick`) sai todo dia às **12:00** no YouTube (era 13:00). Os Shorts de cortes das 12:00 vão para as **14:00** (18:00 e 21:00 iguais). O Short fixo de games das 13:00 vai para as **10:00** em todas as redes, num post só: é o melhor horário da manhã medido no Metricool em 06/12 para 07 a 13/12 (TikTok, YouTube e Facebook 10:00; Instagram sem dado, usa o do Facebook). Grade de games: 10:00, 15:30 e 21:30. Extras em horário livre, a pelo menos 1 h de um fixo; 10:00 deixa de ser sugestão. Atualiza os horários da V38/V39.
 - **No que ajuda:** cada formato ganha o seu horário, sem dois posts do YouTube no mesmo minuto, e o Short da manhã sai no pico medido.

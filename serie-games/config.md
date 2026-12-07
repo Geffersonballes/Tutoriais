@@ -10,7 +10,7 @@
   empresas só como texto/citação jornalística. Nada de gameplay ou trailer de terceiros.
 - **Voz:** voz clonada do dono no ElevenLabs (eleven_v4, voice_id Dt3IFiwrxXdZMMFz4Ai0) — ver a seção VOZ da skill. Plano B: edge-tts Antonio.
 - **CTA:** "JÁ JOGOU? COMENTE “ZEREI” / AINDA NÃO? COMENTE “NA FILA”" (trocar quando cansar).
-- **Hashtags base:** #games #gamer #curiosidades #aprendanotiktok + do tema.
+- **Hashtags base:** #games #gamer + 2–3 do tema + #pecaporpeca (regra de 30/11 em `tiktok-geopolitica/hashtags.md`; #curiosidades e #aprendanotiktok saíram — genéricas não distribuem).
 - **Publicação:** Metricool, UM post TikTok + YouTube (short, categoria GAMING) (⚠ hoje: marca 8356514 com TikTok + YouTube + Facebook + Instagram — ver a skill, seção MARCAS), autoPublish true,
   isAigc / isAiGeneratedContent true.
 - **Aprovação:** o 1º vídeo da série vai para aprovação do dono antes de criar as tarefas agendadas.
