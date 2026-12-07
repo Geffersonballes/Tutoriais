@@ -18,6 +18,13 @@ F_LEG = fonte(84); F_ROT = fonte(96, "Black", True); F_PIL = fonte(38, "ExtraBol
 F_CTA1 = fonte(46, "ExtraBold"); F_CTA2 = fonte(104, "Black"); F_FONTE = fonte(26, "Medium")
 # posições (fração da altura) que o layout "dividida" do fundo_jogo.json troca; sem ele ficam estas
 Y_LEG, Y_FONTE, Y_CRED, Y_ROT, Y_PIL = 0.63, 0.80, 0.865, None, None
+# layout "pixel" (grafismos.json "layout": "pixel", formato só com o Pixel em tela cheia — QC 07/12): o texto fica todo
+# no alto (rótulo, pílula e legenda na parede vazia), e o Pixel e os objetos embaixo ficam limpos. A cena 3D NÃO
+# escreve título nem frase (só etiqueta curta em objeto) — ferramentas/conferir_texto3d.py confere.
+# "posicoes" (legenda, fontes, rotulo, pilula) ajusta as alturas sem fundo_jogo.json.
+_POS = dict({"legenda": 0.42, "rotulo": 0.20, "pilula": 0.28} if G.get("layout") == "pixel" else {}, **G.get("posicoes", {}))
+Y_LEG, Y_FONTE = _POS.get("legenda", Y_LEG), _POS.get("fontes", Y_FONTE)
+Y_ROT, Y_PIL = _POS.get("rotulo", Y_ROT), _POS.get("pilula", Y_PIL)
 AMARELO = (255, 214, 10); VERM = (230, 45, 40); AZUL = (40, 140, 255); BRANCO = (255, 255, 255); PRETO = (0, 0, 0)
 
 # ---------- palavras da legenda ----------
@@ -90,6 +97,16 @@ def camada_texto(txt, fnt, cor, contorno, escala):
     if escala != 1.0:
         im = im.resize((max(1, int(im.width * escala)), max(1, int(im.height * escala))), Image.LANCZOS)
     return im
+
+_FROT = {}
+def fonte_rotulo(txt):
+    """Rótulo longo ("PEÇA 2: O PREÇO REGIONAL") saía cortado nas bordas (QC 07/12): reduz a fonte até caber em 92 % da largura."""
+    if txt not in _FROT:
+        f = F_ROT if len(txt) < 14 else fonte(74, "Black", True)
+        while f.size > 40 and f.getbbox(txt, stroke_width=9)[2] - f.getbbox(txt, stroke_width=9)[0] > W * 0.92:
+            f = fonte(f.size - 2, "Black", True)
+        _FROT[txt] = f
+    return _FROT[txt]
 
 def colar_centro(base, im, cx, cy):
     base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
@@ -181,7 +198,7 @@ def overlay(t):
     for r in G["rotulos"]:
         if r["_a"] <= t < r["_b"]:
             s = escala_pop(t, r["_a"], 0.25)
-            colar_centro(ov, camada_texto(r["texto"], F_ROT if len(r["texto"]) < 14 else fonte(74, "Black", True), AMARELO, 9, s), W / 2, H * (Y_ROT or r.get("y", 0.22)))
+            colar_centro(ov, camada_texto(r["texto"], fonte_rotulo(r["texto"]), AMARELO, 9, s), W / 2, H * (Y_ROT or r.get("y", 0.22)))
     # pílulas
     for p in G["pilulas"]:
         if p["_a"] <= t < p["_b"]:
