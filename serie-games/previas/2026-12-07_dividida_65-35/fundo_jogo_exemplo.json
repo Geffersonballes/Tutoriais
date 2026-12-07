@@ -1,0 +1,279 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Só prints de cidade, estrada, transporte, natureza e dos dois protagonistas SEM arma, droga, bebida ou conteúdo sensual. Recusados nesta produção: Jason_and_Lucia_03 (bebida na mão), Jason_Duval_03 (garrafa no barco), Vice_City_17 (luzes de viatura), Jason_Duval_19 e Raul_Bautista_02 (dirigindo, escuro/pouco legível), Lucia_Caminos_10/11 (arma ou clima de perseguição), mais todos os já recusados no lote (arma, droga, sensual, gangue, bebida, perseguição).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_65.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "VICE": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro VICE CITY no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "SKY": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "ALTO": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (prédios e lojas vistos do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (carros e motos numa rua com murais)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "JASON": {
+   "arquivo": "broll/jogo/Jason_Duval_02.jpg",
+   "nome": "Print oficial Jason_Duval_02 (Jason no banco do carro, de dia, sem arma)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_02.jpg)"
+  },
+  "LUCIA": {
+   "arquivo": "broll/jogo/Lucia_Caminos_09.jpg",
+   "nome": "Print oficial Lucia_Caminos_09 (Lucia na academia, de fone)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_09.jpg)"
+  },
+  "MOTEL": {
+   "arquivo": "broll/jogo/Port_Gellhorn_01.jpg",
+   "nome": "Print oficial Port_Gellhorn_01 (motel de beira de estrada à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_01.jpg)"
+  },
+  "BUS": {
+   "arquivo": "broll/jogo/Leonida_Keys_02.jpg",
+   "nome": "Print oficial Leonida_Keys_02 (rua das Keys com micro-ônibus parado e iguana)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_02.jpg)"
+  },
+  "PONTE": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_06.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio, ponte de ferro)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "ESTRADA": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_04.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_04 (estrada no cânion com carros)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_04.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na beira da baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "SOL": {
+   "arquivo": "broll/jogo/Ambrosia_04.jpg",
+   "nome": "Print oficial Ambrosia_04 (pôr do sol sobre o campo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  },
+  "POSTO": {
+   "arquivo": "broll/jogo/Vice_City_22.jpg",
+   "nome": "Print oficial Vice_City_22 (posto com letreiro GAS à noite e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_22.jpg)"
+  },
+  "CASAL": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (silhueta do casal sob a árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "KEYS": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas e ponte das Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.2,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "zero viagem rápida",
+   "escala": 1.7
+  },
+  {
+   "de": 4.2,
+   "ate": 10.0,
+   "fonte": "SKY",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "5 atalhos",
+   "escala": 1.7
+  },
+  {
+   "de": 10.0,
+   "ate": 17.3,
+   "fonte": "ALTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "atalho 1: lojas e missões por perto",
+   "escala": 1.7
+  },
+  {
+   "de": 17.3,
+   "ate": 21.6,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "GPS traça a rota",
+   "escala": 1.7
+  },
+  {
+   "de": 21.6,
+   "ate": 27.0,
+   "fonte": "JASON",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "atalho 2: a troca",
+   "escala": 1.7
+  },
+  {
+   "de": 27.0,
+   "ate": 29.0,
+   "fonte": "LUCIA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "Jason e Lucia",
+   "escala": 1.7
+  },
+  {
+   "de": 29.0,
+   "ate": 33.2,
+   "fonte": "MOTEL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "perto do esconderijo",
+   "escala": 1.7
+  },
+  {
+   "de": 33.2,
+   "ate": 37.5,
+   "fonte": "BUS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "atalho 3: ônibus e trem",
+   "escala": 1.7
+  },
+  {
+   "de": 37.5,
+   "ate": 40.5,
+   "fonte": "PONTE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "olha a paisagem",
+   "escala": 1.7
+  },
+  {
+   "de": 40.5,
+   "ate": 45.2,
+   "fonte": "ESTRADA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "atalho 4: piloto automático",
+   "escala": 1.7
+  },
+  {
+   "de": 45.2,
+   "ate": 48.0,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "dá para acelerar",
+   "escala": 1.7
+  },
+  {
+   "de": 48.0,
+   "ate": 53.6,
+   "fonte": "SOL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "atalho 5: o relógio",
+   "escala": 1.7
+  },
+  {
+   "de": 53.6,
+   "ate": 58.0,
+   "fonte": "POSTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "dorme e pula o tempo",
+   "escala": 1.7
+  },
+  {
+   "de": 58.0,
+   "ate": 64.6,
+   "fonte": "CASAL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "a virada: vá com calma",
+   "escala": 1.7
+  },
+  {
+   "de": 64.6,
+   "ate": 69.0,
+   "fonte": "KEYS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gastar no que vale",
+   "escala": 1.7
+  },
+  {
+   "de": 69.0,
+   "ate": 73.4,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA corre x calma (volta à 1ª imagem)",
+   "escala": 1.7
+  },
+  {
+   "de": 73.4,
+   "ate": 78.0,
+   "fonte": "SKY",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like",
+   "escala": 1.7
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  1248
+ ],
+ "cena_y_centro": 1290,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "_posicoes": "igual ao modelo 2026-12-12_gta6-mapa: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel",
+ "proporcao_topo": 0.65
+}

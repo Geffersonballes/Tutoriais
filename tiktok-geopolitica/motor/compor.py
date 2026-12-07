@@ -438,10 +438,10 @@ if _FJ and _FJ != "0":
                "linha": int(FUNDO.get("linha", 3)), "cor": tuple(FUNDO.get("cor_linha", AMARELO))}
         # "proporcao_topo" (dono 07/12: imagens em ~75 % da altura, Pixel em ~25 %): HT = altura de cima, HB = de baixo.
         # Com 0,5 (padrão) tudo fica como antes. Abaixo de 0,5 de baixo, a faixa do Pixel mostra uma janela da cena
-        # 3D de "cena_altura" px (padrão 1,5 × HB) reduzida para HB, com as laterais preenchidas pela própria cena
+        # 3D de "cena_altura" px (padrão 1,28 × HB) reduzida para HB, com as laterais preenchidas pela própria cena
         # desfocada — cabe o Pixel inteiro e os objetos ao lado sem renderizar de novo.
         PT = float(FUNDO.get("proporcao_topo", 0.5)); HT = int(round(H * PT / 2) * 2); HB = H - HT
-        _DV.update({"ht": HT, "hb": HB, "hc": int(FUNDO.get("cena_altura", HB if HT == H // 2 else round(HB * 1.5)))})
+        _DV.update({"ht": HT, "hb": HB, "hc": int(FUNDO.get("cena_altura", HB if HT == H // 2 else round(HB * 1.28)))})
         _dv = FUNDO.get("posicoes", {}); e = HT / H
         if HT == H // 2:
             Y_LEG, Y_FONTE, Y_CRED = _dv.get("legenda", 0.5), _dv.get("fontes", 0.80), _dv.get("credito", 0.466)
