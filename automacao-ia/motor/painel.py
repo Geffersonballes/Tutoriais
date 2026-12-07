@@ -5,6 +5,7 @@ e linha ciano com brilho. Legenda pequena com a palavra-chave em itálico serifa
 Uso: from painel import *  (traz passo.py: Video, fonte, serif, entra, camera...)."""
 from passo import *
 from passo import _sprite
+_LOGO_B = None
 def espacado(s): return " ".join(s.upper())
 
 NAVY0 = (9, 13, 22); NAVY1 = (13, 18, 31); CARD = (19, 25, 41); CARD2 = (24, 31, 50); BORDA = (38, 47, 72)
@@ -45,15 +46,15 @@ class Painel:
 
     def cabecalho(self, im, t, abas, ativa):
         d = ImageDraw.Draw(im); x, y = 56, 70
-        # logo B
-        g = Image.new("RGBA", (84, 84), (0, 0, 0, 0)); dg = ImageDraw.Draw(g)
-        for i in range(84): dg.line([(0, i), (84, i)], fill=tuple(int(a + (b - a) * i / 84) for a, b in zip((40, 90, 200), (90, 50, 190))) + (255,))
-        mk = Image.new("L", (84, 84), 0); ImageDraw.Draw(mk).ellipse([0, 0, 83, 83], fill=255); g.putalpha(mk)
-        dg = ImageDraw.Draw(g); fb = fonte(48, "Black"); wb = dg.textlength("B", font=fb); dg.text((42 - wb / 2, 10), "B", font=fb, fill=BRANCO)
-        im.alpha_composite(g, (x, y))
-        f1 = fonte(52, "Bold"); d.text((x + 104, y - 2), self.marca[0], font=f1, fill=BRANCO)
-        w1 = d.textlength(self.marca[0] + " ", font=f1); d.text((x + 104 + w1, y - 2), self.marca[1], font=fonte(52, "Medium"), fill=CIANO)
-        d.text((x + 106, y + 58), espacado(self.sub), font=fonte(20, "SemiBold"), fill=TXT2)
+        # logo B oficial da Balles Tech (motor/marca/balles_b.png, tirada de ballestech.com.br)
+        global _LOGO_B
+        if _LOGO_B is None:
+            b = Image.open(os.path.join(AQUI_M, "marca", "balles_b.png")).convert("RGBA"); hh = 96
+            _LOGO_B = b.resize((int(b.width * hh / b.height), hh), Image.LANCZOS)
+        im.alpha_composite(_LOGO_B, (x - 4, y - 8)); xt = x + int(_LOGO_B.width * 0.9) + 6
+        f1 = fonte(52, "Bold"); d.text((xt, y - 2), self.marca[0], font=f1, fill=BRANCO)
+        w1 = d.textlength(self.marca[0] + " ", font=f1); d.text((xt + w1, y - 2), self.marca[1], font=fonte(52, "Medium"), fill=CIANO)
+        d.text((xt + 2, y + 58), espacado(self.sub), font=fonte(20, "SemiBold"), fill=TXT2)
         # selo IA à direita
         s = "Conteúdo gerado com IA"; f = fonte(22, "SemiBold"); w = d.textlength(s, font=f)
         d.rounded_rectangle([W - 56 - w - 36, y + 14, W - 56, y + 64], radius=14, fill=CARD, outline=BORDA, width=2)
