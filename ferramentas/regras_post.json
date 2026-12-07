@@ -9,6 +9,9 @@
   "marcas_liberadas_sem_conferencia": [],
   "fuso": "America/Cuiaba",
   "fuso_offset_reserva": "-04:00",
+  "youtube_titulo_max": 100,
+  "ia_obrigatoria": true,
+  "_g11": "G11 (dono, 07/12): título do YouTube <= youtube_titulo_max e, com ia_obrigatoria, YouTube sem youtubeData.isAiGeneratedContent true é barrado mesmo em post só de YouTube (sem providers). Projeto 3: projeto3.ia_obrigatoria.",
   "declaracao_ia": {
     "tiktok": [
       "tiktokData",
@@ -103,6 +106,7 @@
   "projeto3": {
     "_leia": "Projeto 3 (Crônicas da Varinha PT / Chronicles of the Wand EN), sessão própria. 'marcas' = blogIds liberados SÓ para os posts deste projeto (confirmar com getBrandSettings). Nesses blogIds a trava confere só a declaração de IA e barra post de games/guerra da Parte 2. As marcas da Parte 2 e as de marcas_conhecidas nunca valem aqui.",
     "marcas": [],
-    "pendente": "o dono cria a(s) marca(s) em 06/12 (PT e EN: o Metricool conecta 1 canal do YouTube por marca)"
+    "pendente": "o dono cria a(s) marca(s) em 06/12 (PT e EN: o Metricool conecta 1 canal do YouTube por marca)",
+    "ia_obrigatoria": true
   }
 }
