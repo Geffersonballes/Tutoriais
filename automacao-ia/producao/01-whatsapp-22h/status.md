@@ -12,7 +12,7 @@
 | Voz final ElevenLabs | nuvem, com "ok" do dono | narracao.mp3 | 1 geração | 29/11 | feita | 874 créditos (saldo antes: ~79 mil); 49,9 s; legendas realinhadas; voz de teste guardada em narracao_teste.mp3 |
 | Render final (PC) | worker do PC | pedido em render_fila/ | QC ok | | | python3 ferramentas/pedir_render_pc.py automacao-ia/producao/01-whatsapp-22h |
 | Entrega | nuvem | Picsart + .txt | links no .txt | | | |
-| Postagem (dono) | dono | Reel | dono confirmou | | | |
+| Postagem (dono) | dono | Reel | dono confirmou | 07/12 | postado | dono confirmou na conversa (07/12) |
 
 Negócio: `automacao-ia/negocios/atendimento-ia-whatsapp/` (regra 24).
 

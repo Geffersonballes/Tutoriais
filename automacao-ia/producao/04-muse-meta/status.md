@@ -9,7 +9,7 @@
 | Voz final ElevenLabs | nuvem, com "ok" do dono | texto aprovado → narracao.mp3 | 1 geração, legendas realinhadas | 05/12 | feita | 831 créditos (saldo antes ~58 mil), 53,4 s, flow JnH6bZXc5mk1PnxBs0nD |
 | Render final (PC) | worker do PC | pedido em render_fila/ → final.mp4, capa.jpg, url | QC ok | 05/12 | feita (2D na nuvem) | 94 s de composição, 54,7 s, QC ok |
 | Entrega | nuvem | final → Picsart + .txt da semana no OneDrive | links no .txt | 05/12 | feita | Picsart + Semana_2026-11-30.txt |
-| Postagem (dono) | dono | .txt → Reel postado | dono confirmou | | | |
+| Postagem (dono) | dono | .txt → Reel postado | dono confirmou | 07/12 | postado | dono confirmou na conversa (07/12) |
 | Métricas | gestor-de-processos | Windsor → indicadores | 48 h e 7 dias depois | | | |
 
 Negócio: não se aplica (vídeo de notícia e tutorial).
