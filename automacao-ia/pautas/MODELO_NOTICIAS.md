@@ -25,3 +25,8 @@ Feito a partir das 3 referências do dono (07/12):
 
 ## Melhorias (histórico)
 - 07/12: versão 1 aprovada (Muse 5 pedidos).
+
+## 07/12 — Formato BALLES aprovado pelo dono
+- Video 2 de 07/12 refeito no formato tutorial escuro com a identidade do painel BALLES (motor `motor/painel.py`, B oficial da Balles Tech em `motor/marca/`). Dono: "Aí agora ficou muito bom o vídeo, muito bom o vídeo."
+- Exemplo pronto: `producao/07-musica-ia/compor_painel.py`. Voz sempre a do dono (nunca a da referência).
+- Falta o dono decidir se vira o padrão de todos os vídeos da rotina diária.
