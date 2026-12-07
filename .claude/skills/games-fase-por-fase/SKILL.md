@@ -68,7 +68,7 @@ palavras da legenda em itálico numa caixa azul de "seleção". Formato e exempl
 `tiktok-geopolitica/motor/cartoes.py`. Use 3 a 5 cartões por vídeo, nos números e listas do roteiro; no trecho de um
 cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos. **Aprovado pelo dono em 07/12 ("Aprovo")**: entra no lote sem nova aprovação de formato.
 
-**Tela dividida 65/35 (dono 07/12, na sessão principal: tela dividida em todos os vídeos; depois de ver a 75/25: "deixa cobrindo só uns 60% da tela, 65% na verdade") — PRÉVIA ESPERANDO APROVAÇÃO; vale a partir do lote de 12/12:**
+**Tela dividida 65/35 (dono 07/12, na sessão principal: tela dividida em todos os vídeos; depois de ver a 75/25: "deixa cobrindo só uns 60% da tela, 65% na verdade") — **APROVADA pelo dono em 07/12 ("Aprovado", na sessão principal, prévia corrigida)**; PADRÃO em 21 de 21 vídeos a partir do lote de 12/12:**
 no `fundo_jogo.json`, `"layout": "dividida"`, `"proporcao_topo": 0.65` e `"tamanho": [1080, 1248]`. Em cima ficam as
 imagens oficiais (prints 16:9 com `"encaixe": "caber"` e `"escala": 1.7` por trecho, para encher a altura). Embaixo
 (1080x672) fica uma janela da cena 3D (`"cena_altura"`, padrão 1,5 × 672 = 1008 px), reduzida e com as laterais
