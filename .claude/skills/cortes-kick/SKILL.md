@@ -1,6 +1,6 @@
 ---
 name: cortes-kick
-description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 90 s ou mais (GTA 6 na frente, qualquer game), barra sexo e nudez explícitos, aposta com dinheiro real e ódio (insinuação, xingamento, cena madura de jogo e cassino/loot box DENTRO do jogo passam no corpo desde 05/12, V37/V38), põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 12:00 do dia seguinte (fixo todo dia, V40). Use quando a rotina disparar ou o dono pedir um longo de cortes.
+description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 60 s ou mais (era 90 até 07/12) (GTA 6 na frente, qualquer game), barra sexo e nudez explícitos, aposta com dinheiro real e ódio (insinuação, xingamento, cena madura de jogo e cassino/loot box DENTRO do jogo passam no corpo desde 05/12, V37/V38), põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 12:00 do dia seguinte (fixo todo dia, V40). Use quando a rotina disparar ou o dono pedir um longo de cortes.
 ---
 
 # Longo de cortes da Kick (1 por dia, post FIXO às 12:00 de Cuiabá; V40, dono 06/12)
@@ -15,12 +15,12 @@ Modelo aprovado: `produto/youtube/longos/cortes-01/` (LEIA.md, longo.json, descr
 
 ## Passos
 1. `git fetch origin claude/nifty-noether-jtt32a && git merge --no-edit FETCH_HEAD`.
-2. `python3 ferramentas/kick_clipes.py descobrir` e depois `python3 ferramentas/kick_clipes.py escolher 40`. A descoberta soma canais em português, sem +18 e só de jogo; a escolha pega clipes de 90 s ou mais do último mês, sem repetir os de `usados.json`.
+2. `python3 ferramentas/kick_clipes.py descobrir` e depois `python3 ferramentas/kick_clipes.py escolher 40`. A descoberta soma canais em português, sem +18 e só de jogo; a escolha pega clipes de 60 s ou mais (era 90 até 07/12) do último mês, sem repetir os de `usados.json`.
 3. **Delegue a curadoria a 1 subagente general-purpose** (economia de contexto), com o mesmo pedido que gerou o cortes-01:
    - Baixar, montar folha de contato de 8 quadros, OLHAR e transcrever.
    - Descartar (V37/V38): nudez explícita, ato sexual mostrado (inclusive cena de sexo do GTA), aposta com dinheiro real (slots/bet, patrocínio, link ou código de casa de aposta na tela; cassino e pacote DENTRO do jogo podem ficar), ódio ou ofensa a grupo (racismo, homofobia, piada com PcD), tela parada, menu e conversa sem jogo. **Pode ficar:** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo (biquíni, flerte, beijo, tiroteio, sangue).
    - Embalagem limpa (V37): a abertura e a 1ª peça (primeiros 15 s) sem palavrão; a peça com xingamento não vai em 1º. Título, `titulo` dos cartões, capa e descricao.txt sem palavrão.
-   - Montar de 4 a 6 peças de 90 a 180 s, cortando só de 2 a 5 s mortos, com 8,5 a 11 min no total.
+   - Montar de 4 a 8 peças de 60 a 180 s (dono 07/12; era 90 s), cortando só de 2 a 5 s mortos, com 8,5 a 11 min no total.
    - Cada peça leva titulo (≤ 28 caracteres), explica (≤ 140 caracteres, sem inventar), credito, "formato": "169", inicio, fim e abertura_em.
    - Abertura (~15 s, [excited], citando 3 momentos) e fecho (~11 s, [warmly]) na voz do dono: eleven_v4, voice Dt3IFiwrxXdZMMFz4Ai0, generations_count 1, nunca repetir. O fecho pode reaproveitar o `outro.mp3` do cortes-01, copiando o arquivo.
    - Gerar longo.json, descricao.txt com os links kick.com e LEIA.md em `produto/youtube/longos/cortes-NN/`.

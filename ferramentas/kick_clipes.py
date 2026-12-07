@@ -8,7 +8,7 @@ Slots & Casino, Special Events…). Cena de sexo ou nudez é barrada olhando a f
 import json, os, sys, time, urllib.request
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CD = os.path.join(RAIZ, "produto", "youtube", "cortes"); CAN = os.path.join(CD, "canais.json"); USA = os.path.join(CD, "usados.json")
-MIN_DUR = 90   # dono 04/12: "os clipes têm que ser mais longos" → só clipes de 90 s ou mais (o máximo da Kick é 180 s)
+MIN_DUR = 60   # dono 07/12: o estoque de 90 s acabou → clipes de 60 s ou mais (era 90 desde 04/12; o máximo da Kick é 180 s)
 NAO_JOGO = {"Just Chatting", "IRL", "Slots & Casino", "Special Events", "Pools, Hot Tubs & Bikinis", "Kings League",
             "Music", "Sports", "Talk Shows & Podcasts", "Casino", "Crypto", "Food & Drink", "Travel & Outdoors"}
 def get(u):
