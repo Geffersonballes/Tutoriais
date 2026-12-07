@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-13_preco-jogo.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-13_preco-jogo --post 2026-12-13T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 13/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): vídeo ≈ 81 s com o like (narração 76,9 s, um pouco acima dos 80 s); possível "preço" repetido na voz (~24,6 s); rótulos longos ("PEÇA 2: O PREÇO REGIONAL", "PEÇA 4: QUEM FICA COM O QUÊ") passam da largura na simulação da folha (mesmo padrão do Roblox; conferir no compor); a balança do bloco 1 fica pequena no quadro; o título 3D "PEÇA X" repete o rótulo do compor (padrão do Fortnite); folha montada à mão (legenda/pílulas simuladas, CTA não desenhado); o câmbio da fala ("perto de cinco e setenta") é de 04/12 e pode mudar até o post
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457497468, post em 13/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

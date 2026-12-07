@@ -24,3 +24,7 @@ Prova da pauta (V36): outlier do radar viral de 05/12 (Techno Gamerz, 9,8 mi e 5
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-06_gta6-despistar-policia.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-06_gta6-despistar-policia --post 2026-12-07T21:30`)
 - [ ] Dono valida (vídeo 1 do lote) antes dos outros 6; QC do final.mp4 + `conferir_youtube.py`; agendar 07/12 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam textos 3D pequenos (no 1080 do PC devem ler bem); folha montada à mão (legenda/pílulas do compor não aparecem); no 1º quadro a cena 3D só tem o "?" e a pista (a capa cobre o 1,3 s inicial)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 456710164, post em 07/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

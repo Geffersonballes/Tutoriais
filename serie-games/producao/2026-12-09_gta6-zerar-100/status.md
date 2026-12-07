@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote `serie-games/lote/2026-12-06.md` (nº 8, apr
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-09_gta6-zerar-100.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-09_gta6-zerar-100 --post 2026-12-09T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 09/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam rótulos das colunas pequenos (GTA 5/RDR2/valores; no 1080 do PC devem ler bem); bichinhos da peça 3 pequenos; folha montada à mão (legenda/pílulas do compor não aparecem); a linha de fontes no rodapé passa sobre as pernas do Pixel
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457009038, post em 09/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

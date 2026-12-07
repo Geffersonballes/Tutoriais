@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-12_speedrun.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-12_speedrun --post 2026-12-12T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 12/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): o título 3D "REGRA X" repete o rótulo do compor (mesmo padrão do Fortnite); textos 3D do topo pequenos na meia resolução; folha montada à mão (legenda/pílulas simuladas, CTA não desenhado); a legenda (0,63) passa por cima dos objetos da cena em alguns trechos (padrão do layout em tela inteira)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457215902, post em 12/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

@@ -12,3 +12,7 @@
 - Defeitos menores: texto "JÁ ESPERAVA REJEIÇÃO" e "SEGUNDO A IMPRENSA" pequenos em 540x960 (no 1080 do PC devem ler); estrela do troféu meio escondida atrás do texto do rótulo
 - [ ] Render final SÓ no PC: render_fila/pendente/2026-12-02_gta6-perfil-criminoso.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-02_gta6-perfil-criminoso --post 2026-12-05T15:30`)
 - [ ] Dono aprova; QC do final.mp4; agendar 05/12 15:30 (YouTube + FB + IG, marca 8356514, sem TikTok) + Kwai — NÃO agendado nesta sessão
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 454844261, post em 04/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

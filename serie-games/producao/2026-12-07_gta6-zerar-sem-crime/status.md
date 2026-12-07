@@ -24,3 +24,7 @@ Prova da pauta (V36): outlier nº 1 do radar viral de 06/12 (MrBeast Gaming "GTA
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-07_gta6-zerar-sem-crime.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-07_gta6-zerar-sem-crime --post 2026-12-07T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 07/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam textos 3D pequenos (no 1080 do PC devem ler bem); folha montada à mão (legenda/pílulas do compor não aparecem); cartão azul da zona do dinheiro encosta na linha de fontes; martelo de juiz pequeno na zona da lei
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 456770388, post em 07/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

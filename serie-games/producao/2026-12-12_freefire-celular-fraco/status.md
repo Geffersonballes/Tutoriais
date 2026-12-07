@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-12_freefire-celular-fraco.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-12_freefire-celular-fraco --post 2026-12-12T10:00`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 12/12 10:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): em tela inteira a legenda (0,63) passa por cima dos objetos em alguns trechos (padrão do layout); o título 3D "SEGREDO X" repete o rótulo do compor; folha montada à mão (legenda/pílulas simuladas, CTA não desenhado); no segredo 1 a barra de armazenamento ainda encosta no celular em perspectiva; Blender pode trocar o "≈" do texto 3D por outro glyph se a fonte padrão não tiver — conferir no final
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457196850, post em 12/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

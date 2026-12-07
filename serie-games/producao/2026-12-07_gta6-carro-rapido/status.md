@@ -24,3 +24,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (`serie-games/lote/2026
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-07_gta6-carro-rapido.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-07_gta6-carro-rapido --post 2026-12-07T10:00`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 07/12 10:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): nomes THRAX/EMERUS/DE SÉRIE/PREPARADO embaixo das barras saem escuros e pequenos; "AUTÓDROMO" e "+ VELOCIDADE + ACELERAÇÃO" ainda em pop nos stills; folha montada à mão (legenda/pílulas do compor não aparecem); notas 8,7/8,9/9,2 são do menu (não velocidade medida) — dito na legenda do post
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 456806777, post em 07/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

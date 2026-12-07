@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-09_minecraft-mundos-infinitos.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-09_minecraft-mundos-infinitos --post 2026-12-09T10:00`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 09/12 10:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam textos 3D pequenos (no 1080 do PC devem ler bem); folha montada à mão (legenda/pílulas do compor simuladas); morros de cubos e torre cruzam a linha de fontes (não são cartões); possível "dos centros" na voz em ~56,5 s; vídeo ≈ 74,8 s (dentro de 60–80)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 456949059, post em 09/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

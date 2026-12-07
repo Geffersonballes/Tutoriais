@@ -25,3 +25,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (nº 15, aprovado pelo 
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-11_gta6-dinheiro.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-11_gta6-dinheiro --post 2026-12-11T21:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 11/12 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): telhado da casinha e da lojinha (bloco 3) sai como um triângulo alto demais; o "NUNCA MAIS SAI" vermelho do bloco 4 fica escuro e pequeno; o medidor do bloco 5 enche pouco e quase não aparece no still; stills em 270x480 deixam os textos 3D pequenos; folha montada à mão (legenda aproximada); fontes da economia são guias de terceiros (a Rockstar não publicou manual da economia)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457169504, post em 11/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

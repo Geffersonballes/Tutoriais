@@ -25,3 +25,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (nº 9, aprovado pelo d
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-09_gta6-animais.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-09_gta6-animais --post 2026-12-09T21:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 09/12 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam os textos 3D pequenos; folha montada à mão (legenda aproximada, sem pílulas); o "255" do gancho também aparece no vídeo 8 (zerar 100%, mesmo dia 15:30), mas lá como "100 de 255" e aqui só como tamanho do registro; no bloco 2 (31,6 s) o jacaré pequeno da piscina fica quase escondido pela borda branca
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457005377, post em 09/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).
