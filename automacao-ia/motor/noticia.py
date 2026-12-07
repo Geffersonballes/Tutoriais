@@ -121,7 +121,9 @@ def cta_comenta(im, t, t0, palavra, sub):
     esc = Image.new("RGBA", (W, H), (0, 0, 0, int(140 * q))); im.alpha_composite(esc)
     d = ImageDraw.Draw(im)
     f1 = fonte(110, "Black"); w = d.textlength("COMENTA", font=f1); _contorno(d, (W - w) / 2, 640, "COMENTA", f1, BRANCO, 8)
-    s = 1.25 - 0.25 * q; f2 = fonte(int(190 * s), "Black"); w2 = d.textlength(palavra, font=f2)
+    s = 1.25 - 0.25 * q; base = 190
+    if d.textlength(palavra, font=fonte(base, "Black")) > W - 120: base = int(base * (W - 120) / d.textlength(palavra, font=fonte(base, "Black")))
+    f2 = fonte(int(base * s), "Black"); w2 = d.textlength(palavra, font=f2)
     g = Image.new("RGBA", (W, 360), (0, 0, 0, 0)); ImageDraw.Draw(g).text(((W - w2) / 2, 60), palavra, font=f2, fill=DOURADO + (230,))
     im.alpha_composite(g.filter(ImageFilter.GaussianBlur(24)), (0, 720))
     _contorno(d, (W - w2) / 2, 780, palavra, f2, DOURADO, 8)

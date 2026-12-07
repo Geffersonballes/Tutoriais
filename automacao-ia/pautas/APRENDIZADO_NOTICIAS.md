@@ -5,6 +5,9 @@ Registro do que entrega e do que não entrega. Desde 07/12 o Claude produz com a
 ## Registro por vídeo (preencher na entrega e 48 h depois)
 | Data | Horário | Tema | Tipo de gancho | Formato | Duração | Aprovado de 1ª? | O que o dono mudou | Views 48 h | Comentários | Compart. | Seguidores ganhos |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 07/12 | 07:30 | Muse: 5 pedidos (tutorial) | lista trancada (loop aberto) | cartões + gravação de tela | 42,8 s | autonomia | — | | | | |
+| 07/12 | 12:15 | YouTube/Tidal cortam música 100% IA | número/consequência ("perdeu dinheiro") | cartões (versus, número 43%, etiquetas) | 53,0 s | autonomia | — | | | | |
+| 07/12 | 19:30 | Europa proíbe apps que "despem" fotos | regulação + multa € 35 mi | cartões (carimbo PROIBIDO, número) | 47,2 s | autonomia | — | | | | |
 
 ## O que estamos testando
 - **Tipo de notícia:** lançamento de grande empresa, ferramenta grátis, Brasil, polêmica ou regulação, "IA que faz X".
