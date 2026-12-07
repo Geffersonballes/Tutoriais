@@ -15,6 +15,11 @@ e conta ao dono o que é novo.
 - **No que ajuda:** o registro volta a bater com o que foi publicado e com as decisões mais recentes; os números da semana (7 Shorts em 7 dias, lote de 21 em 12 h 47 no PC, ~92 % do plano do ElevenLabs só com a grade, Kwai com 57 parados) ficam à vista para o dono decidir.
 - **O que muda:** **Dono:** decidir V24 (TikTok nos 3 horários?), V29 (tela dividida fica?), G3 (Kwai), G10, G11 e G12. **Sessão de games:** novos posts entram no fim da tabela "Posts desde 04/12" do histórico; continue fechando o `status.md` depois de agendar. **Sessão do YouTube e PC:** nada muda.
 
+## 2026-12-07 — Games: tela dividida 75/25 no compor (prévia para o dono aprovar)
+- **O que é:** decisão do dono na sessão principal: a tela dividida vale em todos os vídeos de games, com imagens oficiais em ~75 % da altura e o Pixel em ~25 %. O `compor.py` ganha `"proporcao_topo"` no `fundo_jogo.json`; a faixa do Pixel usa uma janela maior da cena 3D, reduzida, sem precisar renderizar de novo. Prévia em `serie-games/previas/2026-12-07_dividida_75-25/`.
+- **No que ajuda:** o jogo de verdade ocupa a maior parte da tela; o Pixel continua aparecendo inteiro.
+- **O que muda:** **Sessão de games:** a partir do lote de 12/12, depois do ok do dono à prévia; os 21 vídeos de 07 a 13/12 não mudam. **Outras sessões:** nada muda sem `"proporcao_topo"`.
+
 ## 2026-12-07 — Games: cartões de motion graphics aprovados pelo dono
 - **O que é:** o dono viu a demonstração e respondeu "Aprovo". Os cartões (contador, checklist, janela, barras, fluxo e palavra em destaque) entram nos vídeos de games sem nova aprovação de formato.
 - **No que ajuda:** o próximo lote já sai com os cartões, sem esperar uma rodada de aprovação.

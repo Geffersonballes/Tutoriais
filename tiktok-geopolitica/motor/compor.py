@@ -436,11 +436,20 @@ if _FJ and _FJ != "0":
         _PX = None
         _DV = {"yc": int(FUNDO.get("cena_y_centro", 1110)), "trechos": FUNDO.get("cena_y", []),
                "linha": int(FUNDO.get("linha", 3)), "cor": tuple(FUNDO.get("cor_linha", AMARELO))}
-        _dv = FUNDO.get("posicoes", {})
-        Y_LEG, Y_FONTE, Y_CRED = _dv.get("legenda", 0.5), _dv.get("fontes", 0.80), _dv.get("credito", 0.466)
+        # "proporcao_topo" (dono 07/12: imagens em ~75 % da altura, Pixel em ~25 %): HT = altura de cima, HB = de baixo.
+        # Com 0,5 (padrão) tudo fica como antes. Abaixo de 0,5 de baixo, a faixa do Pixel mostra uma janela da cena
+        # 3D de "cena_altura" px (padrão 1,5 × HB) reduzida para HB, com as laterais preenchidas pela própria cena
+        # desfocada — cabe o Pixel inteiro e os objetos ao lado sem renderizar de novo.
+        PT = float(FUNDO.get("proporcao_topo", 0.5)); HT = int(round(H * PT / 2) * 2); HB = H - HT
+        _DV.update({"ht": HT, "hb": HB, "hc": int(FUNDO.get("cena_altura", HB if HT == H // 2 else round(HB * 1.5)))})
+        _dv = FUNDO.get("posicoes", {}); e = HT / H
+        if HT == H // 2:
+            Y_LEG, Y_FONTE, Y_CRED = _dv.get("legenda", 0.5), _dv.get("fontes", 0.80), _dv.get("credito", 0.466)
+        else:   # legenda logo acima da emenda, crédito colado nela, fontes logo abaixo
+            Y_LEG, Y_FONTE, Y_CRED = _dv.get("legenda", e - 0.045), _dv.get("fontes", e + 0.018), _dv.get("credito", e - 0.012)
         Y_ROT, Y_PIL = _dv.get("rotulo", 0.086), _dv.get("pilula", 0.136)
     _FUNDO_TR = _Trecho({"arquivo": FUNDO["saida"], "tipo": "video", "inicio": 0.0, "fim": 1e9,
-                         "tam": (W, H // 2) if LAYOUT == "dividida" else (W, H)})
+                         "tam": (W, _DV["ht"]) if LAYOUT == "dividida" else (W, H)})
 
 def _cartao_pixel(q3d):
     global _PX_MASK
@@ -459,13 +468,20 @@ def _cartao_pixel(q3d):
     return c
 
 def _dividida(q3d, t):
+    HT, HB, HC = _DV["ht"], _DV["hb"], _DV["hc"]
     yc = next((int(c["y"]) for c in _DV["trechos"] if c["de"] <= t < c["ate"]), _DV["yc"])
-    yc = max(H // 4, min(H - H // 4, yc))
-    base = q3d.crop((0, yc - H // 4, W, yc + H // 4)); out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
-    out.paste(base, (0, H // 2))
+    yc = max(HC // 2, min(H - HC // 2, yc))
+    base = q3d.crop((0, yc - HC // 2, W, yc - HC // 2 + HC)); out = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+    if HC != HB:
+        from PIL import ImageFilter
+        lb = round(W * HB / HC)
+        fundo = base.resize((W, HC), Image.BILINEAR).crop((0, (HC - HB) // 2, W, (HC - HB) // 2 + HB)).filter(ImageFilter.GaussianBlur(18))
+        fundo = Image.blend(fundo, Image.new("RGBA", fundo.size, (0, 0, 0, 255)), 0.35)
+        fundo.paste(base.resize((lb, HB), Image.LANCZOS), ((W - lb) // 2, 0)); base = fundo
+    out.paste(base, (0, HT))
     topo = _FUNDO_TR.quadro(t)
     if topo is not None: out.paste(topo, (0, 0))
-    lw = _DV["linha"]; ImageDraw.Draw(out).rectangle((0, H // 2 - lw // 2, W, H // 2 - lw // 2 + lw - 1), fill=_DV["cor"])
+    lw = _DV["linha"]; ImageDraw.Draw(out).rectangle((0, HT - lw // 2, W, HT - lw // 2 + lw - 1), fill=_DV["cor"])
     return out
 
 def fundo_aplicar(q3d, t):

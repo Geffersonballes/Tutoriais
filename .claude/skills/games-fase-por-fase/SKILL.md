@@ -67,6 +67,15 @@ palavras da legenda em itálico numa caixa azul de "seleção". Formato e exempl
 `tiktok-geopolitica/motor/cartoes.py`. Use 3 a 5 cartões por vídeo, nos números e listas do roteiro; no trecho de um
 cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos. **Aprovado pelo dono em 07/12 ("Aprovo")**: entra no lote sem nova aprovação de formato.
 
+**Tela dividida 75/25 (dono 07/12, na sessão principal: "manter a tela dividida em todos os vídeos… cobrindo 75% da tela") — PRÉVIA ESPERANDO APROVAÇÃO; vale a partir do lote de 12/12:**
+no `fundo_jogo.json`, `"layout": "dividida"`, `"proporcao_topo": 0.75` e `"tamanho": [1080, 1440]`. Em cima ficam as
+imagens oficiais (prints 16:9 com `"encaixe": "caber"` e `"escala": 1.9` por trecho, para encher a altura). Embaixo
+(1080x480) fica uma janela de 720 px da cena 3D (`"cena_altura"`), reduzida e com as laterais preenchidas pela cena
+desfocada; `"cena_y_centro"` ~1235 mostra o Pixel inteiro, sem o texto 3D do alto. A legenda e o crédito ficam logo
+acima da linha amarela e as fontes logo abaixo dela; não use `"posicoes"` do layout antigo. Sem `"proporcao_topo"`,
+nada muda. Exemplo: `serie-games/previas/2026-12-07_dividida_75-25/`. Com a tela dividida como padrão, o layout
+"pixel" em tela cheia sai de uso.
+
 ## Pautas: todos os jogos
 Não só GTA: CS2, PUBG, Free Fire, Valorant, LoL, Minecraft, Roblox, Fortnite, EA FC, consoles, PC gamer.
 Formato que mais rende no nicho: "Como ___ funciona?" (ex.: "Como o servidor sabe que seu tiro acertou?",
