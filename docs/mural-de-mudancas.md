@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Games "só o Pixel": texto sem repetição e legenda fora do Pixel
+- **O que é:** melhoria aprovada pelo dono na sessão de games depois do QC do lote de 06/12. No formato só com o Pixel em tela cheia, o texto fica com o compor (rótulo, pílula, legenda) e a cena 3D só mostra objetos, com etiqueta curta de até 12 caracteres. Novo `"layout": "pixel"` no `grafismos.json` (texto no alto, Pixel limpo embaixo) e o rótulo longo diminui sozinho para caber. Trava nova: `ferramentas/conferir_texto3d.py`.
+- **No que ajuda:** a mesma frase não aparece mais 2 ou 3 vezes, o título não corta nas bordas e a legenda não cobre o Pixel.
+- **O que muda:** **Sessão de games:** vale a partir do próximo lote; os 21 vídeos já agendados (07–13/12) não mudam. **Outras sessões:** o `compor.py` só muda com `"layout": "pixel"` ou `"posicoes"`; sem eles, só o rótulo longo que passava da borda fica menor.
+
 ## 2026-12-07 — Notícias de IA com autonomia total, entrega "Video N do dia"
 - **O que é:** o dono autorizou de forma permanente o Claude a gerar os 3 vídeos por dia com a voz dele (ElevenLabs), sem aprovar roteiro, e cancelou a fase de aprovação até 20/12. A entrega vai na conversa: "Video 1 do dia" + "Legenda vídeo 1", e assim por diante. No 1º dia: 1 vídeo do Muse (como usar) + 2 notícias.
 - **No que ajuda:** os vídeos ficam prontos antes do horário da manhã, sem esperar o dono acordar.

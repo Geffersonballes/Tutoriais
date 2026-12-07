@@ -46,6 +46,19 @@ gancho ficar < 8, o `doutor-de-gancho` traz 3 versões. Etiquetas do ElevenLabs 
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
 
+**Formato "só o Pixel" em tela cheia (sem fundo oficial) — texto sem repetição (QC 07/12, dono aprovou a melhoria):**
+o lote de 06/12 (Fortnite, EA FC, Free Fire, speedrun, Roblox, preço de jogo) saiu com a mesma frase 2 ou 3 vezes na
+tela (rótulo do compor + texto 3D do título na parede + texto 3D da frase em cima do Pixel) e a legenda caindo em cima
+do Pixel. Daqui em diante, nesse formato:
+- Quem escreve é o **compor**: rótulo (título da parte), pílula (o dado/a frase) e legenda. A **cena 3D só mostra objetos**;
+  texto 3D só como etiqueta curta presa num objeto (até 12 caracteres: "R$ 350", "OUT 2025", "EPIC"), nunca título
+  "PEÇA N" nem frase.
+- No `grafismos.json`, `"layout": "pixel"`: rótulo a 20 % da altura, pílula a 28 % e legenda a 42 % (na parede vazia),
+  e o Pixel e os objetos embaixo ficam limpos. `"posicoes": {"legenda", "rotulo", "pilula", "fontes"}` ajusta.
+  Rótulo longo agora diminui sozinho para caber (não corta mais nas bordas).
+- Antes de mandar ao PC: `python3 ferramentas/conferir_texto3d.py tiktok-geopolitica/motor/cena_<x>.py <pasta>/grafismos.json`
+  tem de dar OK (exit 1 lista os textos a tirar da cena).
+
 ## Pautas: todos os jogos
 Não só GTA: CS2, PUBG, Free Fire, Valorant, LoL, Minecraft, Roblox, Fortnite, EA FC, consoles, PC gamer.
 Formato que mais rende no nicho: "Como ___ funciona?" (ex.: "Como o servidor sabe que seu tiro acertou?",
