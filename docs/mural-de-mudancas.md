@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — 2 vídeos por dia sobre IA (regra 30)
+- **O que é:** pedido do dono. São 2 quadros diários: 12h "IA do Dia" (novidade ou ferramenta) e 19h "IA no Seu Negócio" (aplicação e serviço), com rodízio semanal de formatos e banco de pautas em `automacao-ia/pautas/PLANO_2_POR_DIA.md`. Os 2 primeiros são o Muse 2 (5 pedidos) e o Muse 3 (quanto custa e segurança), para 08/12.
+- **No que ajuda:** frequência alta, com formato variado e funil para o NEGÓCIO.
+- **O que muda:** os roteiros vão em lote no dia anterior. A conta de créditos fica no plano (cerca de 1.700 por dia).
+
 ## 2026-12-05 — Câmera dinâmica com zoom de ênfase (regra 29)
 - **O que é:** pedido do dono. Os vídeos ganham zoom: na gravação de tela, a câmera aproxima no ponto que a fala explica e volta antes da troca. Nos cartões, há um zoom curto na palavra-chave. Funções novas `camera` e `envelope` em `automacao-ia/motor/passo.py`. Já foi aplicado na Automação 04 (Muse).
 - **No que ajuda:** o vídeo fica dinâmico e a pessoa vê exatamente onde clicar.

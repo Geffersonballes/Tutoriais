@@ -43,6 +43,7 @@ entra em `docs/mural-de-mudancas.md` (trava: `ferramentas/conferir_mural.py`). L
 | 27 | **Storyboard antes da prévia:** em vídeo novo (animado ou editado), o Claude mostra de 4 a 6 quadros parados das cenas principais para o dono aprovar antes de montar a prévia inteira. | 04/12 | dono | status.md (linha "Storyboard (dono)" quando houver) | não |
 | 28 | **Diagnóstico de quem manda NEGÓCIO:** uma página de perguntas (setor, volume de mensagens, dores) que o lead responde sozinho, e a proposta sai da pasta do negócio. Até a página ficar pronta, valem as 3 perguntas do Direct. | 04/12 | dono | automacao-ia/comercial/ | não |
 | 29 | **Câmera dinâmica:** todo vídeo da Parte 1 tem zoom de ênfase. Na gravação de tela, a câmera aproxima no ponto que a fala explica (campo, botão, mensagem) e volta antes de trocar de tela. Nos cartões, há um zoom curto na palavra-chave. Nada fica parado mais de 3 a 4 s. Motor: `automacao-ia/motor/passo.py` (`camera`, `envelope`). | 05/12 | dono | passo.py, compor.py de cada vídeo | não (conferir na folha de quadros) |
+| 30 | **2 vídeos por dia sobre IA:** 12h "IA do Dia" e 19h "IA no Seu Negócio", com rodízio semanal de formatos (`automacao-ia/pautas/PLANO_2_POR_DIA.md`). Os 2 roteiros vão ao dono num lote no dia anterior. Aviso de créditos abaixo de 15 mil. **Proposta, aguardando o dono:** a aprovação do lote ("aprovado + voz") vale como aprovação do roteiro e ok da voz. | 07/12 | dono | PLANO_2_POR_DIA.md | não |
 
 ## Fluxo atual (resumo)
 
