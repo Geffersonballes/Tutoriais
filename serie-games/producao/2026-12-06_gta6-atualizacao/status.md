@@ -19,3 +19,7 @@ Escolha: **opção 1**, porque é a frase que a pessoa busca, a promessa é resp
 - [ ] Render final SÓ no PC: render_fila/pendente/2026-12-06_gta6-atualizacao.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-06_gta6-atualizacao --post 2026-12-06T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 06/12 15:30 (YouTube + FB + IG, SEM TikTok, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills 270x480 deixam textos 3D finos; folha montada à mão (sem legenda/pílulas do compor); o mesmo print (dirigindo) cobre 12,0–16,4 s
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 456709319, post em 06/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

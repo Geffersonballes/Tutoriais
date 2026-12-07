@@ -12,3 +12,7 @@
 - [ ] Dono aprova a prévia (formato novo → aprovação obrigatória antes de agendar)
 - [ ] Render final SÓ no PC: render_fila/pendente/2026-11-30_gta6-seis-estrelas.json (vigia: `python3 ferramentas/vigiar_render.py 2026-11-30_gta6-seis-estrelas --post 2026-11-30T21:30`)
 - [ ] QC do final.mp4 quando o PC devolver a url; agendar 30/11 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai só depois do ok do dono — NÃO agendado nesta sessão (pedido do dono)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 450308132, post em 01/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-11_eafc-notas.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-11_eafc-notas --post 2026-12-11T10:00`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 11/12 10:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): o título 3D "ETAPA X" repete o rótulo do compor; rótulos do radar (RIT, CHU...) pequenos na tela do celular; seta "sobe" da etapa 4 parece um chapeuzinho (seta curta); folha montada à mão (legenda sem o "subst", pílulas simuladas, CTA não desenhado); conferir no QC a pronúncia de "EA" (o Whisper ouviu "IA")
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457169660, post em 11/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

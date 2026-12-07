@@ -43,6 +43,10 @@ No 3º dia depois do post, anote 1 linha por vídeo. Sem dado na rede: "sem dado
 | Post (data) | Tema | Views (soma, rede: n) | % que continuou depois dos 1ºs s | % conclusão | Replay / cliques no perfil | Lição do vídeo (repetir: … / evitar: …) |
 |---|---|---|---|---|---|---|
 
+## Posts desde 04/12 (continuação da tabela do topo; novos posts entram no fim)
+
+| Data | Tema | Pasta | Metricool | Horário |
+|---|---|---|---|---|
 | 2026-12-04 | O GTA 6 te pune por ser violento? (perfil criminoso; pedido do dono; tela dividida com imagens oficiais da Rockstar; voz do dono gerada em 02/12; render no PC) | serie-games/producao/2026-12-02_gta6-perfil-criminoso | [post 454844261](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-7719707308799671453) 04/12 21:30 TikTok + YouTube + FB + IG |
 | 2026-12-05 | Como funcionam os cheats do GTA 6? (radar viral nº 1 de 30/11; tela dividida com prints oficiais da Rockstar; voz do dono gerada em 02/12; render no PC; aprovado pelo dono) | serie-games/producao/2026-12-02_gta6-cheats | [post 454904055](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-5969457771528632421) 05/12 13:00 TikTok + YouTube + FB + IG |
 | 2026-12-05 | Detalhes do GTA 6 que ninguém percebe (radar viral; 5 detalhes com 2 fontes; tela dividida com prints oficiais da Rockstar; voz do dono gerada em 02/12; render no PC; aprovado pelo dono) | serie-games/producao/2026-12-02_gta6-detalhes | [post 454919395](https://app.metricool.com/planner/calendar?blogId=8356514&openWithPostUuid=-1293632761700397696) 05/12 21:30 TikTok + YouTube + FB + IG |

@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Revisão semanal da Parte 2 (30/11 a 06/12): regras marcadas, status conferidos e 3 propostas
+- **O que é:** revisão do `gestor-de-processos`, só na Parte 2. Sem regra nova e sem gasto. Mudanças de baixo risco: (1) ⚠ com a regra atual em V2, V4, V5, V18, V24 e V29 na tabela de `docs/processos.md` (os testes V24 e V29 venceram em 06/12 sem decisão registrada); (2) os 28 `status.md` de games com post de 30/11 a 13/12 ganharam a seção "Conferência do gestor" com o post e a data do `historico.md` (os itens de QC e agendamento tinham ficado `[ ]`); (3) cabeçalho "Posts desde 04/12" no `serie-games/historico.md`, porque essas linhas tinham caído embaixo da tabela do 3º dia; (4) 5 linhas no `melhorias/decisoes_do_dono.md` com as decisões de 05 e 07/12 que estavam só no mural; (5) Indicadores da semana, 9 desvios na Auditoria, G8 e G9 marcadas como feitas, G3 atualizada e as propostas novas G10 (worker em paralelo no lote), G11 (status fecha sozinho + trava de título e flag de IA) e G12 (saldo do ElevenLabs antes do lote).
+- **No que ajuda:** o registro volta a bater com o que foi publicado e com as decisões mais recentes; os números da semana (7 Shorts em 7 dias, lote de 21 em 12 h 47 no PC, ~92 % do plano do ElevenLabs só com a grade, Kwai com 57 parados) ficam à vista para o dono decidir.
+- **O que muda:** **Dono:** decidir V24 (TikTok nos 3 horários?), V29 (tela dividida fica?), G3 (Kwai), G10, G11 e G12. **Sessão de games:** novos posts entram no fim da tabela "Posts desde 04/12" do histórico; continue fechando o `status.md` depois de agendar. **Sessão do YouTube e PC:** nada muda.
+
 ## 2026-12-07 — Games: cartões de motion graphics aprovados pelo dono
 - **O que é:** o dono viu a demonstração e respondeu "Aprovo". Os cartões (contador, checklist, janela, barras, fluxo e palavra em destaque) entram nos vídeos de games sem nova aprovação de formato.
 - **No que ajuda:** o próximo lote já sai com os cartões, sem esperar uma rodada de aprovação.

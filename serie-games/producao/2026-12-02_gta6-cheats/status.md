@@ -12,3 +12,7 @@
 - [ ] Render final SÓ no PC: render_fila/pendente/2026-12-02_gta6-cheats.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-02_gta6-cheats --post 2026-12-05T13:00`)
 - [ ] QC do final.mp4; agendar 05/12 13:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam textos 3D pequenos (no 1080 do PC devem ler bem); o recorte da folha é manual (não passou pelo compor.py, então legenda/pílulas não aparecem na folha)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 454904055, post em 05/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

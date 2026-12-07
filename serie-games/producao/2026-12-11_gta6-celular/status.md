@@ -25,3 +25,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (nº 14, aprovado pelo 
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-11_gta6-celular.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-11_gta6-celular --post 2026-12-11T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 11/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam os textos 3D pequenos; folha montada à mão (sem a capa e sem a troca de número por dígito); a seta vermelha "piora" (seta3d virada) lê como um borrão vermelho ao lado do coração; o coração não "racha", só cai e gira
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457169433, post em 11/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

@@ -25,3 +25,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (nº 12, aprovado pelo 
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-10_gta6-agua.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-10_gta6-agua --post 2026-12-10T21:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 10/12 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam os textos 3D pequenos; folha montada à mão (legenda aproximada, sem pílulas); no bloco 2 (25,6 s) a cauda da iguana ainda aparece na borda do recorte do Leonida_Keys_06; no CTA o Pixel cobre um pouco o pedestal do jet ski; os raios de sol do bloco 4 parecem varetas; fontes técnicas são análises de terceiros (a Rockstar não detalhou a água)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457167848, post em 10/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

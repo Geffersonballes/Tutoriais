@@ -25,3 +25,7 @@ Prova da pauta (V36): tema da grade do lote 06/12 (nº 21, aprovado pelo dono: "
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-13_gta6-tatica.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-13_gta6-tatica --post 2026-12-13T21:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 13/12 21:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): o carrinho do "chega antes" passa por trás do Pixel no começo; o relógio do bloco 1 encosta no controle; as placas KOTAKU / THUMB WARS têm letra pequena e o Pixel cobre parte da 1ª; a rede do bloco 6 fica escondida atrás das placas; vídeo ≈ 78 s (perto do teto de 80); folha montada à mão (legenda aproximada)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457496352, post em 13/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

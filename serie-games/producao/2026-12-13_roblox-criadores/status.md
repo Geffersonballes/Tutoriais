@@ -24,3 +24,7 @@ Prova da pauta (V36): grade do lote 06/12 (`serie-games/lote/2026-12-06.md`, nº
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-13_roblox-criadores.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-13_roblox-criadores --post 2026-12-13T10:00`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 13/12 10:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): na balança do passo 3 a pilha de moedas do prato esquerdo quase não aparece (só o prato); o 3D "CRIADOR 70%" e "ROBLOX 30%" trocam no mesmo lugar e no quadro da troca ficam sobrepostos por ~0,3 s; o título 3D "PASSO X" repete o rótulo do compor (padrão do Fortnite); folha montada à mão (legenda/pílulas simuladas, CTA não desenhado); a fala do engajamento simplifica a regra dos "3 primeiros jogos do dia" (detalhe completo na legenda do post)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457262294, post em 13/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).

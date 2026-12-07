@@ -25,3 +25,7 @@ Prova da pauta (V36): tema perene da grade do lote 06/12 (nº 11, aprovado pelo 
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-10_gta6-radios.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-10_gta6-radios --post 2026-12-10T15:30`)
 - [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 10/12 15:30 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — NÃO agendado nesta sessão
 - Defeitos menores (backlog): stills em 270x480 deixam os textos 3D pequenos; folha montada à mão (legenda aproximada, sem a troca de número por dígito); "NO AR" pisca e some em parte dos quadros; o alto-falante do "mudo" tem o cone virado para o X (lê como "mudo", mas o desenho é simples)
+
+## Conferência do gestor de processos (07/12)
+- Agendado no Metricool 8356514: post 457064031, post em 10/12 (fonte: `serie-games/historico.md`). Os itens `[ ]` acima ficaram abertos depois do agendamento.
+- Hora do QC e do agendamento: sem registro. Saldo do ElevenLabs: sem registro (proposta G11/G12 em `docs/processos.md`).
