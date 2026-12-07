@@ -1,0 +1,90 @@
+{
+ "titulo_card": "MELHORES MOMENTOS\nDAS LIVES",
+ "subtitulo_card": "da semana, peça por peça",
+ "titulo_card_s": 0,
+ "lado": [
+  "OS MELHORES",
+  "MOMENTOS",
+  "DA SEMANA"
+ ],
+ "pecas": [
+  {
+   "id": "clip_01M7SWGP4YR7ZXX5A4TTN4VTFR",
+   "url": "https://clips.kick.com/clips/1c/clip_01M7SWGP4YR7ZXX5A4TTN4VTFR/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/adolfz",
+   "inicio": 0,
+   "fim": 61,
+   "abertura_em": 34,
+   "card_s": 2.0,
+   "titulo": "Grau de moto no GTA 6",
+   "explica": "No GTA 6, Jason faz ligação direta numa scooter, empina pela rua até cair e sai atrás de um bichinho para tirar foto no celular."
+  },
+  {
+   "id": "clip_01M6ZA6CNA405MHPMT37V7H9M9",
+   "url": "https://clips.kick.com/clips/ed/clip_01M6ZA6CNA405MHPMT37V7H9M9/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/clovaobengalalol",
+   "inicio": 0,
+   "fim": 77.5,
+   "abertura_em": 20,
+   "titulo": "Boss que tira do sério",
+   "explica": "No Aion 2, a party apanha do chefe da masmorra de novo e o clovão perde a paciência explicando a tática da bomba ao grupo."
+  },
+  {
+   "id": "clip_01M7SX4MEVGNN4YVXX5NJE62KJ",
+   "url": "https://clips.kick.com/clips/16/clip_01M7SX4MEVGNN4YVXX5NJE62KJ/playlist.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/adolfz",
+   "inicio": 0,
+   "fim": 73,
+   "abertura_em": 56,
+   "titulo": "Roubo no pátio da polícia",
+   "explica": "No GTA 6, ele tenta tirar o carro do pátio de apreensão, o policial saca o taser e o Jason vai ao chão: perdeu, mané."
+  },
+  {
+   "id": "clip_01M88M0BJHSWM48GK9QPSM86KF",
+   "url": "https://clips.kick.com/clips/f6/clip_01M88M0BJHSWM48GK9QPSM86KF/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/skipnho",
+   "inicio": 0,
+   "fim": 64,
+   "abertura_em": 20,
+   "titulo": "Carro cai da ponte",
+   "explica": "No Rob Run, no meio do tiroteio o carro cai da ponte no mar e o bonde perde a carga do roubo, uns 300 mil."
+  },
+  {
+   "id": "clip_01M8ACZTKFQMWC1E5G5371B8TQ",
+   "url": "https://clips.kick.com/clips/a1/clip_01M8ACZTKFQMWC1E5G5371B8TQ/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/clovaobengalalol",
+   "inicio": 0,
+   "fim": 78,
+   "abertura_em": 27,
+   "titulo": "O macaco hidráulico",
+   "explica": "No Aion 2, entre um chefe e outro, o clovão conta uma história de banheiro que vira a piada da live: o macaco hidráulico."
+  },
+  {
+   "id": "clip_01M8FMPYQDJQDNEVCJWJ2QZRZN",
+   "url": "https://clips.kick.com/clips/9a/clip_01M8FMPYQDJQDNEVCJWJ2QZRZN/master.m3u8",
+   "formato": "169",
+   "credito": "Clipe: kick.com/skipnho",
+   "inicio": 14,
+   "fim": 137.3,
+   "abertura_em": 30,
+   "titulo": "Bonde invade a casa",
+   "explica": "No Rob Run, o bonde chega de helicóptero, invade a casa, pega um carro de 1 milhão e revira as cômodas atrás de chaves."
+  }
+ ],
+ "abertura_ids": [
+  "clip_01M7SWGP4YR7ZXX5A4TTN4VTFR",
+  "clip_01M6ZA6CNA405MHPMT37V7H9M9",
+  "clip_01M7SX4MEVGNN4YVXX5NJE62KJ",
+  "clip_01M88M0BJHSWM48GK9QPSM86KF",
+  "clip_01M8ACZTKFQMWC1E5G5371B8TQ",
+  "clip_01M8FMPYQDJQDNEVCJWJ2QZRZN"
+ ],
+ "intro": "intro.mp3",
+ "outro": "outro.mp3",
+ "crf": 24
+}

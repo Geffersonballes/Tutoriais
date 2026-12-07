@@ -140,7 +140,7 @@ def main(pasta):
     for i, p in enumerate(cfg["pecas"]):
         card(T(f"card{i}.png"), float(p.get("card_s", 4.5 if p.get("explica") else 2.2)), T(f"c{i}.mp4"))
         caps.append(f"{int(t // 60):02d}:{int(t % 60):02d} Peça {i + 1} — {p['titulo']}")
-        fim = min(p["fim"], 8.0) if previa else p["fim"]
+        fim = min(p["fim"], p.get("inicio", 0) + 8.0) if previa else p["fim"]
         ff("-ss", str(p.get("inicio", 0)), "-t", str(fim - p.get("inicio", 0)), "-i", os.path.join(src, p["id"] + ".mp4"), "-i", T(f"lat{i}.png"),
            "-filter_complex", (FR169 if p.get("formato") == "169" else FR) + "[v];[0:a]loudnorm=I=-14:TP=-1.5,aresample=48000[a]", "-map", "[v]", "-map", "[a]", *ENC, T(f"p{i}.mp4"))
         partes += [T(f"c{i}.mp4"), T(f"p{i}.mp4")]; t += dur(T(f"c{i}.mp4")) + dur(T(f"p{i}.mp4"))

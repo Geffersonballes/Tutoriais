@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Prévia do longo respeita o início da peça
+- **O que é:** `ferramentas/montar_longo.py` com `PREVIA=1` agora usa 8 s a partir do `inicio` de cada peça (antes cortava em `min(fim, 8)`, que quebrava a prévia de peça com `inicio` maior que 8 s, como a peça 6 do cortes 05).
+- **No que ajuda:** a prévia na nuvem funciona com qualquer corte de início.
+- **O que muda:** nada no render final do PC. **Sessão de cortes:** pode usar `inicio` > 8 s sem ajustar nada para a prévia.
+
 ## 2026-12-07 — Longo de cortes: clipes de 60 s ou mais (era 90 s)
 - **O que é:** decisão do dono em 07/12. O estoque de clipes de 90 s ou mais da Kick no último mês acabou: no cortes 05 só sobravam de 3 a 5 min aproveitáveis. Agora `kick_clipes.py` (MIN_DUR) e a skill `cortes-kick` aceitam clipes a partir de 60 s, e o longo passa a ter de 4 a 8 peças.
 - **No que ajuda:** mantém um longo de cortes por dia às 12:00 sem forçar material ruim.
