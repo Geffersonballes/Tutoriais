@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-12-13_gta6-tatica",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_tatica.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T21:16:35Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T06:28:53Z"
+}
