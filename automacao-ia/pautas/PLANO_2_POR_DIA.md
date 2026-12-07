@@ -1,4 +1,28 @@
-# Plano: 2 vídeos por dia sobre IA (Automação Peça por Peça)
+# Plano: 3 vídeos por dia de NOTÍCIAS de IA (substitui o plano de 2 por dia, dono 07/12)
+
+Pedido do dono (07/12): todo dia, 3 vídeos sobre o que aconteceu no mundo da IA **no dia anterior**, postados de manhã, à tarde e à noite, para tornar o **Facebook pessoal** do dono uma referência em notícias de IA (autoridade e interação).
+
+## Rotina diária
+1. **04:40 (Cuiabá), tarefa agendada:** o Claude coleta as notícias de IA do dia anterior (fontes oficiais das empresas e 2 veículos por notícia) e escolhe as 3 mais fortes: impacto para pessoas comuns, novidade e potencial de conversa.
+2. **3 roteiros** pelo `roteirista-magnetico`, cada um com 45 a 60 s, gancho, 2 fontes por número e uma pergunta de comentário no fim (interação).
+3. **Aprovação do dono** (modo ainda a definir: lote "aprovado + voz" ou autorização permanente).
+4. **Produção:** voz do dono, cartões, zoom (regra 29), capa, título, legenda; entrega no `.txt` da semana.
+5. **Postagem pelo dono** (Facebook pessoal e Instagram). A Meta não deixa ferramentas como o Metricool publicarem em perfil pessoal.
+
+## Horários (Cuiabá; Brasília é +1 h)
+| Vídeo | Horário Cuiabá | Por quê |
+|---|---|---|
+| Manhã | **07:30** | janela de 7h às 9h (Brasília) em dias úteis, a mais citada nos estudos |
+| Tarde | **12:15** | pico do almoço (12h às 13h) |
+| Noite | **19:30** | fim do expediente; ajustar pelos Insights do perfil depois de 2 semanas |
+Fontes: Nuvemshop, Metricool, SocialPilot, HowSociable (melhor horário no Facebook em 2026). Os estudos divergem; ajustar com os dados reais do perfil.
+
+## Créditos da voz
+3 vídeos por dia de 50 a 60 s gastam cerca de **2.500 créditos por dia, uns 75 mil por mês**. O plano Creator tem cerca de 124 mil, e os games também usam a voz do dono. Em 07/12 o saldo é de cerca de 57 mil, o que dá uns 22 dias, até perto da renovação (25/12). Aviso abaixo de 15 mil.
+
+---
+
+# (Plano anterior, 2 por dia, guardado como referência)
 
 Pedido do dono (07/12): "gere conteúdo para postarmos 2 vídeos por dia sobre tudo de IA".
 

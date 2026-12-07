@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — 3 vídeos por dia de notícias de IA (regra 31, substitui a 30)
+- **O que é:** pedido do dono. Todo dia, às 04:40 (Cuiabá), uma tarefa agendada coleta as notícias de IA do dia anterior e gera 3 roteiros para postar às 07:30, 12:15 e 19:30 no Facebook pessoal e no Instagram.
+- **No que ajuda:** o perfil ganha autoridade em IA e mais interação.
+- **O que muda:** o plano de 2 por dia fica só como referência. A conta de créditos sobe para cerca de 2.500 por dia. A postagem continua manual: a Meta não permite agendar em perfil pessoal por ferramenta.
+
 ## 2026-12-07 — 2 vídeos por dia sobre IA (regra 30)
 - **O que é:** pedido do dono. São 2 quadros diários: 12h "IA do Dia" (novidade ou ferramenta) e 19h "IA no Seu Negócio" (aplicação e serviço), com rodízio semanal de formatos e banco de pautas em `automacao-ia/pautas/PLANO_2_POR_DIA.md`. Os 2 primeiros são o Muse 2 (5 pedidos) e o Muse 3 (quanto custa e segurança), para 08/12.
 - **No que ajuda:** frequência alta, com formato variado e funil para o NEGÓCIO.
