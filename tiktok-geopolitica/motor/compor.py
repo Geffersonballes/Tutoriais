@@ -22,7 +22,7 @@ Y_LEG, Y_FONTE, Y_CRED, Y_ROT, Y_PIL = 0.63, 0.80, 0.865, None, None
 # no alto (rótulo, pílula e legenda na parede vazia), e o Pixel e os objetos embaixo ficam limpos. A cena 3D NÃO
 # escreve título nem frase (só etiqueta curta em objeto) — ferramentas/conferir_texto3d.py confere.
 # "posicoes" (legenda, fontes, rotulo, pilula) ajusta as alturas sem fundo_jogo.json.
-_POS = dict({"legenda": 0.42, "rotulo": 0.20, "pilula": 0.28} if G.get("layout") == "pixel" else {}, **G.get("posicoes", {}))
+_POS = dict({"legenda": 0.445, "rotulo": 0.20, "pilula": 0.28} if G.get("layout") == "pixel" else {}, **G.get("posicoes", {}))
 Y_LEG, Y_FONTE = _POS.get("legenda", Y_LEG), _POS.get("fontes", Y_FONTE)
 Y_ROT, Y_PIL = _POS.get("rotulo", Y_ROT), _POS.get("pilula", Y_PIL)
 AMARELO = (255, 214, 10); VERM = (230, 45, 40); AZUL = (40, 140, 255); BRANCO = (255, 255, 255); PRETO = (0, 0, 0)
@@ -79,6 +79,12 @@ def resolver(t):
 for item in G["rotulos"] + G["pilulas"]:
     item["_a"] = resolver(item["de"]); item["_b"] = resolver(item["ate"])
 
+# cartões de motion graphics 2D (janela, lista, barras, fluxo, contador) — opcional, "cartoes" no grafismos.json
+from cartoes import Cartoes
+CARTOES = Cartoes(G, W, H, fonte, resolver) if G.get("cartoes") else None
+# palavras em destaque na legenda (itálico com caixa azul de "seleção"): "destaques": ["Steam", "Epic"]
+DESTAQ = {re.sub(r"[^\wÀ-ÿ]", "", x).lower() for x in G.get("destaques", [])}
+
 # ---------- desenho ----------
 def texto_contorno(d, xy, txt, fnt, cor, contorno=8, anchor="mm"):
     d.text(xy, txt, font=fnt, fill=cor, anchor=anchor, stroke_width=contorno, stroke_fill=PRETO)
@@ -107,6 +113,18 @@ def fonte_rotulo(txt):
             f = fonte(f.size - 2, "Black", True)
         _FROT[txt] = f
     return _FROT[txt]
+
+F_DEST = fonte(88, "Bold", True)
+def palavra_destaque(txt, escala):
+    """Palavra-chave em itálico branco sobre caixa azul de "seleção" com alças nos cantos (referência do dono 07/12)."""
+    bb = F_DEST.getbbox(txt); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    im = Image.new("RGBA", (tw + 64, th + 56), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((16, 12, tw + 48, th + 44), fill=(40, 110, 255, 215), outline=(150, 200, 255, 255), width=3)
+    for x, y in ((16, 12), (tw + 48, 12), (16, th + 44), (tw + 48, th + 44)):
+        d.rectangle((x - 6, y - 6, x + 6, y + 6), fill=(255, 255, 255, 255))
+    d.text((32 - bb[0], 28 - bb[1]), txt, font=F_DEST, fill=BRANCO, stroke_width=2, stroke_fill=(10, 30, 90))
+    if escala != 1.0: im = im.resize((max(1, int(im.width * escala)), max(1, int(im.height * escala))), Image.LANCZOS)
+    return im
 
 def colar_centro(base, im, cx, cy):
     base.alpha_composite(im, (int(cx - im.width / 2), int(cy - im.height / 2)))
@@ -205,6 +223,7 @@ def overlay(t):
             s = escala_pop(t, p["_a"])
             im = pilula(p["texto"], p["ponto"], s, fonte(p["tam"], "ExtraBold") if "tam" in p else None)
             colar_centro(ov, im, W * p.get("x", 0.5), H * (Y_PIL or p.get("y", 0.34)))
+    if CARTOES: CARTOES.desenhar(ov, t)
     # fontes
     for fo in G.get("fontes", []):
         a, b = resolver(fo["de"]), resolver(fo["ate"])
@@ -248,7 +267,10 @@ def overlay(t):
         prox = palavras[atual + 1]["s"] if atual + 1 < len(palavras) else p["e"] + 1.0
         if t < max(p["e"] + 0.35, prox - 0.02) and t < prox:
             cor = AMARELO if atual in amarelas else BRANCO
-            colar_centro(ov, camada_texto(p["w"], F_LEG, cor, 9, escala_pop(t, p["s"], 0.12)), W / 2, H * Y_LEG)
+            if re.sub(r"[^\wÀ-ÿ]", "", p["w"]).lower() in DESTAQ:
+                colar_centro(ov, palavra_destaque(p["w"], escala_pop(t, p["s"], 0.12)), W / 2, H * Y_LEG)
+            else:
+                colar_centro(ov, camada_texto(p["w"], F_LEG, cor, 9, escala_pop(t, p["s"], 0.12)), W / 2, H * Y_LEG)
     return ov
 
 # ---------- áudio: narração + whooshes nos cortes ----------

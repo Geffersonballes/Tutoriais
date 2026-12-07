@@ -59,6 +59,14 @@ do Pixel. Daqui em diante, nesse formato:
 - Antes de mandar ao PC: `python3 ferramentas/conferir_texto3d.py tiktok-geopolitica/motor/cena_<x>.py <pasta>/grafismos.json`
   tem de dar OK (exit 1 lista os textos a tirar da cena).
 
+**Cartões de motion graphics (pedido do dono 07/12, referência de vídeo com janelas de app):** `"cartoes": [...]` no
+`grafismos.json` põe por cima do vídeo cartões escuros com barra de título que entram subindo: `contador` (número que
+corre até o valor), `lista` (checklist que marca ✓ no tempo de cada item), `janela` (linhas digitando), `barras`
+(porcentagens que crescem) e `fluxo` (passos numerados ligados por linha). `"destaques": ["Steam", …]` mostra essas
+palavras da legenda em itálico numa caixa azul de "seleção". Formato e exemplos no topo de
+`tiktok-geopolitica/motor/cartoes.py`. Use 3 a 5 cartões por vídeo, nos números e listas do roteiro; no trecho de um
+cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos.
+
 ## Pautas: todos os jogos
 Não só GTA: CS2, PUBG, Free Fire, Valorant, LoL, Minecraft, Roblox, Fortnite, EA FC, consoles, PC gamer.
 Formato que mais rende no nicho: "Como ___ funciona?" (ex.: "Como o servidor sabe que seu tiro acertou?",

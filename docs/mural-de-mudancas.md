@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Games: cartões de motion graphics (contador, checklist, janela, barras, fluxo)
+- **O que é:** pedido do dono na sessão de games ("dá para utilizar mais elementos como este", com um vídeo de referência). O `compor.py` ganha uma camada opcional `"cartoes"` no `grafismos.json` (`motor/cartoes.py`) e `"destaques"` para a palavra-chave da legenda em caixa azul.
+- **No que ajuda:** os números e as listas do roteiro viram animação na tela, em vez de só texto parado; o vídeo fica com cara de motion graphics.
+- **O que muda:** **Sessão de games:** usar nos vídeos novos (3 a 5 cartões por vídeo), a partir do próximo lote. **Outras sessões:** nada muda sem `"cartoes"` ou `"destaques"`.
+
 ## 2026-12-07 — Games "só o Pixel": texto sem repetição e legenda fora do Pixel
 - **O que é:** melhoria aprovada pelo dono na sessão de games depois do QC do lote de 06/12. No formato só com o Pixel em tela cheia, o texto fica com o compor (rótulo, pílula, legenda) e a cena 3D só mostra objetos, com etiqueta curta de até 12 caracteres. Novo `"layout": "pixel"` no `grafismos.json` (texto no alto, Pixel limpo embaixo) e o rótulo longo diminui sozinho para caber. Trava nova: `ferramentas/conferir_texto3d.py`.
 - **No que ajuda:** a mesma frase não aparece mais 2 ou 3 vezes, o título não corta nas bordas e a legenda não cobre o Pixel.
