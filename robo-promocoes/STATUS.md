@@ -34,6 +34,14 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
+## A4. Redes de afiliados (Awin, depois Lomadee): várias lojas automáticas pelo caminho oficial
+**Próximo passo:** dono cria a conta de publisher na Awin e pede entrada nos programas das lojas.
+- ✅ Pesquisa (07/12): Awin tem SHEIN BR, C&A, Renner, Dafiti, Zattini, Netshoes, Centauro, Nike, adidas, Decathlon, KaBuM, Carrefour, Leroy Merlin, MadeiraMadeira, Camicado, Boticário, Natura, Sephora, Petz, Cobasi, Motorola, LG, Positivo, Philips Walita e AliExpress. Lomadee tem SHEIN, Mobly, Electrolux, Dyson, Mondial, Lenovo, Funko, Malwee e outras. Fonte: lista do Pro Afiliados — revisão: falta conferir no painel de cada rede
+- 👉 Conta Awin (publisher) + pedir os programas (começar por SHEIN, C&A, Renner, Nike, Netshoes, KaBuM) — resp.: dono
+- ⬜ Chave de API da Awin direto no `.env` da VPS (nunca no chat) — resp.: dono
+- ⬜ Robô lê o feed oficial de produtos de cada loja aprovada e gera o link pela API da Awin — resp.: sessão principal
+- ⬜ Lomadee (mesmo esquema) — resp.: dono + sessão principal
+
 ## A3. Magalu (Influenciador Magalu)
 **Próximo passo:** dono põe os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`; depois cola links da Magalu na planilha.
 - ✅ Conta aprovada (divulgador 2323346, parceiro 3440) e link conferido pelo dono (07/12)
