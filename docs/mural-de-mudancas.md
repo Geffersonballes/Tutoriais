@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Regra 32: o conteúdo leva à consultoria de IA da Balles Tech
+- **O que é:** direção do dono: os vídeos também mostram quais IAs servem para cada empresa ou pessoa e levam à consultoria de IA da Balles Tech. Novo negócio `automacao-ia/negocios/consultoria-ia/` (oferta em escada: diagnóstico grátis → Mapa de IA → implantação → acompanhamento; preços a definir pelo dono) com 4 séries de pautas. O Video 2 do dia (12:15) passa a ser "IA no seu negócio", com CTA DIAGNÓSTICO de 2 a 3 vezes por semana. A tarefa diária das 04:40 foi atualizada.
+- **No que ajuda:** a audiência de notícias vira cliente da Balles Tech, sem perder o alcance.
+- **O que muda:** **Dono:** responde quem comentar DIAGNÓSTICO com o Direct pronto, traz as respostas e define os preços do Mapa de IA e do acompanhamento. **Sessão da Parte 1:** 1 vídeo por dia da série "IA no seu negócio". **Sessão principal:** nada muda.
+
 ## 2026-12-07 — V43 ajustada: tela dividida 65/35 (era 75/25)
 - **O que é:** o dono ajustou a V43: "deixa cobrindo só uns 60% da tela, 65% na verdade." Imagens oficiais em cima com ~65 % (1080×1248); Pixel embaixo com ~35 % (1080×672). O resto da V43 não muda.
 - **No que ajuda:** mais espaço para o Pixel sem perder o destaque do assunto.
