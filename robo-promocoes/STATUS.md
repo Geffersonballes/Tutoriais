@@ -35,11 +35,12 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
 ## A4. Redes de afiliados (Awin, depois Lomadee): várias lojas automáticas pelo caminho oficial
-**Próximo passo:** dono cria a conta de publisher na Awin e pede entrada nos programas das lojas.
+**Próximo passo:** dono confirma o e-mail da Awin (conta criada em 07/12) e pede entrada nos programas das lojas.
 - ✅ Pesquisa (07/12): Awin tem SHEIN BR, C&A, Renner, Dafiti, Zattini, Netshoes, Centauro, Nike, adidas, Decathlon, KaBuM, Carrefour, Leroy Merlin, MadeiraMadeira, Camicado, Boticário, Natura, Sephora, Petz, Cobasi, Motorola, LG, Positivo, Philips Walita e AliExpress. Lomadee tem SHEIN, Mobly, Electrolux, Dyson, Mondial, Lenovo, Funko, Malwee e outras. Fonte: lista do Pro Afiliados — revisão: falta conferir no painel de cada rede
-- 👉 Conta Awin (publisher) + pedir os programas (começar por SHEIN, C&A, Renner, Nike, Netshoes, KaBuM) — resp.: dono
-- ⬜ Chave de API da Awin direto no `.env` da VPS (nunca no chat) — resp.: dono
-- ⬜ Robô lê o feed oficial de produtos de cada loja aprovada e gera o link pela API da Awin — resp.: sessão principal
+- ✅ Conta Awin criada (07/12; Brasil, tipo principal Comunidades + Criadores de conteúdo) — revisão: dono, falta confirmar o e-mail
+- 👉 Pedir os programas (começar por SHEIN, C&A, Renner, Nike, Netshoes, KaBuM) — resp.: dono
+- ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
+- ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no chat) — resp.: dono
 - ⬜ Lomadee (mesmo esquema) — resp.: dono + sessão principal
 
 ## A3. Magalu (Influenciador Magalu)

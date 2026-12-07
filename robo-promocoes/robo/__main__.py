@@ -307,6 +307,23 @@ def postar_top_se_for_hora() -> None:
         log(f"Top do dia postado em {grupo}")
 
 
+def ofertas_awin() -> list[dict]:
+    """Ofertas do feed da Awin ainda não postadas (nem parecidas), sem NBCAL; alterna as lojas."""
+    from . import awin
+    from .mineracao import PROIBIDOS_NO_PRODUTO
+    try:
+        todas = awin.ofertas()
+    except Exception as e:  # feed fora do ar ou mudou: segue com a Shopee
+        log(f"Awin: feed com problema ({type(e).__name__}); sigo com a Shopee")
+        return []
+    boas = [o for o in todas if not historico.ja_postado(o["id"]) and not historico.parecido_postado(o["nome"])
+            and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]
+    ultima = next((p["id"].split(":")[1] for p in historico.recentes(24) if p["id"].count(":") >= 2
+                   and p["id"].startswith("awin:")), "")
+    boas.sort(key=lambda o: o["loja_id"] == ultima)  # outra loja primeiro, para variar (sort estável)
+    return boas[:20]
+
+
 def postar_uma() -> bool:
     """Posta a próxima oferta (fila manual primeiro, depois Shopee) em todos os GRUPOS."""
     from .mineracao import PROIBIDOS_NO_PRODUTO
@@ -315,7 +332,11 @@ def postar_uma() -> bool:
                and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]  # NBCAL vale também na planilha
     if ofertas:
         log(f"Fila manual: {len(ofertas)} item(ns) para hoje")
-    elif config.SHOPEE_APP_ID:
+    if not ofertas and config.AWIN_FEED_URL and random.random() < config.AWIN_PROPORCAO:
+        ofertas = ofertas_awin()
+        if ofertas:
+            log(f"Awin: {len(ofertas)} oferta(s) no feed; vai a de {ofertas[0]['loja']}")
+    if not ofertas and config.SHOPEE_APP_ID:
         ofertas = candidatas()
     if not ofertas:
         log("Nada para postar agora.")

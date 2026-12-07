@@ -9,6 +9,17 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-07 — Awin: lojas novas no automático pelo feed oficial
+
+- **O que é:** o robô lê o feed oficial de produtos da Awin (SHEIN BR, C&A, Renner, Nike, KaBuM e as outras lojas que
+  aprovarem a conta). O link com comissão já vem no feed. Ele filtra desconto real (`AWIN_DESCONTO_MINIMO`, padrão 20%),
+  produto proibido (NBCAL) e repetido, escolhe pela economia em reais e alterna as lojas. Cerca de 30% dos posts
+  (`AWIN_PROPORCAO`) vêm da Awin quando há oferta; o resto continua na Shopee. Se o feed cair, segue só com a Shopee.
+- **No que ajuda:** mais lojas no grupo sem trabalho manual e sem usar login de ninguém (caminho oficial).
+- **O que muda para cada um:**
+  - **Dono:** pede os programas das lojas na Awin e, depois, põe o link do Create-a-Feed no `.env` da VPS.
+  - **Curador:** vigia o "preço de" das lojas novas (desconto inflado).
+
 ## 2026-12-07 — Magalu: o robô coloca os códigos do afiliado sozinho
 
 - **O que é:** com `MAGALU_PARTNER_ID` e `MAGALU_PROMOTER_ID` no `.env`, todo link `magazineluiza.com.br` da
