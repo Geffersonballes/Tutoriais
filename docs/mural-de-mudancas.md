@@ -55,6 +55,11 @@ e conta ao dono o que é novo.
 - **No que ajuda:** o registro volta a bater com o que foi publicado e com as decisões mais recentes; os números da semana (7 Shorts em 7 dias, lote de 21 em 12 h 47 no PC, ~92 % do plano do ElevenLabs só com a grade, Kwai com 57 parados) ficam à vista para o dono decidir.
 - **O que muda:** **Dono:** decidir V24 (TikTok nos 3 horários?), V29 (tela dividida fica?), G3 (Kwai), G10, G11 e G12. **Sessão de games:** novos posts entram no fim da tabela "Posts desde 04/12" do histórico; continue fechando o `status.md` depois de agendar. **Sessão do YouTube e PC:** nada muda.
 
+## 2026-12-07 — Games: tela dividida 65/35 aprovada (padrão a partir de 12/12)
+- **O que é:** o dono aprovou a prévia 65/35 corrigida ("Aprovado", na sessão principal). Todos os vídeos de games usam a tela dividida 65/35 a partir do lote de sábado, 12/12.
+- **No que ajuda:** o formato fica fixo para o lote inteiro, sem outra rodada de aprovação.
+- **O que muda:** **Sessão de games:** o prompt da rotina LOTE pede 65/35 em 21 de 21 vídeos. **Outras sessões:** nada.
+
 ## 2026-12-07 — Games: trava de texto 3D vale também na tela dividida
 - **O que é:** a sessão principal achou texto 3D cortado no topo da faixa do Pixel na prévia. A `conferir_texto3d.py` (sem título nem frase em 3D) passa a valer também no layout dividida.
 - **No que ajuda:** nada de letra cortada na emenda, e o título não aparece duas vezes.
