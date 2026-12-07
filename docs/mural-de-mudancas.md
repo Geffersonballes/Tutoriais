@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — V43: tela dividida em todos os vídeos de games, 75/25 (V29 adotada)
+- **O que é:** o dono decidiu: "Nós vamos manter a tela dividida em todos os vídeos ... cobrindo 75% da tela." A tela dividida vira o padrão dos games: imagens, GIFs e vídeos oficiais em cima (~75 % da altura), cena 3D do Pixel embaixo (~25 %), linha amarela e legenda na emenda. Acaba o layout "pixel" em tela cheia; jogo sem imagem oficial usa press kit oficial ou licença livre, nunca nada do YouTube. Vale a partir do lote de sábado, 12/12; os 21 vídeos de 07 a 13/12 não são refeitos. O teste V29 está encerrado e adotado.
+- **No que ajuda:** um formato só, sem escolher layout por vídeo; mais tela para o assunto, que é o que prende o olho.
+- **O que muda:** **Dono:** aprova a prévia em baixa do 75/25 antes do lote de 12/12. **Sessão de games:** faz a prévia na nuvem (V27), ajusta a proporção no `compor.py`/`montar_fundo_jogo.py` e usa `"layout": "dividida"` em todos os 21 do lote; procura material oficial para cada vídeo. **Sessão principal e Claude do PC:** nada muda (o render final segue no PC).
+
 ## 2026-12-07 — Volta a voz do dono nas notícias (a voz grátis ficou robótica)
 - **O que é:** o dono ouviu a amostra da voz grátis e decidiu: "pode fazer com a minha voz mesmo, porque fica muito ruim, fica muito robótico, fica sem vida". A regra 31 e a tarefa das 04:40 voltam para a voz do dono na ElevenLabs (1 geração por vídeo), com vídeos de 30 a 38 s para economizar e aviso de saldo abaixo de 15 mil e de 5 mil. Formato BALLES e validação na conversa continuam. `automacao-ia/motor/voz_gratis.py` fica só para testes.
 - **No que ajuda:** mantém a qualidade da voz; os vídeos curtos e os 3 vídeos gravados pelo dono na semana seguram o saldo até perto da renovação.
