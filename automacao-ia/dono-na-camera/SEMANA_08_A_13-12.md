@@ -12,3 +12,8 @@ Regras dos dados do Muse (APRENDIZADO_NOTICIAS.md): gancho sem pressupor nada, 3
 
 Prazo para mandar o bruto: até o meio-dia do dia anterior, para dar tempo de editar.
 Como gravar: `GUIA_GRAVACAO.md`. Edição no formato BALLES (`motor/painel.py`), com o rosto ou a tela no lugar dos cartões.
+
+## Carrossel (pronto, 0 crédito)
+| Dia | Horário | Post | Onde |
+|---|---|---|---|
+| Qua 09/12 | 12:15 | Carrossel 01 · 5 IAs grátis (no lugar do Video 2 do dia) | `automacao-ia/carrossel/01-5-ias-gratis/` (lâminas + legenda.md) |
