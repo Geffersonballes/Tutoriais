@@ -9,3 +9,5 @@
 | Métricas | gestor-de-processos | Windsor → APRENDIZADO_NOTICIAS.md | 48 h e 7 dias | | | |
 
 Negócio: não se aplica (notícia).
+
+Refeito em 07/12 (nota do gestor-de-processos na revisão semanal): formato BALLES a pedido do dono (`compor_painel.py` → `final_painel.mp4`, `capa_painel.jpg`), às 11:33Z. Narração reaproveitada: 0 crédito extra. Arquivo a entregar: `final_painel.mp4`.

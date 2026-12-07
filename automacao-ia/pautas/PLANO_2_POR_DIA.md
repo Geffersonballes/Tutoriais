@@ -20,6 +20,8 @@ Fontes: Nuvemshop, Metricool, SocialPilot, HowSociable (melhor horário no Faceb
 ## Créditos da voz
 3 vídeos por dia de 50 a 60 s gastam cerca de **2.500 créditos por dia, uns 75 mil por mês**. O plano Creator tem cerca de 124 mil, e os games também usam a voz do dono. Em 07/12 o saldo é de cerca de 57 mil, o que dá uns 22 dias, até perto da renovação (25/12). Aviso abaixo de 15 mil.
 
+**Atualização (revisão do gestor, 07/12):** o saldo real é **23.460 créditos**. Com ~735 por vídeo de notícia (média de 07/12), 3 por dia são ~2.205 por dia: fica abaixo de 15 mil perto de 11/12 e acaba perto de 17/12, antes da renovação (~25/12). Os games usam o mesmo saldo. Plano de créditos aguardando o dono (proposta P9 em `docs/processos.md`).
+
 ---
 
 # (Plano anterior, 2 por dia, guardado como referência)
