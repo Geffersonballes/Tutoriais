@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-12-12_speedrun",
+ "cena": "tiktok-geopolitica/motor/cena_speedrun.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T20:51:00Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T04:37:16Z"
+}
