@@ -46,7 +46,7 @@ gancho ficar < 8, o `doutor-de-gancho` traz 3 versões. Etiquetas do ElevenLabs 
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
 
-**⚠ V43 (dono, 07/12): a partir do lote de 12/12 não há mais layout "pixel" em tela cheia; todo vídeo é tela dividida 75/25 (seção TELA DIVIDIDA). A regra de texto sem repetição abaixo segue valendo para a cena 3D.**
+**⚠ V43 (dono, 07/12): a partir do lote de 12/12 não há mais layout "pixel" em tela cheia; todo vídeo é tela dividida 65/35 (seção TELA DIVIDIDA). A regra de texto sem repetição abaixo segue valendo para a cena 3D.**
 **Formato "só o Pixel" em tela cheia (sem fundo oficial) — texto sem repetição (QC 07/12, dono aprovou a melhoria):**
 o lote de 06/12 (Fortnite, EA FC, Free Fire, speedrun, Roblox, preço de jogo) saiu com a mesma frase 2 ou 3 vezes na
 tela (rótulo do compor + texto 3D do título na parede + texto 3D da frase em cima do Pixel) e a legenda caindo em cima
@@ -219,12 +219,12 @@ Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio a
 **Aprovação do formato novo (dono, 29/11):** todo vídeo no formato "fundo do jogo" (ou outro layout novo, como a tela dividida) vai para o dono APROVAR antes de agendar — mande o vídeo (ou prévia) na conversa e espere o ok.
 
 ## TELA DIVIDIDA — PADRÃO DE TODOS OS VÍDEOS DE GAMES (V43, dono 07/12/2026) — vale acima do texto antigo
-Dono: "Nós vamos manter a tela dividida em todos os vídeos, e eu acho que dá até para diminuir mais a tela do pixel e deixar a tela onde mostra fundos, onde passa os GIFs, imagens, até maior, cobrindo 75% da tela."
+Dono: "Nós vamos manter a tela dividida em todos os vídeos, e eu acho que dá até para diminuir mais a tela do pixel e deixar a tela onde mostra fundos, onde passa os GIFs, imagens, até maior, cobrindo 75% da tela." Ajuste do mesmo dia: "deixa cobrindo só uns 60% da tela, 65% na verdade."
 - O teste V29 (29/11 a 06/12) acabou e foi **adotado**. Tela dividida em **todos** os vídeos de games, em todas as redes.
-- **Proporção nova:** em cima, imagens, GIFs e vídeos **oficiais** do assunto, com **~75 % da altura**; embaixo, a cena 3D do Pixel, com **~25 %**; **linha amarela** e **legenda** na emenda. Material de preferência vertical, objeto inteiro.
+- **Proporção nova: 65/35** (era 75/25): em cima, imagens, GIFs e vídeos **oficiais** do assunto, com **~65 % da altura (1080×1248)**; embaixo, a cena 3D do Pixel, com **~35 % (1080×672)**; **linha amarela** e **legenda** na emenda. Material de preferência vertical, objeto inteiro.
 - **Acaba o layout "pixel" em tela cheia** (o formato "só o Pixel" acima não se usa mais a partir de 12/12). Jogo sem imagem oficial: material oficial de imprensa/press kit ou imagem de licença livre. **Nunca** nada baixado do YouTube.
 - **Vale a partir do lote de sábado, 12/12.** Os 21 vídeos de 07 a 13/12 **não** são renderizados de novo.
-- **Antes do lote de 12/12:** a sessão de games faz uma **prévia em baixa qualidade na nuvem** (V27) do novo 75/25 e manda ao dono aprovar. Só depois o lote usa a proporção nova.
+- **Antes do lote de 12/12:** a sessão de games faz uma **prévia em baixa qualidade na nuvem** (V27) do novo 65/35 e manda ao dono aprovar. Só depois o lote usa a proporção nova.
 - Técnica (`fundo_jogo.json` com `"layout": "dividida"`, `compor.py`, `montar_fundo_jogo.py`): ajuste da proporção é com a sessão de games. Texto antigo (29/11): metade de cima oficial, metade de baixo o Pixel; exemplo em serie-games/producao/2026-11-29_ps5-100-milhoes.
 
 ## MÉTODO DO CANAL (V34, dono 04/12 — relatórios "Como Crescer no YouTube" e "Efeito Outlier") — vale acima do texto antigo
