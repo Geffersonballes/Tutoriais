@@ -68,6 +68,8 @@ def _loja(p: dict) -> str:
         return "Amazon"
     if "mercadoli" in link or "meli" in link:
         return "Mercado Livre"
+    if "magazineluiza" in link or "magalu" in link:
+        return "Magalu"
     return "Outra"
 
 

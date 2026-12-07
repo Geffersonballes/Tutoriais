@@ -57,6 +57,22 @@ def com_tag_amazon(link: str, tag: str | None = None) -> str:
     return urlunsplit((partes.scheme or "https", partes.netloc, partes.path, urlencode(q), ""))
 
 
+def com_codigos_magalu(link: str, parceiro: str | None = None, divulgador: str | None = None) -> str:
+    """Põe partner_id e promoter_id (os seus) num link magazineluiza.com.br, como o Gerador de link do painel faz.
+    Troca códigos de outra pessoa. Links de outras lojas, ou sem códigos configurados, voltam iguais."""
+    parceiro = config.MAGALU_PARTNER_ID if parceiro is None else parceiro
+    divulgador = config.MAGALU_PROMOTER_ID if divulgador is None else divulgador
+    partes = urlsplit(link or "")
+    if not (parceiro and divulgador) or not partes.netloc.lower().endswith("magazineluiza.com.br"):
+        return link
+    fora = {"partner_id", "promoter_id", "utm_campaign", "utm_source", "utm_medium", "seller_id"}
+    q = [(k, v) for k, v in parse_qsl(partes.query) if k not in fora]
+    seller = dict(parse_qsl(partes.query)).get("seller_id", "magazineluiza")
+    q += [("seller_id", seller), ("partner_id", parceiro), ("promoter_id", divulgador),
+          ("utm_campaign", "divulgacao_influencer"), ("utm_source", "whatsapp"), ("utm_medium", "grupo")]
+    return urlunsplit(("https", "www.magazineluiza.com.br", partes.path, urlencode(q), ""))
+
+
 def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]:
     """Lê a fila. Se `motivos` for uma lista, recebe (nome, motivo) de cada linha ignorada."""
     if texto_csv is None:
@@ -81,6 +97,8 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
         loja = (l.get("loja") or "manual").lower()
         if loja == "amazon" or "amazon.com.br" in l.get("link", ""):
             l["link"] = com_tag_amazon(l.get("link", ""))
+        if loja == "magalu" or "magazineluiza.com.br" in l.get("link", ""):
+            l["link"] = com_codigos_magalu(l.get("link", ""))
         sem_preco = loja == "amazon" and config.AMAZON_MODO == "seguro"
         if sem_preco:  # Amazon no modo seguro: só nome + link (sem preço, sem imagem, sem data)
             if not l.get("link") or not l.get("nome"):

@@ -9,6 +9,18 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-07 — Magalu: o robô coloca os códigos do afiliado sozinho
+
+- **O que é:** com `MAGALU_PARTNER_ID` e `MAGALU_PROMOTER_ID` no `.env`, todo link `magazineluiza.com.br` da
+  planilha ganha os códigos do afiliado (como o "Gerador de link" do painel faz), com `utm_source=whatsapp`.
+  O painel de vendas passa a mostrar a Magalu separada.
+- **No que ajuda:** basta colar o link da página do produto; nenhum post da Magalu sai sem comissão.
+- **O que muda para cada um:**
+  - **Dono:** coloca os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`.
+  - **Próximos clientes:** pegam os 2 códigos de um link gerado no painel deles (o link curto onelink só abre no
+    navegador; copie o endereço longo da barra).
+- **Limite:** o site da Magalu bloqueia robôs, então a busca de produtos ainda não é automática.
+
 ## 2026-12-07 — Amazon: o robô coloca a tag de Associado sozinho
 
 - **O que é:** com `AMAZON_TAG` no `.env`, todo link `amazon.com.br` da planilha recebe a tag da conta e fica limpo

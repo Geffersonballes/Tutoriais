@@ -34,6 +34,12 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Parecer do `promo-conformidade` (29/11): APROVADO COM CONDIÇÕES — revisão: conformidade; correções de código aplicadas (regras 29–31)
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
+## A3. Magalu (Influenciador Magalu)
+- ✅ Conta aprovada (divulgador 2323346, parceiro 3440) e link conferido pelo dono (07/12)
+- ✅ Códigos automáticos (07/12): link magazineluiza.com.br colado na planilha vira link do afiliado sozinho — revisão: testes locais OK
+- 👉 Pôr `MAGALU_PARTNER_ID=3440` e `MAGALU_PROMOTER_ID=2323346` no `.env` da VPS + `./robo.sh atualizar` — resp.: dono
+- ⬜ Busca 100% automática: o site da Magalu bloqueia robôs (HTTP 403) e não há API de afiliados; burlar o bloqueio está fora de cogitação. Avaliar rede de afiliados com feed oficial (ex.: Lomadee) — resp.: sessão principal
+
 ## A2. Amazon
 **Próximo passo:** dono cadastra produtos na planilha com a data de hoje; o robô posta sozinho.
 - ✅ Conta no Amazon Associados (tag laynnerballes-20), canais cadastrados

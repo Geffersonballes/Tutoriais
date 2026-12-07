@@ -68,6 +68,10 @@ AMAZON_MODO = os.getenv("AMAZON_MODO", "seguro").strip().lower()
 # Tag de Associado (ex.: suaconta-20). Preenchida: todo link amazon.com.br da planilha recebe a SUA tag sozinho
 # (troca tag de outra pessoa). Links curtos (link.amazon, amzn.to) já vêm com a tag e ficam como estão.
 AMAZON_TAG = os.getenv("AMAZON_TAG", "").strip()
+# Magalu (Influenciador/Parceiro Magalu): os 2 códigos que aparecem em qualquer link gerado no painel
+# (...?partner_id=XXXX&promoter_id=YYYY). Preenchidos: todo link magazineluiza.com.br da planilha vira link seu.
+MAGALU_PARTNER_ID = os.getenv("MAGALU_PARTNER_ID", "").strip()
+MAGALU_PROMOTER_ID = os.getenv("MAGALU_PROMOTER_ID", "").strip()
 
 # Cupom (opcional): aparece como "🎟️ Cupom: *TEXTO*" em todas as ofertas até a validade (AAAA-MM-DD).
 # Só use cupom real e vigente. Ex.: CUPOM_TEXTO=resgate R$ 20 OFF na página da oferta
