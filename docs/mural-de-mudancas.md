@@ -50,6 +50,11 @@ e conta ao dono o que é novo.
 - **No que ajuda:** o registro volta a bater com o que foi publicado e com as decisões mais recentes; os números da semana (7 Shorts em 7 dias, lote de 21 em 12 h 47 no PC, ~92 % do plano do ElevenLabs só com a grade, Kwai com 57 parados) ficam à vista para o dono decidir.
 - **O que muda:** **Dono:** decidir V24 (TikTok nos 3 horários?), V29 (tela dividida fica?), G3 (Kwai), G10, G11 e G12. **Sessão de games:** novos posts entram no fim da tabela "Posts desde 04/12" do histórico; continue fechando o `status.md` depois de agendar. **Sessão do YouTube e PC:** nada muda.
 
+## 2026-12-07 — Games 65/35: Pixel na metade de cima da faixa
+- **O que é:** pedido da sessão principal ao ver a prévia: o Pixel e o objeto ficam logo abaixo da linha amarela, e a legenda, o crédito e as fontes ficam todos acima dela, porque o rodapé fica sob a descrição e os botões do TikTok/Reels. Prévia refeita em `serie-games/previas/2026-12-07_dividida_65-35/`.
+- **No que ajuda:** o Pixel não fica coberto pela interface do app.
+- **O que muda:** **Sessão de games:** cenas novas com os objetos perto do Pixel. **Outras sessões:** nada.
+
 ## 2026-12-07 — Games: tela dividida passa para 65/35 (ajuste do dono)
 - **O que é:** depois de ver a prévia 75/25, o dono pediu "65% na verdade": imagens em cima com 1080x1248 e o Pixel embaixo com 1080x672 (`"proporcao_topo": 0.65`). Nova prévia em `serie-games/previas/2026-12-07_dividida_65-35/`.
 - **No que ajuda:** o jogo continua com a maior parte da tela, e o Pixel fica maior e menos coberto pelos botões do app.
