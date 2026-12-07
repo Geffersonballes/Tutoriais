@@ -65,7 +65,7 @@ corre até o valor), `lista` (checklist que marca ✓ no tempo de cada item), `j
 (porcentagens que crescem) e `fluxo` (passos numerados ligados por linha). `"destaques": ["Steam", …]` mostra essas
 palavras da legenda em itálico numa caixa azul de "seleção". Formato e exemplos no topo de
 `tiktok-geopolitica/motor/cartoes.py`. Use 3 a 5 cartões por vídeo, nos números e listas do roteiro; no trecho de um
-cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos.
+cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos. **Aprovado pelo dono em 07/12 ("Aprovo")**: entra no lote sem nova aprovação de formato.
 
 ## Pautas: todos os jogos
 Não só GTA: CS2, PUBG, Free Fire, Valorant, LoL, Minecraft, Roblox, Fortnite, EA FC, consoles, PC gamer.
