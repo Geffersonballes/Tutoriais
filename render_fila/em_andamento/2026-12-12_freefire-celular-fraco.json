@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-12-12_freefire-celular-fraco",
+ "cena": "tiktok-geopolitica/motor/cena_freefire_celular_fraco.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T20:47:14Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T04:00:51Z"
+}
