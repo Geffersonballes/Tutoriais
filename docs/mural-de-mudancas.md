@@ -5,6 +5,16 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — V43 ajustada: tela dividida 65/35 (era 75/25)
+- **O que é:** o dono ajustou a V43: "deixa cobrindo só uns 60% da tela, 65% na verdade." Imagens oficiais em cima com ~65 % (1080×1248); Pixel embaixo com ~35 % (1080×672). O resto da V43 não muda.
+- **No que ajuda:** mais espaço para o Pixel sem perder o destaque do assunto.
+- **O que muda:** **Dono:** aprova a prévia em baixa já no 65/35. **Sessão de games:** usa 1248/672 no `compor.py`/`montar_fundo_jogo.py` e na prévia. **Sessão principal e Claude do PC:** nada muda.
+
+## 2026-12-07 — V43: tela dividida em todos os vídeos de games, 75/25 (V29 adotada)
+- **O que é:** o dono decidiu: "Nós vamos manter a tela dividida em todos os vídeos ... cobrindo 75% da tela." A tela dividida vira o padrão dos games: imagens, GIFs e vídeos oficiais em cima (~75 % da altura), cena 3D do Pixel embaixo (~25 %), linha amarela e legenda na emenda. Acaba o layout "pixel" em tela cheia; jogo sem imagem oficial usa press kit oficial ou licença livre, nunca nada do YouTube. Vale a partir do lote de sábado, 12/12; os 21 vídeos de 07 a 13/12 não são refeitos. O teste V29 está encerrado e adotado.
+- **No que ajuda:** um formato só, sem escolher layout por vídeo; mais tela para o assunto, que é o que prende o olho.
+- **O que muda:** **Dono:** aprova a prévia em baixa do 75/25 antes do lote de 12/12. **Sessão de games:** faz a prévia na nuvem (V27), ajusta a proporção no `compor.py`/`montar_fundo_jogo.py` e usa `"layout": "dividida"` em todos os 21 do lote; procura material oficial para cada vídeo. **Sessão principal e Claude do PC:** nada muda (o render final segue no PC).
+
 ## 2026-12-07 — Volta a voz do dono nas notícias (a voz grátis ficou robótica)
 - **O que é:** o dono ouviu a amostra da voz grátis e decidiu: "pode fazer com a minha voz mesmo, porque fica muito ruim, fica muito robótico, fica sem vida". A regra 31 e a tarefa das 04:40 voltam para a voz do dono na ElevenLabs (1 geração por vídeo), com vídeos de 30 a 38 s para economizar e aviso de saldo abaixo de 15 mil e de 5 mil. Formato BALLES e validação na conversa continuam. `automacao-ia/motor/voz_gratis.py` fica só para testes.
 - **No que ajuda:** mantém a qualidade da voz; os vídeos curtos e os 3 vídeos gravados pelo dono na semana seguram o saldo até perto da renovação.
@@ -39,6 +49,26 @@ e conta ao dono o que é novo.
 - **O que é:** revisão do `gestor-de-processos`, só na Parte 2. Sem regra nova e sem gasto. Mudanças de baixo risco: (1) ⚠ com a regra atual em V2, V4, V5, V18, V24 e V29 na tabela de `docs/processos.md` (os testes V24 e V29 venceram em 06/12 sem decisão registrada); (2) os 28 `status.md` de games com post de 30/11 a 13/12 ganharam a seção "Conferência do gestor" com o post e a data do `historico.md` (os itens de QC e agendamento tinham ficado `[ ]`); (3) cabeçalho "Posts desde 04/12" no `serie-games/historico.md`, porque essas linhas tinham caído embaixo da tabela do 3º dia; (4) 5 linhas no `melhorias/decisoes_do_dono.md` com as decisões de 05 e 07/12 que estavam só no mural; (5) Indicadores da semana, 9 desvios na Auditoria, G8 e G9 marcadas como feitas, G3 atualizada e as propostas novas G10 (worker em paralelo no lote), G11 (status fecha sozinho + trava de título e flag de IA) e G12 (saldo do ElevenLabs antes do lote).
 - **No que ajuda:** o registro volta a bater com o que foi publicado e com as decisões mais recentes; os números da semana (7 Shorts em 7 dias, lote de 21 em 12 h 47 no PC, ~92 % do plano do ElevenLabs só com a grade, Kwai com 57 parados) ficam à vista para o dono decidir.
 - **O que muda:** **Dono:** decidir V24 (TikTok nos 3 horários?), V29 (tela dividida fica?), G3 (Kwai), G10, G11 e G12. **Sessão de games:** novos posts entram no fim da tabela "Posts desde 04/12" do histórico; continue fechando o `status.md` depois de agendar. **Sessão do YouTube e PC:** nada muda.
+
+## 2026-12-07 — Games: trava de texto 3D vale também na tela dividida
+- **O que é:** a sessão principal achou texto 3D cortado no topo da faixa do Pixel na prévia. A `conferir_texto3d.py` (sem título nem frase em 3D) passa a valer também no layout dividida.
+- **No que ajuda:** nada de letra cortada na emenda, e o título não aparece duas vezes.
+- **O que muda:** **Sessão de games:** cenas do lote de 12/12. **Outras sessões:** nada.
+
+## 2026-12-07 — Games 65/35: Pixel na metade de cima da faixa
+- **O que é:** pedido da sessão principal ao ver a prévia: o Pixel e o objeto ficam logo abaixo da linha amarela, e a legenda, o crédito e as fontes ficam todos acima dela, porque o rodapé fica sob a descrição e os botões do TikTok/Reels. Prévia refeita em `serie-games/previas/2026-12-07_dividida_65-35/`.
+- **No que ajuda:** o Pixel não fica coberto pela interface do app.
+- **O que muda:** **Sessão de games:** cenas novas com os objetos perto do Pixel. **Outras sessões:** nada.
+
+## 2026-12-07 — Games: tela dividida passa para 65/35 (ajuste do dono)
+- **O que é:** depois de ver a prévia 75/25, o dono pediu "65% na verdade": imagens em cima com 1080x1248 e o Pixel embaixo com 1080x672 (`"proporcao_topo": 0.65`). Nova prévia em `serie-games/previas/2026-12-07_dividida_65-35/`.
+- **No que ajuda:** o jogo continua com a maior parte da tela, e o Pixel fica maior e menos coberto pelos botões do app.
+- **O que muda:** **Sessão de games:** a partir do lote de 12/12, depois do ok do dono à prévia. **Outras sessões:** nada.
+
+## 2026-12-07 — Games: tela dividida 75/25 no compor (prévia para o dono aprovar)
+- **O que é:** decisão do dono na sessão principal: a tela dividida vale em todos os vídeos de games, com imagens oficiais em ~75 % da altura e o Pixel em ~25 %. O `compor.py` ganha `"proporcao_topo"` no `fundo_jogo.json`; a faixa do Pixel usa uma janela maior da cena 3D, reduzida, sem precisar renderizar de novo. Prévia em `serie-games/previas/2026-12-07_dividida_75-25/`.
+- **No que ajuda:** o jogo de verdade ocupa a maior parte da tela; o Pixel continua aparecendo inteiro.
+- **O que muda:** **Sessão de games:** a partir do lote de 12/12, depois do ok do dono à prévia; os 21 vídeos de 07 a 13/12 não mudam. **Outras sessões:** nada muda sem `"proporcao_topo"`.
 
 ## 2026-12-07 — Games: cartões de motion graphics aprovados pelo dono
 - **O que é:** o dono viu a demonstração e respondeu "Aprovo". Os cartões (contador, checklist, janela, barras, fluxo e palavra em destaque) entram nos vídeos de games sem nova aprovação de formato.

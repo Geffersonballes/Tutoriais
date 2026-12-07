@@ -46,6 +46,7 @@ gancho ficar < 8, o `doutor-de-gancho` traz 3 versões. Etiquetas do ElevenLabs 
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
 
+**⚠ V43 (dono, 07/12): a partir do lote de 12/12 não há mais layout "pixel" em tela cheia; todo vídeo é tela dividida 65/35 (seção TELA DIVIDIDA). A regra de texto sem repetição abaixo segue valendo para a cena 3D.**
 **Formato "só o Pixel" em tela cheia (sem fundo oficial) — texto sem repetição (QC 07/12, dono aprovou a melhoria):**
 o lote de 06/12 (Fortnite, EA FC, Free Fire, speedrun, Roblox, preço de jogo) saiu com a mesma frase 2 ou 3 vezes na
 tela (rótulo do compor + texto 3D do título na parede + texto 3D da frase em cima do Pixel) e a legenda caindo em cima
@@ -66,6 +67,18 @@ corre até o valor), `lista` (checklist que marca ✓ no tempo de cada item), `j
 palavras da legenda em itálico numa caixa azul de "seleção". Formato e exemplos no topo de
 `tiktok-geopolitica/motor/cartoes.py`. Use 3 a 5 cartões por vídeo, nos números e listas do roteiro; no trecho de um
 cartão, não use pílula. Só a estrutura da referência: desenho, cores e textos são nossos. **Aprovado pelo dono em 07/12 ("Aprovo")**: entra no lote sem nova aprovação de formato.
+
+**Tela dividida 65/35 (dono 07/12, na sessão principal: tela dividida em todos os vídeos; depois de ver a 75/25: "deixa cobrindo só uns 60% da tela, 65% na verdade") — PRÉVIA ESPERANDO APROVAÇÃO; vale a partir do lote de 12/12:**
+no `fundo_jogo.json`, `"layout": "dividida"`, `"proporcao_topo": 0.65` e `"tamanho": [1080, 1248]`. Em cima ficam as
+imagens oficiais (prints 16:9 com `"encaixe": "caber"` e `"escala": 1.7` por trecho, para encher a altura). Embaixo
+(1080x672) fica uma janela da cena 3D (`"cena_altura"`, padrão 1,5 × 672 = 1008 px), reduzida e com as laterais
+preenchidas pela cena desfocada; `"cena_y_centro"` ~1400 põe o Pixel e o objeto na METADE DE CIMA da faixa, logo abaixo
+da linha amarela (o rodapé fica sob a descrição e os botões do TikTok/Reels). Na cena nova, deixe os objetos perto do
+Pixel (até ~2 m ao lado) para caberem na janela. Legenda, crédito e fontes ficam todos logo acima da linha amarela; não
+use `"posicoes"` do layout antigo. A cena 3D não escreve título ("PEÇA/ATALHO N") nem frase, porque o título já aparece em cima e o texto 3D sairia cortado no topo da faixa: `ferramentas/conferir_texto3d.py` tem de dar OK também neste layout.
+Sem `"proporcao_topo"`, nada muda. Exemplo: `serie-games/previas/2026-12-07_dividida_65-35/`. Com a tela dividida
+como padrão em todos os jogos (Fortnite, EA FC, Free Fire e Roblox inclusive: press kit oficial ou imagem de licença
+livre, nunca YouTube), o layout "pixel" em tela cheia sai de uso.
 
 ## Pautas: todos os jogos
 Não só GTA: CS2, PUBG, Free Fire, Valorant, LoL, Minecraft, Roblox, Fortnite, EA FC, consoles, PC gamer.
@@ -217,8 +230,14 @@ Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio a
 
 **Aprovação do formato novo (dono, 29/11):** todo vídeo no formato "fundo do jogo" (ou outro layout novo, como a tela dividida) vai para o dono APROVAR antes de agendar — mande o vídeo (ou prévia) na conversa e espere o ok.
 
-## TESTE "TELA DIVIDIDA" — padrão dos games de 29/11 a 06/12 (decisão do dono)
-Em **todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai): **metade de cima** = imagens/vídeos **oficiais** do assunto (prioridade a material já vertical, objeto inteiro; nada baixado do YouTube); **metade de baixo** = cena 3D do Pixel; **linha amarela** na emenda; **legenda logo acima da emenda**. Técnica: `fundo_jogo.json` com `"layout": "dividida"` (compor.py e montar_fundo_jogo.py já suportam — exemplo: serie-games/producao/2026-11-29_ps5-100-milhoes). Continua valendo: **mandar o vídeo ao dono aprovar antes de agendar**. Em 07/12 avaliar junto com o teste do TikTok.
+## TELA DIVIDIDA — PADRÃO DE TODOS OS VÍDEOS DE GAMES (V43, dono 07/12/2026) — vale acima do texto antigo
+Dono: "Nós vamos manter a tela dividida em todos os vídeos, e eu acho que dá até para diminuir mais a tela do pixel e deixar a tela onde mostra fundos, onde passa os GIFs, imagens, até maior, cobrindo 75% da tela." Ajuste do mesmo dia: "deixa cobrindo só uns 60% da tela, 65% na verdade."
+- O teste V29 (29/11 a 06/12) acabou e foi **adotado**. Tela dividida em **todos** os vídeos de games, em todas as redes.
+- **Proporção nova: 65/35** (era 75/25): em cima, imagens, GIFs e vídeos **oficiais** do assunto, com **~65 % da altura (1080×1248)**; embaixo, a cena 3D do Pixel, com **~35 % (1080×672)**; **linha amarela** e **legenda** na emenda. Material de preferência vertical, objeto inteiro.
+- **Acaba o layout "pixel" em tela cheia** (o formato "só o Pixel" acima não se usa mais a partir de 12/12). Jogo sem imagem oficial: material oficial de imprensa/press kit ou imagem de licença livre. **Nunca** nada baixado do YouTube.
+- **Vale a partir do lote de sábado, 12/12.** Os 21 vídeos de 07 a 13/12 **não** são renderizados de novo.
+- **Antes do lote de 12/12:** a sessão de games faz uma **prévia em baixa qualidade na nuvem** (V27) do novo 65/35 e manda ao dono aprovar. Só depois o lote usa a proporção nova.
+- Técnica (`fundo_jogo.json` com `"layout": "dividida"`, `compor.py`, `montar_fundo_jogo.py`): ajuste da proporção é com a sessão de games. Texto antigo (29/11): metade de cima oficial, metade de baixo o Pixel; exemplo em serie-games/producao/2026-11-29_ps5-100-milhoes.
 
 ## MÉTODO DO CANAL (V34, dono 04/12 — relatórios "Como Crescer no YouTube" e "Efeito Outlier") — vale acima do texto antigo
 O canal agora é de **um tema só: games**. O algoritmo precisa entender o público; nada de guerra, nem "só um".
