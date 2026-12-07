@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Longo de cortes: clipes de 60 s ou mais (era 90 s)
+- **O que é:** decisão do dono em 07/12. O estoque de clipes de 90 s ou mais da Kick no último mês acabou: no cortes 05 só sobravam de 3 a 5 min aproveitáveis. Agora `kick_clipes.py` (MIN_DUR) e a skill `cortes-kick` aceitam clipes a partir de 60 s, e o longo passa a ter de 4 a 8 peças.
+- **No que ajuda:** mantém um longo de cortes por dia às 12:00 sem forçar material ruim.
+- **O que muda:** os longos ficam com mais peças e mais curtas. Os novos links de streamers que o dono mandar continuam somando estoque.
+
 ## 2026-12-07 — Games: lote de 12/12 segue com 21 vozes mesmo com saldo baixo
 - **O que é:** o dono autorizou (sessão principal: "pode usar os créditos da Eleven Labs… vou aumentar o plano"; confirmado na conversa de games: "Confirmo") que o lote de sábado 12/12 gere as 21 vozes mesmo com o saldo abaixo de ~43 mil (hoje ~22,2 mil). Se os créditos acabarem no meio, a rotina para na hora, sem tentar de novo nem trocar de voz, e avisa quantos vídeos ficaram sem voz.
 - **No que ajuda:** o lote não fica parado esperando resposta no sábado.
