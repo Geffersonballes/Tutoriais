@@ -5,7 +5,7 @@ Pedido do dono (07/12): todo dia, 3 vídeos sobre o que aconteceu no mundo da IA
 ## Rotina diária
 1. **04:40 (Cuiabá), tarefa agendada:** o Claude coleta as notícias de IA do dia anterior (fontes oficiais das empresas e 2 veículos por notícia) e escolhe as 3 mais fortes: impacto para pessoas comuns, novidade e potencial de conversa.
 2. **3 roteiros** pelo `roteirista-magnetico`, cada um com 45 a 60 s, gancho, 2 fontes por número e uma pergunta de comentário no fim (interação).
-3. **Aprovação do dono** (modo ainda a definir: lote "aprovado + voz" ou autorização permanente).
+3. **Aprovação do dono, até domingo 20/12:** os 3 roteiros vão ao dono e só são produzidos depois do "aprovado + voz". A partir de 21/12, autonomia (o dono confirma no dia).
 4. **Produção:** voz do dono, cartões, zoom (regra 29), capa, título, legenda; entrega no `.txt` da semana.
 5. **Postagem pelo dono** (Facebook pessoal e Instagram). A Meta não deixa ferramentas como o Metricool publicarem em perfil pessoal.
 

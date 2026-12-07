@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Notícias de IA: aprovação do dono até 20/12 (fase de aprendizado)
+- **O que é:** o dono decidiu que, até domingo 20/12, todo vídeo de notícias de IA passa pela aprovação dele, para aprenderem juntos o que funciona. Depois disso, o Claude ganha autonomia (a confirmar em 21/12).
+- **No que ajuda:** o formato fica definido com dados antes de rodar sozinho.
+- **O que muda:** a rotina das 04:40 manda os 3 roteiros para aprovação. O registro do que funciona fica em `automacao-ia/pautas/APRENDIZADO_NOTICIAS.md`.
+
 ## 2026-12-07 — 3 vídeos por dia de notícias de IA (regra 31, substitui a 30)
 - **O que é:** pedido do dono. Todo dia, às 04:40 (Cuiabá), uma tarefa agendada coleta as notícias de IA do dia anterior e gera 3 roteiros para postar às 07:30, 12:15 e 19:30 no Facebook pessoal e no Instagram.
 - **No que ajuda:** o perfil ganha autoridade em IA e mais interação.
