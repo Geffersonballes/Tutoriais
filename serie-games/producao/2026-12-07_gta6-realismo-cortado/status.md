@@ -23,5 +23,8 @@ Prova da pauta (V36): notícia quente (Washington Post 03/12; GamesRadar 04/12; 
 - [x] grafismos.json: capa SEM BANHEIRO / SEM CAIXA?, 6 rótulos, 6 pílulas (nenhuma no trecho de cartão), 4 cartões (janela Washington Post; lista SAIU DO GTA 6; fluxo O TESTE DA ROCKSTAR; lista FICOU NO GTA 6), destaques banheiro/caixa/reputação, 7 linhas de fontes, CTA SIM / NÃO, trilha "curioso". `conferir_fontes.py`: ok
 - [x] Stills na nuvem (preview PCT=50, 12 tempos) → folha_contato.jpg 6x2 (compor.py com os stills)
 - [x] Render final SÓ no PC: render_fila/pendente/2026-12-07_gta6-realismo-cortado.json (vigia: `python3 ferramentas/vigiar_render.py 2026-12-07_gta6-realismo-cortado --post 2026-12-07T17:00`)
-- [ ] QC do final.mp4 + `conferir_youtube.py`; agendar 07/12 17:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — com a sessão principal (NÃO agendado nesta sessão)
+- [x] QC do final.mp4 + `conferir_youtube.py`; agendar 07/12 17:00 (TikTok + YouTube + FB + IG, marca 8356514) + Kwai — com a sessão principal (agendado (post 457938976))
 - Defeitos menores (backlog): no cartão "FICOU NO GTA 6" a 1ª linha só aparece no "medidor" (~1 s de cartão vazio); a bola de lixo começa atrás do Pixel; os pedestais do CTA ficam vazios até o "sim"/"não"; folha montada com os stills (legenda e cartões aproximados)
+
+## Agendamento (fechar_status.py)
+- post 457938976 | data do post 2026-12-07T17:00 (Cuiabá) | agendado em 2026-12-07 15:33 UTC | marca 8356514 | redes: tiktok, youtube, facebook, instagram | flags de IA: isAigc, isAiGeneratedContent, isAiGenerated
