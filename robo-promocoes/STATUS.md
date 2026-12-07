@@ -35,6 +35,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
 ## A3. Magalu (Influenciador Magalu)
+**Próximo passo:** dono põe os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`; depois cola links da Magalu na planilha.
 - ✅ Conta aprovada (divulgador 2323346, parceiro 3440) e link conferido pelo dono (07/12)
 - ✅ Códigos automáticos (07/12): link magazineluiza.com.br colado na planilha vira link do afiliado sozinho — revisão: testes locais OK
 - 👉 Pôr `MAGALU_PARTNER_ID=3440` e `MAGALU_PROMOTER_ID=2323346` no `.env` da VPS + `./robo.sh atualizar` — resp.: dono
