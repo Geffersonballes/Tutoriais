@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-07 — Notícias de IA com autonomia total, entrega "Video N do dia"
+- **O que é:** o dono autorizou de forma permanente o Claude a gerar os 3 vídeos por dia com a voz dele (ElevenLabs), sem aprovar roteiro, e cancelou a fase de aprovação até 20/12. A entrega vai na conversa: "Video 1 do dia" + "Legenda vídeo 1", e assim por diante. No 1º dia: 1 vídeo do Muse (como usar) + 2 notícias.
+- **No que ajuda:** os vídeos ficam prontos antes do horário da manhã, sem esperar o dono acordar.
+- **O que muda:** a tarefa das 04:40 produz direto. A postagem automática no Instagram depende de o dono passar a conta para profissional e conectá-la no Metricool (marca "Pessoal Face Gefferson Balles").
+
 ## 2026-12-07 — Notícias de IA: aprovação do dono até 20/12 (fase de aprendizado)
 - **O que é:** o dono decidiu que, até domingo 20/12, todo vídeo de notícias de IA passa pela aprovação dele, para aprenderem juntos o que funciona. Depois disso, o Claude ganha autonomia (a confirmar em 21/12).
 - **No que ajuda:** o formato fica definido com dados antes de rodar sozinho.

@@ -1,6 +1,6 @@
 # Aprendizado: notícias de IA (07/12 a 20/12)
 
-Fase de aprendizado pedida pelo dono: todo vídeo passa por aprovação dele até 20/12, para descobrir o que entrega e o que não entrega. Depois disso, o Claude ganha autonomia para pesquisar, roteirizar, editar e entregar.
+Registro do que entrega e do que não entrega. Desde 07/12 o Claude produz com autonomia (o dono cancelou a fase de aprovação); este arquivo serve para o Claude aprender sozinho com as métricas e ajustar formato, gancho e horário.
 
 ## Registro por vídeo (preencher na entrega e 48 h depois)
 | Data | Horário | Tema | Tipo de gancho | Formato | Duração | Aprovado de 1ª? | O que o dono mudou | Views 48 h | Comentários | Compart. | Seguidores ganhos |
