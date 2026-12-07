@@ -1,0 +1,20 @@
+{
+ "pasta": "serie-games/producao/2026-12-11_eafc-notas",
+ "cena": "tiktok-geopolitica/motor/cena_eafc_notas.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T20:18:48Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T02:03:08Z",
+ "inicio_render": "2026-12-07T02:03:24Z",
+ "batimento": "2026-12-07T02:23:45Z",
+ "quadros_feitos": 2265,
+ "quadros_total": 2265,
+ "url": "https://gcdn.picsart.com/picsart-mcp/bf9e1948-679a-4543-9fae-f1961da24323.mp4",
+ "quadros": 2265,
+ "min_render": 28.4,
+ "fim": "2026-12-07T02:40:41Z",
+ "status": "ok"
+}

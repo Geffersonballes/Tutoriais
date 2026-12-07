@@ -24,3 +24,19 @@
 - **Backlog:** prioridade da semana no topo e itens novos 14 (Windsor sem YouTube/IG/FB do Peça por Peça), 15
   (análise do Metricool fora dos agentes) e 16 (distribuição do TikTok).
 - **Motor visual:** não mexi, porque não houve prévia possível (render aberto no PC em `render_fila/em_andamento`).
+
+## 07/12/2026 (melhoria-continua, Parte 2 — relatório `melhorias/relatorios/2026-12-07_relatorio.md`)
+- **Números:** sem dados de desempenho pela 2ª semana. O Windsor só tem as páginas "Dez Minutinhos" e "Balles Tech"
+  (fora do canal) e o agente não tem a análise do Metricool. Pelo status do Metricool: Shorts de games por dia
+  3, 1, 2, 0, 0, 1, 2, 1 (29/11–06/12), 1 erro de título longo no YouTube em 04/12 (114 caracteres), hashtags de
+  30/11 cumpridas em todos os posts de 01–06/12.
+- **`doutor-de-gancho`:** gancho tipo D "restrição/desafio". **Por quê:** "GTA 6 Sem Infringir Nenhuma Lei!" fez
+  19,4 mi em 19 h (radar 06/12), o maior da semana.
+- **`analista-de-desempenho`:** sem números, ainda confere a página certa do Facebook, o status de cada post e os
+  buracos na grade. **Por quê:** 2 semanas sem métricas, 1 post com ERROR e 2 dias sem Shorts (02 e 03/12).
+- **`serie-games/config.md`:** hashtags base no padrão de 30/11 (saíram #curiosidades e #aprendanotiktok, ainda
+  listadas lá). **`hashtags.md`:** resultado da medição (impossível sem dados) e número do episódio sem "#".
+- **Backlog:** prioridade de 07/12, itens #17 (status do post) e #18 (buracos na grade) para o gestor-de-processos.
+- **Motor visual:** não mexi. A fila do PC está ocupada com ~12 renders de 10–13/12 e a prévia na nuvem não era
+  indispensável.
+

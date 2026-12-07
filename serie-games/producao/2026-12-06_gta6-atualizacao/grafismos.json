@@ -1,0 +1,382 @@
+{
+ "capa": {
+  "linhas": [
+   "O QUE MUDOU NA",
+   "ATUALIZAÇÃO DO GTA 6?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: O PACOTE",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: O CLIMA",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: A HISTÓRIA",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: O MUNDO",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "NO XBOX",
+   "de": [
+    5,
+    "Xbox"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "O QUE FICOU DE FORA",
+   "de": [
+    6,
+    "Mas"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "117 CORREÇÕES",
+   "ponto": "azul",
+   "de": [
+    0,
+    "Cento"
+   ],
+   "ate": [
+    0,
+    "Mas"
+   ],
+   "tam": 40,
+   "y": 0.3
+  },
+  {
+   "texto": "UMA FICOU DE FORA",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Mas"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "30/11 · PS5 E XBOX SERIES",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Saiu"
+   ],
+   "ate": [
+    1,
+    "Sem"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "SEM CONTEÚDO NOVO: SÓ CONSERTO",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "Sem"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "CHUVA TRAVADA OU RÁPIDA DEMAIS",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "chuva"
+   ],
+   "ate": [
+    2,
+    "capítulo"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "RELÓGIO PARADO NO CAPÍTULO 2",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "capítulo"
+   ],
+   "ate": [
+    2,
+    "Os"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "CORRIGIDOS",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Os"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 38,
+   "y": 0.3
+  },
+  {
+   "texto": "MISSÕES VOLTARAM",
+   "ponto": "azul",
+   "de": [
+    3,
+    "Missões"
+   ],
+   "ate": [
+    3,
+    "Muitos"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "MENOS TRAVAMENTOS",
+   "ponto": "azul",
+   "de": [
+    3,
+    "Muitos"
+   ],
+   "ate": [
+    3,
+    "aviso"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "SEM AVISO FALSO DE SALVAR",
+   "ponto": "azul",
+   "de": [
+    3,
+    "aviso"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "PEIXE FLUTUANDO: CORRIGIDO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "Peixe"
+   ],
+   "ate": [
+    4,
+    "Pedestre"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "PEDESTRES E NÍVEL DE PROCURADO",
+   "ponto": "azul",
+   "de": [
+    4,
+    "Pedestre"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "ADEUS, MAIS DE 30 FPS",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "truque"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "GLITCH DO DINHEIRO",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "glitch"
+   ],
+   "ate": [
+    6,
+    "Segundo"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "AINDA FUNCIONA",
+   "ponto": "vermelho",
+   "de": [
+    6,
+    "Segundo"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 36,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: VGC, Shacknews, Pure Xbox",
+   "de": [
+    0,
+    "Cento"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Destructoid, Insider Gaming",
+   "de": [
+    6,
+    "Mas"
+   ],
+   "ate": [
+    6,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   7,
+   "Qual"
+  ],
+  "t1a": "QUAL ERRO DO GTA 6",
+  "t1b": "TE PERSEGUE?",
+  "linha2": [
+   7,
+   "Comenta"
+  ],
+  "t2a": "COMENTA",
+  "t2b": "AQUI EMBAIXO",
+  "marca_de": [
+   7,
+   "embaixo",
+   0,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "Cento e dezessete": "117",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4",
+  "trinta de novembro": "30 de novembro",
+  "PlayStation cinco": "PlayStation 5",
+  "capítulo dois": "capítulo 2",
+  "trinta quadros": "30 quadros"
+ }
+}

@@ -26,3 +26,10 @@ Revise 1× por semana com o `tendencias-plataformas` e troque as do tema pelas q
 Como medir (próximo melhoria-continua): views do TikTok de 01/12 a 06/12 contra a mediana 3 de 25–27/11 e
 a origem do tráfego "Pesquisa" no TikTok Studio. Atenção: o teste do TikTok 2/dia roda na mesma semana,
 então o efeito das hashtags não dá para separar do efeito do volume.
+
+Resultado da medição (melhoria-continua, 07/12): **não deu para medir.** O Windsor continua sem TikTok, YouTube,
+Instagram e a página Peça por Peça do Facebook, e o agente não tem a análise do Metricool. A regra fica como está até
+haver números (backlog #12/#14/#15). Conferido no Metricool: todos os posts de games de 01/12 a 06/12 já saíram no
+formato novo (frase de busca + #games #gamer + tema + #pecaporpeca). Cortes de lives: mesma regra; número do episódio
+no título sem "#" ("Cortes 02", não "Cortes #02").
+

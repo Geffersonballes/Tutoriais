@@ -18,6 +18,9 @@ Você é o médico do começo do vídeo. Recebe o roteiro aprovado nos fatos (`c
    - **A — número que espanta:** "Quase um milhão de contas banidas em um único dia."
    - **B — pergunta da vida de quem assiste:** "Já perdeu uma partida para trapaceiro?"
    - **C — falsa resposta → virada:** "Você acha que o anti-cheat pega na hora? Não pega. E é de propósito."
+   - **D — restrição/desafio** (melhoria-continua 07/12; molde do radar de 06/12: "GTA 6 Sem Infringir Nenhuma Lei!",
+     19,4 mi em 19 h; só a estrutura): "Dá para [fazer X no jogo] sem [a coisa óbvia]?" — ex.: "Dá para fugir da
+     polícia no GTA 6 sem disparar um tiro?". Só use se o vídeo responder de verdade com fatos do `checagem.md`.
 2. **Loop aberto** na 2ª frase: a pergunta que o vídeo vai responder, com a palavra buscada ("Como o anti-cheat descobre
    quem trapaceia?"). Ela só é respondida por inteiro no fim.
 3. **Re-hooks** (1 a cada 8–12 s, normalmente na virada de cada elo): número novo, contradição, "mas tem um problema",

@@ -9,16 +9,45 @@ e conta ao dono o que é novo.
 - **O que é:** pedido do dono. São 2 quadros diários: 12h "IA do Dia" (novidade ou ferramenta) e 19h "IA no Seu Negócio" (aplicação e serviço), com rodízio semanal de formatos e banco de pautas em `automacao-ia/pautas/PLANO_2_POR_DIA.md`. Os 2 primeiros são o Muse 2 (5 pedidos) e o Muse 3 (quanto custa e segurança), para 08/12.
 - **No que ajuda:** frequência alta, com formato variado e funil para o NEGÓCIO.
 - **O que muda:** os roteiros vão em lote no dia anterior. A conta de créditos fica no plano (cerca de 1.700 por dia).
+## 2026-12-07 — Rodada semanal de melhoria: gancho "restrição/desafio" e conferências do analista
+- **O que é:** o `doutor-de-gancho` ganha o tipo de gancho D, "Dá para [fazer X] sem [a coisa óbvia]?" (molde do viral de 19,4 mi da semana, só a estrutura). O `analista-de-desempenho`, mesmo sem números, passa a conferir a página certa do Facebook, o status de cada post no Metricool (ERROR/PENDING) e os dias com menos Shorts que a grade.
+- **No que ajuda:** mais uma opção de gancho forte para os games e erros de publicação que aparecem no relatório em vez de passarem despercebidos.
+- **O que muda:** nada no agendamento, nas rotinas ou nas regras do dono. Só o texto desses dois agentes.
+
+## 2026-12-06 — Longo de cortes fixo às 12:00 e games da manhã às 10:00 (V40)
+- **O que é:** o longo de cortes de lives de games (skill `cortes-kick`) sai todo dia às **12:00** no YouTube (era 13:00). Os Shorts de cortes das 12:00 vão para as **14:00** (18:00 e 21:00 iguais). O Short fixo de games das 13:00 vai para as **10:00** em todas as redes, num post só: é o melhor horário da manhã medido no Metricool em 06/12 para 07 a 13/12 (TikTok, YouTube e Facebook 10:00; Instagram sem dado, usa o do Facebook). Grade de games: 10:00, 15:30 e 21:30. Extras em horário livre, a pelo menos 1 h de um fixo; 10:00 deixa de ser sugestão. Atualiza os horários da V38/V39.
+- **No que ajuda:** cada formato ganha o seu horário, sem dois posts do YouTube no mesmo minuto, e o Short da manhã sai no pico medido.
+- **O que muda:** dono: vai mandar mais links de streamers para monitorar. Sessão de games: lote e posts com o fixo às 10:00 (ajusta o prompt da rotina). Sessão do YouTube: longo de cortes às 12:00 e Shorts de cortes às 14:00, 18:00 e 21:00 (ajusta os prompts das rotinas). PC: nada muda. Trava: `regras_post.json` não trava esses horários; conferir na auditoria semanal.
+
+## 2026-12-06 — Lote de games no sábado, agenda da semana no domingo (V39)
+- **O que é:** o lote semanal de games (21 vídeos da grade 13:00, 15:30 e 21:30) passa a ser feito no **sábado**, não mais no domingo. A rotina LOTE (trig_01PNQfb4bgCF7rYwbYbQwYao) foi para sábado às 13:47 (Cuiabá); 1º disparo em 12/12. Os renders finais rodam no PC no sábado à noite. No domingo às 08:41 a rotina trig_01UGdHrCgqFEVHzKCJHEmzXX manda ao dono a agenda da semana (grade fixa, extras e o que falta). Extras saem em qualquer horário livre, a pelo menos 1 h de um fixo (10:00 e 17:00 viram só sugestão). Atualiza o dia do lote da V35/V38.
+- **No que ajuda:** o PC renderiza à noite, sem disputar o dia, e o dono começa a semana vendo tudo o que vai sair e o que falta.
+- **O que muda:** dono: deixa o PC ligado no sábado à noite e lê a agenda no domingo de manhã. Sessão de games: produz o lote no sábado (ajusta o prompt da LOTE). Sessão principal: manda a agenda no domingo. PC: recebe os ~21 renders no sábado à noite.
+
+## 2026-12-06 — Grade fixa de games: 3 por dia às 13:00, 15:30 e 21:30, tudo no lote (V38)
+- **O que é:** todo dia, 3 Shorts de games às 13:00, 15:30 e 21:30 em TikTok, YouTube Shorts, Facebook, Instagram e Kwai, feitos e agendados com antecedência. O lote de domingo passa a fazer 21 vídeos (3 por dia), com a voz do dono (1 geração por vídeo). Extras (notícia, viral, longo, corte) entram além da grade em horário livre (10:00 ou 17:00). A notícia fixa das 15:30 (V35) sai. Rotinas B e C desligadas (não apagadas); A vira rotina de extra. O teste do TikTok (V24) terminou: até o dono decidir, TikTok nos 3 horários. Atualiza a V35.
+- **No que ajuda:** nada fica para o próprio dia, então o render no PC não aperta o horário do post e a grade não falha. O que é quente entra por cima, sem tirar vídeo da grade.
+- **O que muda:** dono: aprova o lote uma vez por semana e só encaixa extras. Sessão principal/de games: produz 21 no domingo (1ª semana 07 a 13/12) e ajusta o prompt da rotina A. PC: recebe ~21 renders no domingo. Trava: `conferir_post.py` já aceita TikTok às 15:30 (a regra V24 venceu em 06/12).
+
+## 2026-12-06 — Projeto 3: canal Crônicas da Varinha (Harry Potter, PT + EN)
+- **O que é:** projeto novo, numa sessão própria. É um canal dark e bilíngue sobre o universo Harry Potter: **Crônicas da Varinha** (PT) e **Chronicles of the Wand** (EN), com longos no YouTube e Shorts de funil. O Gemini faz a pauta e o roteiro, e o Claude checa, produz, pede o render ao PC e agenda. Foram criados a pasta `projeto3/cronicas-da-varinha/`, a skill `cronicas-da-varinha` e a seção "Parte 3" em `docs/processos.md`. A trava `conferir_post.py` ganhou o bloco `projeto3` em `regras_post.json`: as marcas novas valem só para este projeto, e nelas a trava confere o selo de IA e barra post de games/guerra.
+- **No que ajuda:** o canal novo fica separado das Partes 1 e 2. Nenhum post dele cai na marca 8356514, e nenhum post de games cai na marca dele.
+- **O que muda:** nada para as Partes 1 e 2 (a lista `projeto3.marcas` começa vazia). O dono cria a(s) marca(s) no Metricool e aprova o ritmo e o orçamento de voz/imagem antes de qualquer rotina. O PC vai receber pedidos com `"sessao": "projeto3"` quando o formato estiver combinado.
+
+## 2026-12-05 — Vigia da live no PC manda batimento a cada hora
+- **O que é:** o PC passou 6 h sem mandar corte e a nuvem não tinha como saber se ele estava gravando. Agora o vigia do PC grava `render_fila/cortes_live/status_gaules.json` a cada hora (picos, PGL descartados, enviados, erros, segmentos) e o `lote.sh` mostra esse batimento. Quando chega versão nova pelo git, ele sai sozinho e o `.bat` religa.
+- **No que ajuda:** dá para diferenciar "PC parado" de "só teve partida da PGL".
+- **O que muda:** nada para o dono se o vigia estiver aberto. Desta vez é preciso fechar e abrir a janela "Vigia da live do Gaules" (ou reiniciar o PC) para ele pegar a versão nova.
 
 ## 2026-12-05 — Câmera dinâmica com zoom de ênfase (regra 29)
 - **O que é:** pedido do dono. Os vídeos ganham zoom: na gravação de tela, a câmera aproxima no ponto que a fala explica e volta antes da troca. Nos cartões, há um zoom curto na palavra-chave. Funções novas `camera` e `envelope` em `automacao-ia/motor/passo.py`. Já foi aplicado na Automação 04 (Muse).
 - **No que ajuda:** o vídeo fica dinâmico e a pessoa vê exatamente onde clicar.
 - **O que muda:** todo `compor.py` novo da Parte 1 define os focos (`FOCO`/`ENFASE`).
 
-## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (V38)
+## 2026-12-05 — Cortes: cassino e pacote dentro do jogo passam (complemento da V37)
 - **O que é:** o dono pediu para liberar também nudez e sexo explícito, ódio e aposta. Passa agora o cassino e a loot box DENTRO do jogo (o cassino do GTA, o pacote do FC). Continuam fora: aposta com dinheiro real (live de slots ou bet, patrocínio, link ou código de casa de aposta), porque o YouTube proíbe direcionar para aposta não aprovada; nudez e sexo explícito, que dão strike e remoção pelas regras do YouTube; e ódio contra grupos, que o Claude não publica.
 - **No que ajuda:** mais clipes aproveitáveis (pacote do FC, cassino do GTA) sem risco de strike.
-- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem a V38.
+- **O que muda:** a skill cortes-kick e o lote do Gaules já seguem esse complemento da V37. (Corrigido em 06/12: o rótulo era "V38", mas a V38 é a grade fixa de games.)
 
 ## 2026-12-05 — Cortes de live: xingamento e insinuação passam no corpo, embalagem limpa (V37)
 - **O que é:** regra nova do dono: "insinuação, xingamento pesado, cenas +18 de jogo pode passar, isso prende a atenção". Nos longos de cortes da Kick e nos Shorts de cortes do Gaules, **passam no corpo** insinuação, duplo sentido, xingamento pesado e cena violenta ou madura de jogo (tiroteio, sangue, biquíni, flerte, beijo no GTA). **Continuam fora:** nudez explícita, ato sexual mostrado (inclusive sexo do GTA), cassino/aposta, ódio ou ofensa a grupo e canal +18 da Kick. **Embalagem sem palavrão:** primeiros 15 s (abertura e 1ª peça do longo; 1º segundo do Short), título, capa e descrição. A trava `conferir_youtube.py` ganhou `--capa` e `--descricao` e bloqueia palavrão no título, na capa e na descrição.

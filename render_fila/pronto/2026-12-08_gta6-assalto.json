@@ -1,0 +1,20 @@
+{
+ "pasta": "serie-games/producao/2026-12-08_gta6-assalto",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_assalto.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T19:18:39Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-06T20:21:22Z",
+ "inicio_render": "2026-12-06T20:21:35Z",
+ "batimento": "2026-12-06T20:41:59Z",
+ "quadros_feitos": 2171,
+ "quadros_total": 2171,
+ "url": "https://gcdn.picsart.com/picsart-mcp/713d32b0-e9f7-43e6-85b3-409a1b09e34b.mp4",
+ "quadros": 2171,
+ "min_render": 26.7,
+ "fim": "2026-12-06T20:57:54Z",
+ "status": "ok"
+}

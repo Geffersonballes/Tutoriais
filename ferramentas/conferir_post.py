@@ -10,6 +10,8 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
     guerra; e, se nada disso disser a série, YouTube EDUCATION, que só a guerra usa no teste T2 da V32);
   - até 06/12, há TikTok num post de games fora das 13:00 e 21:30 (horário de Cuiabá);
   - há post de guerra em qualquer rede (V34, dono 04/12: só games; regra com "rede": "*").
+Projeto 3 (Crônicas da Varinha): blogIds em regras_post.json → projeto3.marcas passam com só 2 conferências:
+  declaração de IA das redes usadas e nenhum post de games/guerra da Parte 2 nessas marcas.
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
 Erro inesperado na própria trava: avisa e deixa passar (nunca trava por bug).
 
@@ -119,6 +121,22 @@ def conferir(ti, regras):
 
     if blog in regras.get("marcas_liberadas_sem_conferencia", []):
         return [], [f"marca {blog} liberada em regras_post.json; nada conferido"]
+
+    # Projeto 3 (Crônicas da Varinha): marcas próprias, liberadas SÓ para os posts desse projeto.
+    # Nunca valem as marcas da Parte 2 nem as marcas proibidas, mesmo se alguém as puser na lista.
+    p3 = regras.get("projeto3") or {}
+    proibidas = {str(regras["marca"])} | {str(m) for m in regras.get("marcas_conhecidas", {})}
+    if blog and blog in {str(m) for m in p3.get("marcas", [])} and blog not in proibidas:
+        redes = [str((p or {}).get("network", "")).lower() for p in info.get("providers") or [] if isinstance(p, dict)]
+        for rede, (bloco, campo) in regras["declaracao_ia"].items():
+            if rede in redes and (info.get(bloco) or {}).get(campo) is not True:
+                bloqueios.append(f"projeto 3: falta a declaração de IA do {rede}: \"{bloco}\": {{\"{campo}\": true}} "
+                                 f"(selo de IA sempre).")
+        serie, porque = classificar(info, regras)
+        if serie is not None:
+            bloqueios.append(f"post de {serie} da Parte 2 ({porque}) na marca {blog} do projeto 3: a marca é só do "
+                             f"Crônicas da Varinha. Use a marca da Parte 2 ou tire as hashtags/categoria de {serie}.")
+        return bloqueios, avisos
     if blog != regras["marca"]:
         nome = regras.get("marcas_conhecidas", {}).get(blog, "marca fora da regra")
         bloqueios.append(f"blogId {blog or '(vazio)'} = {nome}. A Parte 2 publica SÓ na marca geffersonballes1, "

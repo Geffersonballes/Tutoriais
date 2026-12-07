@@ -1,0 +1,302 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados nesta produção: Boobie_Ike_02 (celular na mão, mas dentro de casa noturna com dançarinas), Jason_and_Lucia_13 (perseguição policial com helicóptero e barcos), Vice_City_02 (casal seminu na varanda), Vice_City_26 (piscina vista de cima com gente de roupa de banho), Leonida_Keys_05 (festa de barco em biquíni), Vice_City_22 (posto à noite com figuras indefinidas), mais todos os já recusados no lote (arma, droga, sensual, gangue, bebida, perseguição).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_celular_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/2c333221-c1d3-4270-a321-dfbfade44410.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "CELULAR": {
+   "arquivo": "broll/jogo/Jason_Duval_04.jpg",
+   "nome": "Print oficial Jason_Duval_04 (personagem a pé com o celular na mão, na rua à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_04.jpg)"
+  },
+  "ENCONTRO": {
+   "arquivo": "broll/jogo/Vice_City_24.jpg",
+   "nome": "Print oficial Vice_City_24 (encontro de carros na orla, gente posando ao lado dos carros)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "ILHAS": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (vista aérea das ilhas de Leonida Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "IGUANA": {
+   "arquivo": "broll/jogo/Leonida_Keys_06.jpg",
+   "nome": "Print oficial Leonida_Keys_06 (iguana no tronco com ilha ao fundo (cara de foto de celular))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_06.jpg)"
+  },
+  "TELEFONE": {
+   "arquivo": "broll/jogo/Raul_Bautista_01.jpg",
+   "nome": "Print oficial Raul_Bautista_01 (personagem falando ao celular)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Raul_Bautista_01.jpg)"
+  },
+  "CASAL": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_03.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (Jason e Lucia no carro conversível, de dia)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres de Vice City na beira d'água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "TORRE": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (prédio de Vice City no fim de tarde)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (rua com carros e grafites sob o viaduto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "VOLANTE": {
+   "arquivo": "broll/jogo/Jason_Duval_02.jpg",
+   "nome": "Print oficial Jason_Duval_02 (personagem ao volante, de dia)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_02.jpg)"
+  },
+  "BAIRRO": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (bairro de Vice City com prédios e quadra)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "VISTA": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (cidade vista do alto, com casas sobre a água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "ESTRADA": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_04.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_04 (estrada no cânion, vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_04.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_08.jpg",
+   "nome": "Print oficial Vice_City_08 (Vice City à noite, roda-gigante e prédios acesos)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  },
+  "SKYLINE": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (skyline de Vice City à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "ARVORE": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore sozinha no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com barcos e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "PLACA": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro de Vice City no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.0,
+   "fonte": "CELULAR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mais de 10 apps"
+  },
+  {
+   "de": 4.0,
+   "ate": 8.6,
+   "fonte": "ENCONTRO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "na rede social não pode postar"
+  },
+  {
+   "de": 8.6,
+   "ate": 13.0,
+   "fonte": "ILHAS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 1: a câmera"
+  },
+  {
+   "de": 13.0,
+   "ate": 16.4,
+   "fonte": "IGUANA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "selfie; fotos na galeria"
+  },
+  {
+   "de": 16.4,
+   "ate": 20.8,
+   "fonte": "TELEFONE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 2: mensagens, WhatUp"
+  },
+  {
+   "de": 20.8,
+   "ate": 26.0,
+   "fonte": "CASAL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "ignorar a Lucia piora a relação"
+  },
+  {
+   "de": 26.0,
+   "ate": 31.4,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: o que desbloqueia"
+  },
+  {
+   "de": 31.4,
+   "ate": 33.5,
+   "fonte": "TORRE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "banco"
+  },
+  {
+   "de": 33.5,
+   "ate": 36.0,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "app de carona"
+  },
+  {
+   "de": 36.0,
+   "ate": 38.7,
+   "fonte": "VOLANTE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "entrega o seu carro"
+  },
+  {
+   "de": 38.7,
+   "ate": 40.8,
+   "fonte": "BAIRRO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "imóveis: garagem"
+  },
+  {
+   "de": 40.8,
+   "ate": 46.2,
+   "fonte": "VISTA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "peça 4: o GPS não fica no celular"
+  },
+  {
+   "de": 46.2,
+   "ate": 50.3,
+   "fonte": "ESTRADA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "marca no mapa, linha rosa"
+  },
+  {
+   "de": 50.3,
+   "ate": 53.8,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "a virada: não pausa o jogo"
+  },
+  {
+   "de": 53.8,
+   "ate": 58.4,
+   "fonte": "SKYLINE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "Snapmatic: ver, curtir, comentar"
+  },
+  {
+   "de": 58.4,
+   "ate": 61.7,
+   "fonte": "ARVORE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "não postam porque são fugitivos"
+  },
+  {
+   "de": 61.7,
+   "ate": 67.0,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "serve para tudo, menos se exibir"
+  },
+  {
+   "de": 67.0,
+   "ate": 72.0,
+   "fonte": "PLACA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA selfie ou mensagem"
+  },
+  {
+   "de": 72.0,
+   "ate": 76.6,
+   "fonte": "ILHAS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-10_gta6-radios: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}

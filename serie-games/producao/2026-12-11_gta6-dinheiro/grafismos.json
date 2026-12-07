@@ -1,0 +1,423 @@
+{
+ "capa": {
+  "linhas": [
+   "SEM BOLSA",
+   "DE VALORES?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: ONDE ELE MORA",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: GANHAR SEM CRIME",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: GASTAR",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: A POUPANÇA",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "A VIRADA",
+   "de": [
+    5,
+    "Mas"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "67 LOJAS DE ROUPA",
+   "ponto": "azul",
+   "de": [
+    0,
+    "sessenta"
+   ],
+   "ate": [
+    0,
+    "Bolsa"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "BOLSA DE VALORES: ZERO",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Bolsa"
+   ],
+   "ate": [
+    0,
+    "São"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "4 PEÇAS",
+   "ponto": "azul",
+   "de": [
+    0,
+    "São"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "CARTEIRA",
+   "ponto": "azul",
+   "de": [
+    1,
+    "carteira"
+   ],
+   "ate": [
+    1,
+    "conta"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "CONTA BUCKME (CAIXA ELETRÔNICO)",
+   "ponto": "azul",
+   "de": [
+    1,
+    "conta"
+   ],
+   "ate": [
+    1,
+    "poupança"
+   ],
+   "tam": 24,
+   "y": 0.3
+  },
+  {
+   "texto": "POUPANÇA DA FAMÍLIA",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "poupança"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "CORRIDA: ATÉ US$ 6.300",
+   "ponto": "azul",
+   "de": [
+    2,
+    "vitória"
+   ],
+   "ate": [
+    2,
+    "pesca"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "PESCA: US$ 0",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "pesca"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "CASA E EMPRESA: NÃO À VENDA",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "Casa"
+   ],
+   "ate": [
+    3,
+    "Carro"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "CARRO: SEM CONCESSIONÁRIA",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "Carro"
+   ],
+   "ate": [
+    3,
+    "Dá"
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "8 GARAGENS: US$ 4 MIL A 40 MIL",
+   "ponto": "azul",
+   "de": [
+    3,
+    "oito"
+   ],
+   "ate": [
+    3,
+    "roupa"
+   ],
+   "tam": 24,
+   "y": 0.3
+  },
+  {
+   "texto": "ROUPA · CABELO · TATUAGEM",
+   "ponto": "azul",
+   "de": [
+    3,
+    "roupa"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "ENTROU, NUNCA MAIS SAI",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "entra"
+   ],
+   "ate": [
+    4,
+    "rende"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "RENDE JUROS",
+   "ponto": "azul",
+   "de": [
+    4,
+    "rende"
+   ],
+   "ate": [
+    4,
+    "cem"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "US$ 100 MIL = GARAGEM -20%",
+   "ponto": "azul",
+   "de": [
+    4,
+    "cem"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "SÓ MISSÕES NÃO BASTAM",
+   "ponto": "vermelho",
+   "de": [
+    5,
+    "só"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: games.gg, Gameleap, Gamerblurb, Playnews",
+   "de": [
+    0,
+    "sessenta"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: iGeeksBlog, Prodigygamers, allthings.how",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: VGC, Rosenberry Rooms, Beebom, aoeah",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: games.gg, Gamertagmythras, Prodigygamers",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Notebookcheck (Famitsu), GamesRadar",
+   "de": [
+    5,
+    "Mas"
+   ],
+   "ate": [
+    5,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   6,
+   "Comenta"
+  ],
+  "t1a": "GARAGEM? COMENTE",
+  "t1b": "“GARAGEM”",
+  "linha2": [
+   6,
+   "comenta",
+   1
+  ],
+  "t2a": "ROUPA? COMENTE",
+  "t2b": "“ROUPA”",
+  "marca_de": [
+   6,
+   "roupa",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "sessenta e sete": "67",
+  "seis mil e trezentos": "6.300",
+  "oito garagens": "8 garagens",
+  "quatro mil": "4 mil",
+  "quarenta mil": "40 mil",
+  "cem mil": "100 mil",
+  "vinte por cento": "20%",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4"
+ }
+}

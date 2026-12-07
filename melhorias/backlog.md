@@ -1,5 +1,22 @@
 # Backlog de melhorias (o controle de qualidade e o dono adicionam; o melhoria-continua prioriza)
 
+## Prioridade da semana (07/12, impacto ÷ esforço; Parte 2 — só games, V34)
+A lista de 30/11 continua logo abaixo, sem nada apagado.
+1. **#14/#15/#12 Métricas (2ª semana sem números).** Windsor só tem as páginas "Dez Minutinhos" e "Balles Tech" (fora
+   do canal); TikTok, YouTube, Instagram e a página Peça por Peça seguem sem conta ligada, e o Metricool só dá
+   `getScheduledPosts`. Sem isso, a grade V38–V40, as hashtags de 30/11 e o roteiro magnético (V33) não podem ser
+   avaliados. Impacto alto, esforço baixo (o dono liga as contas no Windsor; #15 é do gestor-de-processos).
+2. **#17 Título longo no YouTube.** 04/12 21:00 o longo de cortes deu ERROR "invalid or empty video title" (114
+   caracteres; refeito 21:37). A trava `conferir_youtube.py` já barra > 100. Falta conferir o status de cada post
+   ~1 h depois do horário → gestor-de-processos. Impacto alto, esforço baixo.
+3. **#18 Buracos na grade (processo).** Shorts de games por dia (Metricool): 29/11 = 3, 30/11 = 1, 01/12 = 2,
+   02/12 = 0, 03/12 = 0, 04/12 = 1, 05/12 = 2 (+1 corte), 06/12 = 1. Conferido em 06/12 20:44: 07, 08 e 09/12 já têm
+   os 3 horários (10:00, 15:30, 21:30) em 4 redes; 10–13/12 dependem dos ~12 renders na fila do PC. Impacto alto.
+4. **#16 Distribuição do TikTok.** Continua sem prints do TikTok Studio; a medição das hashtags não foi possível.
+5. **Áudio dos NPCs**, **Bordas/zona segura** (cartoon.py/lowpoly.py) e **#11 desempenho do EEVEE**: motor parado
+   nesta rodada porque o PC está com ~12 renders de 10–13/12 na fila e prévia na nuvem não era indispensável.
+6. Itens de guerra (Visual B): congelados enquanto a série estiver pausada (V34).
+
 ## Prioridade da semana (30/11, impacto ÷ esforço; Parte 2)
 A tabela completa continua abaixo, sem nada apagado. Esta lista só diz a ordem.
 - ~~**LEMBRETE 10/12 (V32)**~~ **CANCELADO em 04/12 (V34, dono: só games; guerra pausada; T2–T4 encerrados sem conclusão).** Texto antigo: o `especialista` de alcance compara as views do YouTube da guerra dos testes T2 (30/11–07/12, NEWS_POLITICS x EDUCATION, 4 contra 4), T3 (30/11–09/12, Antonio mais lento, sem abertura fixa) e T4 (30/11–06/12, gancho do espectador e título com nome buscado): views em 48 h, "Visualizado x deslizado" e origem do tráfego, contra os 8 Shorts de 26 a 29/11. Leva ao dono o que fica e o que volta.
@@ -61,3 +78,6 @@ A tabela completa continua abaixo, sem nada apagado. Esta lista só diz a ordem.
 | — | Visual C | Vídeo GTA 6 Billboard (30/11, tela dividida): "Nº 1" em texto 3D lê como "Nº I" na fonte padrão do Blender a 540 px; rótulos 3D ≤ 0,2 ("80 MI PLAYS", valores das barras) miúdos; rótulo de compor com mais de ~18 letras estoura a largura (cortado para "COMO ELA CONTA") — usar fonte com "1" serifado no texto3d e limite de largura automático no rótulo | QC prévia gta6-billboard | baixo | baixo | aberto |
 
 - 30/11 guerra drone x navio (QC): navio cortado na borda direita 45–47 s; faixa de areia cobre o canto 57–59 s; linha "Fontes:" pequena (~22 px) a ~80% da altura; legenda mostra vírgula da fala ("5,5 metros,"); 88,1 s perto do teto de 90 s.
+| 17 | Publicação | YouTube: 04/12 21:00 ERROR "invalid or empty video title" (título de 114 caracteres, refeito 21:37; `conferir_youtube.py` já barra > 100). Conferir status ~1 h depois de cada post | melhoria 07/12 | alto | baixo | aberto (para o gestor-de-processos; não mexi no agendamento) |
+| 18 | Grade | Shorts de games por dia na semana 29/11–06/12: 3, 1, 2, 0, 0, 1, 2, 1. 07–09/12 cobertos (3/dia); 10–13/12 aguardam os renders do PC | melhoria 07/12 | alto | baixo | aberto (para o gestor-de-processos) |
+

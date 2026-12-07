@@ -4,7 +4,15 @@ import glob, json, os, subprocess, sys, time, calendar
 W = os.path.abspath(sys.argv[1]); RAW = os.path.join(W, "raw"); os.makedirs(RAW, exist_ok=True)
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 n, ultimo = 0, None
+st = os.path.join(RAIZ, "render_fila", "cortes_live", "status_gaules.json")
+if os.path.exists(st):
+    b = json.load(open(st, encoding="utf-8"))
+    idade = (time.time() - calendar.timegm(time.strptime(b["agora"], "%Y-%m-%dT%H:%M:%SZ"))) / 3600
+    print(f"batimento do PC há {idade:.1f} h: picos {b['picos']}, PGL descartados {b['pgl']}, enviados {b['enviados']}, erros {b['erros']}, segmentos gravados {b['segmentos']}")
+else:
+    print("PC sem batimento ainda (vigia do PC sem a versão com batimento, ou parado)")
 for j in sorted(glob.glob(os.path.join(RAIZ, "render_fila", "cortes_live", "*.json"))):
+    if os.path.basename(j).startswith("status_"): continue
     c = json.load(open(j, encoding="utf-8"))
     t = calendar.timegm(time.strptime(c["criado"], "%Y-%m-%dT%H:%M:%SZ")); ultimo = max(ultimo or 0, t)
     base = os.path.join(RAW, c["nome"])

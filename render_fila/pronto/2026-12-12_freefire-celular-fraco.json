@@ -1,0 +1,20 @@
+{
+ "pasta": "serie-games/producao/2026-12-12_freefire-celular-fraco",
+ "cena": "tiktok-geopolitica/motor/cena_freefire_celular_fraco.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T20:47:14Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T04:00:51Z",
+ "inicio_render": "2026-12-07T04:01:02Z",
+ "batimento": "2026-12-07T04:21:22Z",
+ "quadros_feitos": 2246,
+ "quadros_total": 2246,
+ "url": "https://gcdn.picsart.com/picsart-mcp/e1131d28-4b63-4fa1-82ef-31a48349e1c9.mp4",
+ "quadros": 2246,
+ "min_render": 27.3,
+ "fim": "2026-12-07T04:37:08Z",
+ "status": "ok"
+}

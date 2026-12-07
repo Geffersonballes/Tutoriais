@@ -1,0 +1,363 @@
+{
+ "capa": {
+  "linhas": [
+   "AS KEYS DO GTA 6",
+   "PARECEM REAIS?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "PEÇA 1: O LUGAR",
+   "de": [
+    1,
+    "Peça"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 2: A VIAGEM",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 3: A LUZ",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "PEÇA 4: O SEGREDO",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "NÃO É MÁGICA",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Não"
+   ],
+   "ate": [
+    0,
+    "São"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "4 PEÇAS · A ÚLTIMA VIRA O JOGO",
+   "ponto": "azul",
+   "de": [
+    0,
+    "São"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "LEONIDA KEYS = FLORIDA KEYS",
+   "ponto": "azul",
+   "de": [
+    1,
+    "Leonida"
+   ],
+   "ate": [
+    1,
+    "pista"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "KEY LENTO LEMBRA KEY LARGO",
+   "ponto": "azul",
+   "de": [
+    1,
+    "pista"
+   ],
+   "ate": [
+    1,
+    "Lento",
+    1
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "LENTO E LARGO = DEVAGAR NA MÚSICA",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "Lento",
+    1
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "SEGUNDO AARON GARBUT, DA ROCKSTAR",
+   "ponto": "azul",
+   "de": [
+    2,
+    "Segundo"
+   ],
+   "ate": [
+    2,
+    "grupo"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "DE CARRO: MIAMI ATÉ KEY WEST",
+   "ponto": "azul",
+   "de": [
+    2,
+    "grupo"
+   ],
+   "ate": [
+    2,
+    "pesquisador"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "FOTOS DE HELICÓPTERO (IGN)",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "pesquisador"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "LUZ POR TRAÇADO DE RAIOS",
+   "ponto": "azul",
+   "de": [
+    3,
+    "Segundo"
+   ],
+   "ate": [
+    3,
+    "sol"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "O SOL BATE, REBATE E CLAREIA",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "sol"
+   ],
+   "ate": [
+    3,
+    "reflexo"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "REFLEXO NA ÁGUA DOS RIOS TAMBÉM",
+   "ponto": "azul",
+   "de": [
+    3,
+    "reflexo"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "NÃO É TOTALMENTE REALISTA",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "jogo"
+   ],
+   "ate": [
+    4,
+    "nem"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "E NEM É ESSE O OBJETIVO",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "nem"
+   ],
+   "ate": [
+    4,
+    "ideia"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "A IDEIA: IMPRESSÃO DE REAL",
+   "ponto": "azul",
+   "de": [
+    4,
+    "ideia"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: TechWiser, GTA Intel, gta.wiki, Wikipedia (Andamento)",
+   "de": [
+    0,
+    "Por"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Garbut via GamingBolt e Dexerto; IGN via GTA BOOM",
+   "de": [
+    2,
+    "Peça"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Digital Foundry (LibertyCity, KitGuru)",
+   "de": [
+    3,
+    "Peça"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Rob Nelson via Beebom e Critical Hits",
+   "de": [
+    4,
+    "Peça"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   5,
+   "Comenta"
+  ],
+  "t1a": "MORARIA LÁ? COMENTE",
+  "t1b": "“SIM”",
+  "linha2": [
+   5,
+   "comenta",
+   1
+  ],
+  "t2a": "NEM PENSAR? COMENTE",
+  "t2b": "“NÃO”",
+  "marca_de": [
+   5,
+   "não",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "GTA seis": "GTA 6",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4",
+  "quatro": "4"
+ }
+}

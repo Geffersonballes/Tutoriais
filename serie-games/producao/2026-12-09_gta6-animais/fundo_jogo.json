@@ -1,0 +1,267 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados: Grassrivers_08 (rifle), Grassrivers_06 e Grassrivers_07 (faca e jacaré abatido), Grassrivers_01 (jacaré capturado), Mount_Kalaga_National_Park_03/04 (arma), Leonida_Keys_05 (conteúdo sensual), mais todos os já recusados no lote (arma, droga, sensual). Grassrivers_04 entra só recortado no canto dos jacarés (sem a viatura nem a caminhonete).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_animais_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/c5efee83-52a3-4721-9e09-950bb173d863.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "BICHOS": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_05.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_05 (cervos e javalis no riacho do parque)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_05.jpg)"
+  },
+  "JACARE": {
+   "arquivo": "broll/jogo/Grassrivers_04.jpg",
+   "nome": "Print oficial Grassrivers_04 (jacarés na água do pântano; recorte só do canto dos jacarés)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_04.jpg)"
+  },
+  "PANT": {
+   "arquivo": "broll/jogo/Grassrivers_05.jpg",
+   "nome": "Print oficial Grassrivers_05 (pântano com a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "VILA": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (vila sobre a água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "BARCO": {
+   "arquivo": "broll/jogo/Grassrivers_03.jpg",
+   "nome": "Print oficial Grassrivers_03 (aerobarco no meio do mato, visto de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_03.jpg)"
+  },
+  "IGUANA": {
+   "arquivo": "broll/jogo/Leonida_Keys_06.jpg",
+   "nome": "Print oficial Leonida_Keys_06 (iguana-verde na pedra, com ilha ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_06.jpg)"
+  },
+  "TART": {
+   "arquivo": "broll/jogo/Leonida_Keys_04.jpg",
+   "nome": "Print oficial Leonida_Keys_04 (tartaruga-marinha e mergulhadores no recife)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_04.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Leonida_Keys_02.jpg",
+   "nome": "Print oficial Leonida_Keys_02 (iguana e cachorro numa rua das Keys)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_02.jpg)"
+  },
+  "PEIXE": {
+   "arquivo": "broll/jogo/Leonida_Keys_07.jpg",
+   "nome": "Print oficial Leonida_Keys_07 (peixe-leão e mergulhador numa caverna submarina)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_07.jpg)"
+  },
+  "ILHA": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas de Leonida Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "CAIAQUE": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_06.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "PESCA": {
+   "arquivo": "broll/jogo/Jason_Duval_03.jpg",
+   "nome": "Print oficial Jason_Duval_03 (pescaria no barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_03.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/Port_Gellhorn_06.jpg",
+   "nome": "Print oficial Port_Gellhorn_06 (Port Gellhorn no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_06.jpg)"
+  },
+  "ARVORE": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.5,
+   "fonte": "BICHOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "255 bichos"
+  },
+  {
+   "de": 4.5,
+   "ate": 9.45,
+   "fonte": "JACARE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o mais perigoso mora no pântano",
+   "corte": [
+    0.58,
+    0.5,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "de": 9.45,
+   "ate": 15.0,
+   "fonte": "PANT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 1: o pântano"
+  },
+  {
+   "de": 15.0,
+   "ate": 20.63,
+   "fonte": "VILA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "meio submersos: olha de longe"
+  },
+  {
+   "de": 20.63,
+   "ate": 26.5,
+   "fonte": "BARCO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 2: o bote"
+  },
+  {
+   "de": 26.5,
+   "ate": 32.99,
+   "fonte": "JACARE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "chegou a pé? bote",
+   "corte": [
+    0.55,
+    0.5,
+    0.95,
+    0.95
+   ]
+  },
+  {
+   "de": 32.99,
+   "ate": 37.5,
+   "fonte": "IGUANA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: o binóculo"
+  },
+  {
+   "de": 37.5,
+   "ate": 41.97,
+   "fonte": "TART",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "entra no registro; aves também"
+  },
+  {
+   "de": 41.97,
+   "ate": 45.0,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 4: o cachorro"
+  },
+  {
+   "de": 45.0,
+   "ate": 48.13,
+   "fonte": "PEIXE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "carinho ou bronca"
+  },
+  {
+   "de": 48.13,
+   "ate": 52.5,
+   "fonte": "BICHOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada: a caça existe"
+  },
+  {
+   "de": 52.5,
+   "ate": 56.5,
+   "fonte": "ILHA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "aba e mapa"
+  },
+  {
+   "de": 56.5,
+   "ate": 60.51,
+   "fonte": "CAIAQUE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "não precisa caçar: binóculo basta"
+  },
+  {
+   "de": 60.51,
+   "ate": 65.0,
+   "fonte": "PESCA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o melhor caçador usa binóculo"
+  },
+  {
+   "de": 65.0,
+   "ate": 70.6,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA"
+  },
+  {
+   "de": 70.6,
+   "ate": 75.2,
+   "fonte": "ARVORE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-08_gta6-furtividade: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}

@@ -1,0 +1,20 @@
+{
+ "pasta": "serie-games/producao/2026-12-07_gta6-carro-rapido",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_carro_rapido.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T19:02:18Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-06T19:41:18Z",
+ "inicio_render": "2026-12-06T19:41:32Z",
+ "batimento": "2026-12-06T20:01:53Z",
+ "quadros_feitos": 2354,
+ "quadros_total": 2354,
+ "url": "https://gcdn.picsart.com/picsart-mcp/845d2352-d264-406c-9741-6e8cba545b1b.mp4",
+ "quadros": 2354,
+ "min_render": 29.0,
+ "fim": "2026-12-06T20:21:07Z",
+ "status": "ok"
+}

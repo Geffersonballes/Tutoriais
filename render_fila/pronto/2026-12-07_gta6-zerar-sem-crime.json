@@ -1,0 +1,20 @@
+{
+ "pasta": "serie-games/producao/2026-12-07_gta6-zerar-sem-crime",
+ "cena": "tiktok-geopolitica/motor/cena_gta6_zerar_sem_crime.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T18:59:56Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-06T19:00:35Z",
+ "inicio_render": "2026-12-06T19:00:50Z",
+ "batimento": "2026-12-06T19:21:22Z",
+ "quadros_feitos": 2345,
+ "quadros_total": 2345,
+ "url": "https://gcdn.picsart.com/picsart-mcp/1f312f08-eeec-4370-845a-f3cbac62c86d.mp4",
+ "quadros": 2345,
+ "min_render": 28.9,
+ "fim": "2026-12-06T19:41:07Z",
+ "status": "ok"
+}

@@ -1,0 +1,232 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados por arma: Grassrivers_01, _06, _07, _08 e Grassrivers_03 (objeto na mão, duvidoso); por conteúdo sensual: Leonida_Keys_05; por bebida/bêbado em primeiro plano: Leonida_Keys_03; perseguição policial: Grassrivers_04.",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_keys_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/465d8649-3275-4d1a-ae79-bfb0090e315b.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "ILHAS": {
+   "arquivo": "broll/jogo/keys_ilhas_ponte.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas das Leonida Keys, ponte e hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "IGUANA": {
+   "arquivo": "broll/jogo/keys_iguana.jpg",
+   "nome": "Print oficial Leonida_Keys_06 (iguana na pedra e ilhota)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_06.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/torres_baia.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na baía de Vice City)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "MANGUE": {
+   "arquivo": "broll/jogo/mangue_cidade.jpg",
+   "nome": "Print oficial Grassrivers_05 (mangue com a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/keys_rua.jpg",
+   "nome": "Print oficial Leonida_Keys_02 (rua de cidade das Keys com iguana)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_02.jpg)"
+  },
+  "CIDADE": {
+   "arquivo": "broll/jogo/cidade_dia.jpg",
+   "nome": "Print oficial Vice_City_03 (cidade de dia, de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/marina.jpg",
+   "nome": "Print oficial Vice_City_15 (marina e barcos)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "HELI": {
+   "arquivo": "broll/jogo/helicoptero.jpg",
+   "nome": "Print oficial Vice_City_11 (helicóptero sobre a cidade no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "MAR": {
+   "arquivo": "broll/jogo/keys_fundo_mar.jpg",
+   "nome": "Print oficial Leonida_Keys_04 (fundo do mar com raios de sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_04.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/por_do_sol.jpg",
+   "nome": "Print oficial Ambrosia_04 (campo no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  },
+  "PALAF": {
+   "arquivo": "broll/jogo/palafitas.jpg",
+   "nome": "Print oficial Grassrivers_02 (casas sobre a água, reflexo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/cidade_noite.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "CAVERNA": {
+   "arquivo": "broll/jogo/keys_caverna.jpg",
+   "nome": "Print oficial Leonida_Keys_07 (caverna submarina com luz)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_07.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.3,
+   "fonte": "ILHAS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: as Keys"
+  },
+  {
+   "de": 3.3,
+   "ate": 7.12,
+   "fonte": "IGUANA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "quatro peças"
+  },
+  {
+   "de": 7.12,
+   "ate": 11.4,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o lugar / Miami"
+  },
+  {
+   "de": 11.4,
+   "ate": 15.0,
+   "fonte": "MANGUE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "ilhas ao sul de Miami"
+  },
+  {
+   "de": 15.0,
+   "ate": 22.44,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "Key Lento / Key Largo / música"
+  },
+  {
+   "de": 22.44,
+   "ate": 28.3,
+   "fonte": "CIDADE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a viagem: de Miami"
+  },
+  {
+   "de": 28.3,
+   "ate": 31.2,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "pelas Keys até Key West"
+  },
+  {
+   "de": 31.2,
+   "ate": 35.4,
+   "fonte": "HELI",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "fotos de helicóptero"
+  },
+  {
+   "de": 35.4,
+   "ate": 40.0,
+   "fonte": "MAR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a luz: traçado de raios"
+  },
+  {
+   "de": 40.0,
+   "ate": 44.6,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o sol bate e rebate"
+  },
+  {
+   "de": 44.6,
+   "ate": 48.5,
+   "fonte": "PALAF",
+   "encaixe": "caber",
+   "kenburns": "dir",
+   "y": 0.5,
+   "nota": "reflexo na água"
+  },
+  {
+   "de": 48.5,
+   "ate": 53.0,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o segredo"
+  },
+  {
+   "de": 53.0,
+   "ate": 59.5,
+   "fonte": "CAVERNA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "não é totalmente realista"
+  },
+  {
+   "de": 59.5,
+   "ate": 71.9,
+   "fonte": "ILHAS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA + like (volta à 1ª imagem)"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.8
+ },
+ "_posicoes": "igual ao modelo 2026-12-07_gta6-zerar-sem-crime"
+}

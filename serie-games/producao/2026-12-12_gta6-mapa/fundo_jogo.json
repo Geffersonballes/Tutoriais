@@ -1,0 +1,328 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Escolhidos só prints de cidade, regiões, natureza, marina e ruas, sem arma, droga ou conteúdo sensual. Recusados nesta produção: Ambrosia_01 (gangue de motoqueiros), Mount_Kalaga_National_Park_01 (motoqueiros em fuga), Leonida_Keys_02 (multidão, pouco a ver), Vice_City_24 (pose sentada no capô), Leonida_Keys_04/07 (mergulho: repete a água de 10/12), mais todos os já recusados no lote (arma, droga, sensual, gangue, bebida, perseguição).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_mapa_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/890b28a8-8f08-4311-9e2a-4324b08b0551.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "VICE": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro VICE CITY no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "SKY": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na beira da baía)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "ALTO": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (prédios residenciais vistos do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "PORT": {
+   "arquivo": "broll/jogo/Port_Gellhorn_06.jpg",
+   "nome": "Print oficial Port_Gellhorn_06 (cidadezinha de Port Gellhorn no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_06.jpg)"
+  },
+  "VILA": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (vila sobre palafitas na água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (carros e motos numa rua com murais)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_08.jpg",
+   "nome": "Print oficial Vice_City_08 (cidade à noite com roda-gigante)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  },
+  "BAIA": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (torre e baía no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com iates e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "KEYS": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas e ponte das Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "PANTANO": {
+   "arquivo": "broll/jogo/Grassrivers_05.jpg",
+   "nome": "Print oficial Grassrivers_05 (pântano com a cidade no horizonte)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  },
+  "AMB": {
+   "arquivo": "broll/jogo/Ambrosia_02.jpg",
+   "nome": "Print oficial Ambrosia_02 (área industrial de Ambrosia ao entardecer)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_02.jpg)"
+  },
+  "KAYAK": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_06.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio, ponte de ferro)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "HELI": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_02.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_02 (helicóptero sobre os morros)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_02.jpg)"
+  },
+  "BICHOS": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_05.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_05 (animais na mata do parque)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_05.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.2,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "só 2x o GTA 5"
+  },
+  {
+   "de": 4.2,
+   "ate": 8.5,
+   "fonte": "SKY",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "por que parece maior?"
+  },
+  {
+   "de": 8.5,
+   "ate": 13.3,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "truque 1: a cidade"
+  },
+  {
+   "de": 13.3,
+   "ate": 16.0,
+   "fonte": "ALTO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "Vice City = 2x Los Santos"
+  },
+  {
+   "de": 16.0,
+   "ate": 18.4,
+   "fonte": "PORT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "fora da cidade"
+  },
+  {
+   "de": 18.4,
+   "ate": 20.4,
+   "fonte": "VILA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "11x áreas construídas"
+  },
+  {
+   "de": 20.4,
+   "ate": 25.3,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "truque 2: ruas estreitas"
+  },
+  {
+   "de": 25.3,
+   "ate": 30.5,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "mais prédio em volta"
+  },
+  {
+   "de": 30.5,
+   "ate": 35.0,
+   "fonte": "BAIA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "truque 3: dentro e acima"
+  },
+  {
+   "de": 35.0,
+   "ate": 39.1,
+   "fonte": "ALTO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "centenas de interiores"
+  },
+  {
+   "de": 39.1,
+   "ate": 42.0,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "telhados, becos"
+  },
+  {
+   "de": 42.0,
+   "ate": 46.1,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "truque 4: variedade"
+  },
+  {
+   "de": 46.1,
+   "ate": 47.4,
+   "fonte": "SKY",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a cidade"
+  },
+  {
+   "de": 47.4,
+   "ate": 48.3,
+   "fonte": "KEYS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "as Keys"
+  },
+  {
+   "de": 48.3,
+   "ate": 50.1,
+   "fonte": "PANTANO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "Grassrivers"
+  },
+  {
+   "de": 50.1,
+   "ate": 52.2,
+   "fonte": "PORT",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "Port Gellhorn"
+  },
+  {
+   "de": 52.2,
+   "ate": 53.6,
+   "fonte": "AMB",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "Ambrosia"
+  },
+  {
+   "de": 53.6,
+   "ate": 55.2,
+   "fonte": "KAYAK",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "Monte Kalaga"
+  },
+  {
+   "de": 55.2,
+   "ate": 58.5,
+   "fonte": "HELI",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada"
+  },
+  {
+   "de": 58.5,
+   "ate": 61.6,
+   "fonte": "BICHOS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "ninguém conhece tudo"
+  },
+  {
+   "de": 61.6,
+   "ate": 66.2,
+   "fonte": "VILA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "cresceu para dentro"
+  },
+  {
+   "de": 66.2,
+   "ate": 70.9,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA cidade x mato (volta à 1ª imagem)"
+  },
+  {
+   "de": 70.9,
+   "ate": 75.6,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-11_gta6-dinheiro: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}

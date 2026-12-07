@@ -1,0 +1,411 @@
+{
+ "capa": {
+  "linhas": [
+   "O MAPA MUDOU",
+   "DE NOVO?"
+  ],
+  "destaque": [
+   1
+  ],
+  "dur": 1.3
+ },
+ "rotulos": [
+  {
+   "texto": "MOTIVO 1: O CALENDÁRIO",
+   "de": [
+    1,
+    "Motivo"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "MOTIVO 2: O ESPETÁCULO",
+   "de": [
+    2,
+    "Motivo"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "MOTIVO 3: A VOLTA",
+   "de": [
+    3,
+    "Motivo"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "MOTIVO 4: O MOTOR",
+   "de": [
+    4,
+    "Motivo"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "pilulas": [
+  {
+   "texto": "QUASE 2 DIAS SEM MAPA",
+   "ponto": "vermelho",
+   "de": [
+    0,
+    "Quase"
+   ],
+   "ate": [
+    0,
+    "Por"
+   ],
+   "tam": 34,
+   "y": 0.3
+  },
+  {
+   "texto": "POR QUE APAGAR A ILHA?",
+   "ponto": "azul",
+   "de": [
+    0,
+    "Por"
+   ],
+   "ate": [
+    0,
+    "São"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "4 MOTIVOS · O ÚLTIMO NINGUÉM VÊ",
+   "ponto": "azul",
+   "de": [
+    0,
+    "São"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "CAPÍTULO = VÁRIAS TEMPORADAS",
+   "ponto": "azul",
+   "de": [
+    1,
+    "dividido"
+   ],
+   "ate": [
+    1,
+    "mexe"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "CAPÍTULO NOVO = ILHA NOVA",
+   "ponto": "vermelho",
+   "de": [
+    1,
+    "mexe"
+   ],
+   "ate": [
+    1,
+    "passe"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "PASSE DE BATALHA: DURA UMA TEMPORADA",
+   "ponto": "azul",
+   "de": [
+    1,
+    "passe"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 26,
+   "y": 0.3
+  },
+  {
+   "texto": "A TROCA VIRA EVENTO AO VIVO",
+   "ponto": "azul",
+   "de": [
+    2,
+    "troca"
+   ],
+   "ate": [
+    2,
+    "reuniu"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "12,3 MILHÕES AO MESMO TEMPO",
+   "ponto": "vermelho",
+   "de": [
+    2,
+    "reuniu"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "MAPA VELHO = ROTINA",
+   "ponto": "azul",
+   "de": [
+    3,
+    "Mapa"
+   ],
+   "ate": [
+    3,
+    "novo"
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "MAPA NOVO = DESCOBERTA",
+   "ponto": "azul",
+   "de": [
+    3,
+    "novo"
+   ],
+   "ate": [
+    3,
+    "antiga"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "2023: A ILHA ANTIGA VOLTOU",
+   "ponto": "azul",
+   "de": [
+    3,
+    "antiga"
+   ],
+   "ate": [
+    3,
+    "maior"
+   ],
+   "tam": 30,
+   "y": 0.3
+  },
+  {
+   "texto": "44,7 MILHÕES NUM DIA",
+   "ponto": "vermelho",
+   "de": [
+    3,
+    "maior"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "A EPIC É DONA DA UNREAL ENGINE",
+   "ponto": "azul",
+   "de": [
+    4,
+    "Epic"
+   ],
+   "ate": [
+    4,
+    "estreou"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "CAPÍTULO 4: UNREAL ENGINE 5.1",
+   "ponto": "azul",
+   "de": [
+    4,
+    "estreou"
+   ],
+   "ate": [
+    4,
+    "luz"
+   ],
+   "tam": 28,
+   "y": 0.3
+  },
+  {
+   "texto": "LUZ EM TEMPO REAL",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "luz"
+   ],
+   "ate": [
+    4,
+    "vitrine",
+    0,
+    -0.4
+   ],
+   "tam": 32,
+   "y": 0.3
+  },
+  {
+   "texto": "O MAPA VIRA VITRINE",
+   "ponto": "vermelho",
+   "de": [
+    4,
+    "vitrine",
+    0,
+    -0.4
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ],
+   "tam": 32,
+   "y": 0.3
+  }
+ ],
+ "fontes": [
+  {
+   "texto": "Fontes: NPR, NBC News, Engadget",
+   "de": [
+    0,
+    "Quase"
+   ],
+   "ate": [
+    0,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Wikipedia, NPR, GamesRadar",
+   "de": [
+    1,
+    "Motivo"
+   ],
+   "ate": [
+    1,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Engadget, Game Developer, NPR",
+   "de": [
+    2,
+    "Motivo"
+   ],
+   "ate": [
+    2,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: Fortune, Game Informer, TechRadar",
+   "de": [
+    3,
+    "Motivo"
+   ],
+   "ate": [
+    3,
+    "@fim",
+    0,
+    0.3
+   ]
+  },
+  {
+   "texto": "Fontes: GamesBeat, blog da Unreal Engine (Epic)",
+   "de": [
+    4,
+    "Motivo"
+   ],
+   "ate": [
+    4,
+    "@fim",
+    0,
+    0.3
+   ]
+  }
+ ],
+ "cta": {
+  "linha1": [
+   5,
+   "Comenta"
+  ],
+  "t1a": "PREFERE A ANTIGA? COMENTE",
+  "t1b": "“ANTIGA”",
+  "linha2": [
+   5,
+   "comenta",
+   1
+  ],
+  "t2a": "A NOVA? COMENTE",
+  "t2b": "“NOVA”",
+  "marca_de": [
+   5,
+   "nova",
+   1,
+   0.3
+  ],
+  "marca": "PEÇA POR PEÇA"
+ },
+ "trilha": {
+  "clima": "curioso"
+ },
+ "subst": {
+  "dois mil e vinte e três": "2023",
+  "dois mil e vinte": "2020",
+  "quarenta e quatro vírgula sete milhões": "44,7 milhões",
+  "doze vírgula três milhões": "12,3 milhões",
+  "cinco ponto um": "5.1",
+  "dois dias": "2 dias",
+  "número um": "nº 1",
+  "número dois": "nº 2",
+  "número três": "nº 3",
+  "número quatro": "nº 4",
+  "quatro": "4"
+ }
+}

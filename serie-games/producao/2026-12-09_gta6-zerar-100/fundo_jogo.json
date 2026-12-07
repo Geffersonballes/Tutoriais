@@ -1,0 +1,246 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados por arma: Jason_and_Lucia_01/02/04/06/07/08/09/11/12/15/17, Jason_Duval_01/05/07/08/09/10/11/12/16/17, Vice_City_12/14, Ambrosia_03; por conteúdo sensual: Vice_City_02/05/06/07/18/23, Jason_and_Lucia_10/14, Port_Gellhorn_04/07; por droga/bebida: Port_Gellhorn_03/05, Ambrosia_06, Jason_Duval_06.",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_zerar100_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/74b35178-7567-4c2b-b9f0-0cc5e0941a91.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "LETREIRO": {
+   "arquivo": "broll/jogo/letreiro.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro de Vice City com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/por_do_sol.jpg",
+   "nome": "Print oficial Ambrosia_04 (campo no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  },
+  "CARRO": {
+   "arquivo": "broll/jogo/jason_carro.jpg",
+   "nome": "Print oficial Jason_Duval_02 (Jason dirigindo, sem arma)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_02.jpg)"
+  },
+  "CONV": {
+   "arquivo": "broll/jogo/conversivel.jpg",
+   "nome": "Print oficial Jason_and_Lucia_03 (Jason e Lucia no conversível)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_03.jpg)"
+  },
+  "CIDADE": {
+   "arquivo": "broll/jogo/cidade_dia.jpg",
+   "nome": "Print oficial Vice_City_03 (cidade de dia, de cima)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "CARROS": {
+   "arquivo": "broll/jogo/encontro_carros.jpg",
+   "nome": "Print oficial Vice_City_24 (encontro de carros na orla)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "CANION": {
+   "arquivo": "broll/jogo/canion.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_04 (estrada no cânion)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_04.jpg)"
+  },
+  "CAIAQUE": {
+   "arquivo": "broll/jogo/caiaque.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "MAR": {
+   "arquivo": "broll/jogo/fundo_mar.jpg",
+   "nome": "Print oficial Leonida_Keys_04 (fundo do mar com tartaruga)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_04.jpg)"
+  },
+  "CERVOS": {
+   "arquivo": "broll/jogo/cervos.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_05 (cervos e capivara no rio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_05.jpg)"
+  },
+  "MOTO": {
+   "arquivo": "broll/jogo/motocross.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_01 (motocross na terra)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_01.jpg)"
+  },
+  "HELI": {
+   "arquivo": "broll/jogo/helicoptero.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_02 (helicóptero sobre o morro)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_02.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/cidade_noite.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "ILHAS": {
+   "arquivo": "broll/jogo/ilhas.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas, ponte e hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.5,
+   "fonte": "LETREIRO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: quanto tempo?"
+  },
+  {
+   "de": 3.5,
+   "ate": 9.9,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "pensou 80 horas? errou"
+  },
+  {
+   "de": 9.9,
+   "ate": 14.0,
+   "fonte": "CARRO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a história"
+  },
+  {
+   "de": 14.0,
+   "ate": 18.3,
+   "fonte": "CONV",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "80 horas com extras"
+  },
+  {
+   "de": 18.3,
+   "ate": 24.1,
+   "fonte": "CIDADE",
+   "encaixe": "caber",
+   "kenburns": "esq",
+   "y": 0.5,
+   "nota": "GTA 5 32 h, RDR2 50 h"
+  },
+  {
+   "de": 24.1,
+   "ate": 30.5,
+   "fonte": "CARROS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a lista: 35 itens"
+  },
+  {
+   "de": 30.5,
+   "ate": 33.4,
+   "fonte": "CANION",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "exploração"
+  },
+  {
+   "de": 33.4,
+   "ate": 36.0,
+   "fonte": "CAIAQUE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "100 tarefas opcionais"
+  },
+  {
+   "de": 36.0,
+   "ate": 40.6,
+   "fonte": "MAR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o truque / descobertas"
+  },
+  {
+   "de": 40.6,
+   "ate": 43.3,
+   "fonte": "CERVOS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "100 de 255 animais"
+  },
+  {
+   "de": 43.3,
+   "ate": 46.8,
+   "fonte": "MOTO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "300 de 397 manobras"
+  },
+  {
+   "de": 46.8,
+   "ate": 52.0,
+   "fonte": "HELI",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o relógio"
+  },
+  {
+   "de": 52.0,
+   "ate": 56.2,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "GTA 5 80+ h, RDR2 170+ h"
+  },
+  {
+   "de": 56.2,
+   "ate": 61.8,
+   "fonte": "ILHAS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "GTA 6 ~200 h (estimativa)"
+  },
+  {
+   "de": 61.8,
+   "ate": 74.2,
+   "fonte": "LETREIRO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA + like (volta à 1ª imagem)"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.94
+ },
+ "_posicoes": "como o modelo 2026-12-08_gta6-keys-reais, mas a linha de fontes desce para 0.94 (rodapé, dentro do quadro) para não cruzar relógio, colunas e quadro da cena"
+}

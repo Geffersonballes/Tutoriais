@@ -1,0 +1,11 @@
+[surprised] Como o Minecraft cria um mapa sete vezes maior que a Terra? [mischievously] Não é mágica. São quatro peças, e a última engana todo mundo.
+
+[curious] Peça número um: a semente. Todo mundo do Minecraft nasce de um número, a seed. Mesma seed, na mesma versão, gera o mesmo mundo. [excited] E são uns dezoito quintilhões de seeds possíveis.
+
+[curious] Peça número dois: o ruído. A seed alimenta o ruído de Perlin, uma conta criada por Ken Perlin, que trabalhou no filme Tron. Ela faz morros suaves, em vez de blocos jogados ao acaso. [excited] Essa conta até rendeu um Oscar técnico.
+
+[curious] Peça número três: os pedaços. O jogo não guarda o mapa pronto. Ele cria chunks, pedaços de dezesseis por dezesseis blocos, só quando você chega perto. E o bioma sai de mapas de temperatura, umidade e distância do mar.
+
+[dramatically] Peça número quatro: o segredo. Não é infinito. Existe uma borda a trinta milhões de blocos do centro. [mischievously] E nas versões antigas, a mais de doze milhões de blocos, o terreno quebrava: eram as Far Lands.
+
+[excited] Ou seja: infinito, só na sensação. E você? Já chegou perto da borda? Comenta sim ou comenta não.

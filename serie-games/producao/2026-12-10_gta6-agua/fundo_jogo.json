@@ -1,0 +1,256 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Escolhidos só prints de água sem arma, droga ou conteúdo sensual. Recusados: Leonida_Keys_05 (barcos com conteúdo sensual), Vice_City_02 (casal na piscina, sensual), Lucia_Caminos_02 (piscina com bebida), Vice_City_17 (perseguição policial nos canais), Vice_City_05 (praia, sensual), Jason_and_Lucia_13 (helicóptero/perseguição na água), mais todos os já recusados no lote (arma, droga, sensual). Leonida_Keys_06 entra só recortado no lado do mar.",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_agua_v2.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/698833d1-932a-435d-ba0c-e9c72ddf7fe6.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "TORRES": {
+   "arquivo": "broll/jogo/Vice_City_10.jpg",
+   "nome": "Print oficial Vice_City_10 (torres na beira da baía com esteiras de barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_10.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com iates e a cidade refletida)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  },
+  "BAIA": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (torre e baía no pôr do sol, água refletindo o céu)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite com luzes refletidas nos canais)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "KEYS": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas das Keys: água turquesa no raso e azul-escuro no fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "RASO": {
+   "arquivo": "broll/jogo/Leonida_Keys_06.jpg",
+   "nome": "Print oficial Leonida_Keys_06 (mar raso turquesa com ilhota (recorte só do lado do mar))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_06.jpg)"
+  },
+  "PESCA": {
+   "arquivo": "broll/jogo/Jason_Duval_03.jpg",
+   "nome": "Print oficial Jason_Duval_03 (barco de pesca no mar)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_03.jpg)"
+  },
+  "RASTRO": {
+   "arquivo": "broll/jogo/Grassrivers_03.jpg",
+   "nome": "Print oficial Grassrivers_03 (aerobarco visto de cima deixando rastro na água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_03.jpg)"
+  },
+  "RECIFE": {
+   "arquivo": "broll/jogo/Leonida_Keys_04.jpg",
+   "nome": "Print oficial Leonida_Keys_04 (recife com mergulhadores, tartaruga e raios de sol na água)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_04.jpg)"
+  },
+  "CAVERNA": {
+   "arquivo": "broll/jogo/Leonida_Keys_07.jpg",
+   "nome": "Print oficial Leonida_Keys_07 (mergulhador e peixe-leão numa caverna submarina)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_07.jpg)"
+  },
+  "CAIAQUE": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_06.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_06 (caiaque no rio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_06.jpg)"
+  },
+  "VILA": {
+   "arquivo": "broll/jogo/Grassrivers_02.jpg",
+   "nome": "Print oficial Grassrivers_02 (vila sobre a água com barco)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_02.jpg)"
+  },
+  "PANT": {
+   "arquivo": "broll/jogo/Grassrivers_05.jpg",
+   "nome": "Print oficial Grassrivers_05 (pântano com hidroavião e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Grassrivers_05.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.3,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "300 milhões só na água?"
+  },
+  {
+   "de": 4.3,
+   "ate": 9.05,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "boato; 4 truques"
+  },
+  {
+   "de": 9.05,
+   "ate": 14.8,
+   "fonte": "BAIA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 1: o reflexo"
+  },
+  {
+   "de": 14.8,
+   "ate": 20.15,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "traçado de raios + reflexo de tela"
+  },
+  {
+   "de": 20.15,
+   "ate": 23.75,
+   "fonte": "KEYS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 2: a cor"
+  },
+  {
+   "de": 23.75,
+   "ate": 27.15,
+   "fonte": "RASO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "azul-escuro no fundo, turquesa no raso",
+   "corte": [
+    0.0,
+    0.05,
+    0.5,
+    0.95
+   ]
+  },
+  {
+   "de": 27.15,
+   "ate": 33.3,
+   "fonte": "PESCA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: o barco"
+  },
+  {
+   "de": 33.3,
+   "ate": 37.1,
+   "fonte": "RASTRO",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "rastro se espalha"
+  },
+  {
+   "de": 37.1,
+   "ate": 42.0,
+   "fonte": "RECIFE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 4: debaixo d'água"
+  },
+  {
+   "de": 42.0,
+   "ate": 45.0,
+   "fonte": "CAVERNA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "manchas de luz no fundo"
+  },
+  {
+   "de": 45.0,
+   "ate": 49.6,
+   "fonte": "CAIAQUE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "mergulho, caiaque e jet ski"
+  },
+  {
+   "de": 49.6,
+   "ate": 53.5,
+   "fonte": "VILA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "a virada: maré? surfe?"
+  },
+  {
+   "de": 53.5,
+   "ate": 57.25,
+   "fonte": "PANT",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "nunca confirmou"
+  },
+  {
+   "de": 57.25,
+   "ate": 62.9,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "truque em cima de truque"
+  },
+  {
+   "de": 62.9,
+   "ate": 68.45,
+   "fonte": "TORRES",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA jet ski x mergulho"
+  },
+  {
+   "de": 68.45,
+   "ate": 72.8,
+   "fonte": "BAIA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-09_gta6-animais: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}

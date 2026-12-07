@@ -1,0 +1,266 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA. Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media). Nada do YouTube. Recusados nesta produção: Raul_Bautista_02 (objeto parecido com arma na mão), Real_Dimez_01 (roupa sensual), Vice_City_25 e Jason_and_Lucia_18 (bebida/festa), Jason_and_Lucia_20 (biquíni), Vice_City_17 (perseguição policial), Vice_City_04/16/19/20/21 (pose de gangue, cachorro bravo, tatuagens de gangue), mais todos os já recusados no lote (arma, droga, sensual). Vice_City_13 entra só recortado no palco do DJ e nas luzes (sem a pista em close).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x960 (caber: objeto inteiro); metade de baixo = cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_radios_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/d53c42a5-a625-4123-aaa6-9b174b47f797.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "CARROS": {
+   "arquivo": "broll/jogo/Vice_City_24.jpg",
+   "nome": "Print oficial Vice_City_24 (encontro de carros na orla de Vice City)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_24.jpg)"
+  },
+  "FONE": {
+   "arquivo": "broll/jogo/Lucia_Caminos_09.jpg",
+   "nome": "Print oficial Lucia_Caminos_09 (personagem de fone de ouvido na academia ao ar livre)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_09.jpg)"
+  },
+  "NOITE": {
+   "arquivo": "broll/jogo/Vice_City_08.jpg",
+   "nome": "Print oficial Vice_City_08 (Vice City à noite, roda-gigante e prédios acesos)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_08.jpg)"
+  },
+  "DJ": {
+   "arquivo": "broll/jogo/Vice_City_13.jpg",
+   "nome": "Print oficial Vice_City_13 (palco de DJ numa casa noturna (recorte só do palco e das luzes))",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_13.jpg)"
+  },
+  "ESTUDIO": {
+   "arquivo": "broll/jogo/Real_Dimez_04.jpg",
+   "nome": "Print oficial Real_Dimez_04 (duas cantoras gravando no microfone de estúdio)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Real_Dimez_04.jpg)"
+  },
+  "MESA": {
+   "arquivo": "broll/jogo/DreQuan_Priest_04.jpg",
+   "nome": "Print oficial DreQuan_Priest_04 (estúdio de música com mesa de som)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (DreQuan_Priest_04.jpg)"
+  },
+  "VOLANTE": {
+   "arquivo": "broll/jogo/Jason_Duval_19.jpg",
+   "nome": "Print oficial Jason_Duval_19 (motorista ao volante à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_19.jpg)"
+  },
+  "JANELA": {
+   "arquivo": "broll/jogo/Brian_Heder_01.jpg",
+   "nome": "Print oficial Brian_Heder_01 (motorista com o braço na janela da caminhonete)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Brian_Heder_01.jpg)"
+  },
+  "CELULAR": {
+   "arquivo": "broll/jogo/Jason_Duval_04.jpg",
+   "nome": "Print oficial Jason_Duval_04 (personagem a pé com o celular na rua à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_Duval_04.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (rua com carros e grafites sob o viaduto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "SKYLINE": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (skyline de Vice City à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "POR": {
+   "arquivo": "broll/jogo/Vice_City_11.jpg",
+   "nome": "Print oficial Vice_City_11 (Vice City no fim de tarde com helicóptero)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_11.jpg)"
+  },
+  "CARRO2": {
+   "arquivo": "broll/jogo/Lucia_Caminos_10.jpg",
+   "nome": "Print oficial Lucia_Caminos_10 (personagem dentro do carro à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_10.jpg)"
+  },
+  "PLACA": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro de Vice City no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "MARINA": {
+   "arquivo": "broll/jogo/Vice_City_15.jpg",
+   "nome": "Print oficial Vice_City_15 (marina com barcos e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_15.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 3.5,
+   "fonte": "CARROS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "22 rádios"
+  },
+  {
+   "de": 3.5,
+   "ate": 6.9,
+   "fonte": "FONE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "dá para ouvir até sem carro"
+  },
+  {
+   "de": 6.9,
+   "ate": 12.6,
+   "fonte": "NOITE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 1: o dial, 20 + 2"
+  },
+  {
+   "de": 12.6,
+   "ate": 19.6,
+   "fonte": "DJ",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "estilos; rádio secreta",
+   "corte": [
+    0.15,
+    0.0,
+    0.85,
+    0.62
+   ]
+  },
+  {
+   "de": 19.6,
+   "ate": 24.6,
+   "fonte": "ESTUDIO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 2: locutores, artistas de verdade"
+  },
+  {
+   "de": 24.6,
+   "ate": 29.9,
+   "fonte": "MESA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "podcast pela 1ª vez"
+  },
+  {
+   "de": 29.9,
+   "ate": 35.9,
+   "fonte": "VOLANTE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 3: segura a seta, troca nos botões"
+  },
+  {
+   "de": 35.9,
+   "ate": 41.9,
+   "fonte": "JANELA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "o carro lembra a última rádio"
+  },
+  {
+   "de": 41.9,
+   "ate": 45.6,
+   "fonte": "CELULAR",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "peça 4: a pé, fone + celular"
+  },
+  {
+   "de": 45.6,
+   "ate": 49.1,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "andando pela rua"
+  },
+  {
+   "de": 49.1,
+   "ate": 54.5,
+   "fonte": "SKYLINE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "a virada: música licenciada"
+  },
+  {
+   "de": 54.5,
+   "ate": 58.8,
+   "fonte": "POR",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "opção de silenciar na live"
+  },
+  {
+   "de": 58.8,
+   "ate": 61.2,
+   "fonte": "ESTUDIO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "faixa inédita, feita para o jogo"
+  },
+  {
+   "de": 61.2,
+   "ate": 66.0,
+   "fonte": "CARRO2",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "a rádio vai com você, no carro ou a pé"
+  },
+  {
+   "de": 66.0,
+   "ate": 71.0,
+   "fonte": "PLACA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "CTA rap ou country"
+  },
+  {
+   "de": 71.0,
+   "ate": 75.9,
+   "fonte": "MARINA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "like"
+  }
+ ],
+ "layout": "dividida",
+ "tamanho": [
+  1080,
+  960
+ ],
+ "cena_y_centro": 1110,
+ "_cena_y_centro": "janela 630–1590 do quadro 3D 1080x1920",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ],
+ "posicoes": {
+  "legenda": 0.475,
+  "rotulo": 0.086,
+  "pilula": 0.13,
+  "credito": 0.44,
+  "fontes": 0.405
+ },
+ "_posicoes": "igual ao modelo 2026-12-09_gta6-animais: a linha de fontes fica na metade de cima, logo acima do crédito, longe do Pixel"
+}
