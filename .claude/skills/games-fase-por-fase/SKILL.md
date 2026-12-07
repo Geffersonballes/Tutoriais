@@ -75,7 +75,7 @@ imagens oficiais (prints 16:9 com `"encaixe": "caber"` e `"escala": 1.7` por tre
 preenchidas pela cena desfocada; `"cena_y_centro"` ~1400 põe o Pixel e o objeto na METADE DE CIMA da faixa, logo abaixo
 da linha amarela (o rodapé fica sob a descrição e os botões do TikTok/Reels). Na cena nova, deixe os objetos perto do
 Pixel (até ~2 m ao lado) para caberem na janela. Legenda, crédito e fontes ficam todos logo acima da linha amarela; não
-use `"posicoes"` do layout antigo.
+use `"posicoes"` do layout antigo. A cena 3D não escreve título ("PEÇA/ATALHO N") nem frase, porque o título já aparece em cima e o texto 3D sairia cortado no topo da faixa: `ferramentas/conferir_texto3d.py` tem de dar OK também neste layout.
 Sem `"proporcao_topo"`, nada muda. Exemplo: `serie-games/previas/2026-12-07_dividida_65-35/`. Com a tela dividida
 como padrão em todos os jogos (Fortnite, EA FC, Free Fire e Roblox inclusive: press kit oficial ou imagem de licença
 livre, nunca YouTube), o layout "pixel" em tela cheia sai de uso.
