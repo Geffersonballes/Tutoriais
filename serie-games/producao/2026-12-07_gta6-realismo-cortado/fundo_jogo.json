@@ -1,0 +1,224 @@
+{
+ "_sobre": "Formato FUNDO DO JOGO, layout DIVIDIDA 65/35 (aprovado pelo dono em 07/12). Só material OFICIAL da Rockstar Games: prints do pacote oficial GTAVI_Screenshots.zip (linkado em https://www.rockstargames.com/VI/media), os mesmos já conferidos no vídeo 2026-12-13_gta6-tatica. Nada do YouTube. Só cidade, estrada, natureza, motel, posto e os protagonistas SEM arma, droga, bebida, nudez ou conteúdo sensual (o banho do roteiro NÃO tem imagem oficial: só ícone genérico na cena 3D). Recusados: todos os já recusados no lote (arma, droga, sensual, gangue, bebida, perseguição, viatura).",
+ "versao": 4,
+ "_encaixe": "metade de cima 1080x1248 (caber, escala 1.7: enche a altura); faixa de baixo 1080x672 = janela da cena 3D em cena_y_centro.",
+ "saida": "broll/jogo/fundo_realismo_v1.mp4",
+ "url_fundo": "https://gcdn.picsart.com/picsart-mcp/0c3cbd7a-6f08-4cee-abd2-8ab074bb6660.mp4",
+ "credito": "Imagens: Rockstar Games",
+ "pagina": "https://www.rockstargames.com/VI/media",
+ "tratamento": {
+  "brilho": 0.0,
+  "desfoque": 0.0,
+  "altura_max": 0.96,
+  "fundo_desfoque": 12,
+  "fundo_luz": 0.45
+ },
+ "fontes": {
+  "VICE": {
+   "arquivo": "broll/jogo/Vice_City_01.jpg",
+   "nome": "Print oficial Vice_City_01 (letreiro VICE CITY no pôr do sol, com avião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_01.jpg)"
+  },
+  "SKY": {
+   "arquivo": "broll/jogo/Vice_City_27.jpg",
+   "nome": "Print oficial Vice_City_27 (cidade à noite vista do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_27.jpg)"
+  },
+  "ALTO": {
+   "arquivo": "broll/jogo/Vice_City_03.jpg",
+   "nome": "Print oficial Vice_City_03 (prédios e lojas vistos do alto)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_03.jpg)"
+  },
+  "MOTEL": {
+   "arquivo": "broll/jogo/Port_Gellhorn_01.jpg",
+   "nome": "Print oficial Port_Gellhorn_01 (motel de beira de estrada à noite)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Port_Gellhorn_01.jpg)"
+  },
+  "POSTO": {
+   "arquivo": "broll/jogo/Vice_City_22.jpg",
+   "nome": "Print oficial Vice_City_22 (posto com letreiro GAS à noite e a cidade ao fundo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_22.jpg)"
+  },
+  "RUA": {
+   "arquivo": "broll/jogo/Vice_City_09.jpg",
+   "nome": "Print oficial Vice_City_09 (carros e motos numa rua com murais)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Vice_City_09.jpg)"
+  },
+  "ESTRADA": {
+   "arquivo": "broll/jogo/Mount_Kalaga_National_Park_04.jpg",
+   "nome": "Print oficial Mount_Kalaga_National_Park_04 (estrada no cânion com carros)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Mount_Kalaga_National_Park_04.jpg)"
+  },
+  "LUCIA": {
+   "arquivo": "broll/jogo/Lucia_Caminos_09.jpg",
+   "nome": "Print oficial Lucia_Caminos_09 (Lucia na academia, de fone)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Lucia_Caminos_09.jpg)"
+  },
+  "CASAL": {
+   "arquivo": "broll/jogo/Jason_and_Lucia_16.jpg",
+   "nome": "Print oficial Jason_and_Lucia_16 (silhueta do casal sob a árvore no pôr do sol)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Jason_and_Lucia_16.jpg)"
+  },
+  "BUS": {
+   "arquivo": "broll/jogo/Leonida_Keys_02.jpg",
+   "nome": "Print oficial Leonida_Keys_02 (rua das Keys com micro-ônibus parado e iguana)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_02.jpg)"
+  },
+  "KEYS": {
+   "arquivo": "broll/jogo/Leonida_Keys_01.jpg",
+   "nome": "Print oficial Leonida_Keys_01 (ilhas e ponte das Keys com hidroavião)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Leonida_Keys_01.jpg)"
+  },
+  "SOL": {
+   "arquivo": "broll/jogo/Ambrosia_04.jpg",
+   "nome": "Print oficial Ambrosia_04 (pôr do sol sobre o campo)",
+   "url": "https://media-rockstargames-com.akamaized.net/VI/downloads/screenshots/GTAVI_Screenshots.zip (Ambrosia_04.jpg)"
+  }
+ },
+ "trechos": [
+  {
+   "de": 0,
+   "ate": 4.8,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "gancho: duas coisas da vida real",
+   "escala": 1.7
+  },
+  {
+   "de": 4.8,
+   "ate": 11.7,
+   "fonte": "SKY",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "tem um teste; a última peça",
+   "escala": 1.7
+  },
+  {
+   "de": 11.7,
+   "ate": 17.2,
+   "fonte": "ALTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "quem contou: Rob Nelson ao Washington Post",
+   "escala": 1.7
+  },
+  {
+   "de": 17.2,
+   "ate": 22.9,
+   "fonte": "MOTEL",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "saiu: ir ao banheiro",
+   "escala": 1.7
+  },
+  {
+   "de": 22.9,
+   "ate": 27.9,
+   "fonte": "POSTO",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "saiu: pagar no caixa da loja",
+   "escala": 1.7
+  },
+  {
+   "de": 27.9,
+   "ate": 32.7,
+   "fonte": "RUA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "isso é chato",
+   "escala": 1.7
+  },
+  {
+   "de": 32.7,
+   "ate": 39.3,
+   "fonte": "ESTRADA",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o teste: enriquece o jogo?",
+   "escala": 1.7
+  },
+  {
+   "de": 39.3,
+   "ate": 42.8,
+   "fonte": "LUCIA",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "a virada: coisa do dia a dia que ficou",
+   "escala": 1.7
+  },
+  {
+   "de": 42.8,
+   "ate": 49.8,
+   "fonte": "CASAL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "relação (silhueta do casal no pôr do sol, sem nada sensual)",
+   "escala": 1.7
+  },
+  {
+   "de": 49.8,
+   "ate": 55.0,
+   "fonte": "BUS",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "lixo no lugar certo: reputação (rua das Keys)",
+   "escala": 1.7
+  },
+  {
+   "de": 55.0,
+   "ate": 59.9,
+   "fonte": "SOL",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "o tédio sai, fica o que mexe com os personagens",
+   "escala": 1.7
+  },
+  {
+   "de": 59.9,
+   "ate": 64.3,
+   "fonte": "VICE",
+   "encaixe": "caber",
+   "kenburns": "out",
+   "y": 0.5,
+   "nota": "CTA sim x não (volta à 1ª imagem)",
+   "escala": 1.7
+  },
+  {
+   "de": 64.3,
+   "ate": 70.0,
+   "fonte": "KEYS",
+   "encaixe": "caber",
+   "kenburns": "in",
+   "y": 0.5,
+   "nota": "like",
+   "escala": 1.7
+  }
+ ],
+ "layout": "dividida",
+ "proporcao_topo": 0.65,
+ "tamanho": [
+  1080,
+  1248
+ ],
+ "cena_y_centro": 1400,
+ "_cena_y_centro": "Pixel e objetos na metade de cima da faixa de baixo, logo abaixo da linha amarela",
+ "linha": 4,
+ "cor_linha": [
+  255,
+  214,
+  10
+ ]
+}
