@@ -1,0 +1,11 @@
+{
+ "pasta": "serie-games/producao/2026-12-11_eafc-notas",
+ "cena": "tiktok-geopolitica/motor/cena_eafc_notas.py",
+ "env": {
+  "REALISTA": "1"
+ },
+ "sessao": "games",
+ "criado": "2026-12-06T20:18:48Z",
+ "worker": "BALLESTECH",
+ "inicio": "2026-12-07T02:03:08Z"
+}
