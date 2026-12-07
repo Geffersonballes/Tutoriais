@@ -97,3 +97,13 @@ O computador da nuvem desliga quando a conversa fica parada, e o vigia caía jun
 - **O que roda:** `iniciar_vigia_live.bat` executa `ferramentas/live_cortes/gaules_live.py gaules C:\Render\live_gaules --enviar <clone>`. Ele grava a live, corta quando o chat dispara de risada e descarta sozinho a partida da PGL. Cada corte bom sobe no Picsart e vira `render_fila/cortes_live/gaules_<hora>.json` (commit e push). Registro em `C:\Render\live_gaules.log`.
 - **Nuvem:** o lote (11:13, 17:13 e 20:13 de Cuiabá) roda `ferramentas/live_cortes/lote.sh`, que faz o `git fetch`, baixa os cortes do PC (`baixar_cortes_pc.py`) e revisa tudo de uma vez.
 - **Desfazer:** `render_fila\desinstalar_vigia_live.bat`.
+
+## Esteira: o pós-processamento roda junto com o próximo render (G10, dono 07/12)
+Antes, cada pedido gastava ~10 min fora do Blender (compor/montagem com ffmpeg, Picsart, git) com a GPU parada, cerca de 3 h 30 por lote de 21. Agora:
+- Assim que o Blender termina o pedido N, o worker passa o resto dele (conferir se a nuvem assumiu, compor e capa, envio ao Picsart, `pronto/` + commit e push) para uma thread e já põe o pedido N+1 no Blender.
+- Continua **1 Blender por vez** e no máximo **1 pós-processamento** em paralelo. O pós do N termina antes de o do N+1 começar, então `pronto/` sai na mesma ordem da fila.
+- Todo comando git passa por uma trava (`GIT_LOCK`): nunca dois git ao mesmo tempo.
+- Falha no pós-processamento: o pedido vai para `pronto/<id>.json` com `status: "erro"`, como antes, e a fila segue. Os arquivos da pasta ficam onde estão.
+- Enquanto o N está no pós, ele continua em `em_andamento/` (o batimento dele para, como antes durante o compor). Os JSON, as pastas e o batimento que o `vigiar_render.py` lê não mudaram. Vale também para a Parte 1 e para o tipo "longo" (no longo, só o envio ao Picsart vai para a thread).
+- **Ctrl+C:** o Blender para na hora, e o worker espera o pós-processamento em andamento terminar antes de sair (aparece "aguardando o pós-processamento de … terminar"). Um segundo Ctrl+C não o interrompe. O pedido cujo Blender foi parado fica em `em_andamento/` e é retomado quando o worker voltar, como antes.
+- **Dono:** feche a janela "Renderizador Peca por Peca" e abra de novo o `render_fila\iniciar_render.bat` (ou reinicie o PC) para o worker pegar a versão nova. Faça isso com a fila vazia, fora do lote de sábado. (O worker também se reinicia sozinho quando o `worker.py` muda e a fila está vazia, mas feche e reabra para garantir.)

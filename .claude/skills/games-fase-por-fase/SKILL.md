@@ -46,6 +46,7 @@ gancho ficar < 8, o `doutor-de-gancho` traz 3 versões. Etiquetas do ElevenLabs 
 - Proibido copiar personagem, nome ou cenário de outros canais (ex.: o canal de referência tem um mascote
   próprio de camiseta amarela e boné — o Pixel NÃO pode se parecer com ele) e de jogos.
 
+**⚠ V43 (dono, 07/12): a partir do lote de 12/12 não há mais layout "pixel" em tela cheia; todo vídeo é tela dividida 65/35 (seção TELA DIVIDIDA). A regra de texto sem repetição abaixo segue valendo para a cena 3D.**
 **Formato "só o Pixel" em tela cheia (sem fundo oficial) — texto sem repetição (QC 07/12, dono aprovou a melhoria):**
 o lote de 06/12 (Fortnite, EA FC, Free Fire, speedrun, Roblox, preço de jogo) saiu com a mesma frase 2 ou 3 vezes na
 tela (rótulo do compor + texto 3D do título na parede + texto 3D da frase em cima do Pixel) e a legenda caindo em cima
@@ -92,7 +93,7 @@ servidores, consoles genéricos sem marca). Prévias na nuvem (`preview` ou PCT�
 ## 7. Publicação
 UM post no Metricool na marca **geffersonballes1, blogId `8356514`** (America/Cuiaba), horário do config
 (V40: grade 10:00, 15:30 e 21:30; era 13:00 até 06/12), autoPublish true, providers **YouTube Shorts + Facebook Reel +
-Instagram Reel** + **TikTok** (V38/V40: TikTok nos 3 horários da grade; o teste V24 de 13:00/21:30 terminou em 06/12).
+Instagram Reel** + **TikTok** (V42: teste TikTok 3/dia de 07 a 20/12 nos 3 horários da grade; a V24 terminou em 06/12 sem conclusão).
 Declaração de IA em todas as redes: `tiktokData.isAigc` true, `youtubeData {type short, category GAMING,
 madeForKids false, isAiGeneratedContent true, title "<título> #shorts"}`, `instagramData.isAiGenerated` true.
 A trava `ferramentas/conferir_post.py` (hook) barra o agendamento fora dessas regras.
@@ -206,8 +207,11 @@ frente); NUNCA rostos de atores, jogadores profissionais ou pessoas famosas. Mã
   a mesma editora, pare de usar material dela. O revisor-de-conformidade continua barrando arte/logotipo/personagem
   DENTRO das cenas 3D — a exceção vale só para estes inserts oficiais creditados.
 
-## TESTE TIKTOK 2/DIA — SÓ GAMES (decisão do dono, 29/11 → 06/12) — ENCERRADO em 06/12
-> V38: o teste terminou; o lembrete de 07/12 (trig_01YVvSNkeHpnwgqNkKe3mRjN) traz o resultado. Até o dono decidir, o TikTok entra nos 3 horários da grade (V40: 10:00, 15:30 e 21:30).
+## TESTE TIKTOK 3/DIA (V42, decisão do dono, 07/12 → 20/12) — VIGENTE
+O TikTok entra nos **3 horários da grade** (V40: 10:00, 15:30 e 21:30), com `{"network":"tiktok"}` e `tiktokData.isAigc` true. **Critério:** mediana ≥ 300 views e nenhum vídeo abaixo de 10 views → os 3 por dia ficam. Se voltarem vídeos com menos de 10 views → reduzir para 2 e investigar no TikTok Studio. **Voltar a 5 por dia está descartado.** Análise final em **21/12 às 09:37 (Cuiabá)**, rotina trig_01U11MeNH9EncQJuW8nGE5b1 (especialista-tiktok); quem decide é o dono.
+
+### Histórico: teste TikTok 2/dia (V24, 29/11 → 06/12) — ENCERRADO sem conclusão, substituído pela V42
+> Mediana subiu de 13 para 376 views por vídeo, mas views por dia caíram de 961 para 426; fatores de confusão (guerra saindo, 0 Shorts em 02 e 03/12, tela dividida, anúncios). O texto abaixo é só registro, não vale mais.
 Por 7 dias (29/11 a 06/12) o TikTok recebe só **2 vídeos de GAMES por dia**: **games C (post 13:00)** e **games B (post 21:30)**. Na rotina **games A (15:30)**, tire `{"network":"tiktok"}` e o `tiktokData` do post (segue no YouTube, Facebook, Instagram e Kwai). **Guerra não vai ao TikTok.** Motivo: diagnóstico de 29/11 (melhorias/relatorios/2026-11-29_tiktok_algoritmo.md). Em 07/12 o especialista-tiktok compara e o dono decide.
 
 ## SÓ PC — SEM NUVEM (decisão do dono, 29/11 — vale acima de qualquer "plano B")
@@ -223,8 +227,14 @@ Os vídeos de games usam como **fundo** imagens/trechos **oficiais do próprio a
 
 **Aprovação do formato novo (dono, 29/11):** todo vídeo no formato "fundo do jogo" (ou outro layout novo, como a tela dividida) vai para o dono APROVAR antes de agendar — mande o vídeo (ou prévia) na conversa e espere o ok.
 
-## TESTE "TELA DIVIDIDA" — padrão dos games de 29/11 a 06/12 (decisão do dono)
-Em **todas as redes** (TikTok, YouTube Shorts, Facebook, Instagram e Kwai): **metade de cima** = imagens/vídeos **oficiais** do assunto (prioridade a material já vertical, objeto inteiro; nada baixado do YouTube); **metade de baixo** = cena 3D do Pixel; **linha amarela** na emenda; **legenda logo acima da emenda**. Técnica: `fundo_jogo.json` com `"layout": "dividida"` (compor.py e montar_fundo_jogo.py já suportam — exemplo: serie-games/producao/2026-11-29_ps5-100-milhoes). Continua valendo: **mandar o vídeo ao dono aprovar antes de agendar**. Em 07/12 avaliar junto com o teste do TikTok.
+## TELA DIVIDIDA — PADRÃO DE TODOS OS VÍDEOS DE GAMES (V43, dono 07/12/2026) — vale acima do texto antigo
+Dono: "Nós vamos manter a tela dividida em todos os vídeos, e eu acho que dá até para diminuir mais a tela do pixel e deixar a tela onde mostra fundos, onde passa os GIFs, imagens, até maior, cobrindo 75% da tela." Ajuste do mesmo dia: "deixa cobrindo só uns 60% da tela, 65% na verdade."
+- O teste V29 (29/11 a 06/12) acabou e foi **adotado**. Tela dividida em **todos** os vídeos de games, em todas as redes.
+- **Proporção nova: 65/35** (era 75/25): em cima, imagens, GIFs e vídeos **oficiais** do assunto, com **~65 % da altura (1080×1248)**; embaixo, a cena 3D do Pixel, com **~35 % (1080×672)**; **linha amarela** e **legenda** na emenda. Material de preferência vertical, objeto inteiro.
+- **Acaba o layout "pixel" em tela cheia** (o formato "só o Pixel" acima não se usa mais a partir de 12/12). Jogo sem imagem oficial: material oficial de imprensa/press kit ou imagem de licença livre. **Nunca** nada baixado do YouTube.
+- **Vale a partir do lote de sábado, 12/12.** Os 21 vídeos de 07 a 13/12 **não** são renderizados de novo.
+- **Antes do lote de 12/12:** a sessão de games faz uma **prévia em baixa qualidade na nuvem** (V27) do novo 65/35 e manda ao dono aprovar. Só depois o lote usa a proporção nova.
+- Técnica (`fundo_jogo.json` com `"layout": "dividida"`, `compor.py`, `montar_fundo_jogo.py`): ajuste da proporção é com a sessão de games. Texto antigo (29/11): metade de cima oficial, metade de baixo o Pixel; exemplo em serie-games/producao/2026-11-29_ps5-100-milhoes.
 
 ## MÉTODO DO CANAL (V34, dono 04/12 — relatórios "Como Crescer no YouTube" e "Efeito Outlier") — vale acima do texto antigo
 O canal agora é de **um tema só: games**. O algoritmo precisa entender o público; nada de guerra, nem "só um".
@@ -252,7 +262,7 @@ Dono: "já deixa fixo os das 13, das 15h30 e das 21h30 ... todos os dias. Aí de
 - **Agenda da semana no domingo de manhã (V39):** a rotina trig_01UGdHrCgqFEVHzKCJHEmzXX (domingo 08:41 Cuiabá, sessão principal) manda ao dono a agenda da semana: grade fixa (dia, horário, tema, status), extras e o que falta.
 - **EXTRAS** (notícia quente, viral, longo, corte especial) entram **além da grade**, em **qualquer horário livre**, com pelo menos **1 h de distância de um fixo** (V39, dono 06/12: "entre esses horários, ou quando encaixar, ou quando fizer o vídeo pode encaixar como extra"); 10:00 deixou de ser sugestão (V40, é fixo de games). Ocupados (V40): 10:00, 15:30 e 21:30 (games), 12:00 (longo de cortes no YouTube), 14:00, 18:00 e 21:00 (Shorts de cortes no YouTube) e 19:00 (longo de games, quando houver).
 - **Rotinas:** games B (trig_019Dj1iP7KxmuWYRRezRHADJ) e C (trig_01XSTsAnnMWqY1SL29isk5zt) **desligadas em 06/12** (não apagadas). Games A (trig_01HoqBXzWXKuSLPGyJsvMZZS) vira **rotina de extra**: só posta se houver notícia ou viral forte, em horário livre. A notícia diária fixa das 15:30 (V35) deixou de existir.
-- **TikTok:** o teste V24 terminou em 06/12; até o dono decidir (lembrete de 07/12), entra nos 3 horários (10:00, 15:30 e 21:30).
+- **TikTok:** teste V42 (07 a 20/12): entra nos 3 horários (10:00, 15:30 e 21:30); análise em 21/12 09:37 (trig_01U11MeNH9EncQJuW8nGE5b1). A V24 terminou em 06/12 sem conclusão.
 - Render final só no PC (V13), com o vigia; post que não ficar pronto é adiado e o dono avisado. Registre os 21 no `serie-games/historico.md` e no `kwai/fila.json`.
 
 ## LOTE SEMANAL (V35, dono 04/12) — SUBSTITUÍDO pela GRADE FIXA (V38) acima; fica só como histórico

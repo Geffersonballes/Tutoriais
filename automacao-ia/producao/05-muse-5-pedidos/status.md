@@ -13,3 +13,5 @@
 | Métricas | gestor-de-processos | Windsor → indicadores | 48 h e 7 dias depois | | | |
 
 Negócio: não se aplica (vídeo de notícia e tutorial).
+
+Refeito em 07/12 (10:41Z, nota do gestor-de-processos na revisão semanal): versão no formato tutorial escuro (`compor_escuro.py` → `final_escuro.mp4`), pela referência do dono. Narração reaproveitada: 0 crédito extra. O `final.mp4` (Plantão IA azul) é o que foi postado e medido.

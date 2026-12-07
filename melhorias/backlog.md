@@ -81,3 +81,4 @@ A tabela completa continua abaixo, sem nada apagado. Esta lista só diz a ordem.
 | 17 | Publicação | YouTube: 04/12 21:00 ERROR "invalid or empty video title" (título de 114 caracteres, refeito 21:37; `conferir_youtube.py` já barra > 100). Conferir status ~1 h depois de cada post | melhoria 07/12 | alto | baixo | aberto (para o gestor-de-processos; não mexi no agendamento) |
 | 18 | Grade | Shorts de games por dia na semana 29/11–06/12: 3, 1, 2, 0, 0, 1, 2, 1. 07–09/12 cobertos (3/dia); 10–13/12 aguardam os renders do PC | melhoria 07/12 | alto | baixo | aberto (para o gestor-de-processos) |
 
+| 19 | Gancho (Parte 1, notícias de IA) | `conferir_gancho.py` avisa no 05, 07 e 08 de 07/12: sem número nem pergunta nos primeiros ~3 s. A retenção do Muse cai de 100% para ~30% em 3 s (print do dono). Aplicar as regras do `APRENDIZADO_NOTICIAS.md` (resultado ou consequência na 1ª frase) | gestor-de-processos 07/12 | alto | baixo | aberto |
