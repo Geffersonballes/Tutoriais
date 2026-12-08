@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Regra 33: correções do dono nos vídeos de IA (CTA da consultoria, frase final, pronúncia, Brasil)
+- **O que é:** o dono revisou os vídeos de 08/12 e pediu: (a) vídeo de dica/uso de IA sempre termina com o CTA DIAGNÓSTICO da consultoria; (b) frase final "Segue pra ver as três novidades sobre IAs de amanhã"; (c) "IAs" escrito "iás" no texto da voz (ela falava "ai-eis"); (d) dizer quando algo ainda não chegou ao Brasil. Os 3 vídeos de 08/12 foram refeitos (1.937 créditos) e a tarefa das 04:40 foi atualizada. Novo compositor genérico `automacao-ia/motor/compor_balles.py` (ESPEC em cena.py).
+- **No que ajuda:** todo vídeo de dica vira porta de entrada da consultoria; menos retrabalho de pronúncia.
+- **O que muda:** **Dono:** responde quem comentar DIAGNÓSTICO com o Direct pronto. **Sessão da Parte 1:** segue a regra 33 em todo vídeo. **Sessão principal:** nada muda.
+
 ## 2026-12-07 — Prévia do longo respeita o início da peça
 - **O que é:** `ferramentas/montar_longo.py` com `PREVIA=1` agora usa 8 s a partir do `inicio` de cada peça (antes cortava em `min(fim, 8)`, que quebrava a prévia de peça com `inicio` maior que 8 s, como a peça 6 do cortes 05).
 - **No que ajuda:** a prévia na nuvem funciona com qualquer corte de início.

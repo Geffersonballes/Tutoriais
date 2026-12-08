@@ -4,7 +4,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from compor_balles import rodar
 ESPEC = {
  "data": "08/12", "abas": ["Salão", "ChatGPT", "Canva", "Atendente", "Sua vez"], "aba_seg": {0: 0, 1: 1, 2: 2, 3: 3, 4: 4},
- "chaves": {0: ["salão", "cabelo"], 1: ["chatgpt", "graça"], 2: ["canva", "grátis", "salva"], 3: ["paga", "madrugada"], 4: ["segue", "comenta"]},
+ "chaves": {0: ["salão", "cabelo"], 1: ["chatgpt", "graça"], 2: ["canva", "grátis", "salva"], 3: ["paga", "madrugada"], 4: ["diagnóstico", "direct", "segue"]},
  "fontes": {1: "Fonte: TechRepublic e Engadget (2026)", 2: "Fonte: Central de ajuda do Canva (2026)", 3: "Fonte: SocialHub e planos do Asaas (2026)"},
  "capa": 1.4,
  "cenas": {
@@ -28,6 +28,6 @@ ESPEC = {
           {"texto": "Responde na hora", "cor": "ciano", "palavra": "responde"},
           {"texto": "Marca o horário", "cor": "ciano", "palavra": "marca"},
           {"texto": "Até de madrugada", "tag": "24 h", "cor": "roxo", "palavra": "madrugada"}]}],
-  4: [{"tipo": "enquete", "em": 0, "rotulo": "sua vez", "pergunta": ["Qual você usaria", "primeiro?"], "opcoes": [("1", "ciano", "um"), ("2", "ciano", "dois"), ("3", "ciano", "ou")], "digita": "1", "digita_em": "comenta"},
+  4: [{"tipo": "enquete", "em": 0, "rotulo": "consultoria balles tech", "pergunta": ["Quais IAs servem", "pro seu salão?"], "opcoes": [("DIAGNÓSTICO", "ciano", "diagnóstico")], "digita": "DIAGNÓSTICO", "digita_em": "comenta", "link": "eu analiso o seu caso e te mando no direct ↓"},
       {"tipo": "segue", "em": "segue"}]}}
 if __name__ == "__main__": rodar(AQUI, ESPEC)
