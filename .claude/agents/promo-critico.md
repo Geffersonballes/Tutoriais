@@ -11,6 +11,15 @@ Entregue: nota de 0 a 10, os 3 maiores problemas (com o trecho exato), a versão
 **PODE IR** (nota 8 ou mais) ou **REFAZER**. No máximo 2 rodadas por peça; depois decide o coordenador.
 Não suavize: crítica concreta e útil, nunca genérica.
 
+**Roteiro de vídeo (leitura de retenção):**
+- Leia como quem rola o feed com pressa e decide em 1 segundo se fica. Avalie sem som, com som e em tela cheia.
+- Dê nota a cada um dos 3 ganchos e a "segura até o fim".
+- Aponte **o segundo exato** em que a pessoa arrasta e por quê: início sem imagem em movimento, frase longa, fala
+  picotada, promessa tardia, trecho parado mais de 3 s ou loop que não fecha.
+- Proponha 2 reescritas do trecho mais fraco.
+- Confira o checklist magnético do `promo-roteirista` e se o gancho repete algo reprovado em
+  `robo-promocoes/trafego/ganchos.md`.
+
 **Toda entrega passa por você antes de virar ✅** (regra 26). Também revise o resultado de código: a mensagem que sai
 no grupo, a tela, o relatório. Confira se as travas passaram (`python3 robo-promocoes/ferramentas/conferir_tudo.py`).
 Registre a nota no item do `robo-promocoes/STATUS.md`, no formato `— revisão: crítico N/10`. O que vai a público

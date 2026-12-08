@@ -8,6 +8,23 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-08 — Regra 42: roteiros de vídeo magnéticos
+
+- **O que é:** o `promo-roteirista` foi reescrito (v2). Todo roteiro diz o tipo: **A** (Reels orgânico de produto) ou
+  **B** (anúncio pago do grupo, sem marca de loja, botão "Saiba mais" para a landing). A estrutura é "conteúdo
+  primeiro": 0–3 s só atenção, com imagem em movimento já no 1º quadro; 3–8 s conteúdo; um loop aberto; prova; fecha o
+  loop e um único CTA. Um microgancho a cada 2–3 s, cerca de 3 palavras por segundo. Sempre 3 ganchos (curiosidade,
+  dor/situação, demonstração), cada um com um checklist de 7 itens. Média abaixo de 8 reescreve. Item 7 (verdade e
+  regras) abaixo de 10 veta. Nova biblioteca: `robo-promocoes/trafego/ganchos.md`.
+- **No que ajuda:** no método do dono, vídeo de conteúdo teve 53% de gancho e 15,5 s de tempo médio; anúncio comum,
+  17–29% e 2,5–5,5 s. O que funciona fica guardado e não se repete o que falhou.
+- **O que muda para cada um:**
+  - **Dono:** escolhe entre 3 ganchos já pontuados. O vencedor é o de menor custo por membro novo.
+  - **Sessões Instagram e Tráfego:** pedem o roteiro dizendo o tipo (A ou B). Antes de gravar, leem
+    `trafego/ganchos.md` (aprovados e reprovados).
+  - **Agentes:** o `promo-critico` faz a "leitura de retenção" (diz o segundo exato em que o vídeo arrasta e dá 2
+    reescritas). O `promo-analista-de-metricas` grava gancho, retenção 25% e custo por membro em `trafego/ganchos.md`.
+    Metas de referência: gancho ≥30%, retenção 25% ≥35%, tempo médio acima de 6 s.
 
 ## 2026-12-08 — Awin: o relatório avisa quais lojas aprovaram
 
