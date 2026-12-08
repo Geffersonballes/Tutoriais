@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Capa 5c e marca BALLES TECH aprovadas pelo dono
+- **O que é:** o dono aprovou ("vamos manter isso aí") a capa 5c (`capa_padrao()` em `automacao-ia/motor/capa_dono.py`) e o cabeçalho "BALLES TECH · NOTÍCIAS DE IA" em vídeos, capas e carrosséis. Frase única: "Segue pra ver as novidades de amanhã".
+- **No que ajuda:** identidade fixa; acabam as trocas de capa.
+- **O que muda:** **Sessão da Parte 1:** toda capa sai de `capa_padrao()`. Dono e sessão principal: nada muda.
+
 ## 2026-12-08 — Frase de seguir volta a ter "de amanhã"
 - **O que é:** o dono pediu para manter "de amanhã": "Segue pra ver as novidades de amanhã" em tudo (fala, cartão, capa e legenda) (`compor_balles.py`, `capa_dono.py`, regra 35 e tarefa das 04:40 atualizadas).
 - **No que ajuda:** cria a expectativa de voltar no dia seguinte.
