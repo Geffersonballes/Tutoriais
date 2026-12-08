@@ -2,3 +2,4 @@
 - 05/12: GTA 6 domina tudo; as séries de gameplay por episódio (Techno Gamerz, de 5 a 11 mi cada) mostram que 'polícia', 'roubo' e 'carro dos sonhos' são os ganchos.
 - 06/12: o desafio "sem infringir nenhuma lei" (MrBeast) fez 19,4 mi em 19 h — regra/restrição + GTA 6 é o gancho mais forte da semana; furtividade e polícia seguem quentes.
 - 07/12: listas de 'mecânicas ocultas/dicas que ninguém conta' do GTA 6 somam 3 virais acima de 1 mi na semana (TGG, Sleepy Drago, MrRoflWaffles) — formato lista + segredo; e a 'crise do GTA 6' virou pauta (Fireship 1,7 mi).
+- 08/12: POLÍCIA do GTA 6 tem 3+ virais acima de 1 mi (MrBeast 45,8 mi, Techno Gamerz 11 mi, Lógica policial 2,2 mi); assalto também (3 acima de 2 mi). Regra/restrição + polícia é o gancho da semana.
