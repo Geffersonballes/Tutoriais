@@ -535,6 +535,8 @@ def main() -> None:
     rd.add_argument("acao", nargs="?", default="listar", choices=["listar", "liberar", "bloquear"])
     rd.add_argument("nomes", nargs="*")
     rd.set_defaults(func=cmd_redes)
+    sub.add_parser("lomadee", help="diagnóstico da Lomadee: produtos e campanhas por marca").set_defaults(
+        func=lambda a: __import__("robo.lomadee", fromlist=["x"]).diagnostico())
     sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)

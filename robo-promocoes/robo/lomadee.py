@@ -143,3 +143,38 @@ def gerar_link(o: dict) -> str:
                 return ""
             return c["shortUrls"][0]
     return ""
+
+
+def diagnostico() -> None:
+    """Mostra, por marca, quantos produtos e campanhas (ofertas/cupons) a API devolve, e os campos de exemplo.
+    Não mostra a chave. Serve para decidir de onde tirar as ofertas de cada marca."""
+    if not config.LOMADEE_API_KEY:
+        print("LOMADEE_API_KEY vazio no .env"); return
+    try:
+        todas = marcas()
+    except ErroLomadee as e:
+        print(f"Erro ao buscar marcas: {e}"); return
+    print(f"Marcas achadas: {todas or 'nenhuma'}")
+    for org, nome in todas.items():
+        print(f"\n=== {nome} ({org})")
+        try:
+            prods = _get("/affiliate/products", {"organizationIds": org, "limit": 5}).get("data", [])
+            print(f"  produtos (1ª página): {len(prods)}")
+            if prods:
+                o = converter(prods[0], nome)
+                print(f"  exemplo: {prods[0].get('name', '')[:60]} | convertido: {bool(o)}"
+                      + (f" | R$ {o['preco']} (de {o['preco_antigo']}, {o['desconto']}%)" if o else ""))
+        except ErroLomadee as e:
+            print(f"  produtos: erro {e}")
+        try:
+            resp = _get("/affiliate/campaigns", {"organizationId": org, "limit": 20, "status": "onTime"})
+            camps = resp.get("data", [])
+            tipos = {}
+            for c in camps:
+                tipos[c.get("type", "?")] = tipos.get(c.get("type", "?"), 0) + 1
+            print(f"  campanhas no ar: {(resp.get('meta') or {}).get('total', len(camps))} {tipos}")
+            for c in camps[:3]:
+                print("  - " + str({k: (str(v)[:50]) for k, v in c.items() if k not in ("description",)})[:400])
+        except ErroLomadee as e:
+            print(f"  campanhas: erro {e}")
+        time.sleep(6.5)
