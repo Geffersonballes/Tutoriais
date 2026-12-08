@@ -40,7 +40,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Conta Awin criada (07/12; Brasil, tipo principal Comunidades + Criadores de conteúdo) — revisão: dono, falta confirmar o e-mail
 - ✅ Pedidos enviados (08/12): 190 lojas de varejo; 3 aprovadas na hora (Carraro, Clovis Calçados, Phyto), 187 pendentes (C&A, Renner, Nike, KaBuM, Boticário, Natura, Petz, Dafiti…). De fora pelos termos: Vivara e Ferreira Costa — revisão: tabela do Claude do PC conferida pelo dono
 - ⚠️ SHEIN, Netshoes, Leroy Merlin e Camicado **não estão** na Awin Brasil → tentar Lomadee/Rakuten
-- 👉 Conta como **PJ (Balles Tech)**: Renner, Boticário, Natura, Petz e outras não aceitam pessoa física — resp.: dono decide
+- 👉 Decidido (08/12): redes de afiliados no **CNPJ da Balles Tech** (Lomadee já no cadastro; Awin: migrar para PJ) — resp.: dono
 - ✅ Filtro extra para a Awin (08/12): barra erótico, fumo, arma, fogos e brinquedo de bebê, além do NBCAL — revisão: teste local OK
 - ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
 - ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no chat) — resp.: dono
