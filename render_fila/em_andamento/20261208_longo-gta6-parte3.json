@@ -4,5 +4,9 @@
  "sessao": "youtube",
  "criado": "2026-12-08T13:17:28Z",
  "worker": "BALLESTECH",
- "inicio": "2026-12-08T13:17:47Z"
+ "inicio": "2026-12-08T13:17:47Z",
+ "inicio_render": "2026-12-08T13:17:51Z",
+ "batimento": "2026-12-08T13:17:52Z",
+ "quadros_feitos": 0,
+ "quadros_total": 0
 }
