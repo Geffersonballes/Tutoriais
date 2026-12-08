@@ -49,3 +49,17 @@ def avatar(tam, lado_frac=0.42, centro=(0.52, 0.38)):
     m = Image.new("L", (tam, tam), 0); ImageDraw.Draw(m).ellipse([0, 0, tam - 1, tam - 1], fill=255)
     a = Image.new("RGBA", (tam, tam), (0, 0, 0, 0)); a.paste(f, (0, 0), m); ImageDraw.Draw(a).ellipse([1, 1, tam - 2, tam - 2], outline=CIANO, width=4)
     return a
+
+
+def capa_padrao(linhas, selo_txt="IA DO DIA"):
+    """Capa padrão (opção 5c aprovada pelo dono, 08/12): foto redonda aberta, título-pergunta, selo e cartão do Instagram."""
+    import capas_variantes as cv
+    im = cv.Image.new("RGBA", (cv.W, cv.H), cv.NAVY0 + (255,)); bg = cv.foto("dono_fachada.jpg", cv.W, cv.H, 0.5, 0.5).filter(cv.ImageFilter.GaussianBlur(18))
+    im.alpha_composite(bg); cv.grad(im, 0, cv.H, 200, 230, cv.NAVY0)
+    im.alpha_composite(avatar(560, 0.95, (0.5, 0.55)), ((cv.W - 560) // 2, 300)); d = cv.ImageDraw.Draw(im); cv.logo(im, 50, 60)
+    cv.titulo(d, 0, 940, linhas, tam=110, alinh="c", cores=(BRANCO,) * (len(linhas) - 1) + (CIANO,)); cv.selo(d, (cv.W - 300) // 2, 940 + int(110 * 1.08) * len(linhas) + 30, selo_txt)
+    x, y, w, h = 56, 1560, cv.W - 112, 150; d.rounded_rectangle([x, y, x + w, y + h], radius=30, fill=CARD, outline=BORDA, width=2)
+    im.alpha_composite(avatar(104), (x + 24, y + 23)); d = cv.ImageDraw.Draw(im)
+    d.text((x + 150, y + 30), "@geffersonballes", font=fonte(30, "SemiBold"), fill=CIANO)
+    d.text((x + 150, y + 72), "Segue pra ver as novidades do mundo da IA", font=fonte(34, "Bold"), fill=BRANCO)
+    return im.convert("RGB")

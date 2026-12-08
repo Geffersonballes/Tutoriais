@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Regra 35: capa padrão com a foto do dono e nova frase de seguir
+- **O que é:** o dono mandou 2 fotos e escolheu a capa 5c (foto redonda + título-pergunta + cartão do Instagram), gerada por `capa_padrao()` em `automacao-ia/motor/capa_dono.py`. A frase de seguir virou "Segue pra ver as novidades do mundo da inteligência artificial". O cartão "segue" do fim dos vídeos já usa a foto do dono.
+- **No que ajuda:** o rosto do dono em toda capa do perfil (autoridade) e uma frase sem o "IAs" difícil de pronunciar.
+- **O que muda:** **Dono:** troca a capa do Reel pela capa enviada. **Sessão da Parte 1:** usa `capa_padrao()` e a nova frase. **Sessão principal:** nada muda.
+
 ## 2026-12-08 — Carrosséis 2 por semana e proposta "Âncora BALLES" (rosto do dono)
 - **O que é:** o dono liberou os carrosséis informativos e quer aparecer com o rosto 2 vezes por semana, com autoridade e na identidade BALLES. A tarefa das 04:40 passa a fazer 1 carrossel informativo às quartas e sábados (12:15, 0 crédito). Proposta do formato com rosto e mockup em `automacao-ia/dono-na-camera/formato-ancora/`.
 - **No que ajuda:** mais salvamentos (carrossel) e mais confiança e seguidores (rosto real), sem gastar crédito de voz.
