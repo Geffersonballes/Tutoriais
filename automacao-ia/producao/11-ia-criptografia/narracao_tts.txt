@@ -1,0 +1,5 @@
+As IAs da OpenAI e da Anthropic acharam brechas na proteção da internet.
+Na sexta, as duas confirmaram: testando IAs ainda não lançadas, acharam fraquezas no cadeado que protege sites e senhas.
+Dizem que não há risco imediato, mas vão trocar a própria proteção já em dois mil e vinte e sete.
+Presta atenção, se você tem site: a partir de quinze de março, o Chrome vai avisar em tela cheia sobre um tipo antigo de certificado. Fala com a sua hospedagem.
+Quem só usa a internet não precisa fazer nada. Segue pra receber as três de amanhã. A IA tá ficando poderosa demais? Comenta sim ou não.

@@ -65,7 +65,7 @@ def rodar(AQUI, E):
             k = c["contador"]; tv = palavra_t(seg, k.get("palavra"), t0)
             if t < tv - 0.1: val = k.get("travado", "??")
             else:
-                v = k["ate"] * ease(ate(t, tv - 0.1, 0.9)); casas = k.get("casas", 0)
+                v = k["ate"] * (1 if k.get("sem_contagem") else ease(ate(t, tv - 0.1, 0.9))); casas = k.get("casas", 0)
                 val = f"{k.get('prefixo', '')}{v:.{casas}f}{k.get('sufixo', '')}".replace(".", ",")
         else: val = c.get("valor", "")
         if c.get("selo_valor", True): wv = selo(d, x + 30, y + 112, val, bom=c.get("bom", False), tam=tam)

@@ -5,6 +5,9 @@ Registro do que entrega e do que não entrega. Desde 07/12 o Claude produz com a
 ## Registro por vídeo (preencher na entrega e 48 h depois)
 | Data | Horário | Tema | Tipo de gancho | Formato | Duração | Aprovado de 1ª? | O que o dono mudou | Views 48 h | Comentários | Compart. | Seguidores ganhos |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| 08/12 | 07:30 | WhatsApp: Alerta de Golpe (565 créd.) | consequência + "vem desligado" | BALLES (compor_balles) | 35,6 s | autonomia | — | | | | |
+| 08/12 | 12:15 | IA no seu negócio #1: salão (591 créd.) | resultado ("trabalham enquanto você corta") | BALLES | 37,1 s | autonomia | — | | | | |
+| 08/12 | 19:30 | OpenAI/Anthropic: brechas na criptografia (627 créd.) | revelação | BALLES | 39,1 s | autonomia | — | | | | |
 | 07/12 | (postado antes, ~00h) | Muse: 5 pedidos (tutorial) | pergunta "Você instalou o Muse...?" + lista trancada | Plantão IA azul + gravação de tela | 42,8 s | autonomia | — | 1.625 em ~6 h (IG 1.547, FB 78) | 13 | 2 (+23 salvamentos) | 5 |
 | 07/12 | 12:15 | YouTube/Tidal cortam música 100% IA | número/consequência ("perdeu dinheiro") | cartões (versus, número 43%, etiquetas) | 53,0 s | autonomia | — | | | | |
 | 07/12 | 19:30 | Europa proíbe apps que "despem" fotos | regulação + multa € 35 mi | cartões (carimbo PROIBIDO, número) | 47,2 s | autonomia | — | | | | |

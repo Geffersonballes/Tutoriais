@@ -1,0 +1,13 @@
+As IAs da OpenAI e da Anthropic acharam brechas na proteção da internet 🔐
+
+• Na sexta (05/12), as duas empresas confirmaram: testando IAs ainda não lançadas, encontraram fraquezas na criptografia, o "cadeado" que protege sites e senhas.
+• Dizem que não há risco imediato, mas vão trocar a própria proteção já no 1º semestre de 2027, bem antes do previsto.
+• Se você tem site ou loja virtual: a partir de 15/03/2027 o Chrome vai mostrar um aviso de tela cheia em sites com um tipo antigo de certificado (P-256). Fale com a sua hospedagem e peça um certificado novo.
+• Quem só usa a internet não precisa fazer nada.
+
+Manda pra quem tem site 👇 A IA está ficando poderosa demais? Comenta SIM ou NÃO.
+Todo dia eu trago 3 novidades de IA: segue @geffersonballes.
+
+Fontes: declaração conjunta Anthropic e OpenAI (05/12/2026) · blog de segurança do Google (03/12/2026) · Exame e Olhar Digital (05/12/2026).
+Conteúdo feito com auxílio de IA.
+#inteligenciaartificial #seguranca #internet #chrome #ia #iadodia
