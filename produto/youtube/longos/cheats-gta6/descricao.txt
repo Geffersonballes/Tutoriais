@@ -1,0 +1,14 @@
+Você já parou para pensar o que acontece dentro do código do GTA 6 no milissegundo em que você ativa um cheat? Hoje a gente desmonta, peça por peça em 3D, como os cheats ignoram a física do jogo, bugam a IA da polícia, travam os seus troféus e por que a Rockstar mudou o jeito de liberar códigos na nova geração.
+
+CAPÍTULOS
+0:00 O milissegundo em que o cheat ativa
+0:35 Peça 1: Como o motor do jogo "dobra" a física sem travar
+1:34 Peça 2: O caos na IA dos NPCs e da polícia
+2:29 Peça 3: Como o sistema detecta o cheat e bloqueia troféus
+3:20 Peça 4: Por que a Rockstar cortou cheats clássicos
+4:23 O que esperar dos códigos no GTA 6
+
+Fontes: lista de cheats do GTA 6 (VGC, The Loadout, GamesRadar+), cheats do GTA 5 e do San Andreas (GTABoom, PC Gamer). Explicações técnicas simplificadas.
+
+Animações 3D e narração produzidas com auxílio de IA.
+#GTA6 #Games #PecaPorPeca #CuriosidadesGames
