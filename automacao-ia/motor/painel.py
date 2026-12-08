@@ -29,7 +29,7 @@ def _fundo_painel():
     im = im.convert("RGBA"); im.alpha_composite(g); return im
 
 class Painel:
-    def __init__(self, V, chaves=None, marca=("BALLES", "IA"), sub="NOTÍCIAS DE IA", data="07/12", perfil="@geffersonballes"):
+    def __init__(self, V, chaves=None, marca=("BALLES", "TECH"), sub="NOTÍCIAS DE IA", data="07/12", perfil="@geffersonballes"):
         self.V, self.chaves, self.marca, self.sub, self.data, self.perfil = V, chaves or {}, marca, sub, data, perfil
         self.fundo = _fundo_painel(); rnd = random.Random(11)
         self.bok = [(rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(-6, 6), rnd.uniform(-10, -3),

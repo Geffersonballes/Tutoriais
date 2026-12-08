@@ -25,7 +25,7 @@ def selo(d, x, y, txt, cor=ROSA):
 def logo(im, x, y, h=70):
     b = Image.open(os.path.join(M, "balles_b.png")).convert("RGBA"); b = b.resize((int(b.width * h / b.height), h), Image.LANCZOS); im.alpha_composite(b, (x, y))
     d = ImageDraw.Draw(im); d.text((x + int(b.width * 0.9) + 6, y + 6), "BALLES", font=fonte(40, "Bold"), fill=BRANCO)
-    d.text((x + int(b.width * 0.9) + 6 + d.textlength("BALLES ", font=fonte(40, "Bold")), y + 6), "IA", font=fonte(40, "Medium"), fill=CIANO)
+    d.text((x + int(b.width * 0.9) + 6 + d.textlength("BALLES ", font=fonte(40, "Bold")), y + 6), "TECH", font=fonte(40, "Medium"), fill=CIANO)
 
 L = ["IAs ACHARAM", "BRECHAS NA INTERNET"]
 def v1():  # tela cheia, retrato, título embaixo

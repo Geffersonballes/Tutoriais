@@ -24,7 +24,7 @@ def topo(im, n, tot=7):
     d = ImageDraw.Draw(im); lg = LOGO.resize((int(LOGO.width * 70 / LOGO.height), 70), Image.LANCZOS)
     im.alpha_composite(lg, (56, 52)); xt = 56 + int(lg.width * 0.9) + 6
     d.text((xt, 50), "BALLES", font=fonte(40, "Bold"), fill=BRANCO); w = d.textlength("BALLES ", font=fonte(40, "Bold"))
-    d.text((xt + w, 50), "IA", font=fonte(40, "Medium"), fill=CIANO); d.text((xt + 2, 98), espacado("@geffersonballes"), font=fonte(16, "SemiBold"), fill=TXT2)
+    d.text((xt + w, 50), "TECH", font=fonte(40, "Medium"), fill=CIANO); d.text((xt + 2, 98), espacado("@geffersonballes"), font=fonte(16, "SemiBold"), fill=TXT2)
     s = f"{n}/{tot}"; f = fonte(26, "Bold"); ws = d.textlength(s, font=f)
     d.rounded_rectangle([CW_ - 56 - ws - 40, 62, CW_ - 56, 112], radius=25, fill=CARD, outline=BORDA, width=2); d.text((CW_ - 56 - ws - 20, 71), s, font=f, fill=TXT2)
 
