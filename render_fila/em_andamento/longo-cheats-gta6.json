@@ -10,5 +10,9 @@
  "sessao": "games",
  "criado": "2026-12-08T17:13:39Z",
  "worker": "BALLESTECH",
- "inicio": "2026-12-08T17:15:14Z"
+ "inicio": "2026-12-08T17:15:14Z",
+ "inicio_render": "2026-12-08T17:15:19Z",
+ "batimento": "2026-12-08T17:15:20Z",
+ "quadros_feitos": 0,
+ "quadros_total": 9345
 }
