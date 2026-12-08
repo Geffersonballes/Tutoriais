@@ -1,0 +1,16 @@
+{
+ "titulo_card": "GTA 6 POR DENTRO\nPARTE 3",
+ "subtitulo_card": "explicado peça por peça",
+ "lado": ["COMO FUNCIONA", "O GTA 6", "POR DENTRO 3"],
+ "titulo_card_s": 0,
+ "pecas": [
+  {"id": "policia", "url": "https://static.metricool.com/planner/202612/8356514-file-14495750945459432799.mp4", "fim": 70.3, "titulo": "Como despistar a polícia no GTA 6", "abertura_em": 30, "card_s": 1.0},
+  {"id": "seis-estrelas", "url": "https://static.metricool.com/planner/202612/8356514-file-16551506403416384764.mp4", "fim": 75.2, "titulo": "As 6 estrelas de procurado", "abertura_em": 30},
+  {"id": "cheats", "url": "https://static.metricool.com/planner/202612/8356514-file-5537948886146792243.mp4", "fim": 66.6, "titulo": "Como funcionam os cheats do GTA 6", "abertura_em": 30},
+  {"id": "detalhes", "url": "https://static.metricool.com/planner/202612/8356514-file-13811827784431783863.mp4", "fim": 68.6, "titulo": "Detalhes que ninguém percebe", "abertura_em": 30},
+  {"id": "violento", "url": "https://static.metricool.com/planner/202612/8356514-file-15073405334427348381.mp4", "fim": 64.7, "titulo": "O GTA 6 te pune por ser violento?", "abertura_em": 30},
+  {"id": "billboard", "url": "https://static.metricool.com/planner/202612/8356514-file-14369071516769883250.mp4", "fim": 71.0, "titulo": "A trilha do GTA 6 no topo da Billboard", "abertura_em": 30}
+ ],
+ "abertura_ids": ["policia", "seis-estrelas", "cheats", "detalhes", "violento"],
+ "intro": "intro.mp3", "outro": "outro.mp3", "crf": 24
+}
