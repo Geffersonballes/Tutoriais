@@ -18,12 +18,12 @@
 | Migração no 1º semestre de 2027 | Anthropic | Olhar Digital (05/12/2026) |
 | Aviso do Chrome a partir de 15/03/2027 (P-256) | blog do Google (03/12/2026) | Exame |
 
-## Fala
+## Fala (refeita em 08/12 com as correções do dono, regra 33)
 As IAs da OpenAI e da Anthropic acharam brechas na proteção da internet.
 Na sexta, as duas confirmaram: testando IAs ainda não lançadas, acharam fraquezas no cadeado que protege sites e senhas.
 Dizem que não há risco imediato, mas vão trocar a própria proteção já em dois mil e vinte e sete.
 Presta atenção, se você tem site: a partir de quinze de março, o Chrome vai avisar em tela cheia sobre um tipo antigo de certificado. Fala com a sua hospedagem.
-Quem só usa a internet não precisa fazer nada. Segue pra receber as três de amanhã. A IA tá ficando poderosa demais? Comenta sim ou não.
+Quem só usa a internet não precisa fazer nada. Segue pra ver as três novidades sobre IAs de amanhã. A IA tá ficando poderosa demais? Comenta sim ou não.
 
 ## Copy (Legenda)
 As IAs da OpenAI e da Anthropic acharam brechas na proteção da internet 🔐
@@ -34,7 +34,7 @@ As IAs da OpenAI e da Anthropic acharam brechas na proteção da internet 🔐
 • Quem só usa a internet não precisa fazer nada.
 
 Manda pra quem tem site 👇 A IA está ficando poderosa demais? Comenta SIM ou NÃO.
-Todo dia eu trago 3 novidades de IA: segue @geffersonballes.
+Segue @geffersonballes pra ver as 3 novidades sobre IAs de amanhã.
 
 Fontes: declaração conjunta Anthropic e OpenAI (05/12/2026) · blog de segurança do Google (03/12/2026) · Exame e Olhar Digital (05/12/2026).
 Conteúdo feito com auxílio de IA.
