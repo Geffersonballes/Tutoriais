@@ -123,6 +123,26 @@ def ofertas() -> list[dict]:
     return boas
 
 
+_ORG_CACHE: dict[str, str] = {}
+
+
+def link_de_produto(url: str) -> str:
+    """Converte o link de um produto de uma marca da Lomadee (ex.: SHEIN) no link do canal do WhatsApp.
+    Usado pela planilha: cola-se o link normal da loja e o robô troca pelo de afiliado. Vazio se não conseguir."""
+    from urllib.parse import urlsplit
+    dominio = urlsplit(url).netloc.lower()
+    if not config.LOMADEE_API_KEY or not dominio:
+        return ""
+    if not _ORG_CACHE:
+        try:
+            for org, nome in marcas().items():
+                _ORG_CACHE[nome.lower()] = org
+        except ErroLomadee:
+            return ""
+    org = next((o for nome, o in _ORG_CACHE.items() if nome.split()[0] in dominio), "")
+    return gerar_link({"loja_id": org, "link_produto": url}) if org else ""
+
+
 def gerar_link(o: dict) -> str:
     """Link curto do canal do WhatsApp (LOMADEE_CANAL) para o produto. Vazio se a Lomadee bloquear."""
     try:

@@ -99,6 +99,12 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
             l["link"] = com_tag_amazon(l.get("link", ""))
         if loja == "magalu" or "magazineluiza.com.br" in l.get("link", ""):
             l["link"] = com_codigos_magalu(l.get("link", ""))
+        if "shein.com" in l.get("link", "") or loja in ("shein", "mobly", "dyson"):
+            from . import lomadee  # link normal da loja → link do canal do WhatsApp na Lomadee
+            novo = lomadee.link_de_produto(l.get("link", ""))
+            if not novo:
+                pula(l, "não consegui gerar o link de afiliado na Lomadee (sem comissão, não posto)"); continue
+            l["link"] = novo
         sem_preco = loja == "amazon" and config.AMAZON_MODO == "seguro"
         if sem_preco:  # Amazon no modo seguro: só nome + link (sem preço, sem imagem, sem data)
             if not l.get("link") or not l.get("nome"):
