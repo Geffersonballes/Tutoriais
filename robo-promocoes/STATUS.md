@@ -49,7 +49,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Liberar as 3 aprovadas pelo dono: `./robo.sh redes liberar Clovis Carraro Phyto` — resp.: dono
 - ✅ Lomadee (08/12): conta no CNPJ, canais "Achadinhos da Lay WhatsApp" e Instagram ativos; SHEIN, Mobly e Dyson permitem grupos de WhatsApp — revisão: relatório do Claude do PC conferido pelo dono
 - ✅ Código Lomadee pronto (08/12): `robo/lomadee.py` usa a API oficial (catálogo das marcas em segundo plano + link curto do canal do WhatsApp na hora de postar); ~20% dos posts (`LOMADEE_PROPORCAO`) — revisão: testes locais com dados de exemplo OK; falta a chave real
-- 👉 Criar a chave em Credenciais de API (products:read, brands:read, shortener:write) e pôr `LOMADEE_API_KEY` no `.env` da VPS (nunca no chat) — resp.: dono
+- ✅ Chave na VPS com campaigns:read (08/12). Diagnóstico (`./robo.sh lomadee`): SHEIN, Mobly e Dyson **não têm catálogo** de produtos; o catálogo da API só tem 1 marca (Friopeças, ar-condicionado); campanhas no ar: SHEIN 0, Mobly 1, Dyson 0 — revisão: print do dono
+- ✅ SHEIN pela planilha (08/12): link normal da loja colado na planilha vira link do canal do WhatsApp sozinho; se não der, não posta (sem comissão) — revisão: teste local OK
+- ⚠️ SHEIN 100% automática: impossível por caminho oficial hoje (nem Awin, nem catálogo da Lomadee)
 
 ## A3. Magalu (Influenciador Magalu)
 **Próximo passo:** dono põe os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`; depois cola links da Magalu na planilha.
