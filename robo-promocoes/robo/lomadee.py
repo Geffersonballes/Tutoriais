@@ -155,6 +155,17 @@ def diagnostico() -> None:
     except ErroLomadee as e:
         print(f"Erro ao buscar marcas: {e}"); return
     print(f"Marcas achadas: {todas or 'nenhuma'}")
+    try:  # quais marcas (de toda a sua conta) têm catálogo de produtos na API
+        geral = _get("/affiliate/products", {"limit": 100, "isAvailable": "true"}).get("data", [])
+        orgs = {}
+        for p in geral:
+            orgs[p.get("organizationId", "?")] = orgs.get(p.get("organizationId", "?"), 0) + 1
+        print(f"Catálogo geral (1ª página, sem filtro): {len(geral)} produtos de {len(orgs)} marca(s): "
+              + ", ".join(f"{o[:8]}… ({n}) ex.: {next(x['name'][:35] for x in geral if x.get('organizationId') == o)}"
+                          for o, n in list(orgs.items())[:8]))
+        time.sleep(6.5)
+    except ErroLomadee as e:
+        print(f"Catálogo geral: erro {e}")
     for org, nome in todas.items():
         print(f"\n=== {nome} ({org})")
         try:
