@@ -400,15 +400,15 @@ def cmd_repetidos(args) -> None:
 def cmd_redes(args) -> None:
     """Regra 41: lista as lojas da Awin vistas no feed e libera/bloqueia (nenhuma posta sem o dono liberar)."""
     from . import awin
+    try:
+        awin.ofertas()  # lê o feed antes, para achar o nome completo da loja ("Carraro" → "Carraro BR")
+    except Exception as e:  # noqa: BLE001
+        print(f"(não consegui ler o feed agora: {type(e).__name__})")
     if args.acao in ("liberar", "bloquear"):
         if not args.nomes:
             sys.exit("Diga o nome da loja: ./robo.sh redes liberar Clovis")
         for n in awin.decidir(args.nomes, args.acao == "liberar"):
             print(("✓ liberada: " if args.acao == "liberar" else "✗ bloqueada: ") + n)
-    try:
-        awin.ofertas()  # atualiza a lista de lojas vistas no feed
-    except Exception as e:  # noqa: BLE001
-        print(f"(não consegui ler o feed agora: {type(e).__name__})")
     d = awin.lojas_decididas()
     print("\nAwin — liberadas:", ", ".join(d["liberadas"]) or "nenhuma")
     print("Awin — bloqueadas:", ", ".join(d["bloqueadas"]) or "nenhuma")

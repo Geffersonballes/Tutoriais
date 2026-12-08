@@ -129,10 +129,21 @@ def decidir(nomes: list[str], liberar: bool) -> list[str]:
     return feitas
 
 
+def _na_lista(loja: str, lista: list[str]) -> bool:
+    """'Carraro' liberada vale para 'Carraro BR' (o dono digita só parte do nome)."""
+    return any(n.lower() in loja.lower() for n in lista if n)
+
+
+def situacao(loja: str) -> str:
+    d = lojas_decididas()
+    if _na_lista(loja, d["bloqueadas"]):  # bloqueio vence
+        return "bloqueada"
+    return "liberada" if _na_lista(loja, d["liberadas"]) else "pendente"
+
+
 def lojas_pendentes() -> list[str]:
     """Lojas que já aparecem no feed e o dono ainda não liberou nem bloqueou."""
-    d = lojas_decididas()
-    return sorted(n for n in d["vistas"] if n not in d["liberadas"] and n not in d["bloqueadas"])
+    return sorted(n for n in lojas_decididas()["vistas"] if situacao(n) == "pendente")
 
 
 def ofertas(texto_csv: str | None = None) -> list[dict]:
@@ -150,7 +161,7 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
         if o["loja"] not in d["vistas"]:  # loja nova no feed: fica esperando o dono (regra 41)
             d["vistas"][o["loja"]] = time.strftime("%Y-%m-%d")
             vistas_novas = True
-        if o["loja"] in d["liberadas"] and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+        if situacao(o["loja"]) == "liberada" and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
             saida.append(o)
     if vistas_novas:
         _gravar_lojas(d)
