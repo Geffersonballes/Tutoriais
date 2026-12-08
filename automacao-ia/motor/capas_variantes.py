@@ -46,7 +46,7 @@ def v4():  # tela dividida: texto em cima (painel), foto embaixo em ângulo cort
     d.text((50, 560), "Gefferson Balles · notícias de IA todo dia", font=fonte(32, "SemiBold"), fill=TXT2); return im
 def v5():  # pergunta + avatar grande redondo (estilo "jornalista")
     im = Image.new("RGBA", (W, H), NAVY0 + (255,)); bg = foto("dono_fachada.jpg", W, H, 0.5, 0.5).filter(ImageFilter.GaussianBlur(18)); im.alpha_composite(bg)
-    grad(im, 0, H, 200, 230, NAVY0); a = avatar(560); im.alpha_composite(a, ((W - 560) // 2, 330))
+    grad(im, 0, H, 200, 230, NAVY0); a = avatar(560, lado_frac=0.82, centro=(0.5, 0.5)); im.alpha_composite(a, ((W - 560) // 2, 330))
     d = ImageDraw.Draw(im); logo(im, 50, 60); titulo(d, 0, 1000, ["AS IAs ACHARAM", "BRECHAS NA", "INTERNET?"], tam=110, alinh="c", cores=(BRANCO, BRANCO, CIANO))
     selo(d, (W - 300) // 2, 1400, "IA DO DIA #3"); return im
 

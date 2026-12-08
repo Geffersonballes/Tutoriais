@@ -42,10 +42,10 @@ def capa(linhas, selo_txt="IA DO DIA", abas=("Notícias de IA",), data="hoje"):
 if __name__ == "__main__":
     capa(["IAs ACHARAM", "BRECHAS NA INTERNET"], "IA DO DIA #3").save(sys.argv[1] if len(sys.argv) > 1 else "capa_teste.jpg", quality=92)
 
-def avatar(tam):
-    """Foto do dono em círculo com borda ciano (para o cartão "segue")."""
-    f = Image.open(FOTO).convert("RGB"); fw, fh = f.size; lado = int(fw * 0.42)
-    cx, cy = int(fw * 0.52), int(fh * 0.38); f = f.crop((cx - lado // 2, cy - lado // 2, cx + lado // 2, cy + lado // 2)).resize((tam, tam), Image.LANCZOS)
+def avatar(tam, lado_frac=0.42, centro=(0.52, 0.38)):
+    """Foto do dono em círculo com borda ciano (cartão "segue" e capa estilo jornalista). lado_frac maior = menos zoom."""
+    f = Image.open(FOTO).convert("RGB"); fw, fh = f.size; lado = int(fw * lado_frac)
+    cx, cy = int(fw * centro[0]), int(min(fh * centro[1], fh - lado / 2)); f = f.crop((cx - lado // 2, cy - lado // 2, cx + lado // 2, cy + lado // 2)).resize((tam, tam), Image.LANCZOS)
     m = Image.new("L", (tam, tam), 0); ImageDraw.Draw(m).ellipse([0, 0, tam - 1, tam - 1], fill=255)
     a = Image.new("RGBA", (tam, tam), (0, 0, 0, 0)); a.paste(f, (0, 0), m); ImageDraw.Draw(a).ellipse([1, 1, tam - 2, tam - 2], outline=CIANO, width=4)
     return a
