@@ -5,6 +5,12 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — V44: YouTube com grade própria (Shorts 12:00 e 18:00, longos qua/dom 19:00) e sem cortes da Kick, até 29/12
+- **O que é:** regra temporária do dono (08/12 a 29/12; em 29/12 a sessão principal pergunta se mantém). Shorts do YouTube: 2 por dia, às 12:00 e 18:00, cada um num post só de YouTube (marca 8356514). Longos: 2 longos 3D de games por semana, quarta e domingo às 19:00 (09/12, 13/12, 16/12, 20/12, 23/12 e 27/12); de 10 a 12/12 sem longo; acabam o longo diário e o longo de cortes. Nenhum corte da Kick no YouTube: rotinas de cortes desligadas em 08/12 e os 7 cortes de 08 e 09/12 viraram rascunho (não apagar, não publicar). TikTok, Facebook e Instagram seguem às 10:00, 15:30 e 21:30; Kwai parado. As partes de YouTube da V38/V40 ficam suspensas (texto mantido).
+- **No que ajuda:** o YouTube ganha horários próprios e foco em longos 3D de games, sem material de terceiros da Kick no canal.
+- **Trava:** `ferramentas/conferir_post.py` (regras em `regras_post.json` → `grade_youtube`) barra, de 09/12 a 29/12, Short do YouTube fora de 12:00/18:00 ou junto com outra rede, longo fora de 19:00 de quarta/domingo e qualquer post com YouTube com "kick.com".
+- **O que muda:** **Dono:** nada a fazer; em 29/12 responde se a regra fica. **Sessão principal:** agenda o Short do YouTube em post separado às 12:00 e 18:00, tira o YouTube dos posts de 10:00/15:30/21:30 a partir de 09/12 e cuida das rotinas. **Sessão de games:** produz os longos 3D de quarta e domingo (render final no PC). **Sessão de cortes:** parada até 29/12. **Claude do PC:** renderiza os longos 3D de games quando chegarem na fila.
+
 ## 2026-12-07 — Prévia do longo respeita o início da peça
 - **O que é:** `ferramentas/montar_longo.py` com `PREVIA=1` agora usa 8 s a partir do `inicio` de cada peça (antes cortava em `min(fim, 8)`, que quebrava a prévia de peça com `inicio` maior que 8 s, como a peça 6 do cortes 05).
 - **No que ajuda:** a prévia na nuvem funciona com qualquer corte de início.

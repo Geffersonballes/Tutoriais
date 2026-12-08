@@ -3,6 +3,9 @@ name: cortes-kick
 description: Rotina diária do longo de CORTES de lives da Kick para o YouTube Peça por Peça (aprovada pelo dono em 04/12). Escolhe sozinho os canais brasileiros sem +18, pega clipes de 60 s ou mais (era 90 até 07/12) (GTA 6 na frente, qualquer game), barra sexo e nudez explícitos, aposta com dinheiro real e ódio (insinuação, xingamento, cena madura de jogo e cassino/loot box DENTRO do jogo passam no corpo desde 05/12, V37/V38), põe a nossa camada (cartões "peça por peça", crédito, abertura e fecho na voz do dono), manda montar no PC e agenda às 12:00 do dia seguinte (fixo todo dia, V40). Use quando a rotina disparar ou o dono pedir um longo de cortes.
 ---
 
+
+> **PAUSADA (V44, dono 08/12/2026, de 08/12 a 29/12; em 29/12 a sessão principal pergunta ao dono se mantém).** Nenhum corte da Kick vai ao YouTube: nem longo, nem Short. Não monte, não peça render e não agende nada desta skill. As rotinas "Longo de cortes da Kick (diário)" (trig_01FChA9xzzDu2fr6Ea9i2kSm) e "Lote de cortes do Gaules" (trig_01Y8Hog7MjPyfJcej21fRmSD) foram desligadas em 08/12 pela sessão principal. Os 7 cortes de 08 e 09/12 viraram rascunho no Metricool: **não apague nem publique**. A trava `ferramentas/conferir_post.py` barra post com YouTube que tenha "kick.com" até 29/12. O texto abaixo fica só como referência para quando o dono decidir.
+
 # Longo de cortes da Kick (1 por dia, post FIXO às 12:00 de Cuiabá; V40, dono 06/12)
 
 > **V40 (dono, 06/12/2026):** "O vídeo longo você pode colocar como fixo também todos os dias às 12 horas." O longo de cortes de lives de games sai **todo dia às 12:00** no YouTube (foi 13:00 de 05 a 06/12). Os **Shorts de cortes** saem às **14:00**, 18:00 e 21:00 (o das 12:00 foi para as 14:00). Às 10:00, 15:30 e 21:30 saem os Shorts de games. O dono vai mandar mais links de streamers para monitorar: some à lista da descoberta.

@@ -12,6 +12,25 @@
   "youtube_titulo_max": 100,
   "ia_obrigatoria": true,
   "_g11": "G11 (dono, 07/12): título do YouTube <= youtube_titulo_max e, com ia_obrigatoria, YouTube sem youtubeData.isAiGeneratedContent true é barrado mesmo em post só de YouTube (sem providers). Projeto 3: projeto3.ia_obrigatoria.",
+  "grade_youtube": {
+    "_leia": "V44 (dono, 08/12, temporária até 29/12; em 29/12 a sessão principal pergunta ao dono se mantém). Entre 'de' e 'ate' (data do post, Cuiabá), todo post com YouTube na marca 8356514: Short (youtubeData.type != 'video') só nos 'shorts_horarios' e SÓ de YouTube (sem outras redes); longo (type 'video') só nos 'longos_horarios' dos 'longos_dias' (0=segunda ... 6=domingo); nenhum texto com 'kick.com' (cortes da Kick fora do YouTube). Suspende as partes de YouTube da V38/V40.",
+    "de": "2026-12-09",
+    "ate": "2026-12-29",
+    "shorts_horarios": [
+      "12:00",
+      "18:00"
+    ],
+    "longos_horarios": [
+      "19:00"
+    ],
+    "longos_dias": [
+      2,
+      6
+    ],
+    "proibir_texto": [
+      "kick.com"
+    ]
+  },
   "declaracao_ia": {
     "tiktok": [
       "tiktokData",
