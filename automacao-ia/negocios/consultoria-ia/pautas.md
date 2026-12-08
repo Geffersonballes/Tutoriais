@@ -3,7 +3,7 @@
 Formato BALLES, voz do dono, 30 a 38 s. Vai no horário de 12:15 (Video 2 do dia) na maioria dos dias. CTA DIAGNÓSTICO de 2 a 3 vezes por semana; nos outros, salvar/seguir.
 
 ## Série 1 · Qual IA pro seu tipo de negócio
-1. 3 IAs pra salão e barbearia (agenda, lembrete, post)
+1. ✅ (08/12, producao/09-ia-salao) 3 IAs pra salão e barbearia (agenda, lembrete, post)
 2. 3 IAs pra loja e comércio (atendimento no WhatsApp, descrição de produto, estoque)
 3. 3 IAs pra escritório de contabilidade e advocacia (ler documento, resumir, responder cliente)
 4. 3 IAs pra restaurante e delivery (cardápio, pedido no WhatsApp, avaliação)

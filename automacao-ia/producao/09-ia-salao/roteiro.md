@@ -1,0 +1,27 @@
+# IA no seu negócio #1 — 3 IAs pro seu salão (Video 2 do dia 08/12, 12:15)
+
+- **Série:** "IA no seu negócio" (regra 32), série 1 item 1 (`negocios/consultoria-ia/pautas.md`). **Formato:** BALLES (`motor/compor_balles.py`, ESPEC em `cena.py`).
+- **Duração:** 37,1 s. **Voz:** dono (ElevenLabs, 591 créditos). **CTA:** terça = salvar/seguir + comentar 1, 2 ou 3 (DIAGNÓSTICO só seg, qua, sex).
+- **Aprovação:** autonomia (autorização permanente do dono, 07/12).
+
+## Ganchos (nota)
+| # | Gancho | Nota |
+|---|---|---|
+| A | "Três IAs que trabalham no seu salão enquanto você corta cabelo." | **9** ✅ (resultado primeiro, não pressupõe nada) |
+| B | "Seu salão pode responder cliente de madrugada." | 8 |
+| C | "Você usa IA no seu salão?" | 4 (pergunta que se responde com não) |
+
+## Números e fontes
+| Número | Fonte 1 | Fonte 2 |
+|---|---|---|
+| ChatGPT grátis (texto sem limite no plano grátis) | TechRepublic, "What Is Free on ChatGPT in 2026?" | Engadget, "ChatGPT: what's free in 2026" |
+| Canva grátis: até 20 usos de IA por mês | Central de ajuda do Canva (ai-access) | Krea, "Is Canva free" (2026) |
+| Atendente com IA: ferramentas prontas R$ 99 a R$ 499/mês | SocialHub, guia 2026 | páginas de planos do Asaas (R$ 259,70 e R$ 499,90) |
+| post em 2 min* | exemplo* | tempo ilustrativo |
+
+## Fala
+Três IAs que trabalham no seu salão enquanto você corta cabelo.
+Um: o ChatGPT, de graça. Ele escreve as respostas prontas de preço e horário pro seu WhatsApp.
+Dois: o Canva, também grátis, com até vinte usos de IA por mês. Faz o post de antes e depois em dois minutos. Salva esse vídeo pra não esquecer.
+Três: uma atendente com IA no WhatsApp. Essa é paga, a partir de uns cem reais por mês. Ela responde e marca horário até de madrugada.
+Segue o perfil pra receber as três de amanhã. E me conta: qual dessas você usaria primeiro? Comenta um, dois ou três.
