@@ -39,11 +39,16 @@ Post: domingo 13/12/2026, canal Peça por Peça. Feita em 08/12/2026, **sem gast
 | mascote no centro-direita, olhos arregalados de susto | OK (A: frente; B: olhando o tanque) |
 | controle neon com faíscas azul elétrico e magenta | OK |
 | rua ensolarada estilo Miami se quebrando em wireframe azul | OK (lado esquerdo) |
-| tanque enorme se materializando no ar em blocos de glitch acima de viaturas assustadas | OK, com ressalva: o tanque fica à esquerda, logo abaixo do texto (a parte de cima da torre encosta na 2ª linha), para o alto à esquerda ficar livre |
+| tanque enorme se materializando no ar em blocos de glitch acima de viaturas assustadas | OK: o tanque fica à esquerda, logo abaixo do texto, para o alto à esquerda ficar livre (na A a parte de cima da torre encosta na 2ª linha; na B fica toda abaixo) |
 | luz cinematográfica, palmeiras do pôr do sol desfocadas | OK (sol baixo + contorno quente + luz neon do controle) |
 | área do alto à esquerda limpa para a tipografia | OK |
 | sem texto, marca d'água ou logo na imagem base | OK (nada de marca da Rockstar, nem nas viaturas) |
 | tipografia "QUEBROU" branco / "O GTA 6" amarelo #FFD400, ultra-bold condensada, contorno preto grosso + sombra suave | OK (Anton) |
+
+## Ajustes pedidos pelo dono (08/12, após aprovar A e B)
+1. Capa B: tanque mais baixo e mais perto do centro (z 1,6 → 1,15; x −3,0 → −2,5) e girado com o canhão para a direita (−150° → −60°). Agora a torre e o canhão ficam **abaixo** do "O GTA 6" e o tanque é reconhecível no 320x180.
+2. A e B: faíscas do controle reduzidas em ~20 %: 22 → 18 barras e comprimento 0,18–0,45 → 0,15–0,36. Os botões e o formato do controle ficam mais nítidos.
+Tipografia igual (mesmo `compor_capa.py`); miniaturas 320x180 conferidas.
 
 ## Ressalvas
 - O tanque é de desenho (cartoon), não realista; é proposital para combinar com o Pixel.

@@ -128,7 +128,7 @@ def faiscas(centro, n=26, r0=0.35, r1=1.6, seed=7):
         cc = CIANO if k % 2 == 0 else MAGENTA
         ang = rnd.uniform(0, 2 * math.pi); el = rnd.uniform(-0.7, 0.25)
         dvec = Vector((math.cos(ang) * math.cos(el), -abs(math.sin(ang)) * 0.4 * math.cos(el), math.sin(el))).normalized()
-        L = rnd.uniform(0.18, 0.45); dist = rnd.uniform(r0, r1)
+        L = rnd.uniform(0.15, 0.36); dist = rnd.uniform(r0, r1)
         p = Vector(centro) + dvec * dist
         sp = caixa(_id("fai"), tuple(p), (L, 0.035, 0.035), cc, unico="fai" + str(cc[0]))
         sp.rotation_mode = "QUATERNION"; sp.rotation_quaternion = dvec.to_track_quat("X", "Z")
@@ -177,7 +177,7 @@ if VAR == "A":
     TQ = (-2.8, 4.4, 1.25); TQ_ROT = (math.radians(-8), math.radians(10), math.radians(-30)); TQ_S = 0.78
     CARROS = [((-4.0, 2.4, 0), 35, 0.75, 14), ((-1.1, 2.9, 0), 150, 0.75, -10), ((-6.5, 6.5, 0), -40, 0.8, 8)]
 else:
-    TQ = (-3.0, 5.4, 1.6); TQ_ROT = (math.radians(-8), math.radians(12), math.radians(-150)); TQ_S = 0.8
+    TQ = (-2.5, 5.4, 1.15); TQ_ROT = (math.radians(-8), math.radians(10), math.radians(-60)); TQ_S = 0.8
     CARROS = [((-3.6, 2.6, 0), 140, 0.75, -12), ((-0.9, 3.4, 0), 20, 0.75, 10), ((-6.2, 5.5, 0), -60, 0.8, 0)]
 tq, partes = tanque("tanque", TQ, TQ_S); tq.rotation_euler = TQ_ROT
 # tanque "carregando": frente sólida; a traseira ainda é só malha azul; fatia magenta deslocada (glitch de cor)
@@ -225,7 +225,7 @@ ln = esfera("lingua", (0, 0, 0), 0.06, (0.95, 0.40, 0.45, 1), sub=2); filho(pesc
 # faíscas do controle (posição no mundo)
 bpy.context.view_layer.update()
 cw = ctl.matrix_world.translation
-faiscas(tuple(cw), n=22, r0=0.4, r1=1.0, seed=11 if VAR == "A" else 21)
+faiscas(tuple(cw), n=18, r0=0.4, r1=1.0, seed=11 if VAR == "A" else 21)
 
 # ---------------------------------------------------------------- câmera
 cam, alvo, cam_key, plano = camera_cartoon(lens=30)
