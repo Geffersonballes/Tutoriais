@@ -6,7 +6,7 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 e conta ao dono o que é novo.
 
 ## 2026-12-08 — Frase de seguir volta a ter "de amanhã"
-- **O que é:** o dono pediu para manter "de amanhã": na fala "Segue pra ver as novidades de inteligência artificial de amanhã"; no cartão e na capa "Segue pra ver as novidades de amanhã" (`compor_balles.py`, `capa_dono.py`, regra 35 e tarefa das 04:40 atualizadas).
+- **O que é:** o dono pediu para manter "de amanhã": "Segue pra ver as novidades de amanhã" em tudo (fala, cartão, capa e legenda) (`compor_balles.py`, `capa_dono.py`, regra 35 e tarefa das 04:40 atualizadas).
 - **No que ajuda:** cria a expectativa de voltar no dia seguinte.
 - **O que muda:** **Sessão da Parte 1:** usa a frase nova. Dono e sessão principal: nada muda.
 
