@@ -44,7 +44,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Filtro extra para a Awin (08/12): barra erótico, fumo, arma, fogos e brinquedo de bebê, além do NBCAL — revisão: teste local OK
 - ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
 - ✅ Aviso de aprovações (08/12): o relatório diário diz quais lojas aprovaram na Awin desde ontem (API oficial, `AWIN_API_TOKEN` + `AWIN_PUBLISHER_ID`) — revisão: teste local OK; falta o token na VPS
-- 👉 Gerar o token em Awin → API Credentials e pôr na VPS — resp.: dono
+- ✅ Token da Awin na VPS (08/12): `./robo.sh redes` mostra "aprovaram você (API): Carraro BR, Clovis Calçados BR, Phyto (BR)"; liberadas: Carraro e Clovis — revisão: print do dono
 - ✅ Regra 41 (08/12): loja só posta com a liberação do dono; lojas novas no relatório diário; `./robo.sh redes` — revisão: testes locais OK
 - ✅ 1º feed gerado (08/12, Carraro): 1.638 produtos em estoque, **nenhum com desconto** no feed, então nada sai dela; robô aceita o formato Google — revisão: feed real testado aqui
 - ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no Git) — resp.: dono
