@@ -44,7 +44,8 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Filtro extra para a Awin (08/12): barra erótico, fumo, arma, fogos e brinquedo de bebê, além do NBCAL — revisão: teste local OK
 - ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
 - ✅ Regra 41 (08/12): loja só posta com a liberação do dono; lojas novas no relatório diário; `./robo.sh redes` — revisão: testes locais OK
-- ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no chat) — resp.: dono
+- ✅ 1º feed gerado (08/12, Carraro): 1.638 produtos em estoque, **nenhum com desconto** no feed, então nada sai dela; robô aceita o formato Google — revisão: feed real testado aqui
+- ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no Git) — resp.: dono
 - ⬜ Liberar as 3 aprovadas pelo dono: `./robo.sh redes liberar Clovis Carraro Phyto` — resp.: dono
 - ✅ Lomadee (08/12): conta no CNPJ, canais "Achadinhos da Lay WhatsApp" e Instagram ativos; SHEIN, Mobly e Dyson permitem grupos de WhatsApp — revisão: relatório do Claude do PC conferido pelo dono
 - ✅ Código Lomadee pronto (08/12): `robo/lomadee.py` usa a API oficial (catálogo das marcas em segundo plano + link curto do canal do WhatsApp na hora de postar); ~20% dos posts (`LOMADEE_PROPORCAO`) — revisão: testes locais com dados de exemplo OK; falta a chave real

@@ -16,6 +16,7 @@ import gzip
 import io
 import json
 import os
+import re
 import time
 
 import requests
@@ -28,9 +29,9 @@ ARQUIVO = os.path.join(os.path.dirname(config.BANCO) or ".", "awin_feed.csv.gz")
 
 
 def _num(t) -> float:
-    t = (t or "").replace("R$", "").replace(" ", "").strip()
-    if "," in t and "." in t:
-        t = t.replace(".", "").replace(",", ".")
+    t = re.sub(r"[^0-9.,]", "", t or "")  # "344.07 BRL", "R$ 1.299,90"
+    if "," in t and "." in t:  # o separador que vem por último é o dos centavos
+        t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
     elif "," in t:
         t = t.replace(",", ".")
     try:
@@ -65,20 +66,27 @@ def _texto(dados: bytes) -> str:
 
 
 def converter(l: dict) -> dict | None:
-    """Uma linha do feed → oferta no mesmo formato da Shopee. None se faltar o essencial."""
-    nome, link = (l.get("product_name") or "").strip(), (l.get("aw_deep_link") or "").strip()
-    imagem = (l.get("merchant_image_url") or l.get("aw_image_url") or "").strip()
-    por = _num(l.get("search_price") or l.get("store_price"))
-    de = max(_num(l.get("rrp_price")), _num(l.get("product_price_old")))
+    """Uma linha do feed → oferta no mesmo formato da Shopee. None se faltar o essencial.
+    Aceita o formato Awin (product_name, search_price, rrp_price...) e o formato Google (title, price, sale_price...)."""
+    if (l.get("adult") or "").strip().lower() in ("yes", "true", "1", "sim"):
+        return None
+    nome = (l.get("product_name") or l.get("title") or "").strip()
+    link = (l.get("aw_deep_link") or "").strip()
+    imagem = (l.get("merchant_image_url") or l.get("aw_image_url") or l.get("image_link") or "").strip()
+    if l.get("sale_price"):  # formato Google: price = preço cheio, sale_price = promoção
+        por, de = _num(l.get("sale_price")), _num(l.get("price"))
+    else:
+        por = _num(l.get("search_price") or l.get("store_price") or l.get("price"))
+        de = max(_num(l.get("rrp_price")), _num(l.get("product_price_old")))
     if not (nome and link and imagem and por > 0):
         return None
-    estoque = (l.get("in_stock") or l.get("stock_status") or "1").strip().lower()
-    if estoque in ("0", "no", "false", "out of stock", "fora de estoque"):
+    estoque = (l.get("in_stock") or l.get("stock_status") or l.get("availability") or "1").strip().lower()
+    if estoque in ("0", "no", "false", "out of stock", "out_of_stock", "fora de estoque", "discontinued"):
         return None
     de = de if de > por else por
-    loja = (l.get("merchant_id") or "0").strip()
-    return {"id": f"awin:{loja}:" + (l.get("aw_product_id") or link)[:60], "loja_id": loja,
-            "loja": (l.get("merchant_name") or "awin").strip(),
+    loja = (l.get("merchant_id") or l.get("advertiser_id") or "0").strip()
+    return {"id": f"awin:{loja}:" + (l.get("aw_product_id") or l.get("id") or link)[:60], "loja_id": loja,
+            "loja": (l.get("merchant_name") or l.get("advertiser_name") or "awin").strip(),
             "nome": nome, "preco": por, "preco_antigo": de,
             "desconto": round((1 - por / de) * 100) if de > por else 0,
             "imagem": imagem, "link": link, "link_produto": "", "nota": 0, "vendas": 0, "comissao": 0,
