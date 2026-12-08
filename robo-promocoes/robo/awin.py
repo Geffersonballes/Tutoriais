@@ -109,7 +109,8 @@ def lojas_decididas() -> dict:
             d = json.load(f)
     except (OSError, ValueError):
         d = {}
-    return {"liberadas": d.get("liberadas", []), "bloqueadas": d.get("bloqueadas", []), "vistas": d.get("vistas", {})}
+    return {"liberadas": d.get("liberadas", []), "bloqueadas": d.get("bloqueadas", []), "vistas": d.get("vistas", {}),
+            "aprovadas_awin": d.get("aprovadas_awin", [])}
 
 
 def _gravar_lojas(d: dict) -> None:
@@ -171,3 +172,26 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
     # Mesma ideia da regra 40: economia em reais primeiro (sem vendas no feed).
     saida.sort(key=lambda o: o["preco_antigo"] - o["preco"], reverse=True)
     return saida
+
+
+def checar_aprovacoes() -> list[str]:
+    """Pergunta à API oficial da Awin quais lojas aprovaram a conta (relationship=joined) e devolve as NOVAS
+    desde a última checagem. Precisa de AWIN_API_TOKEN (página API Credentials da Awin) e AWIN_PUBLISHER_ID."""
+    if not (config.AWIN_API_TOKEN and config.AWIN_PUBLISHER_ID):
+        return []
+    try:
+        r = requests.get(f"https://api.awin.com/publishers/{config.AWIN_PUBLISHER_ID}/programmes",
+                         params={"relationship": "joined", "countryCode": "BR"}, timeout=40,
+                         headers={"Authorization": f"Bearer {config.AWIN_API_TOKEN}"})
+        r.raise_for_status()
+        progs = r.json()
+    except (requests.RequestException, ValueError) as e:
+        print(f"[awin] não consegui checar as aprovações ({type(e).__name__})")
+        return []
+    nomes = sorted({(p.get("name") or "").strip() for p in progs if p.get("name")})
+    d = lojas_decididas()
+    conhecidas = set(d.get("aprovadas_awin", []))
+    novas = [n for n in nomes if n not in conhecidas]
+    d["aprovadas_awin"] = nomes
+    _gravar_lojas(d)
+    return novas if conhecidas else []  # 1ª checagem: só registra, não avisa tudo de uma vez

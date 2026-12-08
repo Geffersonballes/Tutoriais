@@ -40,6 +40,15 @@ def montar() -> str:
                 linhas.append(f"   Saíram: {', '.join(m['sairam'][:8])}")
     except Exception:  # noqa: BLE001
         pass
+    if config.AWIN_API_TOKEN:
+        try:
+            from . import awin
+            novas = awin.checar_aprovacoes()
+            if novas:
+                linhas.append(f"🎉 Awin: {len(novas)} loja(s) aprovaram você desde ontem: " + ", ".join(novas[:15]))
+                linhas.append("   Para entrarem no robô: incluir no Create-a-Feed (trocar o link) e liberar (regra 41)")
+        except Exception:  # noqa: BLE001
+            pass
     if config.AWIN_FEED_URL:
         try:
             from . import awin

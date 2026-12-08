@@ -9,6 +9,14 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-08 — Awin: o relatório avisa quais lojas aprovaram
+
+- **O que é:** com `AWIN_API_TOKEN` e `AWIN_PUBLISHER_ID` no `.env`, o robô pergunta todo dia à API oficial da Awin
+  quais lojas aprovaram a conta e põe as **novas** no relatório das 8h. `./robo.sh redes` também mostra a lista.
+- **No que ajuda:** ninguém precisa abrir o painel da Awin para saber quem aprovou.
+- **O que muda para cada um:** o dono traz a lista para a sessão principal, que baixa o feed da loja e diz quantas
+  ofertas reais ela teria; o dono decide (regra 41).
+
 ## 2026-12-08 — Regra 41: loja da Awin só posta com a liberação do dono
 
 - **O que é:** mesmo aprovada pela Awin, uma loja só entra no grupo depois que o dono libera. Loja nova que aparece no

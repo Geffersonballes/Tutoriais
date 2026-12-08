@@ -413,6 +413,11 @@ def cmd_redes(args) -> None:
     print("\nAwin — liberadas:", ", ".join(d["liberadas"]) or "nenhuma")
     print("Awin — bloqueadas:", ", ".join(d["bloqueadas"]) or "nenhuma")
     print("Awin — esperando sua decisão:", ", ".join(awin.lojas_pendentes()) or "nenhuma")
+    if config.AWIN_API_TOKEN:
+        novas = awin.checar_aprovacoes()
+        print("Awin — aprovaram você (API):", ", ".join(awin.lojas_decididas()["aprovadas_awin"]) or "nenhuma")
+        if novas:
+            print("   novas desde a última checagem:", ", ".join(novas))
     print("Lomadee — marcas em uso (LOMADEE_MARCAS):", config.LOMADEE_MARCAS or "nenhuma")
 
 

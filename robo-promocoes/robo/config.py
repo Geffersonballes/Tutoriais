@@ -73,6 +73,9 @@ AMAZON_TAG = os.getenv("AMAZON_TAG", "").strip()
 # Awin (C&A, Renner, Nike...): link(s) de download do Create-a-Feed (têm chave: só no .env). Vazio = desligado.
 # Lojas com formatos de feed diferentes (Awin e Google) exigem links separados: ponha os dois, separados por espaço.
 AWIN_FEED_URL = os.getenv("AWIN_FEED_URL", "").strip()
+# Aviso de lojas que aprovaram (relatório diário): token da página "API Credentials" da Awin e o nº do publisher.
+AWIN_API_TOKEN = os.getenv("AWIN_API_TOKEN", "").strip()
+AWIN_PUBLISHER_ID = os.getenv("AWIN_PUBLISHER_ID", "").strip()
 AWIN_FEED_HORAS = float(os.getenv("AWIN_FEED_HORAS", "6"))
 AWIN_DESCONTO_MINIMO = int(os.getenv("AWIN_DESCONTO_MINIMO", "20"))
 # Parte dos posts que vem da Awin quando há oferta dela (0.3 = ~3 em cada 10). O resto segue na Shopee.
