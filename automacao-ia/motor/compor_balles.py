@@ -156,7 +156,13 @@ def rodar(AQUI, E):
     def d_segue(im, t, seg, c, x, y, w):
         r = cartao(im, t, quando(seg, c), x, y, w, c.get("h", 130))
         if not r: return
-        d, x, y = r; icone(d, x + 30, y + 34, "ciano", "↗"); d.text((x + 108, y + 44), c.get("texto", "Todo dia 3 novidades de IA · segue"), font=fonte(32, "Bold"), fill=BRANCO)
+        d, x, y = r
+        if c.get("foto", "texto" not in c):
+            from capa_dono import avatar
+            im.alpha_composite(avatar(84), (x + 24, y + 23)); d.text((x + 126, y + 26), "@geffersonballes", font=fonte(24, "SemiBold"), fill=CIANO)
+            d.text((x + 126, y + 60), c.get("texto", "Segue pra ver as novidades de amanhã"), font=fonte(32, "Bold"), fill=BRANCO)
+        else:
+            icone(d, x + 30, y + 34, "ciano", "↗"); d.text((x + 108, y + 44), c.get("texto", "Todo dia 3 novidades de IA · segue"), font=fonte(32, "Bold"), fill=BRANCO)
 
     DES = {"titulo": d_titulo, "kpi": d_kpi, "lista": d_lista, "travado": d_travado, "presta": d_presta, "enquete": d_enquete, "segue": d_segue}
     ALT = {"titulo": 190, "kpi": 320, "lista": 600, "travado": 440, "presta": 900, "enquete": 760, "segue": 130}
