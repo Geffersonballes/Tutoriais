@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Carrosséis 2 por semana e proposta "Âncora BALLES" (rosto do dono)
+- **O que é:** o dono liberou os carrosséis informativos e quer aparecer com o rosto 2 vezes por semana, com autoridade e na identidade BALLES. A tarefa das 04:40 passa a fazer 1 carrossel informativo às quartas e sábados (12:15, 0 crédito). Proposta do formato com rosto e mockup em `automacao-ia/dono-na-camera/formato-ancora/`.
+- **No que ajuda:** mais salvamentos (carrossel) e mais confiança e seguidores (rosto real), sem gastar crédito de voz.
+- **O que muda:** **Dono:** aprova o formato Âncora e escolhe os 2 dias; grava 5 minutos por vídeo. **Sessão da Parte 1:** carrossel qua/sáb; edita os vídeos com rosto. **Sessão principal:** nada muda.
+
 ## 2026-12-08 — Regra 34: 2 vídeos por dia, só notícias de IA (consultoria suspensa)
 - **O que é:** decisão do dono: a partir de 09/12, só 2 vídeos por dia (07:30 e 19:30), apenas notícias e novidades do mundo da IA. Sai a série "IA no seu negócio" e o CTA DIAGNÓSTICO; a regra 32 fica suspensa (a oferta e o guia de estudo ficam guardados). A tarefa das 04:40 foi atualizada. Continua a regra 33 (pronúncia, aviso de Brasil, frase final).
 - **No que ajuda:** foco em autoridade com notícias e ~1.200 créditos por dia em vez de ~1.800: o saldo (~18 mil) chega perto da renovação (~25/12).
