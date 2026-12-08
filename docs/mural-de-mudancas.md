@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Regra 34: 2 vídeos por dia, só notícias de IA (consultoria suspensa)
+- **O que é:** decisão do dono: a partir de 09/12, só 2 vídeos por dia (07:30 e 19:30), apenas notícias e novidades do mundo da IA. Sai a série "IA no seu negócio" e o CTA DIAGNÓSTICO; a regra 32 fica suspensa (a oferta e o guia de estudo ficam guardados). A tarefa das 04:40 foi atualizada. Continua a regra 33 (pronúncia, aviso de Brasil, frase final).
+- **No que ajuda:** foco em autoridade com notícias e ~1.200 créditos por dia em vez de ~1.800: o saldo (~18 mil) chega perto da renovação (~25/12).
+- **O que muda:** **Dono:** posta 2 vídeos por dia. **Sessão da Parte 1:** produz só 2 notícias por dia, sem CTA de negócio. **Sessão principal:** nada muda.
+
 ## 2026-12-08 — Regra 33: correções do dono nos vídeos de IA (CTA da consultoria, frase final, pronúncia, Brasil)
 - **O que é:** o dono revisou os vídeos de 08/12 e pediu: (a) vídeo de dica/uso de IA sempre termina com o CTA DIAGNÓSTICO da consultoria; (b) frase final "Segue pra ver as três novidades sobre IAs de amanhã"; (c) "IAs" escrito "iás" no texto da voz (ela falava "ai-eis"); (d) dizer quando algo ainda não chegou ao Brasil. Os 3 vídeos de 08/12 foram refeitos (1.937 créditos) e a tarefa das 04:40 foi atualizada. Novo compositor genérico `automacao-ia/motor/compor_balles.py` (ESPEC em cena.py).
 - **No que ajuda:** todo vídeo de dica vira porta de entrada da consultoria; menos retrabalho de pronúncia.

@@ -17,3 +17,6 @@ Como gravar: `GUIA_GRAVACAO.md`. Edição no formato BALLES (`motor/painel.py`),
 | Dia | Horário | Post | Onde |
 |---|---|---|---|
 | Qua 09/12 | 12:15 | Carrossel 01 · 5 IAs grátis (no lugar do Video 2 do dia) | `automacao-ia/carrossel/01-5-ias-gratis/` (lâminas + legenda.md) |
+
+## Atualização 08/12 (regra 34)
+O dono decidiu: só 2 vídeos por dia, só notícias de IA, sem puxar para negócio. O carrossel 01 (5 IAs grátis, qua 09/12) e os vídeos com o dono (04, 05, 06) ficam **opcionais**: só entram se o dono pedir. Os CTAs de negócio (AGENTES, IA, DIAGNÓSTICO) estão suspensos.
