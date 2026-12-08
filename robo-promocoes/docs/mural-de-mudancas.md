@@ -9,6 +9,17 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-08 — Lomadee: SHEIN, Mobly e Dyson no automático pela API oficial
+
+- **O que é:** o robô lê o catálogo das marcas aprovadas na Lomadee (`LOMADEE_MARCAS`) em segundo plano, a cada 6 h,
+  e na hora de postar gera o link curto (lmdee.link) do **canal do WhatsApp**. Se esse canal não tiver link, ele não
+  posta com o link de outro canal. Mesmos filtros da Awin: desconto real, proibidos, repetidos e lojas alternadas.
+  Cerca de 20% dos posts (`LOMADEE_PROPORCAO`) vêm da Lomadee.
+- **No que ajuda:** a SHEIN entra no grupo sem usar login nem cookie, pelo caminho oficial.
+- **O que muda para cada um:**
+  - **Dono:** cria a chave da API no painel e põe no `.env` da VPS.
+  - **Próximos clientes:** criam um canal "WhatsApp" na Lomadee antes de gerar a chave.
+
 ## 2026-12-07 — Awin: lojas novas no automático pelo feed oficial
 
 - **O que é:** o robô lê o feed oficial de produtos da Awin (SHEIN BR, C&A, Renner, Nike, KaBuM e as outras lojas que

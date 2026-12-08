@@ -307,16 +307,16 @@ def postar_top_se_for_hora() -> None:
         log(f"Top do dia postado em {grupo}")
 
 
-def ofertas_awin() -> list[dict]:
-    """Ofertas do feed da Awin ainda não postadas (nem parecidas), sem NBCAL; alterna as lojas."""
-    from . import awin
+def ofertas_rede(rede: str = "awin") -> list[dict]:
+    """Ofertas de uma rede (awin ou lomadee) ainda não postadas (nem parecidas), sem proibidos; alterna as lojas."""
+    from . import awin, lomadee
     from .mineracao import PROIBIDOS_NO_PRODUTO
     try:
-        todas = awin.ofertas()
-    except Exception as e:  # feed fora do ar ou mudou: segue com a Shopee
-        log(f"Awin: feed com problema ({type(e).__name__}); sigo com a Shopee")
+        todas = (lomadee if rede == "lomadee" else awin).ofertas()
+    except Exception as e:  # fora do ar ou mudou: segue com a Shopee
+        log(f"{rede}: problema ({type(e).__name__}); sigo com a Shopee")
         return []
-    # Na Awin entram lojas de todo tipo: além do NBCAL, barra erótico, fumo, arma, fogos e brinquedo de bebê.
+    # Nas redes entram lojas de todo tipo: além do NBCAL, barra erótico, fumo, arma, fogos e brinquedo de bebê.
     barrados = PROIBIDOS_NO_PRODUTO + ("erótic", "erotic", "sex shop", "sexshop", "vibrador", "lubrificante íntimo",
                                        "gel íntimo", "lingerie sensual", "fantasia sensual", "vape", "pod descartável",
                                        "cigarro", "narguilé", "arma de", "airsoft", "munição", "fogos de artifício",
@@ -324,8 +324,8 @@ def ofertas_awin() -> list[dict]:
     boas = [o for o in todas if not historico.ja_postado(o["id"]) and not historico.parecido_postado(o["nome"])
             and not any(x in o["nome"].lower() for x in barrados)]
     ultima = next((p["id"].split(":")[1] for p in historico.recentes(24) if p["id"].count(":") >= 2
-                   and p["id"].startswith("awin:")), "")
-    boas.sort(key=lambda o: o["loja_id"] == ultima)  # outra loja primeiro, para variar (sort estável)
+                   and p["id"].startswith(rede + ":")), "")
+    boas.sort(key=lambda o: str(o["loja_id"]).startswith(ultima) if ultima else False)  # outra loja primeiro, para variar (sort estável)
     return boas[:20]
 
 
@@ -337,10 +337,19 @@ def postar_uma() -> bool:
                and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]  # NBCAL vale também na planilha
     if ofertas:
         log(f"Fila manual: {len(ofertas)} item(ns) para hoje")
-    if not ofertas and config.AWIN_FEED_URL and random.random() < config.AWIN_PROPORCAO:
-        ofertas = ofertas_awin()
+    sorteio = random.random()
+    if not ofertas and config.AWIN_FEED_URL and sorteio < config.AWIN_PROPORCAO:
+        ofertas = ofertas_rede("awin")
         if ofertas:
             log(f"Awin: {len(ofertas)} oferta(s) no feed; vai a de {ofertas[0]['loja']}")
+    elif not ofertas and config.LOMADEE_API_KEY and sorteio < config.AWIN_PROPORCAO + config.LOMADEE_PROPORCAO:
+        from . import lomadee
+        for o in ofertas_rede("lomadee")[:3]:  # gera o link na hora; se falhar, tenta a próxima
+            o["link"] = lomadee.gerar_link(o)
+            if o["link"]:
+                ofertas = [o]
+                log(f"Lomadee: vai a de {o['loja']}")
+                break
     if not ofertas and config.SHOPEE_APP_ID:
         ofertas = candidatas()
     if not ofertas:

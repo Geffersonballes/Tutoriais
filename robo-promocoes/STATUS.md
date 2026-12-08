@@ -44,7 +44,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ✅ Filtro extra para a Awin (08/12): barra erótico, fumo, arma, fogos e brinquedo de bebê, além do NBCAL — revisão: teste local OK
 - ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
 - ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no chat) — resp.: dono
-- ⬜ Lomadee (mesmo esquema) — resp.: dono + sessão principal
+- ✅ Lomadee (08/12): conta no CNPJ, canais "Achadinhos da Lay WhatsApp" e Instagram ativos; SHEIN, Mobly e Dyson permitem grupos de WhatsApp — revisão: relatório do Claude do PC conferido pelo dono
+- ✅ Código Lomadee pronto (08/12): `robo/lomadee.py` usa a API oficial (catálogo das marcas em segundo plano + link curto do canal do WhatsApp na hora de postar); ~20% dos posts (`LOMADEE_PROPORCAO`) — revisão: testes locais com dados de exemplo OK; falta a chave real
+- 👉 Criar a chave em Credenciais de API (products:read, brands:read, shortener:write) e pôr `LOMADEE_API_KEY` no `.env` da VPS (nunca no chat) — resp.: dono
 
 ## A3. Magalu (Influenciador Magalu)
 **Próximo passo:** dono põe os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`; depois cola links da Magalu na planilha.

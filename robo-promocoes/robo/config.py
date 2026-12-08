@@ -76,6 +76,14 @@ AWIN_FEED_HORAS = float(os.getenv("AWIN_FEED_HORAS", "6"))
 AWIN_DESCONTO_MINIMO = int(os.getenv("AWIN_DESCONTO_MINIMO", "20"))
 # Parte dos posts que vem da Awin quando há oferta dela (0.3 = ~3 em cada 10). O resto segue na Shopee.
 AWIN_PROPORCAO = float(os.getenv("AWIN_PROPORCAO", "0.3"))
+# Lomadee (SHEIN, Mobly, Dyson...): chave da API oficial (products:read, brands:read, shortener:write). Só no .env.
+LOMADEE_API_KEY = os.getenv("LOMADEE_API_KEY", "").strip()
+LOMADEE_MARCAS = os.getenv("LOMADEE_MARCAS", "SHEIN,Mobly,Dyson").strip()
+LOMADEE_CANAL = os.getenv("LOMADEE_CANAL", "WhatsApp").strip()  # parte do nome do canal criado na Lomadee
+LOMADEE_HORAS = float(os.getenv("LOMADEE_HORAS", "6"))
+LOMADEE_PAGINAS = int(os.getenv("LOMADEE_PAGINAS", "10"))  # x 100 produtos por marca
+LOMADEE_DESCONTO_MINIMO = int(os.getenv("LOMADEE_DESCONTO_MINIMO", "20"))
+LOMADEE_PROPORCAO = float(os.getenv("LOMADEE_PROPORCAO", "0.2"))
 MAGALU_PARTNER_ID = os.getenv("MAGALU_PARTNER_ID", "").strip()
 MAGALU_PROMOTER_ID = os.getenv("MAGALU_PROMOTER_ID", "").strip()
 
