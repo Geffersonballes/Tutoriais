@@ -5,6 +5,10 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Regra 33: correções do dono nos vídeos de IA (CTA da consultoria, frase final, pronúncia, Brasil)
+- **O que é:** o dono revisou os vídeos de 08/12 e pediu: (a) vídeo de dica/uso de IA sempre termina com o CTA DIAGNÓSTICO da consultoria; (b) frase final "Segue pra ver as três novidades sobre IAs de amanhã"; (c) "IAs" escrito "iás" no texto da voz (ela falava "ai-eis"); (d) dizer quando algo ainda não chegou ao Brasil. Os 3 vídeos de 08/12 foram refeitos (1.937 créditos) e a tarefa das 04:40 foi atualizada. Novo compositor genérico `automacao-ia/motor/compor_balles.py` (ESPEC em cena.py).
+- **No que ajuda:** todo vídeo de dica vira porta de entrada da consultoria; menos retrabalho de pronúncia.
+- **O que muda:** **Dono:** responde quem comentar DIAGNÓSTICO com o Direct pronto. **Sessão da Parte 1:** segue a regra 33 em todo vídeo. **Sessão principal:** nada muda.
 ## 2026-12-08 — V44: YouTube com grade própria (Shorts 12:00 e 18:00, longos qua/dom 19:00) e sem cortes da Kick, até 29/12
 - **O que é:** regra temporária do dono (08/12 a 29/12; em 29/12 a sessão principal pergunta se mantém). Shorts do YouTube: 2 por dia, às 12:00 e 18:00, cada um num post só de YouTube (marca 8356514). Longos: 2 longos 3D de games por semana, quarta e domingo às 19:00 (09/12, 13/12, 16/12, 20/12, 23/12 e 27/12); de 10 a 12/12 sem longo; acabam o longo diário e o longo de cortes. Nenhum corte da Kick no YouTube: rotinas de cortes desligadas em 08/12 e os 7 cortes de 08 e 09/12 viraram rascunho (não apagar, não publicar). TikTok, Facebook e Instagram seguem às 10:00, 15:30 e 21:30; Kwai parado. As partes de YouTube da V38/V40 ficam suspensas (texto mantido).
 - **No que ajuda:** o YouTube ganha horários próprios e foco em longos 3D de games, sem material de terceiros da Kick no canal.
