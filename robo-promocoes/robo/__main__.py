@@ -316,8 +316,13 @@ def ofertas_awin() -> list[dict]:
     except Exception as e:  # feed fora do ar ou mudou: segue com a Shopee
         log(f"Awin: feed com problema ({type(e).__name__}); sigo com a Shopee")
         return []
+    # Na Awin entram lojas de todo tipo: além do NBCAL, barra erótico, fumo, arma, fogos e brinquedo de bebê.
+    barrados = PROIBIDOS_NO_PRODUTO + ("erótic", "erotic", "sex shop", "sexshop", "vibrador", "lubrificante íntimo",
+                                       "gel íntimo", "lingerie sensual", "fantasia sensual", "vape", "pod descartável",
+                                       "cigarro", "narguilé", "arma de", "airsoft", "munição", "fogos de artifício",
+                                       "brinquedo bebê", "brinquedo bebe", "mordedor")
     boas = [o for o in todas if not historico.ja_postado(o["id"]) and not historico.parecido_postado(o["nome"])
-            and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]
+            and not any(x in o["nome"].lower() for x in barrados)]
     ultima = next((p["id"].split(":")[1] for p in historico.recentes(24) if p["id"].count(":") >= 2
                    and p["id"].startswith("awin:")), "")
     boas.sort(key=lambda o: o["loja_id"] == ultima)  # outra loja primeiro, para variar (sort estável)
