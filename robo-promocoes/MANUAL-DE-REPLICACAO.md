@@ -264,6 +264,15 @@ Plano (cliente #1 decidiu: Instagram **novo** "Achadinhos da Lay", com postagem 
 - **Termos de uso para o cliente:** a Evolution API não é a API oficial do WhatsApp (risco de
   banimento, por conta do cliente); o cliente usa a **própria** conta de afiliado; preços
   sujeitos a alteração; LGPD dos membros dos grupos.
+- **Robô de passagens e milhas (2º produto, ideia do dono em 08/12/2026; lembrete agendado para 22/12/2026):**
+  segunda marca e segundo grupo, de "passagem barata" e "milhas em promoção", nichos que crescem e engajam muito.
+  Reaproveita busca, filtros, regras e postagem. Falta: (1) fonte de ofertas de viagem (setor Viagem da Awin e
+  outras redes); (2) regras próprias: preço muda em minutos (conferir na hora de postar) e cartão de crédito é
+  produto financeiro (cuidado legal maior, passa pela `promo-conformidade`). **Quando:** depois que o Achadinhos
+  rodar sozinho (Awin no automático e Amazon com a Creators API). Vira mais um modelo para vender a clientes.
+- **Milhas no grupo da Lay (desde já):** (a) os "shoppings" da Livelo, Esfera e Smiles podem levar a comissão,
+  porque vale o último clique; por isso não marcamos "Fidelidade" na Awin; (b) quando uma loja divulgada der pontos
+  em dobro, dá para citar no post como motivo extra, como tempero e não como foco.
 
 ---
 
