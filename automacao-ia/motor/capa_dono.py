@@ -61,5 +61,5 @@ def capa_padrao(linhas, selo_txt="IA DO DIA"):
     x, y, w, h = 56, 1560, cv.W - 112, 150; d.rounded_rectangle([x, y, x + w, y + h], radius=30, fill=CARD, outline=BORDA, width=2)
     im.alpha_composite(avatar(104), (x + 24, y + 23)); d = cv.ImageDraw.Draw(im)
     d.text((x + 150, y + 30), "@geffersonballes", font=fonte(30, "SemiBold"), fill=CIANO)
-    d.text((x + 150, y + 72), "Segue pra ver as novidades do mundo da IA", font=fonte(34, "Bold"), fill=BRANCO)
+    d.text((x + 150, y + 72), "Segue pra ver as novidades de amanhã", font=fonte(34, "Bold"), fill=BRANCO)
     return im.convert("RGB")

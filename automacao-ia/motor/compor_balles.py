@@ -160,7 +160,7 @@ def rodar(AQUI, E):
         if c.get("foto", "texto" not in c):
             from capa_dono import avatar
             im.alpha_composite(avatar(84), (x + 24, y + 23)); d.text((x + 126, y + 26), "@geffersonballes", font=fonte(24, "SemiBold"), fill=CIANO)
-            d.text((x + 126, y + 60), c.get("texto", "Segue pra ver as novidades do mundo da IA"), font=fonte(32, "Bold"), fill=BRANCO)
+            d.text((x + 126, y + 60), c.get("texto", "Segue pra ver as novidades de amanhã"), font=fonte(32, "Bold"), fill=BRANCO)
         else:
             icone(d, x + 30, y + 34, "ciano", "↗"); d.text((x + 108, y + 44), c.get("texto", "Todo dia 3 novidades de IA · segue"), font=fonte(32, "Bold"), fill=BRANCO)
 
