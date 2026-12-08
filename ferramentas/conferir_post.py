@@ -15,6 +15,10 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
   - (G11) o post tem YouTube (em providers OU só com o bloco youtubeData, como nos Shorts de cortes) sem
     youtubeData.isAiGeneratedContent true, quando a marca exige o rótulo de IA (regras_post.json →
     "ia_obrigatoria": true na marca 8356514 e no projeto 3).
+  - (V44, dono 08/12, de 09/12 a 29/12; regras_post.json → "grade_youtube") post com YouTube fora da grade:
+    Short (youtubeData.type diferente de "video") fora das 12:00/18:00 ou junto com outra rede (o Short do YouTube é
+    post separado, só de YouTube); longo (type "video") fora das 19:00 de quarta e domingo; e qualquer post com
+    YouTube cujo texto, título ou 1º comentário tenha "kick.com" (cortes da Kick fora do YouTube).
 Projeto 3 (Crônicas da Varinha): blogIds em regras_post.json → projeto3.marcas passam com só 2 conferências:
   declaração de IA das redes usadas e nenhum post de games/guerra da Parte 2 nessas marcas.
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
@@ -127,6 +131,47 @@ def conferir_youtube(info, redes, regras, onde=""):
     return bloqueios
 
 
+DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+
+def conferir_grade_youtube(info, redes, dt, regras):
+    """V44: grade do YouTube entre grade_youtube.de e .ate. Devolve (bloqueios, avisos)."""
+    g = regras.get("grade_youtube") or {}
+    if not g or "youtube" not in redes:
+        return [], []
+    if dt is None:
+        return [], ["sem data do post: a grade do YouTube (V44) não foi conferida"]
+    dia = dt.date()
+    if not (datetime.strptime(g["de"], "%Y-%m-%d").date() <= dia <= datetime.strptime(g["ate"], "%Y-%m-%d").date()):
+        return [], []
+    bloqueios = []
+    yt = info.get("youtubeData") or {}
+    hora = dt.strftime("%H:%M")
+    quando = dt.strftime("%d/%m %H:%M")
+    if str(yt.get("type") or "").lower() == "video":
+        dias = g.get("longos_dias", [2, 6])
+        if dt.weekday() not in dias or hora not in g.get("longos_horarios", ["19:00"]):
+            bloqueios.append(f"longo do YouTube em {DIAS[dt.weekday()]} {quando} (Cuiabá): até {g['ate']} o longo só sai "
+                             f"às {' / '.join(g.get('longos_horarios', ['19:00']))} de "
+                             f"{' e '.join(DIAS[d] for d in dias)} (V44). Corrija a data ou fale com o dono.")
+    else:
+        if hora not in g.get("shorts_horarios", ["12:00", "18:00"]):
+            bloqueios.append(f"Short do YouTube às {quando} (Cuiabá): até {g['ate']} os Shorts do YouTube só saem às "
+                             f"{' e '.join(g.get('shorts_horarios', []))} (V44). Tire o YouTube deste post e agende o "
+                             f"Short num post só de YouTube às 12:00 ou 18:00.")
+        outras = sorted(set(r for r in redes if r and r != "youtube"))
+        if outras:
+            bloqueios.append(f"Short do YouTube no mesmo post de {', '.join(outras)} ({quando}): até {g['ate']} o Short "
+                             f"do YouTube é um post SÓ de YouTube (V44). Separe em dois posts.")
+    textos = " ".join(str(t) for t in (info.get("text"), info.get("firstCommentText"), yt.get("title"),
+                                         yt.get("description")) if t).lower()
+    for proib in g.get("proibir_texto", []):
+        if proib.lower() in textos:
+            bloqueios.append(f"post com YouTube com \"{proib}\" no texto ({quando}): nenhum corte da Kick no YouTube "
+                             f"até {g['ate']} (V44, nem longo nem Short).")
+    return bloqueios, []
+
+
 def vale(regra, dt):
     ate = regra.get("ate")
     if not ate:
@@ -187,6 +232,9 @@ def conferir(ti, regras):
 
     tz = fuso(regras)
     dt = data_do_post(ti, info, tz)
+    b, a = conferir_grade_youtube(info, redes, dt, regras)
+    bloqueios += b
+    avisos += a
     serie, porque = classificar(info, regras)
     if serie is None:
         if "tiktok" in redes:

@@ -52,3 +52,8 @@ Checar em 2 fontes; o que for só especulação vira "segundo X" ou sai. Não re
 ## ROTINA A (notícia 15:30) — pauta do dono para 07/12 (pedido de 06/12, sessão principal)
 Pedido do dono: "Pode fazer" (encaixar o tema nº 1 do radar viral de 06/12 na notícia das 15:30).
 - "Dá para zerar o GTA 6 sem infringir nenhuma lei?" (outlier: MrBeast Gaming, 19,4 mi em 19 h; radar_viral/2026-12-06.md). Para a rotina A de SEGUNDA 07/12, às 15:30. Do viral, só o tema e a embalagem. Checar em 2 fontes o que o jogo permite (missões obrigatórias com crime etc.); o que for especulação vira "segundo X". Não repetir perfil criminoso nem a perseguição da polícia do lote (pauta_repetida.py).
+
+## YOUTUBE — LONGOS 3D ORIGINAIS (pedido do dono, 08/12, conversa de games)
+Plano completo em produto/youtube/longos/PLANO_21_DIAS.md.
+- dom 13/12 19:00: "Como os Cheats do GTA 6 Quebram o Jogo por Dentro (em 3D)" — roteiro e capa do dono em produto/youtube/longos/cheats-gta6/BRIEF_DONO.md (em produção desde 08/12).
+- qua 16/12 19:00: "O Que a Rockstar Tirou do GTA 6 de Propósito (Explicado em 3D)" — mecânicas e exageros de realismo cortados ou limitados de propósito (gasolina acabando toda hora, fome/banheiro obrigatório, dano realista extremo, limites de hardware); capa: mascote 3D apontando curioso + ícone 3D gigante de bomba de gasolina/barra de energia riscado com X vermelho + "CORTADO DO GTA 6". ENTRA NO LOTE DE SÁBADO 12/12 (passo 3b), com prioridade de voz.

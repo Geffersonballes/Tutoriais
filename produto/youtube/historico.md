@@ -18,6 +18,7 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (⚠ V40, 06/12: games às
 | GTA 6 e os games por dentro, peça por peça (8:19) | PUBLICADO 28/11 19:00 — https://www.youtube.com/watch?v=PORhqR2C31U (Metricool 443138034) | produto/youtube/longos/gta6-games |
 | Como funciona a guerra moderna — parte 2 (9:09) | PAUSADO pelo dono em 01/12: virou RASCUNHO no Metricool (novo id 448641231), nada apagado | produto/youtube/longos/guerra-moderna-2 |
 | Games por dentro — parte 2 (8:43) | agendado 06/12 19:00 (Metricool 454858526); 1º longo montado no PC (15 min) | produto/youtube/longos/games-2 |
+| 09/12 19:00 | GTA 6 por dentro — parte 3: polícia, 6 estrelas, cheats, detalhes, punição por violência, Billboard (7:32; montado no PC; capa A "SUMA DO MAPA") | 459330247 |
 - 26/11: regra do dono — postar SÓ na marca 8356514 (nunca 8049742, 8357037 nem 8368938).
 - 26/11: o dono confirmou nesta sessão que os longos são agendados normalmente, sem rascunho (formato aprovado em 25/11).
 - 27/11: o dono ativou a verificação em duas etapas da Conta Google (requisito da monetização).
