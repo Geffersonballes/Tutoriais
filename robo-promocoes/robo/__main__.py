@@ -397,6 +397,25 @@ def cmd_repetidos(args) -> None:
     print("Nenhum." if not achou else f"{achou} par(es). Com a regra 35 ligada, os de 70% ou mais não saem mais.")
 
 
+def cmd_redes(args) -> None:
+    """Regra 41: lista as lojas da Awin vistas no feed e libera/bloqueia (nenhuma posta sem o dono liberar)."""
+    from . import awin
+    if args.acao in ("liberar", "bloquear"):
+        if not args.nomes:
+            sys.exit("Diga o nome da loja: ./robo.sh redes liberar Clovis")
+        for n in awin.decidir(args.nomes, args.acao == "liberar"):
+            print(("✓ liberada: " if args.acao == "liberar" else "✗ bloqueada: ") + n)
+    try:
+        awin.ofertas()  # atualiza a lista de lojas vistas no feed
+    except Exception as e:  # noqa: BLE001
+        print(f"(não consegui ler o feed agora: {type(e).__name__})")
+    d = awin.lojas_decididas()
+    print("\nAwin — liberadas:", ", ".join(d["liberadas"]) or "nenhuma")
+    print("Awin — bloqueadas:", ", ".join(d["bloqueadas"]) or "nenhuma")
+    print("Awin — esperando sua decisão:", ", ".join(awin.lojas_pendentes()) or "nenhuma")
+    print("Lomadee — marcas em uso (LOMADEE_MARCAS):", config.LOMADEE_MARCAS or "nenhuma")
+
+
 def cmd_lojas(args) -> None:
     """Cadastra lojas favoritas (regra 37) por nome ou por link de um produto da loja; sem nada, lista as cadastradas."""
     from . import mineracao
@@ -512,6 +531,10 @@ def main() -> None:
     lj.add_argument("--nome", default="")
     lj.add_argument("--remover", action="append", default=[], metavar="NOME")
     lj.set_defaults(func=cmd_lojas)
+    rd = sub.add_parser("redes", help="lojas da Awin: lista, libera ou bloqueia (regra 41)")
+    rd.add_argument("acao", nargs="?", default="listar", choices=["listar", "liberar", "bloquear"])
+    rd.add_argument("nomes", nargs="*")
+    rd.set_defaults(func=cmd_redes)
     sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)

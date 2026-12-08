@@ -35,7 +35,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
 ## A4. Redes de afiliados (Awin, depois Lomadee): várias lojas automáticas pelo caminho oficial
-**Próximo passo:** aguardar as lojas aprovarem; com C&A, Nike, KaBuM ou Dafiti aprovada, dono gera o Create-a-Feed (só lojas do perfil do grupo).
+**Próximo passo:** dono gera o Create-a-Feed com **todos os anunciantes aprovados**, põe `AWIN_FEED_URL` na VPS e roda `./robo.sh redes liberar Clovis Carraro Phyto`. Lojas novas: o dono decide (regra 41).
 - ✅ Pesquisa (07/12): Awin tem SHEIN BR, C&A, Renner, Dafiti, Zattini, Netshoes, Centauro, Nike, adidas, Decathlon, KaBuM, Carrefour, Leroy Merlin, MadeiraMadeira, Camicado, Boticário, Natura, Sephora, Petz, Cobasi, Motorola, LG, Positivo, Philips Walita e AliExpress. Lomadee tem SHEIN, Mobly, Electrolux, Dyson, Mondial, Lenovo, Funko, Malwee e outras. Fonte: lista do Pro Afiliados — revisão: falta conferir no painel de cada rede
 - ✅ Conta Awin criada (07/12; Brasil, tipo principal Comunidades + Criadores de conteúdo) — revisão: dono, falta confirmar o e-mail
 - ✅ Pedidos enviados (08/12): 190 lojas de varejo; 3 aprovadas na hora (Carraro, Clovis Calçados, Phyto), 187 pendentes (C&A, Renner, Nike, KaBuM, Boticário, Natura, Petz, Dafiti…). De fora pelos termos: Vivara e Ferreira Costa — revisão: tabela do Claude do PC conferida pelo dono
@@ -43,7 +43,9 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Decidido (08/12): redes de afiliados no **CNPJ da Balles Tech** (Lomadee já no cadastro; Awin: migrar para PJ) — resp.: dono
 - ✅ Filtro extra para a Awin (08/12): barra erótico, fumo, arma, fogos e brinquedo de bebê, além do NBCAL — revisão: teste local OK
 - ✅ Código pronto (07/12): `robo/awin.py` lê o feed oficial (Create-a-Feed), filtra desconto real, NBCAL e repetidos e alterna as lojas; ~30% dos posts (`AWIN_PROPORCAO`) — revisão: testes locais com feed de exemplo OK; falta o feed real
+- ✅ Regra 41 (08/12): loja só posta com a liberação do dono; lojas novas no relatório diário; `./robo.sh redes` — revisão: testes locais OK
 - ⬜ Link do Create-a-Feed em `AWIN_FEED_URL` no `.env` da VPS (tem chave: nunca no chat) — resp.: dono
+- ⬜ Liberar as 3 aprovadas pelo dono: `./robo.sh redes liberar Clovis Carraro Phyto` — resp.: dono
 - ✅ Lomadee (08/12): conta no CNPJ, canais "Achadinhos da Lay WhatsApp" e Instagram ativos; SHEIN, Mobly e Dyson permitem grupos de WhatsApp — revisão: relatório do Claude do PC conferido pelo dono
 - ✅ Código Lomadee pronto (08/12): `robo/lomadee.py` usa a API oficial (catálogo das marcas em segundo plano + link curto do canal do WhatsApp na hora de postar); ~20% dos posts (`LOMADEE_PROPORCAO`) — revisão: testes locais com dados de exemplo OK; falta a chave real
 - 👉 Criar a chave em Credenciais de API (products:read, brands:read, shortener:write) e pôr `LOMADEE_API_KEY` no `.env` da VPS (nunca no chat) — resp.: dono

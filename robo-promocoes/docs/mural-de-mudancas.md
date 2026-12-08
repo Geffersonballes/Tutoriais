@@ -9,6 +9,16 @@ dono o que é novo. Trava: `robo-promocoes/ferramentas/conferir_mural.py`.
 
 
 
+## 2026-12-08 — Regra 41: loja da Awin só posta com a liberação do dono
+
+- **O que é:** mesmo aprovada pela Awin, uma loja só entra no grupo depois que o dono libera. Loja nova que aparece no
+  feed vai para o **relatório diário no WhatsApp** como "esperando sua decisão". Para decidir:
+  `./robo.sh redes liberar <loja>` ou `./robo.sh redes bloquear <loja>`, e `./robo.sh redes` lista tudo.
+- **No que ajuda:** com 190 pedidos feitos, entra loja de todo tipo; nada vai para o grupo sem passar pelo dono.
+- **O que muda para cada um:**
+  - **Dono:** lê o relatório e libera ou bloqueia. Clovis, Carraro e Phyto já estão aprovadas.
+  - **Sessão principal:** avisa o dono a cada loja nova e nunca libera sozinha.
+
 ## 2026-12-08 — Lomadee: SHEIN, Mobly e Dyson no automático pela API oficial
 
 - **O que é:** o robô lê o catálogo das marcas aprovadas na Lomadee (`LOMADEE_MARCAS`) em segundo plano, a cada 6 h,

@@ -40,6 +40,16 @@ def montar() -> str:
                 linhas.append(f"   Saíram: {', '.join(m['sairam'][:8])}")
     except Exception:  # noqa: BLE001
         pass
+    if config.AWIN_FEED_URL:
+        try:
+            from . import awin
+            pend = awin.lojas_pendentes()
+            if pend:
+                linhas.append(f"🏬 Awin: {len(pend)} loja(s) aprovaram você e esperam SUA decisão (regra 41): "
+                              + ", ".join(pend[:10]))
+                linhas.append("   Para liberar: ./robo.sh redes liberar <nome>  |  bloquear: ./robo.sh redes bloquear <nome>")
+        except Exception:  # noqa: BLE001
+            pass
     if not config.SHOPEE_APP_ID and agora.toordinal() % 2 == 0:
         linhas.append("🔔 Lembrete: confira se a Shopee liberou a Open API (affiliate.shopee.com.br/open_api)")
     if ERROS:

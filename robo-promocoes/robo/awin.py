@@ -7,11 +7,14 @@ Como ligar (receita no MANUAL-DE-REPLICACAO.md):
 3. .env: AWIN_FEED_URL=<link>  (e, se quiser, AWIN_PROPORCAO, AWIN_DESCONTO_MINIMO).
 
 O feed já traz o link com comissão (aw_deep_link), então não precisa de outra API para gerar o link.
+Regra 41 (dono, 08/12/2026): nenhuma loja posta sem o dono liberar (`./robo.sh redes liberar <loja>`); lojas
+novas no feed aparecem no relatório diário como "esperando decisão".
 O arquivo é baixado de AWIN_FEED_HORAS em AWIN_FEED_HORAS horas e guardado em dados/awin_feed.csv.gz.
 """
 import csv
 import gzip
 import io
+import json
 import os
 import time
 
@@ -82,6 +85,48 @@ def converter(l: dict) -> dict | None:
             "fim": 0, "cupom": "", "manual": True}
 
 
+ARQ_LOJAS = os.path.join(os.path.dirname(config.BANCO) or ".", "awin_lojas.json")
+
+
+def lojas_decididas() -> dict:
+    """{"liberadas": [nomes], "bloqueadas": [nomes], "vistas": {nome: 1ª vez}} (regra 41: só posta loja liberada)."""
+    try:
+        with open(ARQ_LOJAS) as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        d = {}
+    return {"liberadas": d.get("liberadas", []), "bloqueadas": d.get("bloqueadas", []), "vistas": d.get("vistas", {})}
+
+
+def _gravar_lojas(d: dict) -> None:
+    tmp = ARQ_LOJAS + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, ARQ_LOJAS)
+
+
+def decidir(nomes: list[str], liberar: bool) -> list[str]:
+    """Libera ou bloqueia lojas pelo nome (ou parte dele, entre as já vistas no feed). Devolve os nomes afetados."""
+    d = lojas_decididas()
+    feitas = []
+    for n in nomes:
+        alvos = [v for v in d["vistas"] if n.lower() in v.lower()] or [n]
+        for a in alvos:
+            for lista in ("liberadas", "bloqueadas"):
+                if a in d[lista]:
+                    d[lista].remove(a)
+            d["liberadas" if liberar else "bloqueadas"].append(a)
+            feitas.append(a)
+    _gravar_lojas(d)
+    return feitas
+
+
+def lojas_pendentes() -> list[str]:
+    """Lojas que já aparecem no feed e o dono ainda não liberou nem bloqueou."""
+    d = lojas_decididas()
+    return sorted(n for n in d["vistas"] if n not in d["liberadas"] and n not in d["bloqueadas"])
+
+
 def ofertas(texto_csv: str | None = None) -> list[dict]:
     """Ofertas do feed que passam no filtro (desconto real mínimo e máximo), mais relevantes primeiro."""
     if texto_csv is None:
@@ -89,11 +134,18 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
         if not dados:
             return []
         texto_csv = _texto(dados)
-    saida = []
+    saida, d, vistas_novas = [], lojas_decididas(), False
     for l in csv.DictReader(io.StringIO(texto_csv)):
         o = converter({(k or "").strip().lower(): v for k, v in l.items()})
-        if o and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+        if not o:
+            continue
+        if o["loja"] not in d["vistas"]:  # loja nova no feed: fica esperando o dono (regra 41)
+            d["vistas"][o["loja"]] = time.strftime("%Y-%m-%d")
+            vistas_novas = True
+        if o["loja"] in d["liberadas"] and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
             saida.append(o)
+    if vistas_novas:
+        _gravar_lojas(d)
     # Mesma ideia da regra 40: economia em reais primeiro (sem vendas no feed).
     saida.sort(key=lambda o: o["preco_antigo"] - o["preco"], reverse=True)
     return saida
