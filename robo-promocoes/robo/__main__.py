@@ -342,7 +342,8 @@ def postar_uma() -> bool:
         ofertas = ofertas_rede("awin")
         if ofertas:
             log(f"Awin: {len(ofertas)} oferta(s) no feed; vai a de {ofertas[0]['loja']}")
-    elif not ofertas and config.LOMADEE_API_KEY and sorteio < config.AWIN_PROPORCAO + config.LOMADEE_PROPORCAO:
+    elif not ofertas and config.LOMADEE_API_KEY and \
+            config.AWIN_PROPORCAO <= sorteio < config.AWIN_PROPORCAO + config.LOMADEE_PROPORCAO:
         from . import lomadee
         for o in ofertas_rede("lomadee")[:3]:  # gera o link na hora; se falhar, tenta a próxima
             o["link"] = lomadee.gerar_link(o)
