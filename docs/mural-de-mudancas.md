@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-08 — Frase de seguir volta a ter "de amanhã"
+- **O que é:** o dono pediu para manter "de amanhã": na fala "Segue pra ver as novidades de inteligência artificial de amanhã"; no cartão e na capa "Segue pra ver as novidades de amanhã" (`compor_balles.py`, `capa_dono.py`, regra 35 e tarefa das 04:40 atualizadas).
+- **No que ajuda:** cria a expectativa de voltar no dia seguinte.
+- **O que muda:** **Sessão da Parte 1:** usa a frase nova. Dono e sessão principal: nada muda.
+
 ## 2026-12-08 — Regra 35: capa padrão com a foto do dono e nova frase de seguir
 - **O que é:** o dono mandou 2 fotos e escolheu a capa 5c (foto redonda + título-pergunta + cartão do Instagram), gerada por `capa_padrao()` em `automacao-ia/motor/capa_dono.py`. A frase de seguir ficou "Segue pra ver as novidades de inteligência artificial de amanhã" (o dono manteve o "de amanhã": gera interesse em voltar todo dia). O cartão "segue" do fim dos vídeos já usa a foto do dono.
 - **No que ajuda:** o rosto do dono em toda capa do perfil (autoridade) e uma frase sem o "IAs" difícil de pronunciar.
