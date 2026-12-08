@@ -1,4 +1,4 @@
-WhatsApp ganhou um alarme contra golpe 🚨 (e ele vem desligado)
+WhatsApp ganhou um alarme contra golpe 🚨 (mas ainda não chegou no Brasil)
 
 A Meta lançou ontem (07/12) o Alerta de Golpe no WhatsApp:
 • Quando um desconhecido te chama e a mensagem parece golpe, o WhatsApp pausa a conversa.
@@ -6,11 +6,11 @@ A Meta lançou ontem (07/12) o Alerta de Golpe no WhatsApp:
 • Você escolhe: bloquear e denunciar, ou continuar.
 • A análise roda no seu próprio celular; a conversa continua protegida.
 
-Como ligar: Configurações › Conta › Alerta de Golpe.
-Por enquanto começou pelos países de língua inglesa; o português vem no ano que vem.
+⚠️ AINDA NÃO ESTÁ DISPONÍVEL NO BRASIL: por enquanto só nos países de língua inglesa; o português vem no ano que vem.
+Quando chegar, ele vem desligado: Configurações › Conta › Alerta de Golpe.
 
 Manda pra quem sempre cai em golpe 👇 Você ativaria? Comenta SIM ou NÃO.
-Todo dia eu trago 3 novidades de IA: segue @geffersonballes.
+Segue @geffersonballes pra ver as 3 novidades sobre IAs de amanhã.
 
 Fontes: Meta (07/12/2026) · The Hacker News e ShiftDelete (08/12/2026).
 Conteúdo feito com auxílio de IA.
