@@ -70,7 +70,8 @@ AMAZON_MODO = os.getenv("AMAZON_MODO", "seguro").strip().lower()
 AMAZON_TAG = os.getenv("AMAZON_TAG", "").strip()
 # Magalu (Influenciador/Parceiro Magalu): os 2 códigos que aparecem em qualquer link gerado no painel
 # (...?partner_id=XXXX&promoter_id=YYYY). Preenchidos: todo link magazineluiza.com.br da planilha vira link seu.
-# Awin (SHEIN BR, C&A, Renner...): link de download do Create-a-Feed (tem chave: só no .env). Vazio = desligado.
+# Awin (C&A, Renner, Nike...): link(s) de download do Create-a-Feed (têm chave: só no .env). Vazio = desligado.
+# Lojas com formatos de feed diferentes (Awin e Google) exigem links separados: ponha os dois, separados por espaço.
 AWIN_FEED_URL = os.getenv("AWIN_FEED_URL", "").strip()
 AWIN_FEED_HORAS = float(os.getenv("AWIN_FEED_HORAS", "6"))
 AWIN_DESCONTO_MINIMO = int(os.getenv("AWIN_DESCONTO_MINIMO", "20"))

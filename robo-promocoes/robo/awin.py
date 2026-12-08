@@ -40,23 +40,29 @@ def _num(t) -> float:
         return 0.0
 
 
-def _baixar() -> bytes | None:
-    """Baixa o feed se o arquivo guardado for velho. Devolve os bytes (gzip ou CSV puro)."""
-    velho = not os.path.exists(ARQUIVO) or time.time() - os.path.getmtime(ARQUIVO) > config.AWIN_FEED_HORAS * 3600
-    if velho and config.AWIN_FEED_URL:
-        try:
-            r = requests.get(config.AWIN_FEED_URL, timeout=120)
-            r.raise_for_status()
-            tmp = ARQUIVO + ".tmp"
-            with open(tmp, "wb") as f:
-                f.write(r.content)
-            os.replace(tmp, ARQUIVO)
-        except requests.RequestException as e:
-            print(f"[awin] não consegui baixar o feed ({type(e).__name__}); uso o último guardado, se houver")
-    if not os.path.exists(ARQUIVO):
-        return None
-    with open(ARQUIVO, "rb") as f:
-        return f.read()
+def _links() -> list[str]:
+    """AWIN_FEED_URL aceita vários links separados por espaço ou vírgula (um por formato de feed: Awin e Google)."""
+    return [u for u in config.AWIN_FEED_URL.replace(",", " ").split() if u]
+
+
+def _baixar() -> list[bytes]:
+    """Baixa cada feed se o arquivo guardado for velho. Devolve os bytes de cada um (gzip ou CSV puro)."""
+    saida = []
+    for i, url in enumerate(_links()):
+        arq = ARQUIVO if i == 0 else ARQUIVO.replace(".csv.gz", f"_{i + 1}.csv.gz")
+        if not os.path.exists(arq) or time.time() - os.path.getmtime(arq) > config.AWIN_FEED_HORAS * 3600:
+            try:
+                r = requests.get(url, timeout=120)
+                r.raise_for_status()
+                with open(arq + ".tmp", "wb") as f:
+                    f.write(r.content)
+                os.replace(arq + ".tmp", arq)
+            except requests.RequestException as e:
+                print(f"[awin] não consegui baixar o feed {i + 1} ({type(e).__name__}); uso o último guardado, se houver")
+        if os.path.exists(arq):
+            with open(arq, "rb") as f:
+                saida.append(f.read())
+    return saida
 
 
 def _texto(dados: bytes) -> str:
@@ -148,13 +154,10 @@ def lojas_pendentes() -> list[str]:
 
 def ofertas(texto_csv: str | None = None) -> list[dict]:
     """Ofertas do feed que passam no filtro (desconto real mínimo e máximo), mais relevantes primeiro."""
-    if texto_csv is None:
-        dados = _baixar()
-        if not dados:
-            return []
-        texto_csv = _texto(dados)
+    textos = [texto_csv] if texto_csv is not None else [_texto(x) for x in _baixar()]
     saida, d, vistas_novas = [], lojas_decididas(), False
-    for l in csv.DictReader(io.StringIO(texto_csv)):
+    linhas = (l for t in textos for l in csv.DictReader(io.StringIO(t)))
+    for l in linhas:
         o = converter({(k or "").strip().lower(): v for k, v in l.items()})
         if not o:
             continue
