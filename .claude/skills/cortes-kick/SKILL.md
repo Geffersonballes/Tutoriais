@@ -4,6 +4,8 @@ description: Rotina diária do longo de CORTES de lives da Kick para o YouTube P
 ---
 
 
+> **REDES PERMITIDAS (V45, dono 09/12/2026, permanente).** Corte de live (Kick ou qualquer streamer) **nunca** vai ao Instagram nem ao Facebook (teste de 08/12: IG 13 e FB 9 views contra ~1.400 e ~1.900 dos 3D). Até 29/12 (V44): nenhum corte em rede nenhuma. Se o dono religar depois de 29/12: primeiro 7 dias de teste, 1 corte por dia, **só TikTok**, fora dos horários fixos; depois relatório e decisão do dono. YouTube só se o dono decidir de novo. A trava `ferramentas/conferir_post.py` barra corte (kick.com, twitch.tv, crédito de streamer) com Instagram ou Facebook.
+
 > **PAUSADA (V44, dono 08/12/2026, de 08/12 a 29/12; em 29/12 a sessão principal pergunta ao dono se mantém).** Nenhum corte da Kick vai ao YouTube: nem longo, nem Short. Não monte, não peça render e não agende nada desta skill. As rotinas "Longo de cortes da Kick (diário)" (trig_01FChA9xzzDu2fr6Ea9i2kSm) e "Lote de cortes do Gaules" (trig_01Y8Hog7MjPyfJcej21fRmSD) foram desligadas em 08/12 pela sessão principal. Os 7 cortes de 08 e 09/12 viraram rascunho no Metricool: **não apague nem publique**. A trava `ferramentas/conferir_post.py` barra post com YouTube que tenha "kick.com" até 29/12. O texto abaixo fica só como referência para quando o dono decidir.
 
 # Longo de cortes da Kick (1 por dia, post FIXO às 12:00 de Cuiabá; V40, dono 06/12)

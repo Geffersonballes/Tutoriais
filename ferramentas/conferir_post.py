@@ -19,6 +19,9 @@ e as regras em ferramentas/regras_post.json. BLOQUEIA (exit 2, motivo no stderr)
     Short (youtubeData.type diferente de "video") fora das 12:00/18:00 ou junto com outra rede (o Short do YouTube é
     post separado, só de YouTube); longo (type "video") fora das 19:00 de quarta e domingo; e qualquer post com
     YouTube cujo texto, título ou 1º comentário tenha "kick.com" (cortes da Kick fora do YouTube).
+  - (V45, dono 09/12; regras_post.json → "cortes_lives") post com marca de corte de live (kick.com, twitch.tv,
+    "corte da live", linha de crédito dos streamers...): SEMPRE barrado com Instagram ou Facebook; e, de 09/12 a
+    29/12 (V44), barrado em qualquer rede.
 Projeto 3 (Crônicas da Varinha): blogIds em regras_post.json → projeto3.marcas passam com só 2 conferências:
   declaração de IA das redes usadas e nenhum post de games/guerra da Parte 2 nessas marcas.
 Se não der para classificar o post (games ou guerra), deixa passar e avisa no stderr.
@@ -172,6 +175,33 @@ def conferir_grade_youtube(info, redes, dt, regras):
     return bloqueios, []
 
 
+def conferir_cortes(info, redes, dt, regras):
+    """V45: cortes de lives nunca no Instagram/Facebook; nenhum corte em lugar nenhum durante a V44."""
+    c = regras.get("cortes_lives") or {}
+    if not c:
+        return []
+    yt = info.get("youtubeData") or {}
+    textos = [info.get("text"), info.get("firstCommentText"), yt.get("title"), yt.get("description"),
+              (info.get("tiktokData") or {}).get("title"), (info.get("facebookData") or {}).get("title")]
+    texto = sem_acento(" ".join(str(t) for t in textos if t))
+    achou = [m for m in c.get("marcadores", []) if sem_acento(m) in texto]
+    if not achou:
+        return []
+    bloqueios = []
+    quando = dt.strftime("%d/%m %H:%M") if dt else "sem data"
+    meta = sorted(set(redes) & set(c.get("redes_proibidas", [])))
+    if meta:
+        bloqueios.append(f"corte de live (\"{achou[0]}\") com {', '.join(meta)} ({quando}): cortes de lives NUNCA vão ao "
+                         f"Instagram nem ao Facebook (V45, dono 09/12, permanente). Tire essas redes do post.")
+    de, ate = c.get("nenhum_de"), c.get("nenhum_ate")
+    if de and ate:
+        dia = dt.date() if dt else None
+        if dia is None or datetime.strptime(de, "%Y-%m-%d").date() <= dia <= datetime.strptime(ate, "%Y-%m-%d").date():
+            bloqueios.append(f"corte de live (\"{achou[0]}\") em {quando}: até {ate} nenhum corte sai em rede nenhuma "
+                             f"(V44/V45). Depois disso, só se o dono religar: teste de 7 dias só no TikTok.")
+    return bloqueios
+
+
 def vale(regra, dt):
     ate = regra.get("ate")
     if not ate:
@@ -235,6 +265,7 @@ def conferir(ti, regras):
     b, a = conferir_grade_youtube(info, redes, dt, regras)
     bloqueios += b
     avisos += a
+    bloqueios += conferir_cortes(info, redes, dt, regras)
     serie, porque = classificar(info, regras)
     if serie is None:
         if "tiktok" in redes:
