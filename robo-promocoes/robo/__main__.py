@@ -410,6 +410,10 @@ def cmd_redes(args) -> None:
         for n in awin.decidir(args.nomes, args.acao == "liberar"):
             print(("✓ liberada: " if args.acao == "liberar" else "✗ bloqueada: ") + n)
     d = awin.lojas_decididas()
+    if d["contagem"]:
+        print(f"\nAwin — lojas no feed (produtos em estoque | com {config.AWIN_DESCONTO_MINIMO}%+ de desconto real | situação):")
+        for loja, (tot, bons) in sorted(d["contagem"].items(), key=lambda x: -x[1][1]):
+            print(f"   {loja[:28]:28} {tot:6} | {bons:5} | {awin.situacao(loja)}")
     print("\nAwin — liberadas:", ", ".join(d["liberadas"]) or "nenhuma")
     print("Awin — bloqueadas:", ", ".join(d["bloqueadas"]) or "nenhuma")
     print("Awin — esperando sua decisão:", ", ".join(awin.lojas_pendentes()) or "nenhuma")

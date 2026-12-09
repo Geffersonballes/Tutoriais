@@ -110,7 +110,7 @@ def lojas_decididas() -> dict:
     except (OSError, ValueError):
         d = {}
     return {"liberadas": d.get("liberadas", []), "bloqueadas": d.get("bloqueadas", []), "vistas": d.get("vistas", {}),
-            "aprovadas_awin": d.get("aprovadas_awin", [])}
+            "aprovadas_awin": d.get("aprovadas_awin", []), "contagem": d.get("contagem", {})}
 
 
 def _gravar_lojas(d: dict) -> None:
@@ -157,16 +157,23 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
     """Ofertas do feed que passam no filtro (desconto real mínimo e máximo), mais relevantes primeiro."""
     textos = [texto_csv] if texto_csv is not None else [_texto(x) for x in _baixar()]
     saida, d, vistas_novas = [], lojas_decididas(), False
+    contagem: dict[str, list[int]] = {}  # loja -> [produtos em estoque, com desconto na faixa]
     linhas = (l for t in textos for l in csv.DictReader(io.StringIO(t)))
     for l in linhas:
         o = converter({(k or "").strip().lower(): v for k, v in l.items()})
         if not o:
             continue
+        c = contagem.setdefault(o["loja"], [0, 0])
+        c[0] += 1
+        c[1] += config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
         if o["loja"] not in d["vistas"]:  # loja nova no feed: fica esperando o dono (regra 41)
             d["vistas"][o["loja"]] = time.strftime("%Y-%m-%d")
             vistas_novas = True
         if situacao(o["loja"]) == "liberada" and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
             saida.append(o)
+    if texto_csv is None and contagem:  # guarda o retrato do feed para o ./robo.sh redes
+        d["contagem"] = contagem
+        vistas_novas = True
     if vistas_novas:
         _gravar_lojas(d)
     # Mesma ideia da regra 40: economia em reais primeiro (sem vendas no feed).
