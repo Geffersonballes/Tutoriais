@@ -14,9 +14,17 @@ Título/capa: A e B do dono (titulos.txt); capa feita por outro agente em `capa/
 - [x] Pedido no PC: `render_fila/pendente/longo-cheats-gta6.json` (tipo parte1, 9.345 quadros, criado 2026-12-08T17:13:39Z). Estimativa ~2 h de Blender (0,74 s/quadro medido nos Shorts) + ~40 min de compor.
 - [x] descricao.txt (capítulos pelos tempos reais), titulos.txt, comentario_fixado.txt. `conferir_youtube.py --titulo` A e B: OK (57 caracteres).
 - [ ] Vigia: `python3 ferramentas/vigiar_render.py longo-cheats-gta6 --post 2026-12-13T19:00`
-- [ ] QC do final.mp4 (`conferir_youtube.py --titulo … --video final.mp4`) e agendamento no Metricool — NÃO feito aqui (outra etapa).
+- [x] QC do final.mp4 (`conferir_youtube.py --titulo … --video final.mp4`) e agendamento no Metricool — NÃO feito aqui (outra etapa).
 
 ## Riscos / avisos ao dono
 - **Duração:** o texto do dono, na voz dele, dá ~5 min de fala (não 8,5); o vídeo fica com 5 min 11 s. Para passar de 8 min (anúncio no meio) seria preciso ~400 palavras a mais (novo texto do dono + ~4,5 mil créditos).
 - **Saldo ElevenLabs baixo:** 12.455 créditos até 25/12; o lote de sábado 12/12 pede ~43 mil (passo 0 do lote vai acusar).
 - **Disco no PC:** quadros PNG 1920x1080 (~1,5–2,5 MB cada) ≈ 15–20 GB em frames/.
+
+## Render no PC e QC (09/12)
+- PRONTO no PC BALLESTECH (com 1 alerta de batimento às 00:40 UTC; voltou sozinho). url: https://gcdn.picsart.com/picsart-mcp/8d584c56-9a97-4a1e-a409-6907733ab6c9.mp4
+- QC: 1920x1080 30 fps, 5:11 (311,4 s), -14,2 LUFS, pico -1,4 dBFS, 114 MB; conferir_youtube.py OK (título A, 57 caracteres); folha_final.jpg; cartão 60 t confere com a fala.
+- Falta: decisão do dono sobre a duração (5 min x ampliar) antes de agendar dom 13/12 19:00.
+
+## Agendamento (fechar_status.py)
+- post 460238015 | data do post 2026-12-13T19:00 (Cuiabá) | agendado em 2026-12-09 02:48 UTC | marca 8356514 | redes: youtube | flags de IA: isAiGeneratedContent

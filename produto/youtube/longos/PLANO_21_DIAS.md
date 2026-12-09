@@ -11,7 +11,7 @@
 | Data | Tema | Status |
 |---|---|---|
 | qua 09/12 19:00 | Como a Polícia do GTA 6 Realmente Te Caça (Explicado em 3D) — título trocado em 08/12 (era "… parte 3"); é a compilação antiga, já montada (o fecho em áudio ainda diz "parte três") | agendado, Metricool 459593979 |
-| dom 13/12 19:00 | Como os Cheats do GTA 6 Quebram o Jogo por Dentro (em 3D) — 1º longo 3D original; roteiro e capa do dono em `cheats-gta6/BRIEF_DONO.md` | em produção (sessão de games) |
+| dom 13/12 19:00 | Como os Cheats do GTA 6 Quebram o Jogo por Dentro (em 3D) — 1º longo 3D original; roteiro e capa do dono em `cheats-gta6/BRIEF_DONO.md` | agendado, Metricool 460238015 (5:11; dono escolheu manter 5 min em 08/12) |
 | qua 16/12 19:00 | O Que a Rockstar Tirou do GTA 6 de Propósito (Explicado em 3D) — mecânicas e exageros de realismo cortados ou limitados de propósito (gasolina acabando toda hora, fome/banheiro obrigatório, dano realista extremo, limites de hardware), baseado no Short 3D de ~1 mil views; capa: mascote 3D apontando curioso + ícone 3D gigante de bomba de gasolina/barra de energia riscado com X vermelho + "CORTADO DO GTA 6" | pauta do dono; produz no lote de sábado 12/12 |
 | dom 20/12, qua 23/12, dom 27/12 19:00 | a definir pelo Short 3D vencedor de cada semana | — |
 
