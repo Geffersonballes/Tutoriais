@@ -130,6 +130,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 **Próximo passo:** a sessão Tráfego combina com o dono o orçamento de teste e os 3 ângulos.
 - 👉 Orçamento, objetivo e público do teste — resp.: dono + sessão Tráfego
 - ⬜ 3 criativos (revisados pelo crítico e pela conformidade) — resp.: sessão Tráfego
+- ✅ Roteirista magnético v2 (regra 42): estrutura "conteúdo primeiro", 3 ganchos com checklist, leitura de retenção no crítico e biblioteca `trafego/ganchos.md` (08/12) — revisão: dono pediu; travas OK; o 1º roteiro novo passa pelo crítico
 - ⬜ Campanha em rascunho → prévia → ligar só com o OK — resp.: dono
 
 ## D. Depois que tudo estiver no ar
