@@ -31,6 +31,27 @@
       "kick.com"
     ]
   },
+  "cortes_lives": {
+    "_leia": "V45 (dono, 09/12/2026). Post com marca de corte de live (qualquer 'marcadores' no texto, 1º comentário, títulos ou descrição): (1) PERMANENTE: nunca com as 'redes_proibidas' (Instagram e Facebook); (2) entre 'nenhum_de' e 'nenhum_ate' (V44): bloqueia em qualquer rede. Depois de 29/12, só se o dono religar os cortes: teste de 7 dias, 1 por dia, só TikTok, fora dos horários fixos.",
+    "marcadores": [
+      "kick.com",
+      "twitch.tv",
+      "corte da live",
+      "cortes da live",
+      "cortes das lives",
+      "corte de live",
+      "cortes de live",
+      "imagens usadas com autorizacao dos criadores",
+      "#cortes",
+      "#kick"
+    ],
+    "redes_proibidas": [
+      "instagram",
+      "facebook"
+    ],
+    "nenhum_de": "2026-12-09",
+    "nenhum_ate": "2026-12-29"
+  },
   "declaracao_ia": {
     "tiktok": [
       "tiktokData",

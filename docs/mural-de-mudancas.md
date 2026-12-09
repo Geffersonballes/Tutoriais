@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-09 — V45: cortes de lives nunca no Instagram nem no Facebook; nenhum corte até 29/12
+- **O que é:** decisão do dono ("Segue a sua recomendação") a partir do teste do corte Pé Grande (72 h: TikTok 420 views, Instagram 13, Facebook 9). (1) Corte de live (Kick ou qualquer streamer) nunca vai ao Instagram nem ao Facebook, para sempre. (2) Enquanto a V44 valer (até 29/12), nenhum corte em rede nenhuma. (3) Se os cortes voltarem depois de 29/12, primeiro 7 dias de teste com 1 corte por dia só no TikTok, fora dos horários fixos; depois relatório e decisão do dono. A trava `ferramentas/conferir_post.py` (bloco `cortes_lives` em `ferramentas/regras_post.json`) barra post com kick.com, twitch.tv ou crédito de streamer que tenha Instagram ou Facebook, e qualquer corte até 29/12.
+- **No que ajuda:** os cortes não derrubam o alcance do Instagram e do Facebook, que vão bem com os vídeos 3D.
+- **O que muda:** **Dono:** nada; em 29/12 decide se os cortes voltam (só TikTok, em teste). **Sessão principal:** não agenda corte nenhum até 29/12; depois, corte só no TikTok. **Claude do PC:** nada.
+
 ## 2026-12-08 — Capa 5c e marca BALLES TECH aprovadas pelo dono
 - **O que é:** o dono aprovou ("vamos manter isso aí") a capa 5c (`capa_padrao()` em `automacao-ia/motor/capa_dono.py`) e o cabeçalho "BALLES TECH · NOTÍCIAS DE IA" em vídeos, capas e carrosséis. Frase única: "Segue pra ver as novidades de amanhã".
 - **No que ajuda:** identidade fixa; acabam as trocas de capa.
