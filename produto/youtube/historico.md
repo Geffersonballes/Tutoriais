@@ -43,3 +43,4 @@ Horários desta sessão no YouTube: **08:00 e 20:00** (⚠ V40, 06/12: games às
 | 08/12 18:00 | A DÚVIDA SINCERA DO CHAT SOBRE O CABO HDMI (23 s, insinuação — V37) | 456680073 |
 | 09/12 18:00 | DINO X TORO LOCO: A LUTA COM FANTASIA (38 s) | 456680130 |
 - 06/12 (V40): longos de cortes 03 e 04 passaram para 12:00 (ids 456736865 e 456736916); Shorts do Davy Jones das 12:00 de 07, 08 e 09/12 foram para 14:00 (456736343, 456736402, 456736454) e ganharam isAiGeneratedContent true.
+| 13/12 19:00 | Como os Cheats do GTA 6 Quebram o Jogo por Dentro (em 3D) — 1º longo 3D ORIGINAL (roteiro do dono, 5:11; render no PC; capa A "QUEBROU O GTA 6", B para o teste A/B) | 460238015 |
