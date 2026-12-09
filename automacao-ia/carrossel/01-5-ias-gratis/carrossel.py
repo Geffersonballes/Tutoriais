@@ -87,8 +87,8 @@ def lamina_cta():
     d.text((190, 520), "Comenta o nome aqui embaixo", font=fonte(38, "Bold"), fill=BRANCO)
     d.text((190, 574), "e manda esse post pra quem", font=fonte(32, "Medium"), fill=TXT2); d.text((190, 616), "ainda faz tudo na mão.", font=fonte(32, "Medium"), fill=TXT2)
     d = card(im, 56, 760, CW_ - 112, 300); icone(d, 90, 796, "ciano", "↗", 70)
-    d.text((190, 800), "Todo dia 3 novidades de IA", font=fonte(40, "Bold"), fill=BRANCO)
-    d.text((190, 856), "explicadas sem enrolação.", font=fonte(32, "Medium"), fill=TXT2)
+    d.text((190, 800), "Segue pra ver as novidades", font=fonte(40, "Bold"), fill=BRANCO)
+    d.text((190, 856), "de IA de amanhã, sem enrolação.", font=fonte(32, "Medium"), fill=TXT2)
     d.rounded_rectangle([90, 940, CW_ - 90, 1030], radius=24, fill=(12, 52, 60), outline=CIANO, width=3)
     f = fonte(40, "ExtraBold"); s = "SEGUE @GEFFERSONBALLES"; w = d.textlength(s, font=f); d.text(((CW_ - w) / 2, 961), s, font=f, fill=CIANO)
     rodape(im, "salva pra usar depois"); return im
