@@ -1,10 +1,10 @@
 {
  "inicio": "2026-12-09T20:28:07Z",
- "picos": 9,
+ "picos": 17,
  "pgl": 1,
- "enviados": 7,
+ "enviados": 15,
  "erros": 0,
- "chat_msgs15s": 4,
- "segmentos": 91,
- "agora": "2026-12-10T12:30:33Z"
+ "chat_msgs15s": 24,
+ "segmentos": 93,
+ "agora": "2026-12-10T13:30:43Z"
 }
