@@ -95,15 +95,19 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
         if l.get("ativo", "").lower() in ("não", "nao", "n", "0"):
             pula(l, "ativo = não"); continue
         loja = (l.get("loja") or "manual").lower()
+        original = l.get("link", "")
         if loja == "amazon" or "amazon.com.br" in l.get("link", ""):
             l["link"] = com_tag_amazon(l.get("link", ""))
         if loja == "magalu" or "magazineluiza.com.br" in l.get("link", ""):
             l["link"] = com_codigos_magalu(l.get("link", ""))
-        if "shein.com" in l.get("link", "") or loja in ("shein", "mobly", "dyson"):
-            from . import lomadee  # link normal da loja → link do canal do WhatsApp na Lomadee
-            novo = lomadee.link_de_produto(l.get("link", ""))
+        from . import lomadee  # link normal de loja da Lomadee → link do canal do WhatsApp
+        marca = lomadee.marca_do_link(original)
+        if marca or "shein.com" in original or loja in ("shein", "mobly", "dyson"):
+            novo = lomadee.link_de_produto(original)
             if not novo:
-                pula(l, "não consegui gerar o link de afiliado na Lomadee (sem comissão, não posto)"); continue
+                nome_marca = f" ({marca['nome']})" if marca else ""
+                pula(l, f"não consegui gerar o link de afiliado na Lomadee{nome_marca}: a marca te aprovou? "
+                        "(sem comissão, não posto)"); continue
             l["link"] = novo
         sem_preco = loja == "amazon" and config.AMAZON_MODO == "seguro"
         if sem_preco:  # Amazon no modo seguro: só nome + link (sem preço, sem imagem, sem data)
@@ -125,7 +129,7 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
         de = de if de > por else por
         itens.append({
             "loja": loja,
-            "id": "fila:" + hashlib.sha1(l["link"].encode()).hexdigest()[:16],
+            "id": "fila:" + hashlib.sha1((original if "lmdee" in l["link"] else l["link"]).encode()).hexdigest()[:16],
             "nome": l["nome"], "preco": por, "preco_antigo": de,
             "desconto": round((1 - por / de) * 100) if de > por else 0,
             "imagem": l["imagem"], "link": l["link"], "link_produto": "",

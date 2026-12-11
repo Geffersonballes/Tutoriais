@@ -59,6 +59,15 @@ def montar() -> str:
                 linhas.append("   Para liberar: ./robo.sh redes liberar <nome>  |  bloquear: ./robo.sh redes bloquear <nome>")
         except Exception:  # noqa: BLE001
             pass
+    if config.LOMADEE_API_KEY:
+        try:
+            from . import lomadee
+            novas = lomadee.novidades_do_catalogo()
+            if novas:
+                linhas.append(f"🛍️ Lomadee: {len(novas)} marca(s) passaram a ter produtos na API: " + ", ".join(novas[:10]))
+                linhas.append("   Para postar sozinho: pôr a marca em LOMADEE_MARCAS e LOMADEE_PROPORCAO no .env (sua decisão)")
+        except Exception:  # noqa: BLE001
+            pass
     if not config.SHOPEE_APP_ID and agora.toordinal() % 2 == 0:
         linhas.append("🔔 Lembrete: confira se a Shopee liberou a Open API (affiliate.shopee.com.br/open_api)")
     if ERROS:

@@ -423,6 +423,17 @@ def cmd_redes(args) -> None:
         if novas:
             print("   novas desde a última checagem:", ", ".join(novas))
     print("Lomadee — marcas em uso (LOMADEE_MARCAS):", config.LOMADEE_MARCAS or "nenhuma")
+    if config.LOMADEE_API_KEY:
+        from . import lomadee
+        ms = lomadee.todas_marcas()
+        print(f"Lomadee — marcas que a conta enxerga: {len(ms)} (links delas na planilha viram link de afiliado)")
+        print("   " + ", ".join(sorted(m["nome"] for m in ms))[:1500])
+        c = lomadee._ler(lomadee.ARQ_CATALOGO)
+        if c.get("quando"):
+            quando = time.strftime("%d/%m", time.localtime(c["quando"]))
+            print(f"Lomadee — marcas com produtos na API (varredura de {quando}): "
+                  + (", ".join(f"{n} ({q})" for n, q in sorted(c.get("marcas", {}).items(), key=lambda x: -x[1]))
+                     or "nenhuma"))
 
 
 def cmd_lojas(args) -> None:
@@ -495,6 +506,11 @@ def cmd_rodar(args) -> None:
                 log("Painel de métricas atualizado.")
         except Exception as e:  # noqa: BLE001 - o painel nunca para o robô
             log(f"ERRO no painel: {e}")
+        try:
+            from . import lomadee
+            lomadee.varrer_se_for_hora()  # semanal, em segundo plano
+        except Exception as e:  # noqa: BLE001
+            log(f"ERRO na varredura da Lomadee: {e}")
         try:
             from . import mineracao
             mineracao.rodar_se_for_hora()  # em segundo plano: não segura os posts

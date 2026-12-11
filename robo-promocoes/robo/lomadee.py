@@ -123,24 +123,143 @@ def ofertas() -> list[dict]:
     return boas
 
 
-_ORG_CACHE: dict[str, str] = {}
+ARQ_MARCAS = os.path.join(os.path.dirname(config.BANCO) or ".", "lomadee_marcas.json")
+ARQ_LINKS = os.path.join(os.path.dirname(config.BANCO) or ".", "lomadee_links.json")
+ARQ_CATALOGO = os.path.join(os.path.dirname(config.BANCO) or ".", "lomadee_catalogo.json")
+_PREFIXOS = ("www.", "m.", "br.", "loja.", "store.", "shop.")
+_SEM_LOMADEE = ("shopee", "shope.ee", "amazon.", "amzn.", "magazineluiza", "magalu", "awin", "lmdee.link",
+                "mercadolivre", "mercadolibre")
+
+
+def _ler(arq: str) -> dict:
+    try:
+        with open(arq) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _gravar(arq: str, dados: dict) -> None:
+    with open(arq + ".tmp", "w") as f:
+        json.dump(dados, f, ensure_ascii=False)
+    os.replace(arq + ".tmp", arq)
+
+
+def _dominio(url: str) -> str:
+    from urllib.parse import urlsplit
+    host = urlsplit(url if "//" in url else "https://" + url).netloc.lower().split(":")[0]
+    while host.startswith(_PREFIXOS):
+        host = host.split(".", 1)[1]
+    return host
+
+
+def todas_marcas(forcar: bool = False) -> list[dict]:
+    """Todas as marcas que a conta enxerga na Lomadee (nome e site), guardadas por 24 h em dados/lomadee_marcas.json."""
+    guardado = _ler(ARQ_MARCAS)
+    if not forcar and time.time() - guardado.get("quando", 0) < 24 * 3600:
+        return guardado.get("marcas", [])
+    if not config.LOMADEE_API_KEY:
+        return []
+    lista, pagina = [], 1
+    try:
+        while pagina <= 100:
+            resp = _get("/affiliate/brands", {"page": pagina, "limit": 20})
+            for b in resp.get("data", []):
+                lista.append({"id": b.get("id", ""), "nome": (b.get("name") or "").strip(),
+                              "site": b.get("site") or "", "dominio": _dominio(b.get("site") or "")})
+            if pagina >= int((resp.get("pagination") or {}).get("totalPages") or 1):
+                break
+            pagina += 1
+            time.sleep(1.1)  # 60 por minuto
+    except ErroLomadee as e:
+        print(f"[lomadee] não consegui listar as marcas ({e}); uso a lista guardada")
+        return guardado.get("marcas", [])
+    _gravar(ARQ_MARCAS, {"quando": time.time(), "marcas": lista})
+    return lista
+
+
+def marca_do_link(url: str) -> dict | None:
+    """Marca da Lomadee dona do link (pelo site da marca), ou None. Ignora Shopee, Amazon, Magalu e Awin,
+    que já têm o próprio caminho de afiliado."""
+    d = _dominio(url or "")
+    if not d or not config.LOMADEE_API_KEY or any(x in d for x in _SEM_LOMADEE):
+        return None
+    base = d.split(".")[0]
+    for m in todas_marcas():
+        md = m.get("dominio") or ""
+        if md and (d == md or d.endswith("." + md) or md.split(".")[0] == base):
+            return m
+    return None
 
 
 def link_de_produto(url: str) -> str:
-    """Converte o link de um produto de uma marca da Lomadee (ex.: SHEIN) no link do canal do WhatsApp.
-    Usado pela planilha: cola-se o link normal da loja e o robô troca pelo de afiliado. Vazio se não conseguir."""
-    from urllib.parse import urlsplit
-    dominio = urlsplit(url).netloc.lower()
-    if not config.LOMADEE_API_KEY or not dominio:
+    """Link normal de um produto de QUALQUER marca da Lomadee → link do canal do WhatsApp (guardado, para não
+    gerar de novo a cada leitura da planilha). Vazio se a marca não for da Lomadee ou se não te aprovou."""
+    if not url or not config.LOMADEE_API_KEY:
         return ""
-    if not _ORG_CACHE:
-        try:
-            for org, nome in marcas().items():
-                _ORG_CACHE[nome.lower()] = org
-        except ErroLomadee:
-            return ""
-    org = next((o for nome, o in _ORG_CACHE.items() if nome.split()[0] in dominio), "")
-    return gerar_link({"loja_id": org, "link_produto": url}) if org else ""
+    url = "https://" + url.split("://", 1)[1] if url.startswith("http://") else url
+    links = _ler(ARQ_LINKS)
+    if url in links:
+        return links[url]
+    m = marca_do_link(url)
+    novo = gerar_link({"loja_id": m["id"], "link_produto": url}) if m else ""
+    if novo:
+        links[url] = novo
+        _gravar(ARQ_LINKS, links)
+    return novo
+
+
+def varrer_catalogo() -> None:
+    """Varre o catálogo geral da API (todas as marcas) e conta produtos por marca. Grava em
+    dados/lomadee_catalogo.json com as marcas NOVAS desde a varredura anterior (para o relatório)."""
+    try:
+        nomes = {m["id"]: m["nome"] for m in todas_marcas()}
+        contagem, cursor = {}, None
+        for _ in range(config.LOMADEE_VARREDURA_PAGINAS):
+            params = {"isAvailable": "true", "limit": 100}
+            params.update({"cursor": cursor} if cursor else {"pagination": "cursor"})
+            resp = _get("/affiliate/products", params)
+            for p in resp.get("data", []):
+                nome = nomes.get(p.get("organizationId", ""), (p.get("organizationId") or "?")[:8])
+                contagem[nome] = contagem.get(nome, 0) + 1
+            cursor = (resp.get("meta") or {}).get("nextCursor")
+            if not cursor:
+                break
+            time.sleep(6.5)  # 10 por minuto
+        antes = _ler(ARQ_CATALOGO)
+        novas = sorted(set(contagem) - set(antes.get("marcas", {})))
+        _gravar(ARQ_CATALOGO, {"quando": time.time(), "marcas": contagem, "novas": novas, "avisado": False})
+        print(f"[lomadee] varredura do catálogo: {sum(contagem.values())} produtos de {len(contagem)} marca(s)")
+    except (ErroLomadee, ValueError, KeyError) as e:
+        print(f"[lomadee] varredura do catálogo falhou ({e}); tento de novo amanhã")
+        antes = _ler(ARQ_CATALOGO)
+        antes["quando"] = time.time() - (config.LOMADEE_VARREDURA_DIAS - 1) * 86400
+        _gravar(ARQ_CATALOGO, antes)
+    finally:
+        _varrendo.clear()
+
+
+_varrendo = threading.Event()
+
+
+def varrer_se_for_hora() -> None:
+    """Uma vez a cada LOMADEE_VARREDURA_DIAS, em segundo plano (não segura os posts)."""
+    if not config.LOMADEE_API_KEY or _varrendo.is_set():
+        return
+    if time.time() - _ler(ARQ_CATALOGO).get("quando", 0) < config.LOMADEE_VARREDURA_DIAS * 86400:
+        return
+    _varrendo.set()
+    threading.Thread(target=varrer_catalogo, daemon=True, name="lomadee-varredura").start()
+
+
+def novidades_do_catalogo() -> list[str]:
+    """Marcas que passaram a ter produtos na última varredura e ainda não foram avisadas (marca como avisadas)."""
+    c = _ler(ARQ_CATALOGO)
+    if c.get("avisado", True) or not c.get("novas"):
+        return []
+    c["avisado"] = True
+    _gravar(ARQ_CATALOGO, c)
+    return [f"{n} ({c['marcas'].get(n, 0)})" for n in c["novas"]]
 
 
 def gerar_link(o: dict) -> str:
@@ -156,6 +275,9 @@ def gerar_link(o: dict) -> str:
         return ""
     alvo = config.LOMADEE_CANAL.lower()
     canais.sort(key=lambda c: alvo not in (c.get("name") or "").lower())  # o canal do WhatsApp primeiro
+    meu = next((c for c in canais if alvo in (c.get("name") or "").lower()), None)
+    if meu and not meu.get("shortUrls") and meu.get("message"):
+        print(f"[lomadee] a marca não gerou link no canal '{config.LOMADEE_CANAL}': {meu['message'][:120]}")
     for c in canais:
         if c.get("shortUrls"):
             if alvo and alvo not in (c.get("name") or "").lower():
