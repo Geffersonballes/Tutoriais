@@ -35,7 +35,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 👉 Condições da conformidade ainda abertas (o dono decidiu abrir antes): publicar a descrição do grupo, cadastrar a landing e o grupo nos sites da Amazon, declarar o grupo no Mercado Livre — resp.: dono
 
 ## A4. Redes de afiliados (Awin, depois Lomadee): várias lojas automáticas pelo caminho oficial
-**Próximo passo:** dono gera o Create-a-Feed com **todos os anunciantes aprovados**, põe `AWIN_FEED_URL` na VPS e roda `./robo.sh redes liberar Clovis Carraro Phyto`. Lojas novas: o dono decide (regra 41).
+**Próximo passo:** dono roda `./robo.sh atualizar` (correção dos links com vírgula, 11/12), apaga o cache do feed e roda `./robo.sh redes`; depois decide loja por loja quais liberar (regra 41).
 - ✅ Pesquisa (07/12): Awin tem SHEIN BR, C&A, Renner, Dafiti, Zattini, Netshoes, Centauro, Nike, adidas, Decathlon, KaBuM, Carrefour, Leroy Merlin, MadeiraMadeira, Camicado, Boticário, Natura, Sephora, Petz, Cobasi, Motorola, LG, Positivo, Philips Walita e AliExpress. Lomadee tem SHEIN, Mobly, Electrolux, Dyson, Mondial, Lenovo, Funko, Malwee e outras. Fonte: lista do Pro Afiliados — revisão: falta conferir no painel de cada rede
 - ✅ Conta Awin criada (07/12; Brasil, tipo principal Comunidades + Criadores de conteúdo) — revisão: dono, falta confirmar o e-mail
 - ✅ Pedidos enviados (08/12): 190 lojas de varejo; 3 aprovadas na hora (Carraro, Clovis Calçados, Phyto), 187 pendentes (C&A, Renner, Nike, KaBuM, Boticário, Natura, Petz, Dafiti…). De fora pelos termos: Vivara e Ferreira Costa — revisão: tabela do Claude do PC conferida pelo dono

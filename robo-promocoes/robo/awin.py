@@ -41,8 +41,10 @@ def _num(t) -> float:
 
 
 def _links() -> list[str]:
-    """AWIN_FEED_URL aceita vários links separados por espaço ou vírgula (um por formato de feed: Awin e Google)."""
-    return [u for u in config.AWIN_FEED_URL.replace(",", " ").split() if u]
+    """AWIN_FEED_URL aceita vários links separados por espaço (um por formato de feed: Awin e Google).
+    Os links da Awin têm vírgulas por dentro (lista de feeds e de colunas), então a vírgula só separa
+    quando vem logo antes de outro "http"."""
+    return [u.rstrip(",") for u in re.split(r"\s+|,(?=https?://)", config.AWIN_FEED_URL) if u.startswith("http")]
 
 
 def _baixar() -> list[bytes]:
