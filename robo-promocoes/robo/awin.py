@@ -155,6 +155,15 @@ def lojas_pendentes() -> list[str]:
     return sorted(n for n in lojas_decididas()["vistas"] if situacao(n) == "pendente")
 
 
+def _teto_de_preco(loja: str) -> float:
+    """Preço máximo da loja (AWIN_PRECO_MAXIMO_LOJA="Loja do Mecanico=10000,..."); 0 = sem teto."""
+    for item in config.AWIN_PRECO_MAXIMO_LOJA.split(","):
+        nome, _, valor = item.partition("=")
+        if nome.strip() and valor.strip() and nome.strip().lower() in loja.lower():
+            return _num(valor)
+    return 0
+
+
 def ofertas(texto_csv: str | None = None) -> list[dict]:
     """Ofertas do feed que passam no filtro (desconto real mínimo e máximo), mais relevantes primeiro."""
     textos = [texto_csv] if texto_csv is not None else [_texto(x) for x in _baixar()]
@@ -167,11 +176,14 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
             continue
         c = contagem.setdefault(o["loja"], [0, 0])
         c[0] += 1
-        c[1] += config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
+        teto = _teto_de_preco(o["loja"])
+        na_faixa = (config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
+                    and not (teto and o["preco"] > teto))
+        c[1] += na_faixa
         if o["loja"] not in d["vistas"]:  # loja nova no feed: fica esperando o dono (regra 41)
             d["vistas"][o["loja"]] = time.strftime("%Y-%m-%d")
             vistas_novas = True
-        if situacao(o["loja"]) == "liberada" and config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+        if situacao(o["loja"]) == "liberada" and na_faixa:
             saida.append(o)
     if texto_csv is None and contagem:  # guarda o retrato do feed para o ./robo.sh redes
         d["contagem"] = contagem

@@ -80,6 +80,8 @@ AWIN_FEED_HORAS = float(os.getenv("AWIN_FEED_HORAS", "6"))
 AWIN_DESCONTO_MINIMO = int(os.getenv("AWIN_DESCONTO_MINIMO", "20"))
 # Parte dos posts que vem da Awin quando há oferta dela (0.3 = ~3 em cada 10). O resto segue na Shopee.
 AWIN_PROPORCAO = float(os.getenv("AWIN_PROPORCAO", "0.3"))
+# Preço máximo (em reais, preço "por") por loja: "Loja do Mecanico=10000,Outra=500". Pedaço do nome, sem acento.
+AWIN_PRECO_MAXIMO_LOJA = os.getenv("AWIN_PRECO_MAXIMO_LOJA", "").strip()
 # Lomadee (SHEIN, Mobly, Dyson...): chave da API oficial (products:read, brands:read, shortener:write). Só no .env.
 LOMADEE_API_KEY = os.getenv("LOMADEE_API_KEY", "").strip()
 LOMADEE_MARCAS = os.getenv("LOMADEE_MARCAS", "SHEIN,Mobly,Dyson").strip()
