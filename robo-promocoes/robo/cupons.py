@@ -55,8 +55,6 @@ def _motivo_fora(p: dict) -> str:
     v = p.get("voucher") or {}
     if not v.get("code"):
         return "sem código"
-    if v.get("attributable") is False:
-        return "a loja não paga comissão pelo código"
     if not _link_awin(p):
         return "sem link de afiliado"
     if _URGENCIA.search(_limpo(p.get("title") or p.get("description"))):
@@ -98,11 +96,11 @@ def awin() -> list[dict]:
                 AWIN_VISTOS[loja] = AWIN_VISTOS.get(loja, 0) + 1
             if aw.situacao(loja) != "liberada":
                 continue
-            c = None if (p.get("voucher") or {}).get("attributable") is False else _cupom("awin", p.get("promotionId"), loja, p.get("title") or p.get("description"),
+            c = _cupom("awin", p.get("promotionId"), loja, p.get("title") or p.get("description"),
                        (p.get("voucher") or {}).get("code"), _link_awin(p), _data(p.get("endDate")))
             if c:
                 saida.append(c)
-            else:  # venda com código "attributable=false" não conta para você; outros motivos vão para o diagnóstico
+            else:  # motivo vai para o diagnóstico do ./robo.sh cupons
                 m = AWIN_FORA.setdefault(loja, {})
                 m[_motivo_fora(p)] = m.get(_motivo_fora(p), 0) + 1
         if len(itens) < 200:
