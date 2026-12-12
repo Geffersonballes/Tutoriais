@@ -42,6 +42,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - 11/12: Lomadee: (1) **qualquer loja** da Lomadee na planilha vira link de afiliado sozinha (o robô acha a marca pelo site; se a marca não te aprovou, a linha é pulada com o motivo); (2) **varredura semanal** do catálogo da API: o relatório das 8h avisa quando uma marca passa a ter produtos, para ligar o automático (decisão do dono). revisão: testado com respostas simuladas da API (marca achada por site, link guardado, linha pulada sem aprovação, aviso só 1 vez).
 - 12/12: 1ª varredura da Lomadee: Friopeças (ar-condicionado), Ferramentas Kennedy e Candide (brinquedos) têm produtos; SHEIN/Mobly/Dyson não. A varredura agora lê o catálogo inteiro e conta o desconto real; com a tabela, o dono decide quais marcas entram no automático (`LOMADEE_MARCAS` e `LOMADEE_PROPORCAO`). resp.: dono (via Claude do PC).
 (12/12 20:23: `PRECO_MAXIMO=10000` gravado na VPS e robô no ar em `b639277`, conferido pelo Claude do PC.)
+- 12/12: **dono desligou a planilha (fila manual)**: "não vamos utilizar este método manual". Na VPS, `FILA_CSV_URL` fica vazio (a linha antiga vira comentário, nada é apagado). Posts agora só das fontes automáticas: Shopee 40%, Awin 60% (Lomadee quando o dono escolher as marcas). Amazon, Magalu, Mercado Livre e SHEIN, que dependiam da planilha, ficam pausados.
 - 12/12: varredura completa da Lomadee caiu: um produto veio com o preço em texto. Corrigido (aceita texto e pula produto esquisito); rodar de novo.
 **Próximo passo:** Claude do PC atualiza a VPS, roda a varredura de novo e traz a tabela para o dono escolher as marcas; conferir no relatório das 8h de 13/12 se saíram posts da Awin com foto e abaixo de R$ 10.000 (8 lojas liberadas na VPS em 11/12, conferido pelo `redes`); se a Awin não aparecer, olhar `./robo.sh logs`. resp.: dono.
 - ✅ Pesquisa (07/12): Awin tem SHEIN BR, C&A, Renner, Dafiti, Zattini, Netshoes, Centauro, Nike, adidas, Decathlon, KaBuM, Carrefour, Leroy Merlin, MadeiraMadeira, Camicado, Boticário, Natura, Sephora, Petz, Cobasi, Motorola, LG, Positivo, Philips Walita e AliExpress. Lomadee tem SHEIN, Mobly, Electrolux, Dyson, Mondial, Lenovo, Funko, Malwee e outras. Fonte: lista do Pro Afiliados — revisão: falta conferir no painel de cada rede
@@ -66,14 +67,14 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⚠️ SHEIN 100% automática: impossível por caminho oficial hoje (nem Awin, nem catálogo da Lomadee)
 
 ## A3. Magalu (Influenciador Magalu)
-**Próximo passo:** dono põe os 2 códigos no `.env` da VPS e roda `./robo.sh atualizar`; depois cola links da Magalu na planilha.
+**Próximo passo:** pausado — dono desligou a planilha em 12/12; Magalu só volta se houver caminho automático (API/feed). resp.: dono.
 - ✅ Conta aprovada (divulgador 2323346, parceiro 3440) e link conferido pelo dono (07/12)
 - ✅ Códigos automáticos (07/12): link magazineluiza.com.br colado na planilha vira link do afiliado sozinho — revisão: testes locais OK
 - 👉 Pôr `MAGALU_PARTNER_ID=3440` e `MAGALU_PROMOTER_ID=2323346` no `.env` da VPS + `./robo.sh atualizar` — resp.: dono
 - ⬜ Busca 100% automática: o site da Magalu bloqueia robôs (HTTP 403) e não há API de afiliados; burlar o bloqueio está fora de cogitação. Avaliar rede de afiliados com feed oficial (ex.: Lomadee) — resp.: sessão principal
 
 ## A2. Amazon
-**Próximo passo:** dono cadastra produtos na planilha com a data de hoje; o robô posta sozinho.
+**Próximo passo:** pausado — dono desligou a planilha em 12/12 (sem método manual); Amazon só volta por caminho automático (API de produtos dos Associados). resp.: dono.
 - ✅ Conta no Amazon Associados (tag laynnerballes-20), canais cadastrados
 - ✅ Fila manual (planilha → robô posta): 1ª oferta real postada em 28/11
 - ✅ Robô no automático (28/11), por enquanto só no grupo de teste
@@ -83,7 +84,7 @@ Cada sessão atualiza a própria frente (regra 24). Organograma: `docs/organogra
 - ⬜ Creators API (busca 100% automática): exige **10 vendas em 30 dias** (a PA-API antiga foi desligada em 2026) — resp.: Amazon (análise); depois sessão principal
 
 ## A3. Mercado Livre
-**Próximo passo:** dono cadastra o 1º produto do Mercado Livre na planilha (link do gerador do painel).
+**Próximo passo:** pausado — dono desligou a planilha em 12/12; Mercado Livre só volta por caminho automático. resp.: dono.
 - ✅ Conta no Programa de Afiliados e Criadores (29/11) — revisão: dono informou
 - 👉 Produtos na fila manual (`loja = mercadolivre`, link do gerador do painel) — resp.: dono
 
