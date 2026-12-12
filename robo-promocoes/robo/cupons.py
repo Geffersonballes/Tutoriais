@@ -157,7 +157,7 @@ def validade(fim: datetime) -> str:
 
 def mensagem(c: dict) -> str:
     linhas = [f"🎟️ *CUPOM {c['loja'].upper()}*", "", c["titulo"], "", f"🔑 Código: *{c['codigo']}*"]
-    if c.get("fim"):
+    if c.get("fim") and (c["fim"] - datetime.now()).days <= 60:  # validade longa demais (loja põe data "infinita"): não mostra
         linhas.append(f"📅 Válido até {validade(c['fim'])}")
     linhas += ["", f"👉 {c['link']}", "", "_Cupom sujeito às regras e ao estoque da loja._"]
     return "\n".join(linhas)
