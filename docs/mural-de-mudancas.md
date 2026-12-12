@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-11 — Regra 36: 1 vídeo de notícia por dia até 25/12
+- **O que é:** o dono decidiu ("sim, faz 1 vídeo por dia até dia 25") reduzir as notícias de IA de 2 para 1 vídeo por dia (07:30) de 12/12 a 25/12, porque o saldo do ElevenLabs caiu para ~4 mil. O carrossel de quarta e sábado (12:15, 0 crédito) continua. Em 26/12 volta a regra 34 (2 por dia). A tarefa das 04:40 (trig_01JjDCLGBskNQdZs6hL23V1R) já foi atualizada; ela também passou a avisar em vez de produzir vídeo velho quando chegar atrasada.
+- **No que ajuda:** a voz do dono dura até a renovação, sem comprar crédito.
+- **O que muda:** **Dono:** posta 1 vídeo por dia (07:30) até 25/12. **Sessão da Parte 1:** produz só o "Video do dia". **Sessão principal (games):** o saldo dividido fica mais folgado.
+
 ## 2026-12-09 — V45: cortes de lives nunca no Instagram nem no Facebook; nenhum corte até 29/12
 - **O que é:** decisão do dono ("Segue a sua recomendação") a partir do teste do corte Pé Grande (72 h: TikTok 420 views, Instagram 13, Facebook 9). (1) Corte de live (Kick ou qualquer streamer) nunca vai ao Instagram nem ao Facebook, para sempre. (2) Enquanto a V44 valer (até 29/12), nenhum corte em rede nenhuma. (3) Se os cortes voltarem depois de 29/12, primeiro 7 dias de teste com 1 corte por dia só no TikTok, fora dos horários fixos; depois relatório e decisão do dono. A trava `ferramentas/conferir_post.py` (bloco `cortes_lives` em `ferramentas/regras_post.json`) barra post com kick.com, twitch.tv ou crédito de streamer que tenha Instagram ou Facebook, e qualquer corte até 29/12.
 - **No que ajuda:** os cortes não derrubam o alcance do Instagram e do Facebook, que vão bem com os vídeos 3D.
