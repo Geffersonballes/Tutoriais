@@ -322,7 +322,9 @@ def ofertas_rede(rede: str = "awin") -> list[dict]:
                                        "cigarro", "narguilé", "arma de", "airsoft", "munição", "fogos de artifício",
                                        "brinquedo bebê", "brinquedo bebe", "mordedor")
     boas = [o for o in todas if not historico.ja_postado(o["id"]) and not historico.parecido_postado(o["nome"])
-            and not any(x in o["nome"].lower() for x in barrados)]
+            and not any(x in o["nome"].lower() for x in barrados)
+            and not (config.PRECO_MAXIMO and o["preco"] > config.PRECO_MAXIMO)  # teto de preço vale para todas as lojas
+            and not awin.imagem_generica(o["imagem"])]  # foto "sem imagem" da loja
     ultima = next((p["id"].split(":")[1] for p in historico.recentes(24) if p["id"].count(":") >= 2
                    and p["id"].startswith(rede + ":")), "")
     boas.sort(key=lambda o: str(o["loja_id"]).startswith(ultima) if ultima else False)  # outra loja primeiro, para variar (sort estável)

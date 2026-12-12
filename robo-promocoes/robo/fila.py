@@ -126,6 +126,8 @@ def ler(texto_csv: str | None = None, motivos: list | None = None) -> list[dict]
         por, de = _preco(l.get("preco_por")), _preco(l.get("preco_de"))
         if por <= 0:
             pula(l, "preco_por vazio ou inválido"); continue
+        if config.PRECO_MAXIMO and por > config.PRECO_MAXIMO:
+            pula(l, f"preço acima do teto de R$ {config.PRECO_MAXIMO:.0f} (PRECO_MAXIMO)"); continue
         de = de if de > por else por
         itens.append({
             "loja": loja,

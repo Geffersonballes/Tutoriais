@@ -17,6 +17,7 @@ import io
 import json
 import os
 import re
+from collections import Counter
 import time
 
 import requests
@@ -71,6 +72,17 @@ def _texto(dados: bytes) -> str:
     if dados[:2] == b"\x1f\x8b":
         dados = gzip.decompress(dados)
     return dados.decode("utf-8-sig", errors="replace")
+
+
+# Pedaços de endereço das fotos "sem imagem" que as lojas põem no lugar da foto do produto.
+_SEM_FOTO = ("noimage", "no-image", "no_image", "no+image", "semimagem", "sem-imagem", "sem_imagem", "sem-foto",
+             "semfoto", "placeholder", "image-not-found", "imagenotfound", "notfound", "not-found", "indisponivel",
+             "default-image", "default_image", "imagem-padrao", "nophoto", "no-photo", "no_photo")
+IMAGEM_REPETIDA = 5  # a mesma foto em 5 ou mais produtos da loja = foto genérica
+
+
+def imagem_generica(url: str) -> bool:
+    return any(x in url.lower().replace("%20", "") for x in _SEM_FOTO)
 
 
 def converter(l: dict) -> dict | None:
@@ -170,15 +182,17 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
     saida, d, vistas_novas = [], lojas_decididas(), False
     contagem: dict[str, list[int]] = {}  # loja -> [produtos em estoque, com desconto na faixa]
     linhas = (l for t in textos for l in csv.DictReader(io.StringIO(t)))
-    for l in linhas:
-        o = converter({(k or "").strip().lower(): v for k, v in l.items()})
-        if not o:
-            continue
+    todas = [o for l in linhas if (o := converter({(k or "").strip().lower(): v for k, v in l.items()}))]
+    # A mesma foto em muitos produtos da loja é a foto "sem imagem" da loja, não a do produto.
+    repetidas = Counter((o["loja"], o["imagem"]) for o in todas)
+    for o in todas:
         c = contagem.setdefault(o["loja"], [0, 0])
         c[0] += 1
-        teto = _teto_de_preco(o["loja"])
+        teto = min([t for t in (_teto_de_preco(o["loja"]), config.PRECO_MAXIMO) if t] or [0])
         na_faixa = (config.AWIN_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO
-                    and not (teto and o["preco"] > teto))
+                    and not (teto and o["preco"] > teto)
+                    and repetidas[(o["loja"], o["imagem"])] < IMAGEM_REPETIDA
+                    and not imagem_generica(o["imagem"]))
         c[1] += na_faixa
         if o["loja"] not in d["vistas"]:  # loja nova no feed: fica esperando o dono (regra 41)
             d["vistas"][o["loja"]] = time.strftime("%Y-%m-%d")
