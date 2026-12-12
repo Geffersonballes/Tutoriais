@@ -4,3 +4,4 @@
 - 07/12: listas de 'mecânicas ocultas/dicas que ninguém conta' do GTA 6 somam 3 virais acima de 1 mi na semana (TGG, Sleepy Drago, MrRoflWaffles) — formato lista + segredo; e a 'crise do GTA 6' virou pauta (Fireship 1,7 mi).
 - 08/12: POLÍCIA do GTA 6 tem 3+ virais acima de 1 mi (MrBeast 45,8 mi, Techno Gamerz 11 mi, Lógica policial 2,2 mi); assalto também (3 acima de 2 mi). Regra/restrição + polícia é o gancho da semana.
 - 09/12: 'sem ser detectado' (prisão 3 mi em 1 dia, bancos 1,9 mi) virou a variação do 'sem infringir lei' (MrBeast 50,8 mi). Especialista real explicando o jogo (engenheiro civil 1,7 mi) é o nosso formato e funciona.
+- 12/12: o filão 'regras/lei' do GTA 6 consolidou: 4 virais acima de 1 mi (MrBeast 60,5 mi, 'O que é REALMENTE ilegal' 3,3 mi, 'sem ser detectado' 4,4 mi, 'ZERO kills' 1,7 mi). Pergunta-desafio no título ('dá para…sem…?') é o gancho da temporada.
