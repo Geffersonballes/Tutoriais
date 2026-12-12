@@ -19,6 +19,24 @@ from painel import *
 
 X0 = 56; LW = W - 112; MEIO = (LW - 24) // 2
 
+# Área segura do Reels (dono, 11/12: "enquadre melhor o vídeo"): o quadro inteiro é reduzido e
+# encaixado longe do topo (botão voltar / "Ver prévia") e da direita (curtir, comentar, enviar).
+# ESPEC "seguro": False desliga.
+SEG_ESC, SEG_X, SEG_Y, SEG_BORDA = 0.84, 40, 190, 36
+_MASCARA = None
+
+
+def area_segura(im, fundo):
+    global _MASCARA
+    w, h = int(W * SEG_ESC), int(H * SEG_ESC)
+    if _MASCARA is None:
+        from PIL import ImageFilter
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rectangle([SEG_BORDA, SEG_BORDA, w - SEG_BORDA, h - SEG_BORDA], fill=255)
+        _MASCARA = m.filter(ImageFilter.GaussianBlur(SEG_BORDA / 2))
+    pq = im.resize((w, h), Image.LANCZOS)
+    fundo = fundo.copy(); fundo.paste(pq, (SEG_X, SEG_Y), _MASCARA)
+    return fundo
+
 
 def rodar(AQUI, E):
     V = Video(AQUI, subst=E.get("subst", []), cauda=1.4)
@@ -186,6 +204,7 @@ def rodar(AQUI, E):
             if e > 0: im = camera(im, 1 + (z - 1) * e, fx, fy)
         PN.legenda(im, t, y=1390)
         if seg in E.get("fontes", {}): chip_fonte(im, E["fontes"][seg])
+        if E.get("seguro", True): im = area_segura(im, PN.base(t))
         return im.convert("RGB")
 
     if modo == "teste":

@@ -5,6 +5,11 @@ cada pessoa. A trava `python3 ferramentas/conferir_mural.py` falha se CLAUDE.md,
 `.claude/skills/` ou `ferramentas/` mudarem sem uma entrada nova aqui. No começo de cada sessão, o Claude lê este mural
 e conta ao dono o que é novo.
 
+## 2026-12-11 — Vídeos BALLES com área segura do Reels
+- **O que é:** o dono viu na prévia do Instagram o cabeçalho embaixo do botão voltar e os cartões embaixo dos botões de curtir e comentar ("enquadre melhor o vídeo"). O `automacao-ia/motor/compor_balles.py` agora reduz o quadro para 84% e o encaixa 190 px abaixo do topo e longe da direita (`area_segura`, ligado por padrão; ESPEC `"seguro": False` desliga).
+- **No que ajuda:** nada importante fica escondido atrás dos botões do Reels.
+- **O que muda:** **Dono:** nada. **Sessão da Parte 1:** todo vídeo BALLES já sai enquadrado. **Sessão principal:** nada.
+
 ## 2026-12-11 — Regra 36: 1 vídeo de notícia por dia até 25/12
 - **O que é:** o dono decidiu ("sim, faz 1 vídeo por dia até dia 25") reduzir as notícias de IA de 2 para 1 vídeo por dia (07:30) de 12/12 a 25/12, porque o saldo do ElevenLabs caiu para ~4 mil. O carrossel de quarta e sábado (12:15, 0 crédito) continua. Em 26/12 volta a regra 34 (2 por dia). A tarefa das 04:40 (trig_01JjDCLGBskNQdZs6hL23V1R) já foi atualizada; ela também passou a avisar em vez de produzir vídeo velho quando chegar atrasada.
 - **No que ajuda:** a voz do dono dura até a renovação, sem comprar crédito.
