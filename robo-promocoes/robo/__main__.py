@@ -457,6 +457,8 @@ def cmd_cupons(args) -> None:
         print("\nAwin: lojas que te aprovaram e têm cupom agora (só as liberadas vão para o grupo):")
         for loja, n in sorted(cupons.AWIN_VISTOS.items(), key=lambda x: -x[1]):
             print(f"  {loja:28} {n:3} cupom(ns) | {awin.situacao(loja)}")
+        for loja, motivos in cupons.AWIN_FORA.items():
+            print(f"  -> {loja} (liberada) ficou de fora: " + ", ".join(f"{n} {m}" for m, n in motivos.items()))
     elif config.AWIN_API_TOKEN:
         print("\nAwin: a API não devolveu nenhum cupom com código das lojas que te aprovaram.")
     if lista:

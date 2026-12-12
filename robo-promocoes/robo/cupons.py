@@ -44,6 +44,34 @@ def _cupom(rede, id_, loja, titulo, codigo, link, fim) -> dict | None:
 
 
 AWIN_VISTOS: dict[str, int] = {}  # loja -> cupons com código que a API devolveu (para o ./robo.sh cupons)
+AWIN_FORA: dict[str, dict[str, int]] = {}  # loja liberada -> motivo -> cupons que não foram para o grupo
+
+
+def _motivo_fora(p: dict) -> str:
+    v = p.get("voucher") or {}
+    if not v.get("code"):
+        return "sem código"
+    if v.get("attributable") is False:
+        return "a loja não paga comissão pelo código"
+    if not _link_awin(p):
+        return "sem link de afiliado"
+    if _URGENCIA.search(_limpo(p.get("title") or p.get("description"))):
+        return "texto com urgência"
+    fim = _data(p.get("endDate"))
+    if fim and fim < datetime.now():
+        return "vencido"
+    return "outro"
+
+
+def _link_awin(p: dict) -> str:
+    """Link de afiliado do cupom: o da API ou, se vier vazio, o link oficial da Awin (cread.php) com o seu ID."""
+    if p.get("urlTracking"):
+        return p["urlTracking"]
+    mid, url = (p.get("advertiser") or {}).get("id"), p.get("url") or ""
+    if not (mid and url.startswith("http")):
+        return ""
+    from urllib.parse import quote
+    return f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid={config.AWIN_PUBLISHER_ID}&ued={quote(url, safe='')}"
 
 
 def awin() -> list[dict]:
@@ -66,12 +94,13 @@ def awin() -> list[dict]:
                 AWIN_VISTOS[loja] = AWIN_VISTOS.get(loja, 0) + 1
             if aw.situacao(loja) != "liberada":
                 continue
-            if (p.get("voucher") or {}).get("attributable") is False:  # venda com esse código não conta para você
-                continue
-            c = _cupom("awin", p.get("promotionId"), loja, p.get("title") or p.get("description"),
-                       (p.get("voucher") or {}).get("code"), p.get("urlTracking") or "", _data(p.get("endDate")))
+            c = None if (p.get("voucher") or {}).get("attributable") is False else _cupom("awin", p.get("promotionId"), loja, p.get("title") or p.get("description"),
+                       (p.get("voucher") or {}).get("code"), _link_awin(p), _data(p.get("endDate")))
             if c:
                 saida.append(c)
+            else:  # venda com código "attributable=false" não conta para você; outros motivos vão para o diagnóstico
+                m = AWIN_FORA.setdefault(loja, {})
+                m[_motivo_fora(p)] = m.get(_motivo_fora(p), 0) + 1
         if len(itens) < 200:
             break
         pagina += 1
