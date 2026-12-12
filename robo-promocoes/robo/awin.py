@@ -92,7 +92,11 @@ def converter(l: dict) -> dict | None:
         return None
     nome = (l.get("product_name") or l.get("title") or "").strip()
     link = (l.get("aw_deep_link") or "").strip()
-    imagem = (l.get("merchant_image_url") or l.get("aw_image_url") or l.get("image_link") or "").strip()
+    # Todas as fotos que a linha traz: se a da loja for a genérica "sem imagem", usa a próxima.
+    imagens = [u for u in dict.fromkeys((l.get(c) or "").strip() for c in
+               ("merchant_image_url", "aw_image_url", "large_image", "image_link", "additional_image_link",
+                "alternate_image", "merchant_thumb_url", "aw_thumb_url")) if u.startswith("http")]
+    imagem = next((u for u in imagens if not imagem_generica(u)), imagens[0] if imagens else "")
     if l.get("sale_price"):  # formato Google: price = preço cheio, sale_price = promoção
         por, de = _num(l.get("sale_price")), _num(l.get("price"))
     else:
@@ -109,7 +113,7 @@ def converter(l: dict) -> dict | None:
             "loja": (l.get("merchant_name") or l.get("advertiser_name") or "awin").strip(),
             "nome": nome, "preco": por, "preco_antigo": de,
             "desconto": round((1 - por / de) * 100) if de > por else 0,
-            "imagem": imagem, "link": link, "link_produto": "", "nota": 0, "vendas": 0, "comissao": 0,
+            "imagem": imagem, "imagens": imagens, "link": link, "link_produto": "", "nota": 0, "vendas": 0, "comissao": 0,
             "fim": 0, "cupom": "", "manual": True}
 
 
@@ -184,7 +188,10 @@ def ofertas(texto_csv: str | None = None) -> list[dict]:
     linhas = (l for t in textos for l in csv.DictReader(io.StringIO(t)))
     todas = [o for l in linhas if (o := converter({(k or "").strip().lower(): v for k, v in l.items()}))]
     # A mesma foto em muitos produtos da loja é a foto "sem imagem" da loja, não a do produto.
-    repetidas = Counter((o["loja"], o["imagem"]) for o in todas)
+    repetidas = Counter((o["loja"], u) for o in todas for u in o["imagens"])
+    for o in todas:
+        o["imagem"] = next((u for u in o["imagens"] if repetidas[(o["loja"], u)] < IMAGEM_REPETIDA
+                            and not imagem_generica(u)), o["imagem"])
     for o in todas:
         c = contagem.setdefault(o["loja"], [0, 0])
         c[0] += 1
