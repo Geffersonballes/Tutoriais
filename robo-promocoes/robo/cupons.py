@@ -18,6 +18,10 @@ _URGENCIA = re.compile(r"corre|corra|últimas unidades|ultimas unidades|só hoje
                        r"some rápido|pode acabar|esgota|amig[ao]s?\b", re.I)
 
 
+# Recado da rede para o afiliado, não para o cliente ("cupom perfeito para você divulgar"): o cupom não entra.
+_INTERNO = re.compile(r"divulg|afiliad|publisher|parceir", re.I)
+
+
 def _data(txt) -> datetime | None:
     if not txt:
         return None
@@ -35,7 +39,7 @@ def _limpo(t) -> str:
 
 def _cupom(rede, id_, loja, titulo, codigo, link, fim) -> dict | None:
     titulo, codigo = _limpo(titulo)[:160], _limpo(codigo)[:40]
-    if not (codigo and link and loja) or _URGENCIA.search(titulo):
+    if not (codigo and link and loja) or _URGENCIA.search(titulo) or _INTERNO.search(titulo):
         return None
     if fim and fim < datetime.now():
         return None
