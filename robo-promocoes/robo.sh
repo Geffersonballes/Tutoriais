@@ -16,6 +16,7 @@
 #   lojas          cadastra lojas favoritas: ./robo.sh lojas medicube "glory of seoul" (--nome X <link>; --remover X)
 #   redes          lojas da Awin: ./robo.sh redes | redes liberar Clovis | redes bloquear Carraro (regra 41)
 #   lomadee        diagnóstico da Lomadee (não mostra a chave); "lomadee varrer" = catálogo por marca agora
+#   cupons         mostra os cupons da Awin (lojas liberadas) e da Lomadee e o exemplo do post (não envia)
 #   repetidos      mostra os posts repetidos ou parecidos das últimas 48 h
 #   minerar        ranqueia ~120 palavras-chave pelo que mais vende na Shopee e sugere a lista (não posta)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono
@@ -43,6 +44,7 @@ case "${1:-ajuda}" in
   lojas)         shift; "${R[@]}" lojas "$@" ;;
   redes)         shift; "${R[@]}" redes "$@" ;;
   lomadee)       "${R[@]}" lomadee "${@:2}" ;;
+  cupons)        "${R[@]}" cupons ;;
   repetidos)     "${R[@]}" repetidos ;;
   minerar)       "${R[@]}" minerar ;;
   boasvindas)    "${R[@]}" boasvindas-previa ;;

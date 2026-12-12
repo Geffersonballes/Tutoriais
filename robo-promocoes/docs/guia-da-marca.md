@@ -35,6 +35,7 @@ novo, copie este arquivo e troque os valores. Regras com trava são conferidas p
 ## Formatos aprovados
 - Ofertas: os 6 formatos de `robo/mensagem.py` (padrão, economize, achadinho até R$, pergunta, relâmpago só com
   prazo real, Top 5 do dia). Ver com `./robo.sh` ou `python -m robo formatos`.
+- Cupom (12/12/2026): `🎟️ CUPOM <LOJA>` / título da loja / código / "Válido até" só com a data real da API / link / "Cupom sujeito às regras e ao estoque da loja". Cupom cujo texto da loja tenha urgência ("só hoje", "corre"…) não entra.
 - Vídeo: modelo v3 (`instagram/criativos/…-v3-sem-amigas.mp4`). O vídeo de teste **não** será postado.
 - Capa do Facebook v2 e bios (`instagram/marca/`).
 

@@ -93,6 +93,10 @@ LOMADEE_PROPORCAO = float(os.getenv("LOMADEE_PROPORCAO", "0.2"))
 # Varredura do catálogo geral (todas as marcas): avisa no relatório quando uma marca passa a ter produtos.
 LOMADEE_VARREDURA_DIAS = float(os.getenv("LOMADEE_VARREDURA_DIAS", "7"))
 LOMADEE_VARREDURA_PAGINAS = int(os.getenv("LOMADEE_VARREDURA_PAGINAS", "300"))  # x 100 produtos (até ~35 min, em segundo plano)
+# Cupons das redes (APIs oficiais): fatia dos posts que vira cupom (0 = desligado). Awin: só lojas liberadas.
+CUPOM_PROPORCAO = float(os.getenv("CUPOM_PROPORCAO", "0.1"))
+# Lomadee: marcas (pedaço do nome, separadas por vírgula) cujos cupons podem ir para o grupo. Vazio = nenhuma.
+CUPOM_LOMADEE_MARCAS = os.getenv("CUPOM_LOMADEE_MARCAS", "").strip()
 MAGALU_PARTNER_ID = os.getenv("MAGALU_PARTNER_ID", "").strip()
 MAGALU_PROMOTER_ID = os.getenv("MAGALU_PROMOTER_ID", "").strip()
 

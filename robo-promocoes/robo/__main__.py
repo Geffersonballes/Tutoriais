@@ -339,6 +339,17 @@ def postar_uma() -> bool:
                and not any(x in o["nome"].lower() for x in PROIBIDOS_NO_PRODUTO)]  # NBCAL vale também na planilha
     if ofertas:
         log(f"Fila manual: {len(ofertas)} item(ns) para hoje")
+    if not ofertas and config.CUPOM_PROPORCAO and random.random() < config.CUPOM_PROPORCAO:
+        from . import cupons
+        c = cupons.proximo()
+        if c:
+            texto = cupons.mensagem(c)
+            for grupo in config.GRUPOS:
+                whatsapp.enviar_texto(grupo, texto, previa_link=True)
+                historico.registrar(c, grupo, "cupom")
+                log(f"Postado em {grupo} [cupom]: {c['nome'][:60]}")
+                time.sleep(config.PAUSA_ENTRE_GRUPOS + random.uniform(0, 10))
+            return True
     sorteio = random.random()
     if not ofertas and config.AWIN_FEED_URL and sorteio < config.AWIN_PROPORCAO:
         ofertas = ofertas_rede("awin")
@@ -431,6 +442,29 @@ def cmd_redes(args) -> None:
         print(f"Lomadee — marcas que a conta enxerga: {len(ms)} (links delas na planilha viram link de afiliado)")
         print("   " + ", ".join(sorted(m["nome"] for m in ms))[:1500])
         lomadee.mostrar_catalogo()
+
+
+def cmd_cupons(args) -> None:
+    """Mostra os cupons que as redes oferecem agora e como o post sairia (não envia nada)."""
+    from . import cupons
+    lista = cupons.todos()
+    print(f"{len(lista)} cupom(ns) vigente(s) das lojas liberadas (Awin) e das marcas de CUPOM_LOMADEE_MARCAS (Lomadee):")
+    for c in lista:
+        status = " (já postado)" if historico.ja_postado(c["id"]) else ""
+        print(f"  - {c['loja']}: {c['codigo']} | {c['titulo'][:70]}" + (f" | até {c['fim']:%d/%m}" if c["fim"] else "") + status)
+    if lista:
+        print("\nExemplo do post:\n" + "-" * 50 + "\n" + cupons.mensagem(lista[0]))
+    if config.LOMADEE_API_KEY:
+        from . import lomadee
+        try:
+            j = lomadee._get("/affiliate/campaigns", {"types": "GenericCoupon", "status": "onTime", "page": 1, "limit": 20})
+            total = (j.get("meta") or {}).get("total", "?")
+            marcas = {m["id"]: m["nome"] for m in lomadee.todas_marcas()}
+            nomes = sorted({marcas.get(x.get("organizationId", ""), "?") for x in j.get("data") or []})
+            print(f"\nLomadee: {total} cupom(ns) vigente(s) no total. Marcas na 1ª página: {', '.join(nomes)}")
+            print("Para liberar cupons de uma marca da Lomadee, o dono põe o nome em CUPOM_LOMADEE_MARCAS no .env.")
+        except Exception as e:  # noqa: BLE001
+            print(f"\nLomadee: não consegui listar cupons ({type(e).__name__}: {str(e)[:80]})")
 
 
 def cmd_lomadee(args) -> None:
@@ -568,6 +602,7 @@ def main() -> None:
     rd.add_argument("acao", nargs="?", default="listar", choices=["listar", "liberar", "bloquear"])
     rd.add_argument("nomes", nargs="*")
     rd.set_defaults(func=cmd_redes)
+    sub.add_parser("cupons", help="mostra os cupons das redes e o exemplo do post (não envia)").set_defaults(func=cmd_cupons)
     pl = sub.add_parser("lomadee", help="diagnóstico da Lomadee; 'varrer' = varre o catálogo agora e mostra a tabela")
     pl.add_argument("acao", nargs="?", default="diagnostico", choices=["diagnostico", "varrer"])
     pl.set_defaults(func=cmd_lomadee)
