@@ -9,3 +9,8 @@
 | Métricas | gestor-de-processos | prints do dono → APRENDIZADO | 48 h e 7 dias | | | |
 
 Negócio: não se aplica (notícia, regra 34).
+
+## v3 (12/12, pedido do dono, 0 crédito — mesma voz)
+- Desenho ilustrativo do aparelho (feito em código: `arte/desenho_aparelho.py` → `arte/aparelho.png`), marcado "desenho ilustrativo", no início (O que é) e em "Como deve ser" (boatos).
+- Na tela, o nome de quem é a "dona do ChatGPT": OpenAI (empresa), chefe Sam Altman.
+- Motor: novo tipo de cartão `imagem` em `motor/compor_balles.py` (desenho que flutua + ondas de voz + etiquetas que entram com a fala).

@@ -13,7 +13,7 @@ Registro do que entrega e do que não entrega. Desde 07/12 o Claude produz com a
 | 09/12 | 19:30 | Microsoft: IA escapando do controle (645) | alerta ("escapando do controle humano") | BALLES | 39,8 s | autonomia | — | | | | |
 | 10/12 | — | rotina não rodou (sessão fora do ar; chegou atrasada em 11/12 19:59) | — | — | — | — | — | | | | |
 | 11/12 | noite (extra) | OpenAI GPT-6.3 Astra: ChatGPT entende vídeo e áudio (287) | novidade ("novo cérebro do ChatGPT") | BALLES | 39,0 s | pedido do dono | — | | | | |
-| 12/12 | 07:30 (saiu atrasado) | OpenAI adia para 2027 a revelação do aparelho com Jony Ive (292 + 381 da v2) | novidade (v2 abre com "o que é o aparelho", pedido do dono) | BALLES | 47,9 s | regra 36 (1 vídeo/dia) | — | | | | |
+| 12/12 | 07:30 (saiu atrasado) | OpenAI adia para 2027 a revelação do aparelho com Jony Ive (292 + 381 da v2) | novidade (v2 abre com "o que é o aparelho", pedido do dono; v3 com desenho ilustrativo do aparelho e "OpenAI · chefe: Sam Altman" na tela, 0 crédito) | BALLES | 47,9 s | regra 36 (1 vídeo/dia) | — | | | | |
 | 12/12 | 12:15 | Carrossel 02: a semana da IA em 5 notícias (0) | resumo da semana | carrossel 7 lâminas | — | sábado | — | | | | |
 | 07/12 | (postado antes, ~00h) | Muse: 5 pedidos (tutorial) | pergunta "Você instalou o Muse...?" + lista trancada | Plantão IA azul + gravação de tela | 42,8 s | autonomia | — | 1.625 em ~6 h (IG 1.547, FB 78) | 13 | 2 (+23 salvamentos) | 5 |
 | 07/12 | 12:15 | YouTube/Tidal cortam música 100% IA | número/consequência ("perdeu dinheiro") | cartões (versus, número 43%, etiquetas) | 53,0 s | autonomia | — | | | | |

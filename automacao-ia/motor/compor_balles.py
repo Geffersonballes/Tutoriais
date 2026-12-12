@@ -10,7 +10,8 @@ ESPEC = {
   "capa": 1.2,                                # instante da capa (s)
 }
 Cartão = dict com "tipo" e "em" (quando entra: -1 = já no 1º quadro; "palavra" = quando a voz diz; número = s após o início do segmento).
-Tipos: titulo · kpi · par (dois kpi lado a lado) · lista · travado · presta · enquete · segue.
+Tipos: titulo · kpi · par (dois kpi lado a lado) · lista · travado · presta · enquete · segue · imagem
+(desenho PNG que flutua: "arquivo", "titulo", "nota", "ondas", "chips" [{texto, cor, palavra}], "rodape").
 Campos comuns: "h" (altura), "zoom" (1.06 = zoom de ênfase enquanto o cartão é o foco).
 Uso: from compor_balles import rodar; rodar(AQUI, ESPEC)   → python3 cena.py [storyboard|capa|teste t..|final]"""
 import os, sys, subprocess
@@ -182,8 +183,48 @@ def rodar(AQUI, E):
         else:
             icone(d, x + 30, y + 34, "ciano", "↗"); d.text((x + 108, y + 44), c.get("texto", "Todo dia 3 novidades de IA · segue"), font=fonte(32, "Bold"), fill=BRANCO)
 
-    DES = {"titulo": d_titulo, "kpi": d_kpi, "lista": d_lista, "travado": d_travado, "presta": d_presta, "enquete": d_enquete, "segue": d_segue}
-    ALT = {"titulo": 190, "kpi": 320, "lista": 600, "travado": 440, "presta": 900, "enquete": 760, "segue": 130}
+    def d_imagem(im, t, seg, c, x, y, w):
+        """Cartão com desenho (PNG) que flutua, ondas de voz opcionais e etiquetas que entram com a fala."""
+        h = c.get("h", 760); t0 = quando(seg, c); r = cartao(im, t, t0, x, y, w, h)
+        if not r: return
+        d, x, y = r
+        if c.get("titulo"): titulo_secao(d, x + 34, y + 28, c["titulo"], tam=38)
+        if c.get("nota"):
+            fn = fonte(24, "SemiBold"); wn = d.textlength(c["nota"], font=fn)
+            d.rounded_rectangle([x + w - wn - 70, y + 26, x + w - 30, y + 70], radius=14, fill=(64, 50, 16)); d.text((x + w - wn - 50, y + 34), c["nota"], font=fn, fill=AMBAR)
+        global _IMGS
+        try: _IMGS
+        except NameError: _IMGS = {}
+        if c["arquivo"] not in _IMGS: _IMGS[c["arquivo"]] = Image.open(c["arquivo"]).convert("RGBA")
+        src = _IMGS[c["arquivo"]]; q = ease(ate(t, t0, 0.6)); esc = c.get("escala", 0.82) * (0.85 + 0.15 * q)
+        img = src.resize((int(src.width * esc), int(src.height * esc)), Image.LANCZOS)
+        import math
+        flut = int(10 * math.sin((t - t0) * 2.2)); cx = x + w // 2; cy = y + c.get("img_y", 330) + flut
+        if c.get("ondas"):
+            dd = ImageDraw.Draw(im)
+            for k in range(3):
+                fase = ((t - t0) * 0.6 + k / 3) % 1; a = int(200 * (1 - fase) * q)
+                rr = int(img.width * (0.40 + 0.12 * fase))
+                for lado in (-1, 1):
+                    a0, a1 = (150, 210) if lado < 0 else (-30, 30)
+                    dd.arc([cx - rr, cy - rr * 0.55 - 40, cx + rr, cy + rr * 0.55 - 40], a0, a1, fill=CIANO + (a,), width=5)
+        img.putalpha(img.getchannel("A").point(lambda v: int(v * q)))
+        im.alpha_composite(img, (cx - img.width // 2, cy - img.height // 2))
+        cores = {"rosa": (ROSA, ROSA_BG), "ambar": (AMBAR, (64, 50, 16)), "verde": (VERDE, VERDE_BG), "ciano": (CIANO, (12, 52, 60)), "roxo": (LILAS, (44, 30, 72))}
+        d = ImageDraw.Draw(im)
+        for i, ch in enumerate(c.get("chips", [])):
+            ti = palavra_t(seg, ch.get("palavra"), t0 + 0.4 + 0.4 * i) - 0.15; qi = entra(t, ti, 0.25)
+            if qi <= 0: continue
+            fg, bg = cores[ch.get("cor", "ciano")]; f = fonte(34, "Bold"); tw_ = d.textlength(ch["texto"], font=f)
+            col = ch.get("col", i % 2); lin = ch.get("lin", i // 2)
+            bx = x + 30 if col == 0 else x + w - 30 - tw_ - 70; by = y + h - 190 + lin * 84 + int(16 * (1 - qi))
+            if ch.get("centro"): bx = x + (w - tw_ - 70) // 2
+            d.rounded_rectangle([bx, by, bx + tw_ + 70, by + 66], radius=20, fill=bg, outline=fg if t < ti + 1.0 else BORDA, width=2)
+            d.ellipse([bx + 18, by + 25, bx + 34, by + 41], fill=fg); d.text((bx + 46, by + 12), ch["texto"], font=f, fill=BRANCO)
+        if c.get("rodape"): d.text((x + 34, y + h - 40), c["rodape"], font=fonte(22, "Medium"), fill=TXT3)
+
+    DES = {"titulo": d_titulo, "kpi": d_kpi, "lista": d_lista, "travado": d_travado, "presta": d_presta, "enquete": d_enquete, "segue": d_segue, "imagem": d_imagem}
+    ALT = {"titulo": 190, "kpi": 320, "lista": 600, "travado": 440, "presta": 900, "enquete": 760, "segue": 130, "imagem": 760}
 
     def quadro(t):
         seg = V.seg(t); im = PN.base(t)
