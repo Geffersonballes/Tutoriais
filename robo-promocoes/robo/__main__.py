@@ -428,12 +428,18 @@ def cmd_redes(args) -> None:
         ms = lomadee.todas_marcas()
         print(f"Lomadee — marcas que a conta enxerga: {len(ms)} (links delas na planilha viram link de afiliado)")
         print("   " + ", ".join(sorted(m["nome"] for m in ms))[:1500])
-        c = lomadee._ler(lomadee.ARQ_CATALOGO)
-        if c.get("quando"):
-            quando = time.strftime("%d/%m", time.localtime(c["quando"]))
-            print(f"Lomadee — marcas com produtos na API (varredura de {quando}): "
-                  + (", ".join(f"{n} ({q})" for n, q in sorted(c.get("marcas", {}).items(), key=lambda x: -x[1]))
-                     or "nenhuma"))
+        lomadee.mostrar_catalogo()
+
+
+def cmd_lomadee(args) -> None:
+    from . import lomadee
+    if args.acao == "varrer":
+        print("Varrendo o catálogo da Lomadee (10 páginas por minuto; pode levar até ~35 min)...")
+        lomadee._varrendo.set()
+        lomadee.varrer_catalogo()
+        lomadee.mostrar_catalogo()
+    else:
+        lomadee.diagnostico()
 
 
 def cmd_lojas(args) -> None:
@@ -560,8 +566,9 @@ def main() -> None:
     rd.add_argument("acao", nargs="?", default="listar", choices=["listar", "liberar", "bloquear"])
     rd.add_argument("nomes", nargs="*")
     rd.set_defaults(func=cmd_redes)
-    sub.add_parser("lomadee", help="diagnóstico da Lomadee: produtos e campanhas por marca").set_defaults(
-        func=lambda a: __import__("robo.lomadee", fromlist=["x"]).diagnostico())
+    p = sub.add_parser("lomadee", help="diagnóstico da Lomadee; 'varrer' = varre o catálogo agora e mostra a tabela")
+    p.add_argument("acao", nargs="?", default="diagnostico", choices=["diagnostico", "varrer"])
+    p.set_defaults(func=cmd_lomadee)
     sub.add_parser("repetidos", help="mostra posts repetidos/parecidos das últimas 48 h").set_defaults(func=cmd_repetidos)
     sub.add_parser("fila", help="mostra a fila manual de hoje").set_defaults(func=cmd_fila)
     sub.add_parser("relatorio", help="manda o relatório diário ao dono agora").set_defaults(func=cmd_relatorio)

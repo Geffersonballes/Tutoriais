@@ -15,7 +15,7 @@
 #   convite        mostra o link de convite ATUAL do grupo (use se o convite for redefinido)
 #   lojas          cadastra lojas favoritas: ./robo.sh lojas medicube "glory of seoul" (--nome X <link>; --remover X)
 #   redes          lojas da Awin: ./robo.sh redes | redes liberar Clovis | redes bloquear Carraro (regra 41)
-#   lomadee        diagnóstico da Lomadee: produtos e campanhas de cada marca (não mostra a chave)
+#   lomadee        diagnóstico da Lomadee (não mostra a chave); "lomadee varrer" = catálogo por marca agora
 #   repetidos      mostra os posts repetidos ou parecidos das últimas 48 h
 #   minerar        ranqueia ~120 palavras-chave pelo que mais vende na Shopee e sugere a lista (não posta)
 #   boasvindas     manda a prévia da boas-vindas só para o WhatsApp do dono
@@ -42,7 +42,7 @@ case "${1:-ajuda}" in
   convite)       "${R[@]}" convite ;;
   lojas)         shift; "${R[@]}" lojas "$@" ;;
   redes)         shift; "${R[@]}" redes "$@" ;;
-  lomadee)       "${R[@]}" lomadee ;;
+  lomadee)       "${R[@]}" lomadee "${@:2}" ;;
   repetidos)     "${R[@]}" repetidos ;;
   minerar)       "${R[@]}" minerar ;;
   boasvindas)    "${R[@]}" boasvindas-previa ;;

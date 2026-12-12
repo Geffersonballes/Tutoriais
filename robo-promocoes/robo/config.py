@@ -92,7 +92,7 @@ LOMADEE_DESCONTO_MINIMO = int(os.getenv("LOMADEE_DESCONTO_MINIMO", "20"))
 LOMADEE_PROPORCAO = float(os.getenv("LOMADEE_PROPORCAO", "0.2"))
 # Varredura do catálogo geral (todas as marcas): avisa no relatório quando uma marca passa a ter produtos.
 LOMADEE_VARREDURA_DIAS = float(os.getenv("LOMADEE_VARREDURA_DIAS", "7"))
-LOMADEE_VARREDURA_PAGINAS = int(os.getenv("LOMADEE_VARREDURA_PAGINAS", "30"))  # x 100 produtos (~3,5 min)
+LOMADEE_VARREDURA_PAGINAS = int(os.getenv("LOMADEE_VARREDURA_PAGINAS", "300"))  # x 100 produtos (até ~35 min, em segundo plano)
 MAGALU_PARTNER_ID = os.getenv("MAGALU_PARTNER_ID", "").strip()
 MAGALU_PROMOTER_ID = os.getenv("MAGALU_PROMOTER_ID", "").strip()
 

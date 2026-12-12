@@ -214,7 +214,7 @@ def varrer_catalogo() -> None:
     dados/lomadee_catalogo.json com as marcas NOVAS desde a varredura anterior (para o relatório)."""
     try:
         nomes = {m["id"]: m["nome"] for m in todas_marcas()}
-        contagem, cursor = {}, None
+        contagem, com_desconto, cursor = {}, {}, None
         for _ in range(config.LOMADEE_VARREDURA_PAGINAS):
             params = {"isAvailable": "true", "limit": 100}
             params.update({"cursor": cursor} if cursor else {"pagination": "cursor"})
@@ -222,14 +222,20 @@ def varrer_catalogo() -> None:
             for p in resp.get("data", []):
                 nome = nomes.get(p.get("organizationId", ""), (p.get("organizationId") or "?")[:8])
                 contagem[nome] = contagem.get(nome, 0) + 1
+                o = converter(p, nome)
+                if o and config.LOMADEE_DESCONTO_MINIMO <= o["desconto"] <= config.DESCONTO_MAXIMO:
+                    com_desconto[nome] = com_desconto.get(nome, 0) + 1
             cursor = (resp.get("meta") or {}).get("nextCursor")
             if not cursor:
                 break
             time.sleep(6.5)  # 10 por minuto
         antes = _ler(ARQ_CATALOGO)
         novas = sorted(set(contagem) - set(antes.get("marcas", {})))
-        _gravar(ARQ_CATALOGO, {"quando": time.time(), "marcas": contagem, "novas": novas, "avisado": False})
-        print(f"[lomadee] varredura do catálogo: {sum(contagem.values())} produtos de {len(contagem)} marca(s)")
+        completa = not cursor
+        _gravar(ARQ_CATALOGO, {"quando": time.time(), "marcas": contagem, "com_desconto": com_desconto,
+                               "completa": completa, "novas": novas, "avisado": False})
+        print(f"[lomadee] varredura do catálogo: {sum(contagem.values())} produtos de {len(contagem)} marca(s)"
+              + ("" if completa else f" (parou no limite de {config.LOMADEE_VARREDURA_PAGINAS} páginas)"))
     except (ErroLomadee, ValueError, KeyError) as e:
         print(f"[lomadee] varredura do catálogo falhou ({e}); tento de novo amanhã")
         antes = _ler(ARQ_CATALOGO)
@@ -259,7 +265,22 @@ def novidades_do_catalogo() -> list[str]:
         return []
     c["avisado"] = True
     _gravar(ARQ_CATALOGO, c)
-    return [f"{n} ({c['marcas'].get(n, 0)})" for n in c["novas"]]
+    return [f"{n} ({c['marcas'].get(n, 0)}, {c.get('com_desconto', {}).get(n, 0)} com desconto)" for n in c["novas"]]
+
+
+def mostrar_catalogo() -> None:
+    """Imprime a última varredura: marca | produtos | com desconto na faixa."""
+    c = _ler(ARQ_CATALOGO)
+    if not c.get("quando"):
+        print("Lomadee — catálogo: ainda sem varredura (roda sozinha; ou ./robo.sh lomadee varrer)"); return
+    quando = time.strftime("%d/%m %H:%M", time.localtime(c["quando"]))
+    print(f"Lomadee — marcas com produtos na API (varredura de {quando}"
+          + ("" if c.get("completa", True) else ", INCOMPLETA: parou no limite de páginas") + "):")
+    print(f"   {'marca':28} produtos | com {config.LOMADEE_DESCONTO_MINIMO}%+ de desconto | em uso")
+    usadas = [m.strip().lower() for m in config.LOMADEE_MARCAS.split(",") if m.strip()]
+    for n, q in sorted(c.get("marcas", {}).items(), key=lambda x: -x[1]):
+        uso = "sim" if any(u in n.lower() for u in usadas) else "não"
+        print(f"   {n[:28]:28} {q:8} | {c.get('com_desconto', {}).get(n, 0):8} | {uso}")
 
 
 def gerar_link(o: dict) -> str:
