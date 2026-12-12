@@ -452,6 +452,13 @@ def cmd_cupons(args) -> None:
     for c in lista:
         status = " (já postado)" if historico.ja_postado(c["id"]) else ""
         print(f"  - {c['loja']}: {c['codigo']} | {c['titulo'][:70]}" + (f" | até {c['fim']:%d/%m}" if c["fim"] else "") + status)
+    from . import awin
+    if cupons.AWIN_VISTOS:
+        print("\nAwin: lojas que te aprovaram e têm cupom agora (só as liberadas vão para o grupo):")
+        for loja, n in sorted(cupons.AWIN_VISTOS.items(), key=lambda x: -x[1]):
+            print(f"  {loja:28} {n:3} cupom(ns) | {awin.situacao(loja)}")
+    elif config.AWIN_API_TOKEN:
+        print("\nAwin: a API não devolveu nenhum cupom com código das lojas que te aprovaram.")
     if lista:
         print("\nExemplo do post:\n" + "-" * 50 + "\n" + cupons.mensagem(lista[0]))
     if config.LOMADEE_API_KEY:

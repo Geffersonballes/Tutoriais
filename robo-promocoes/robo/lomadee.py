@@ -38,6 +38,9 @@ def _get(caminho: str, params: dict) -> dict:
         if r.status_code == 429:  # limite de 10/min nos produtos
             time.sleep(min(int(r.headers.get("Retry-After", "10") or 10), 70))
             continue
+        if r.status_code in (502, 503, 504) and tentativa < 2:  # servidor da Lomadee demorou: tenta de novo
+            time.sleep(5 * (tentativa + 1))
+            continue
         if r.status_code >= 400:
             raise ErroLomadee(f"HTTP {r.status_code} em {caminho}")
         return r.json()

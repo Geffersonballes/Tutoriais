@@ -43,6 +43,9 @@ def _cupom(rede, id_, loja, titulo, codigo, link, fim) -> dict | None:
             "titulo": titulo, "codigo": codigo, "link": link, "fim": fim, "preco": 0}
 
 
+AWIN_VISTOS: dict[str, int] = {}  # loja -> cupons com código que a API devolveu (para o ./robo.sh cupons)
+
+
 def awin() -> list[dict]:
     if not (config.AWIN_API_TOKEN and config.AWIN_PUBLISHER_ID):
         return []
@@ -59,6 +62,8 @@ def awin() -> list[dict]:
         itens = j if isinstance(j, list) else (j.get("data") or j.get("promotions") or [])
         for p in itens:
             loja = ((p.get("advertiser") or {}).get("name") or "").strip()
+            if (p.get("voucher") or {}).get("code"):
+                AWIN_VISTOS[loja] = AWIN_VISTOS.get(loja, 0) + 1
             if aw.situacao(loja) != "liberada":
                 continue
             if (p.get("voucher") or {}).get("attributable") is False:  # venda com esse código não conta para você
@@ -77,11 +82,14 @@ def lomadee() -> list[dict]:
     if not (config.LOMADEE_API_KEY and config.CUPOM_LOMADEE_MARCAS):
         return []
     from . import lomadee as lm
-    marcas = {m["id"]: m["nome"] for m in lm.todas_marcas()}
     quero = [x.strip().lower() for x in config.CUPOM_LOMADEE_MARCAS.split(",") if x.strip()]
+    marcas = {m["id"]: m["nome"] for m in lm.todas_marcas() if any(q in m["nome"].lower() for q in quero)}
+    if not marcas:
+        return []
     saida, pagina = [], 1
-    while pagina <= 30:
-        j = lm._get("/affiliate/campaigns", {"types": "GenericCoupon", "status": "onTime", "page": pagina, "limit": 20})
+    while pagina <= 30:  # só as marcas escolhidas: menos páginas, menos chance de a API demorar
+        j = lm._get("/affiliate/campaigns", {"types": "GenericCoupon", "status": "onTime", "page": pagina, "limit": 20,
+                                             "organizationIds": ",".join(marcas)})
         itens = j.get("data") or []
         for c in itens if isinstance(itens, list) else []:
             loja = marcas.get(c.get("organizationId", ""), "")
