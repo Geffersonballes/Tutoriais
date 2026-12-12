@@ -54,16 +54,44 @@ def marcas() -> dict[str, str]:
     return achadas
 
 
+def _centavos(v) -> int:
+    """Preço da API em centavos. Quase sempre vem número; alguns produtos mandam texto ("12990" ou "129.90")."""
+    if isinstance(v, bool) or v is None:
+        return 0
+    if isinstance(v, (int, float)):
+        return int(v)
+    t = str(v).strip().replace("R$", "").replace(" ", "")
+    if not t:
+        return 0
+    try:
+        if "," in t or "." in t:  # texto com decimais = reais
+            if "," in t:
+                t = t.replace(".", "").replace(",", ".")
+            return round(float(t) * 100)
+        return int(t)
+    except ValueError:
+        return 0
+
+
 def converter(p: dict, loja: str = "") -> dict | None:
     """Produto da API → oferta no formato da Shopee (preços vêm em centavos). None se faltar o essencial."""
+    try:
+        return _converter(p, loja)
+    except Exception:  # um produto esquisito não pode derrubar a leitura do catálogo
+        return None
+
+
+def _converter(p: dict, loja: str = "") -> dict | None:
     if not p.get("available", True):
         return None
     opcoes = [o for o in p.get("options") or [] if o.get("available", True)] or (p.get("options") or [])
-    precos = [x for o in opcoes for x in (o.get("pricing") or []) if (x.get("price") or 0) > 0]
+    precos = [(_centavos(x.get("price")), _centavos(x.get("listPrice")))
+              for o in opcoes for x in (o.get("pricing") or [])]
+    precos = [x for x in precos if x[0] > 0]
     if not precos or not p.get("url") or not p.get("name"):
         return None
-    melhor = min(precos, key=lambda x: x["price"])
-    por, de = melhor["price"] / 100, max(melhor.get("listPrice") or 0, melhor["price"]) / 100
+    preco, lista = min(precos)
+    por, de = preco / 100, max(lista, preco) / 100
     imagens = p.get("images") or [i for o in opcoes for i in (o.get("images") or [])]
     if not imagens or not imagens[0].get("url"):
         return None
