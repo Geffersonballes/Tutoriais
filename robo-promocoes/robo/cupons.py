@@ -15,7 +15,7 @@ from . import config
 
 # Texto da loja com urgência ou escassez (regra 8 do guia da marca): o cupom não entra.
 _URGENCIA = re.compile(r"corre|corra|últimas unidades|ultimas unidades|só hoje|so hoje|acaba em|não dura|nao dura|"
-                       r"some rápido|pode acabar|esgota|amig[ao]s?\b", re.I)
+                       r"some rápido|pode acabar|esgota|tempo limitado|últimos dias|ultimos dias|enquanto durar|amig[ao]s?\b", re.I)
 
 
 # Recado da rede para o afiliado, não para o cliente ("cupom perfeito para você divulgar"): o cupom não entra.
@@ -150,10 +150,15 @@ def todos() -> list[dict]:
     return saida
 
 
+def validade(fim: datetime) -> str:
+    """dd/mm no ano corrente; dd/mm/aaaa quando vence em outro ano (para ninguém achar que já venceu)."""
+    return f"{fim:%d/%m}" if fim.year == datetime.now().year else f"{fim:%d/%m/%Y}"
+
+
 def mensagem(c: dict) -> str:
     linhas = [f"🎟️ *CUPOM {c['loja'].upper()}*", "", c["titulo"], "", f"🔑 Código: *{c['codigo']}*"]
     if c.get("fim"):
-        linhas.append(f"📅 Válido até {c['fim']:%d/%m}")
+        linhas.append(f"📅 Válido até {validade(c['fim'])}")
     linhas += ["", f"👉 {c['link']}", "", "_Cupom sujeito às regras e ao estoque da loja._"]
     return "\n".join(linhas)
 

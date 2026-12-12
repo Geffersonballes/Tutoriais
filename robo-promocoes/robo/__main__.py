@@ -451,7 +451,7 @@ def cmd_cupons(args) -> None:
     print(f"{len(lista)} cupom(ns) vigente(s) das lojas liberadas (Awin) e das marcas de CUPOM_LOMADEE_MARCAS (Lomadee):")
     for c in lista:
         status = " (já postado)" if historico.ja_postado(c["id"]) else ""
-        print(f"  - {c['loja']}: {c['codigo']} | {c['titulo'][:70]}" + (f" | até {c['fim']:%d/%m}" if c["fim"] else "") + status)
+        print(f"  - {c['loja']}: {c['codigo']} | {c['titulo'][:70]}" + (f" | até {cupons.validade(c['fim'])}" if c["fim"] else "") + status)
     from . import awin
     if cupons.AWIN_VISTOS:
         print("\nAwin: lojas que te aprovaram e têm cupom agora (só as liberadas vão para o grupo):")
