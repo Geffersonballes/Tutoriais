@@ -61,6 +61,8 @@ def awin() -> list[dict]:
             loja = ((p.get("advertiser") or {}).get("name") or "").strip()
             if aw.situacao(loja) != "liberada":
                 continue
+            if (p.get("voucher") or {}).get("attributable") is False:  # venda com esse código não conta para você
+                continue
             c = _cupom("awin", p.get("promotionId"), loja, p.get("title") or p.get("description"),
                        (p.get("voucher") or {}).get("code"), p.get("urlTracking") or "", _data(p.get("endDate")))
             if c:
