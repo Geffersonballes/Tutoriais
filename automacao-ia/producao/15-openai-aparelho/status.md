@@ -2,8 +2,8 @@
 |---|---|---|---|---|---|---|
 | Pauta | Claude | notícias → roteiro.md | fonte oficial + 2 veículos | 12/12 | feita | rotina diária (regra 36), Fortune + Stocktwits |
 | Roteiro | Claude | pauta → roteiro.md | gancho ≥ 8 | 12/12 | autonomia | autorização permanente do dono (07/12) |
-| Voz final ElevenLabs | nuvem | texto → narracao.mp3 | 1 geração | 12/12 | feita | 292 créditos |
-| Vídeo BALLES | nuvem | cena.py → final.mp4, capa.jpg | QC ok | 12/12 | feita | 36,5 s |
+| Voz final ElevenLabs | nuvem | texto → narracao.mp3 | 1 geração | 12/12 | feita | 292 (v1) + 381 (v2, pedido do dono: explicar o aparelho no início) créditos |
+| Vídeo BALLES | nuvem | cena.py → final.mp4, capa.jpg | QC ok | 12/12 | feita | 47,9 s (v2) |
 | Entrega | nuvem | entregas/2026-12-12 | na conversa | 12/12 | feita | |
 | Postagem (dono) | dono | Reel postado | dono confirmou | | | |
 | Métricas | gestor-de-processos | prints do dono → APRENDIZADO | 48 h e 7 dias | | | |

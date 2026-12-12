@@ -27,3 +27,8 @@
 
 ## Fala
 Ver `narracao_tts.txt`.
+
+## v2 (12/12, pedido do dono: "explique mais o que é esse aparelho, deixe claro no início")
+- A fala agora abre explicando o que é: o 1º aparelho físico da OpenAI, pra conversar com a IA, que não é celular nem computador. Depois vem quem faz (Jony Ive, OpenAI comprou a io), como deve ser (boato: sem tela, tamanho de caixinha de som, segundo a Bloomberg via Fortune), a notícia do adiamento e o Brasil.
+- A v1 (36,5 s, 292 créditos) ficou em `v1/`. A v2 tem 47,9 s e custou 381 créditos.
+- **Lição:** quando a notícia é sobre um produto que o público não conhece, a 1ª frase diz o que ele é, e a notícia vem depois.
