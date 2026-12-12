@@ -19,6 +19,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import requests
 
 from . import boasvindas, config, fila, historico, mensagem, painel, relatorio, shopee, whatsapp
 
@@ -380,7 +381,11 @@ def postar_uma() -> bool:
         if o.get("sem_preco") or not o.get("imagem"):
             whatsapp.enviar_texto(grupo, texto, previa_link=True)
         else:
-            whatsapp.enviar_imagem(grupo, o["imagem"], texto)
+            try:
+                whatsapp.enviar_imagem(grupo, o["imagem"], texto)
+            except requests.HTTPError as e:  # foto do feed não existe mais (404 na loja): vai só o texto com a prévia do link
+                log(f"Foto não baixou ({str(e)[:60]}); envio só o texto")
+                whatsapp.enviar_texto(grupo, texto, previa_link=True)
         historico.registrar(o, grupo, formato)
         log(f"Postado em {grupo} [{formato}]" + (f" ({o['nicho']})" if o.get("nicho") else "") + f": {o['nome'][:60]}")
         time.sleep(config.PAUSA_ENTRE_GRUPOS + random.uniform(0, 10))

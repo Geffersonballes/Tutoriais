@@ -106,28 +106,46 @@ def _converter(p: dict, loja: str = "") -> dict | None:
             "comissao": 0, "fim": 0, "cupom": "", "manual": True, "precisa_link": "lomadee"}
 
 
+def _gravar_catalogo(todas: dict, ofertas: list, completo: bool) -> None:
+    tmp = ARQUIVO + ".tmp"
+    with open(tmp, "w") as f:
+        # "quando" só avança no fim: se o robô reiniciar no meio, a leitura recomeça, mas o que já veio fica guardado
+        json.dump({"quando": time.time() if completo else _guardado().get("quando", 0), "marcas": todas,
+                   "ofertas": ofertas}, f, ensure_ascii=False)
+    os.replace(tmp, ARQUIVO)
+
+
 def _atualizar() -> None:
-    """Lê o catálogo das marcas (cursor, 100 por página) e grava em dados/lomadee.json."""
+    """Lê o catálogo das marcas (cursor, 100 por página) e grava em dados/lomadee.json, marca por marca.
+    Uma marca com erro não derruba as outras; o que já foi lido fica guardado mesmo se o robô reiniciar."""
     try:
-        todas, lista = marcas(), []
+        todas = marcas()
+        lista = [o for o in _guardado().get("ofertas", []) if o.get("loja_id") in todas]
+        falhas = []
         for org, nome in todas.items():
-            cursor = None
-            for _ in range(config.LOMADEE_PAGINAS):
-                params = {"organizationIds": org, "isAvailable": "true", "limit": 100}
-                params.update({"cursor": cursor} if cursor else {"pagination": "cursor"})
-                resp = _get("/affiliate/products", params)
-                lista += [o for o in (converter(p, nome) for p in resp.get("data", [])) if o]
-                cursor = (resp.get("meta") or {}).get("nextCursor")
-                if not cursor:
-                    break
-                time.sleep(6.5)  # 10 por minuto
-        tmp = ARQUIVO + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump({"quando": time.time(), "marcas": todas, "ofertas": lista}, f, ensure_ascii=False)
-        os.replace(tmp, ARQUIVO)
-        print(f"[lomadee] catálogo atualizado: {len(lista)} produtos de {len(todas)} marca(s)")
-    except (ErroLomadee, ValueError, KeyError) as e:
-        print(f"[lomadee] não consegui atualizar o catálogo ({e}); uso o último guardado")
+            da_marca, cursor = [], None
+            try:
+                for _ in range(config.LOMADEE_PAGINAS):
+                    params = {"organizationIds": org, "isAvailable": "true", "limit": 100}
+                    params.update({"cursor": cursor} if cursor else {"pagination": "cursor"})
+                    resp = _get("/affiliate/products", params)
+                    da_marca += [o for o in (converter(p, nome) for p in resp.get("data", [])) if o]
+                    cursor = (resp.get("meta") or {}).get("nextCursor")
+                    if not cursor:
+                        break
+                    time.sleep(6.5)  # 10 por minuto
+            except ErroLomadee as e:
+                falhas.append(f"{nome}: {e}")
+                if not da_marca:
+                    continue  # mantém as ofertas antigas dessa marca
+            lista = [o for o in lista if o.get("loja_id") != org] + da_marca
+            _gravar_catalogo(todas, lista, completo=False)
+            time.sleep(6.5)
+        _gravar_catalogo(todas, lista, completo=True)
+        print(f"[lomadee] catálogo atualizado: {len(lista)} produtos de {len(todas)} marca(s)"
+              + (f"; falharam: {'; '.join(falhas)[:200]}" if falhas else ""))
+    except Exception as e:  # noqa: BLE001  nunca deixa a leitura morrer calada
+        print(f"[lomadee] não consegui atualizar o catálogo ({type(e).__name__}: {str(e)[:120]}); uso o último guardado")
     finally:
         _rodando.clear()
 
